@@ -91,7 +91,7 @@ for (const t of types) {
   writePage({
     slug: t.slug,
     title: `${t.titel} – frøtyper hos Promo Seeds`,
-    description: `${t.intro} ${t.grupper.reduce((n, g) => n + g.sorter.length, 0)} sorter til frøposer, frøgaver og vækstgaver.`,
+    description: `${t.intro} ${t.grupper.reduce((n, g) => n + g.sorter.length, 0)} sorter til frøposer og frøgaver.`,
     css: typeCss,
     main: `<main style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px">
 <nav aria-label="Brødkrumme" style="font-size: 15px; color: #4A5D50"><a href="/">Forside</a> / <a href="/#froetyper">Frøtyper</a> / ${esc(t.titel)}</nav>
@@ -184,7 +184,7 @@ ${rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((x) => 
 writePage({
   slug: "priser",
   title: "Kundepriser 2027 – Promo Seeds",
-  description: "Kundepriser for 2027 på frøposer med eget tryk, urtepotter og andre vækstgaver. Alle priser er uden moms.",
+  description: "Kundepriser for 2027 på frøposer med eget tryk, urtepotter og andre frøgaver. Alle priser er uden moms.",
   css: `.kort{background:#FFFFFF;border-radius:28px;padding:32px;min-width:0;box-sizing:border-box}
 .kort h3,.kort h2{${display};font-weight:800;font-size:26px;letter-spacing:-0.02em;line-height:1.15;margin:0 0 6px}
 .kort p{margin:0;color:#4A5D50}
@@ -201,7 +201,7 @@ th:first-child{text-align:left;padding-left:0}th:last-child,td:last-child{paddin
   main: `<main style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px">
 <nav aria-label="Brødkrumme" style="font-size: 15px; color: #4A5D50"><a href="/">Forside</a> / Priser</nav>
 <h1 style="${display}; font-weight: 800; font-size: clamp(40px, 6vw, 68px); line-height: 1.0; letter-spacing: -0.035em; margin: 20px 0 16px">Kundepriser 2027</h1>
-<p style="font-size: 20px; max-width: 640px; margin: 0 0 28px; color: #3A4D40">Priser på frøposer med eget tryk, urtepotter og andre vækstgaver. Alle priser er pr. stk. i danske kroner og uden moms.</p>
+<p style="font-size: 20px; max-width: 640px; margin: 0 0 28px; color: #3A4D40">Priser på frøposer med eget tryk, urtepotter og andre frøgaver. Alle priser er pr. stk. i danske kroner og uden moms.</p>
 <section class="kort" style="background: #14251B; color: #FFFFFF">
 <h2>Priseksempel</h2>
 <p style="color: #B9C8B4">${esc(pr.fremhaevetTekst)}</p>
@@ -216,10 +216,10 @@ ${priceTable(`Frøposer i ${m.navn}, kr. pr. stk. uden moms`, ["Antal", ...pr.st
 </div>
 <p style="margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 600"><span style="font-weight: 400">Se frølisterne:</span>${types.map((o) => `<a href="/${o.slug}/">${esc(o.titel)}</a>`).join("")}</p>
 
-<h2 class="afsnit">Vækstgaver</h2>
-<p style="margin: 0; color: #3A4D40">Vælg fx purløg, persille, basilikum, jordbær, sommerblomster, solsikke, tallerkensmækker, forglemmigej eller juletræ. Andre sorter fås på forespørgsel.</p>
+<h2 class="afsnit" id="froegaver">Frøgaver</h2>
+<p style="margin: 0; color: #3A4D40">Vælg fx purløg, persille, basilikum, jordbær, sommerblomster, solsikke, tallerkensmækker, forglemmigej eller juletræ. Andre sorter fås på forespørgsel. <a href="/froegaver/">Læs om frøgaverne</a>.</p>
 <div class="gitter" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr))">
-${pr.vaekstgaver.map((g) => `<section class="kort" style="padding: 26px 24px"><h3 style="font-size: 23px">${esc(g.navn)}</h3><p style="font-size: 15px">${esc(g.tekst)}</p>
+${pr.froegaver.map((g) => `<section class="kort" style="padding: 26px 24px"><h3 style="font-size: 23px">${esc(g.navn)}</h3><p style="font-size: 15px">${esc(g.tekst)}</p>
 ${priceTable(`${g.navn}, kr. pr. stk. uden moms`, ["Antal", "Kr. pr. stk."], g.raekker)}
 <p style="font-size: 14px; margin-top: 14px">${esc(g.pakning)}</p></section>`).join("\n")}
 </div>
@@ -242,7 +242,7 @@ ${quote("Skal vi regne på jeres opgave?", "Skriv til os med størrelse, oplag o
 writePage({
   slug: "kontakt",
   title: "Kontakt – Promo Seeds",
-  description: "Skriv til Promo Seeds om frøposer, vækstgaver og andre grønne reklameprodukter.",
+  description: "Skriv til Promo Seeds om frøposer, frøgaver og andre grønne reklameprodukter.",
   css: `.felt{display:flex;flex-direction:column;gap:6px;min-width:0}
 .felt label{font-weight:600;font-size:16px}
 .felt input,.felt textarea{box-sizing:border-box;width:100%;border:1.5px solid #7C8F80;border-radius:14px;background:#FFFFFF;color:#14251B;padding:13px 16px;font:inherit}
@@ -307,6 +307,8 @@ writePage({
   } catch (e) {}
   form.elements.fra.value = from || 'Direkte på kontaktsiden';
   form.elements.om.value = query.get('om') || 'kontakt';
+  var vare = (query.get('vare') || '').slice(0, 80);
+  if (vare) form.elements.besked.value = 'Vi vil gerne have et tilbud på: ' + vare + '\\n\\n';
   if (query.get('svar')) show(query.get('svar'));
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -320,5 +322,40 @@ writePage({
   });
 })();
 </script>
+</main>`,
+});
+
+const gifts = JSON.parse(read("scripts/froegaver.json"));
+const photo = (g, alt) => `<img src="${esc(g.foto)}" alt="${esc(alt)}" width="${g.bredde}" height="${g.hoejde}" loading="lazy">`;
+writePage({
+  slug: "froegaver",
+  title: "Frøgaver med jeres budskab – Promo Seeds",
+  description: "Frøgaver til kunder og medarbejdere: terrakottapotter, Grow Bar, frøbomber, insekthotel og meget mere med jeres eget design.",
+  css: `.gaver{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.gave{background:#FFFFFF;border-radius:28px;padding:26px;box-sizing:border-box;display:flex;flex-direction:column;min-width:0;scroll-margin-top:20px}
+.billede{height:230px;display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:22px}
+.billede img{min-width:0;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.billede img+img{max-width:46%}.billede:has(img+img) img{max-width:46%}
+.gave h2{${display};font-weight:800;font-size:26px;letter-spacing:-0.02em;line-height:1.15;margin:0 0 8px;hyphens:auto}
+.gave p{margin:0;color:#3A4D40}
+.gave .bund{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:baseline}
+.gave .bund a{font-weight:600}.gave strong{color:#14251B}`,
+  main: `<main style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px">
+<nav aria-label="Brødkrumme" style="font-size: 15px; color: #4A5D50"><a href="/">Forside</a> / Frøgaver</nav>
+<h1 style="${display}; font-weight: 800; font-size: clamp(40px, 6vw, 68px); line-height: 1.0; letter-spacing: -0.035em; margin: 20px 0 16px">Frøgaver</h1>
+<p style="font-size: 20px; max-width: 640px; margin: 0 0 36px; color: #3A4D40">Gaver, der vokser hos modtageren. Priserne er uden moms.</p>
+<ul class="gaver">
+${gifts.map((g) => {
+    const rows = pr.froegaver.find((p) => p.navn === g.navn)?.raekker;
+    const ask = `/kontakt/?om=tilbud&amp;vare=${encodeURIComponent(g.navn)}`;
+    return `<li class="gave" id="${g.id}">
+<div class="billede">${photo(g, g.navn)}${g.ekstra ? photo(g.ekstra, g.ekstra.alt) : ""}</div>
+<h2>${esc(g.navn)}</h2>
+<p>${esc(g.tekst)}</p>
+<div class="bund">${rows ? `<p><strong>${rows[0][1]} kr.</strong> ved ${rows[0][0]} stk.<br><strong>${rows.at(-1)[1]} kr.</strong> ved ${rows.at(-1)[0]} stk.</p><p><a href="/priser/#froegaver">Se alle priser</a><br><a href="${ask}">Få et tilbud</a></p>` : `<p>Pris på forespørgsel</p><a href="${ask}">Få et tilbud</a>`}</div>
+</li>`;
+  }).join("\n")}
+</ul>
+${quote("Har I en anden idé?", "Vi laver også specialproduktion på vores egen frøfabrik.")}
 </main>`,
 });

@@ -1,0 +1,96 @@
+[
+{
+ "id": "terrakottapotte",
+ "navn": "Terrakottapotte",
+ "tekst": "Fejr samarbejdet med en gave, der blomstrer. Terrakottapotten kommer med jordtablet, frøpose og en etiket med jeres eget budskab.",
+ "foto": "/img/froegaver/terrakottapotte.webp",
+ "bredde": 716,
+ "hoejde": 520
+},
+{
+ "id": "plantbar-potte",
+ "navn": "Plantbar potte",
+ "tekst": "En dyrkningspotte af træ. Når frøene er blevet til små planter, sættes hele potten direkte i jorden, hvor den går i opløsning.",
+ "foto": "/img/froegaver/plantbar-potte.webp",
+ "bredde": 205,
+ "hoejde": 135
+},
+{
+ "id": "grow-bar",
+ "navn": "Grow Bar",
+ "tekst": "Dyrk en minihave med 1 liter kokosjord. Hæld 400 ml vand i posen, vent 10 minutter, og så frøene. Den er kun 1,5 cm tyk og derfor velegnet til direct mail.",
+ "foto": "/img/froegaver/grow-bar.webp",
+ "bredde": 720,
+ "hoejde": 351
+},
+{
+ "id": "formskaaret-omslag",
+ "navn": "Potte med formskåret omslag",
+ "tekst": "En anderledes gave til påske eller en særlig begivenhed. Terrakottapotten får et omslag i jeres design. Standardformerne er påskehare og juletræ, og andre former og frø fås på forespørgsel.",
+ "foto": "/img/froegaver/formskaaret-omslag.webp",
+ "bredde": 640,
+ "hoejde": 520
+},
+{
+ "id": "aeggebakke",
+ "navn": "Æggebakke med frøbomber",
+ "tekst": "Seks frøbomber af ler, fyldt med økologiske blomsterfrø, som tiltrækker bier og sommerfugle. De ligger i en æggebakke og er lige til at kaste ud i haven.",
+ "foto": "/img/froegaver/aeggebakke.webp",
+ "bredde": 720,
+ "hoejde": 513
+},
+{
+ "id": "havebalje",
+ "navn": "Havebalje",
+ "tekst": "En solid balje til at så og dyrke i. Den kan bruges på terrassen, altanen og indendørs, både til forspiring og til færdige planter.",
+ "foto": "/img/froegaver/havebalje.webp",
+ "bredde": 287,
+ "hoejde": 78
+},
+{
+ "id": "blomsterflise",
+ "navn": "Blomsterflise",
+ "tekst": "Tag en flise op, og så blomster i stedet. Færre fliser og flere blomster køler haven om sommeren, hjælper regnvandet væk og giver insekter føde og læ.",
+ "foto": "/img/froegaver/blomsterflise.webp",
+ "bredde": 195,
+ "hoejde": 184
+},
+{
+ "id": "dyrkningssaet",
+ "navn": "Dyrkningssæt",
+ "tekst": "Et sæt til indendørs dyrkning med seks slags frø, jordtabletter og et gennemsigtigt låg. Vælg mellem spiselige blomster, krydderurter og teplanter, eller få jeres eget tema.",
+ "foto": "/img/froegaver/dyrkningssaet.webp",
+ "bredde": 720,
+ "hoejde": 424
+},
+{
+ "id": "spireglas",
+ "navn": "Spireglas",
+ "tekst": "Dyrk friske spirer på køkkenbordet helt uden jord. Skyl frøene, og hæld vandet fra, så er der spirer på få dage, for eksempel mungbønnespirer eller en krydret salatblanding.",
+ "foto": "/img/froegaver/spireglas.webp",
+ "bredde": 146,
+ "hoejde": 168
+},
+{
+ "id": "havespand",
+ "navn": "Havespand",
+ "tekst": "Et komplet sæt til haven eller altanen: en solid spand, frøpose, jord og et omslag med jeres eget design. Velegnet til både begyndere og øvede.",
+ "foto": "/img/froegaver/havespand.webp",
+ "bredde": 89,
+ "hoejde": 124
+},
+{
+ "id": "insekthotel",
+ "navn": "Sekskantet insekthotel",
+ "tekst": "Et håndlavet insekthotel af FSC-træ, hvor bier, mariehøns og sommerfugle kan søge ly. Kan graveres på siden med navn, hilsen eller logo.",
+ "foto": "/img/froegaver/insekthotel.webp",
+ "bredde": 280,
+ "hoejde": 164,
+ "ekstra": {
+  "foto": "/img/froegaver/insekthotel-gravering.webp",
+  "alt": "Insekthotel med gravering",
+  "bredde": 209,
+  "hoejde": 263
+ }
+}
+]

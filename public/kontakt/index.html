@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kontakt – Promo Seeds</title>
-<meta name="description" content="Skriv til Promo Seeds om frøposer, vækstgaver og andre grønne reklameprodukter.">
+<meta name="description" content="Skriv til Promo Seeds om frøposer, frøgaver og andre grønne reklameprodukter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
@@ -55,8 +55,7 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 </a>
 <nav aria-label="Hovedmenu" style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; font-weight: 500">
 <a href="/froeposer/" style="text-decoration: none">Frøposer</a>
-<a href="#" style="text-decoration: none">Frøgaver</a>
-<a href="#" style="text-decoration: none">Vækstgaver</a>
+<a href="/froegaver/" style="text-decoration: none">Frøgaver</a>
 <div class="undermenu"><button type="button" aria-expanded="false" aria-controls="froetyper-menu">Frøtyper <span aria-hidden="true" style="font-size: 11px">▾</span></button>
 <div id="froetyper-menu"><a href="/krydderurter/">Krydderurter</a><a href="/groentsager/">Grøntsager</a><a href="/blomster/">Blomster</a><a href="/blandinger/">Blandinger</a><a href="/specialiteter/">Specialiteter</a></div></div>
 <a href="/priser/" style="text-decoration: none">Priser</a>
@@ -134,6 +133,8 @@ a{color:#14251B}a:hover{color:#2F5A3E}
   } catch (e) {}
   form.elements.fra.value = from || 'Direkte på kontaktsiden';
   form.elements.om.value = query.get('om') || 'kontakt';
+  var vare = (query.get('vare') || '').slice(0, 80);
+  if (vare) form.elements.besked.value = 'Vi vil gerne have et tilbud på: ' + vare + '\n\n';
   if (query.get('svar')) show(query.get('svar'));
   form.addEventListener('submit', function (e) {
     e.preventDefault();

@@ -162,19 +162,46 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 </div>
 </section>
 
-<section style="background: #2F5A3E; color: #EEF2EA">
+<section id="nyhedsbrev" style="background: #2F5A3E; color: #EEF2EA">
 <div style="max-width: 1240px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
 <div style="flex: 1 1 420px; min-width: 0">
 <h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 38px; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 10px">Få nyheder og inspiration</h2>
 <p style="margin: 0; color: #DCE6D6">Vores nyhedsbrev udkommer ca. én gang i kvartalet.</p>
 </div>
-<form style="flex: 1 1 420px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px">
+<div style="flex: 1 1 420px; min-width: 0">
+<form id="nl-form" action="/api/newsletter" method="post" style="display: flex; flex-wrap: wrap; gap: 10px">
 <label for="nl-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">E-mail</label>
-<input id="nl-email" type="email" placeholder="Din e-mail" style="flex: 1 1 240px; min-width: 0; height: 52px; border-radius: 999px; border: none; padding: 0 22px; font-size: 16px; font-family: inherit">
+<input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="Din e-mail" style="flex: 1 1 240px; min-width: 0; height: 52px; border-radius: 999px; border: none; padding: 0 22px; font-size: 16px; font-family: inherit">
+<div aria-hidden="true" style="position: absolute; left: -9999px"><label for="nl-website">Lad dette felt være tomt</label><input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <button type="submit" style="height: 52px; padding: 0 26px; border-radius: 999px; border: none; background: #D9622B; color: #FFFFFF; font-weight: 600; font-size: 16px; font-family: inherit; cursor: pointer">Tilmeld</button>
 </form>
+<p id="nl-status" role="status" style="margin: 12px 0 0; min-height: 1.5em; color: #FFFFFF; font-weight: 500"></p>
+</div>
 </div>
 </section>
+<script>
+(function () {
+  var form = document.getElementById('nl-form');
+  var status = document.getElementById('nl-status');
+  var params = new URLSearchParams(location.search);
+  if (params.get('tilmeldt') === '1') status.textContent = 'Tak! Du er nu tilmeldt nyhedsbrevet.';
+  if (params.get('tilmeldt') === '0') status.textContent = 'Noget gik galt. Prøv igen.';
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var button = form.querySelector('button');
+    button.disabled = true;
+    status.textContent = 'Tilmelder …';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        status.textContent = res.ok ? 'Tak! Du er nu tilmeldt nyhedsbrevet.' : (res.d.error || 'Noget gik galt. Prøv igen.');
+        if (res.ok) form.reset();
+      })
+      .catch(function () { status.textContent = 'Noget gik galt. Prøv igen.'; })
+      .finally(function () { button.disabled = false; });
+  });
+})();
+</script>
 
 <footer style="background: #14251B; color: #B9C8B4; font-size: 15px">
 <div style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 32px">

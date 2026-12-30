@@ -69,6 +69,7 @@ async function photo(file, info) {
 const input = document.getElementById("filer");
 input.addEventListener("change", async () => {
   input.disabled = true;
+  window.optaget = true; // så man ikke bliver logget ud under en stor upload
   log.textContent = "";
   let ok = 0, bad = 0;
   const files = [];
@@ -86,6 +87,7 @@ input.addEventListener("change", async () => {
     const name = f.name.split("/").pop(), row = say(`${name}: lægges op …`);
     try {
       if (/\.json$/i.test(name)) await put("/api/arkiv/priser", f);
+      else if (/\.pdf$/i.test(name)) await put("/api/arkiv/katalog", f);
       else if (/\.(jpe?g|png|webp)$/i.test(name)) await photo(f, info[name]);
       else throw new Error("filtypen kan ikke bruges");
       row.textContent = `${name}: lagt op`; ok++;
@@ -93,5 +95,6 @@ input.addEventListener("change", async () => {
   }
   const sum = say(bad ? `Færdig. ${ok} lagt op, ${bad} fejlede.` : `Færdig. ${ok} filer er lagt op.`);
   sum.style.fontWeight = "600";
+  window.optaget = false;
   input.disabled = false; input.value = "";
 });

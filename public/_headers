@@ -30,3 +30,22 @@
   X-Frame-Options: DENY
   X-Robots-Tag: noindex
   Referrer-Policy: same-origin
+# De øvrige sprog
+/no/*
+  Cache-Control: no-store
+/no/forhandler/*
+  X-Frame-Options: DENY
+  X-Robots-Tag: noindex
+  Referrer-Policy: same-origin
+/sv/*
+  Cache-Control: no-store
+/sv/forhandler/*
+  X-Frame-Options: DENY
+  X-Robots-Tag: noindex
+  Referrer-Policy: same-origin
+/fi/*
+  Cache-Control: no-store
+/fi/forhandler/*
+  X-Frame-Options: DENY
+  X-Robots-Tag: noindex
+  Referrer-Policy: same-origin

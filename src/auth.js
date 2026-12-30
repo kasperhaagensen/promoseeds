@@ -2,10 +2,13 @@
 // Kun saltede scrypt-hashes af adgangskoder og SHA-256 af tokens gemmes.
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import postgres from "postgres";
+import { mail } from "./mails.js";
+import { LANGS, langOf, prefix } from "./oversaet.js";
 import { subscribe } from "./ubivox.js";
 
 const COOKIE = "__Host-session";
-const SESSION_HOURS = 12;
+const SESSION_HOURS = 12; // længste tid, man kan være logget ind
+const IDLE_MINUTES = 15; // log ud efter så lang tid uden aktivitet (samme tal i public/js/aktiv.js)
 const MIN_LENGTH = 12;
 const COST = { N: 16384, r: 8, p: 5 };
 let schemaReady = false;
@@ -48,7 +51,8 @@ export async function withDb(env, run) {
         user_id bigint not null references site_users(id) on delete cascade,
         created_at timestamptz not null default now(),
         expires_at timestamptz not null)`;
-      for (const col of ["company text", "name text", "phone text", "approved_at timestamptz", "newsletter text"]) {
+      await sql`alter table site_sessions add column if not exists created_at timestamptz not null default now()`;
+      for (const col of ["company text", "name text", "phone text", "approved_at timestamptz", "newsletter text", "language text not null default 'da'"]) {
         await sql.unsafe(`alter table site_users add column if not exists ${col}`);
       }
       if (env.ADMIN_EMAIL) {
@@ -62,8 +66,9 @@ export async function withDb(env, run) {
   }
 }
 
+// Bliver på det sprog, brugeren kom fra
 export const go = (request, path, headers = {}) =>
-  new Response(null, { status: 303, headers: { Location: new URL(path, request.url).toString(), "Cache-Control": "no-store", ...headers } });
+  new Response(null, { status: 303, headers: { Location: new URL(prefix(langOf(request)) + path, request.url).toString(), "Cache-Control": "no-store", ...headers } });
 const cookie = (value, maxAge) => `${COOKIE}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
 const sessionToken = (request) =>
   (request.headers.get("Cookie") || "").split(/;\s*/).find((c) => c.startsWith(`${COOKIE}=`))?.slice(COOKIE.length + 1);
@@ -72,10 +77,19 @@ const sessionToken = (request) =>
 export async function currentUser(request, env) {
   const token = sessionToken(request);
   if (!token) return null;
-  return withDb(env, async (sql) => (await sql`
+  return withDb(env, async (sql) => {
+    // Hvert besøg giver 15 minutter mere, dog højst én opdatering i minuttet
+    await sql`update site_sessions set expires_at = now() + ${IDLE_MINUTES} * interval '1 minute'
+      where token_hash = ${sha256(token)} and expires_at > now() and expires_at < now() + ${IDLE_MINUTES - 1} * interval '1 minute'
+      and created_at > now() - ${SESSION_HOURS} * interval '1 hour'`;
+    return (await sql`
     select u.id, u.email, u.role, u.name, u.company, (u.role = 'admin' or u.approved_at is not null) as approved from site_sessions s join site_users u on u.id = s.user_id
-    where s.token_hash = ${sha256(token)} and s.expires_at > now()`)[0] || null);
+    where s.token_hash = ${sha256(token)} and s.expires_at > now()
+      and s.created_at > now() - ${SESSION_HOURS} * interval '1 hour'`)[0] || null;
+  });
 }
+// Til login. Havde man en session, er den udløbet, og så forklarer siden hvorfor.
+export const toLogin = (request) => go(request, `/forhandler/login/${sessionToken(request) ? "?svar=inaktiv" : ""}`, { "Set-Cookie": cookie("", 0) });
 
 async function login(request, env, data) {
   const email = String(data.email || "").trim().toLowerCase().slice(0, 254);
@@ -99,7 +113,7 @@ async function login(request, env, data) {
     await sql`update site_users set failed_logins = 0, locked_until = null where id = ${user.id}`;
     await sql`delete from site_sessions where expires_at < now()`;
     await sql`insert into site_sessions (token_hash, user_id, expires_at)
-      values (${sha256(token)}, ${user.id}, now() + ${SESSION_HOURS} * interval '1 hour')`;
+      values (${sha256(token)}, ${user.id}, now() + ${IDLE_MINUTES} * interval '1 minute')`;
     return go(request, "/forhandler/", { "Set-Cookie": cookie(token, SESSION_HOURS * 3600) });
   });
 }
@@ -110,7 +124,7 @@ async function logout(request, env) {
   return go(request, "/forhandler/login/?svar=ud", { "Set-Cookie": cookie("", 0) });
 }
 
-async function sendLink(origin, env, email) {
+async function sendLink(origin, env, email, lang) {
   await withDb(env, async (sql) => {
     const token = randomBytes(32).toString("base64url");
     // Højst ét link hvert andet minut pr. bruger
@@ -126,18 +140,8 @@ async function sendLink(origin, env, email) {
       await env.EMAIL.send({
         from: { email: env.CONTACT_FROM, name: "Promo Seeds" },
         to: email,
-        subject: "Vælg din adgangskode til Promo Seeds",
         // Token står efter #, så det ikke kommer med i serverens logge
-        text: `Hej
-
-Åbn linket for at vælge din adgangskode til forhandlerlogin:
-${origin}/forhandler/adgangskode/#${token}
-
-Linket virker i 1 time og kan bruges én gang.
-Har du ikke bedt om det, kan du se bort fra denne mail.
-
-Promo Seeds
-`,
+        ...mail("adgangskode", lang, { link: `${origin}${prefix(lang)}/forhandler/adgangskode/#${token}` }),
       });
     } catch (err) {
       await sql`delete from site_password_links where token_hash = ${sha256(token)}`;
@@ -176,10 +180,11 @@ async function signup(request, env, ctx, data, recordSubscribe) {
   if (!company || !name || !email) return back("mangler");
   if (!EMAIL_RE.test(email) || email.length > 254) return back("ugyldig");
   if (password.length < MIN_LENGTH || password.length > 200) return back("kort");
+  const lang = langOf(request);
   const hash = await hashPassword(password);
   const [user] = await withDb(env, (sql) => sql`
-    insert into site_users (email, password_hash, company, name, phone)
-    values (${email}, ${hash}, ${company}, ${name}, ${phone || null}) on conflict (email) do nothing returning id`);
+    insert into site_users (email, password_hash, company, name, phone, language)
+    values (${email}, ${hash}, ${company}, ${name}, ${phone || null}, ${lang}) on conflict (email) do nothing returning id`);
   // Samme svar, hvis adressen allerede findes. Den gamle bruger ændres ikke.
   if (!user) return done();
   const url = new URL(request.url);
@@ -197,7 +202,7 @@ async function signup(request, env, ctx, data, recordSubscribe) {
       console.error("dealer newsletter failed", error);
     }
     await Promise.allSettled([
-      recordSubscribe(env, email, error),
+      recordSubscribe(env, email, error, lang),
       withDb(env, (sql) => sql`update site_users set newsletter = ${news} where id = ${user.id}`),
       env.EMAIL.send({
         from: { email: env.CONTACT_FROM, name: "Promo Seeds hjemmeside" },
@@ -210,6 +215,7 @@ Virksomhed: ${company}
 Navn: ${name}
 E-mail: ${email}
 Telefon: ${phone || "ikke oplyst"}
+Sprog: ${LANGS[lang][0]}
 Nyhedsbrev: ${news}
 
 Godkend eller afvis her:
@@ -228,6 +234,8 @@ export async function auth(request, env, ctx, recordSubscribe) {
     if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });
     // Kun formularer på vores egen side må logge ind, ud eller skifte adgangskode
     if (request.headers.get("Origin") !== url.origin) return new Response("Forbidden", { status: 403 });
+    // Siderne bag login melder, når der er aktivitet
+    if (url.pathname === "/api/aktiv") return new Response(null, { status: (await currentUser(request, env)) ? 204 : 401, headers: { "Cache-Control": "no-store" } });
     const ip = request.headers.get("CF-Connecting-IP") || "ukendt";
     if (env.LOGIN_LIMIT && !(await env.LOGIN_LIMIT.limit({ key: ip })).success) return go(request, `${failed}?svar=vent`);
     if (url.pathname === "/api/logud") return await logout(request, env);
@@ -239,7 +247,7 @@ export async function auth(request, env, ctx, recordSubscribe) {
     if (url.pathname === "/api/adgangskode/link") {
       const email = String(data.email || "").trim().toLowerCase().slice(0, 254);
       // Samme svar, uanset om brugeren findes
-      ctx.waitUntil(sendLink(url.origin, env, email).catch((err) => console.error("password link failed", err?.code, err?.message)));
+      ctx.waitUntil(sendLink(url.origin, env, email, langOf(request)).catch((err) => console.error("password link failed", err?.code, err?.message)));
       return go(request, "/forhandler/login/?svar=sendt");
     }
     return new Response("Not Found", { status: 404 });

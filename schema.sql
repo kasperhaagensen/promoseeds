@@ -23,12 +23,14 @@ create table if not exists site_users (
   name text,
   phone text,
   approved_at timestamptz, -- tom, indtil admin har godkendt
-  newsletter text
+  newsletter text,
+  language text not null default 'da'
 );
 create table if not exists site_sessions (
   token_hash text primary key,
   user_id bigint not null references site_users(id) on delete cascade,
-  expires_at timestamptz not null
+  created_at timestamptz not null default now(),
+  expires_at timestamptz not null -- rykkes 15 minutter frem ved aktivitet
 );
 create table if not exists site_password_links (
   token_hash text primary key,

@@ -3,6 +3,7 @@ import { status, subscribe, unsubscribe, ubivoxConfigured } from "./ubivox.js";
 import { contact } from "./contact.js";
 import { auth } from "./auth.js";
 import { dealer } from "./forhandler.js";
+import { langOf, prefix } from "./oversaet.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 let schemaReady = false;
@@ -12,7 +13,7 @@ function reply(request, status, code) {
   const wantsJson = (request.headers.get("Accept") || "").includes("application/json");
   if (wantsJson) return Response.json({ ok: status < 300, code }, { status });
   // Uden JavaScript: send brugeren tilbage til forsiden med en besked
-  const back = new URL("/", request.url);
+  const back = new URL(`${prefix(langOf(request))}/`, request.url);
   back.searchParams.set("nyhedsbrev", code);
   back.hash = "nyhedsbrev";
   return Response.redirect(back.toString(), 303);
@@ -48,9 +49,9 @@ async function record(env, write) {
   }
 }
 
-const recordSubscribe = (env, email, error) => record(env, (sql) => sql`
+const recordSubscribe = (env, email, error, lang) => record(env, (sql) => sql`
   insert into newsletter_subscribers (email, language, ubivox_synced_at, ubivox_error)
-  values (${email}, 'da', ${error ? null : new Date().toISOString()}, ${error})
+  values (${email}, ${lang}, ${error ? null : new Date().toISOString()}, ${error})
   on conflict (email) do update set
     ubivox_synced_at = coalesce(excluded.ubivox_synced_at, newsletter_subscribers.ubivox_synced_at),
     ubivox_error = excluded.ubivox_error,
@@ -92,12 +93,12 @@ async function newsletter(request, env, ctx) {
     }
     const consent = `Tilmeldt via formular på ${new URL(request.url).host} ${new Date().toISOString()} fra IP ${ip}`;
     const result = await subscribe(env, email, consent);
-    ctx.waitUntil(recordSubscribe(env, email, result === "exists" ? "member_exists" : null));
+    ctx.waitUntil(recordSubscribe(env, email, result === "exists" ? "member_exists" : null, langOf(request)));
     // "exists" får samme svar som en ny tilmelding af samme grund
     return reply(request, 200, result === "active" ? "tilmeldt" : "bekraeft");
   } catch (err) {
     console.error(`newsletter ${leaving ? "unsubscribe" : "subscribe"} failed`, err);
-    if (!leaving) ctx.waitUntil(recordSubscribe(env, email, String(err.message).slice(0, 500)));
+    if (!leaving) ctx.waitUntil(recordSubscribe(env, email, String(err.message).slice(0, 500), langOf(request)));
     return reply(request, 502, "fejl");
   }
 }
@@ -112,10 +113,10 @@ export default {
       }
       return Response.json(await status(env), { headers: { "Cache-Control": "no-store" } });
     }
-    if (/^\/api\/(login|logud|adgangskode(\/link)?|forhandler\/opret)$/.test(url.pathname)) {
+    if (/^\/api\/(login|logud|aktiv|adgangskode(\/link)?|forhandler\/opret)$/.test(url.pathname)) {
       return auth(request, env, ctx, recordSubscribe);
     }
-    if (/^\/(forhandler(\/|$)|api\/(arkiv|brugere)(\/|$))/.test(url.pathname)) return dealer(request, env);
+    if (/^\/((no|sv|fi)\/)?forhandler(\/|$)|^\/(api\/(arkiv|brugere)(\/|$))/.test(url.pathname)) return dealer(request, env);
     if (url.pathname === "/api/kontakt") {
       if (request.method !== "POST") {
         return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });

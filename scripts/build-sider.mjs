@@ -1,7 +1,9 @@
 // Bygger undersiderne i public/: frøtyperne ud fra froetyper.json frøposer ud fra froeposer.json og priser ud fra priser.json.
 // Top og bund hentes fra public/index.html, så de kun skal rettes ét sted.
 // Kør: npm run build:sider
+// Skriver også siderne på norsk, svensk og finsk ud fra oversaettelser.json og melder, hvad der mangler at blive oversat.
 import fs from "node:fs";
+import { LANGS, currency, prefix, switcher, translateHtml } from "../src/oversaet.js";
 
 const root = new URL("../", import.meta.url);
 const read = (p) => fs.readFileSync(new URL(p, root), "utf8");
@@ -41,7 +43,7 @@ function pageHtml({ title, description, css, main }) {
 <meta name="description" content="${esc(description)}">
 ${fonts}
 <style>
-body{margin:0;background:#EEF2EA}
+body{margin:0;background:#EEF2EA}h1,h2{overflow-wrap:break-word;hyphens:auto}@media(max-width:480px){html:not([lang=da]) h1{font-size:8.6vw!important}}
 a{color:#14251B}a:hover{color:#2F5A3E}
 ${css}
 </style>
@@ -61,14 +63,26 @@ ${footer}
 `;
 }
 
-function writePage(page) {
-  const { slug } = page;
-  const html = pageHtml(page);
-  const dir = new URL(`public/${slug}/`, root);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(new URL("index.html", dir), html);
-  console.log(slug);
+// { "dansk tekst": { no, sv, fi } }. "=" betyder, at teksten er ens på alle sprog. # står for et tal.
+const table = JSON.parse(read("scripts/oversaettelser.json"));
+const ordbog = Object.fromEntries(Object.keys(LANGS).filter((l) => l !== "da").map((l) => [l, Object.fromEntries(
+  Object.entries(table).map(([da, v]) => [da, v === "=" ? "=" : v[l]]).filter(([, v]) => v))]));
+const report = Object.fromEntries(Object.keys(ordbog).map((l) => [l, { missing: new Set(), used: new Set() }]));
+
+function save(slug, html) {
+  const path = slug ? `/${slug}/` : "/";
+  for (const lang of Object.keys(LANGS)) {
+    const dir = new URL(`public${prefix(lang)}${path}`, root);
+    fs.mkdirSync(dir, { recursive: true });
+    const page = switcher(html, path, lang);
+    fs.writeFileSync(new URL("index.html", dir), lang === "da" ? currency(page, "da") : translateHtml(page, lang, ordbog[lang], report[lang]));
+  }
+  console.log(slug || "forside");
 }
+const writePage = (page) => save(page.slug, pageHtml(page));
+// Rækker med både kroner og euro: {{kr||euro}}
+const both = (g) => g.raekker.map(([n, ...kr], i) => [n, ...kr.map((k, j) => `{{${k}||${g.euro[i][j]}}}`)]);
+const money = (kr, eur) => `{{${kr} kr.||${eur} €}}`;
 
 const quote = (heading, text) => `<section style="background: #2F5A3E; color: #EEF2EA; border-radius: 32px; padding: 40px; margin-top: 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
 <div style="flex: 1 1 320px; min-width: 0">
@@ -221,18 +235,18 @@ th:first-child{text-align:left;padding-left:0}th:last-child,td:last-child{paddin
   main: `<main style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px">
 <nav aria-label="Brødkrumme" style="font-size: 15px; color: #4A5D50"><a href="/">Forside</a> / Priser</nav>
 <h1 style="${display}; font-weight: 800; font-size: clamp(40px, 6vw, 68px); line-height: 1.0; letter-spacing: -0.035em; margin: 20px 0 16px">Kundepriser 2027</h1>
-<p style="font-size: 20px; max-width: 640px; margin: 0 0 28px; color: #3A4D40">Priser på frøposer med eget tryk, urtepotter og andre frøgaver. Alle priser er pr. stk. i danske kroner og uden moms.</p>
+<p style="font-size: 20px; max-width: 640px; margin: 0 0 28px; color: #3A4D40">Priser på frøposer med eget tryk, urtepotter og andre frøgaver. Alle priser er pr. stk. {{i danske kroner||i euro}} og uden moms.</p>
 <section class="kort" style="background: #14251B; color: #FFFFFF">
 <h2>Priseksempel</h2>
 <p style="color: #B9C8B4">${esc(pr.fremhaevetTekst)}</p>
-<div class="fx">${pr.fremhaevet.map(([a, k]) => `<div><strong>${k} kr.</strong>pr. stk. ved ${a} stk.</div>`).join("")}</div>
+<div class="fx">${pr.fremhaevet.map(([a, k]) => `<div><strong>${money(k, pr.froeposer[0].euro[pr.froeposer[0].raekker.findIndex((r) => r[0] === a)][1])}</strong>pr. stk. ved ${a} stk.</div>`).join("")}</div>
 </section>
 
 <h2 class="afsnit">Frøposer</h2>
-<p style="margin: 0; color: #3A4D40">Med 4-farvet tryk på begge sider. Specialiteter og blomsterblandinger har et tillæg på 17 øre pr. frøpose.</p>
+<p style="margin: 0; color: #3A4D40">Med 4-farvet tryk på begge sider. Specialiteter og blomsterblandinger har et tillæg på {{17 øre||0,023 €}} pr. frøpose.</p>
 <div class="gitter">
 ${pr.froeposer.map((m) => `<section class="kort"><h3>${esc(m.navn)}</h3><p>${esc(m.note)}</p>
-${priceTable(`Frøposer i ${m.navn}, kr. pr. stk. uden moms`, ["Antal", ...pr.stoerrelser.map(([s, f]) => `${esc(s)}<small>Tryk ${esc(f)}</small>`)], m.raekker, true)}</section>`).join("\n")}
+${priceTable(`Frøposer i ${m.navn}, {{kr.||euro}} pr. stk. uden moms`, ["Antal", ...pr.stoerrelser.map(([s, f]) => `${esc(s)}<small>Tryk ${esc(f)}</small>`)], both(m), true)}</section>`).join("\n")}
 </div>
 <p style="margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 600"><span style="font-weight: 400">Se frølisterne:</span>${types.map((o) => `<a href="/${o.slug}/">${esc(o.titel)}</a>`).join("")}</p>
 
@@ -240,7 +254,7 @@ ${priceTable(`Frøposer i ${m.navn}, kr. pr. stk. uden moms`, ["Antal", ...pr.st
 <p style="margin: 0; color: #3A4D40">Vælg fx purløg, persille, basilikum, jordbær, sommerblomster, solsikke, tallerkensmækker, forglemmigej eller juletræ. Andre sorter fås på forespørgsel. <a href="/froegaver/">Læs om frøgaverne</a>.</p>
 <div class="gitter" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr))">
 ${pr.froegaver.map((g) => `<section class="kort" style="padding: 26px 24px"><h3 style="font-size: 23px">${esc(g.navn)}</h3><p style="font-size: 15px">${esc(g.tekst)}</p>
-${priceTable(`${g.navn}, kr. pr. stk. uden moms`, ["Antal", "Kr. pr. stk."], g.raekker)}
+${priceTable(`${g.navn}, {{kr.||euro}} pr. stk. uden moms`, ["Antal", "{{Kr.||Euro}} pr. stk."], both(g))}
 <p style="font-size: 14px; margin-top: 14px">${esc(g.pakning)}</p></section>`).join("\n")}
 </div>
 
@@ -366,13 +380,14 @@ writePage({
 <p style="font-size: 20px; max-width: 640px; margin: 0 0 36px; color: #3A4D40">Gaver, der vokser hos modtageren. Priserne er uden moms.</p>
 <ul class="gaver">
 ${gifts.map((g) => {
-    const rows = pr.froegaver.find((p) => p.navn === g.navn)?.raekker;
+    const price = pr.froegaver.find((p) => p.navn === g.navn);
+    const rows = price?.raekker;
     const ask = `/kontakt/?om=tilbud&amp;vare=${encodeURIComponent(g.navn)}`;
     return `<li class="gave" id="${g.id}">
 <div class="billede">${photo(g, g.navn)}${g.ekstra ? photo(g.ekstra, g.ekstra.alt) : ""}</div>
 <h2>${esc(g.navn)}</h2>
 <p>${esc(g.tekst)}</p>
-<div class="bund">${rows ? `<p><strong>${rows[0][1]} kr.</strong> ved ${rows[0][0]} stk.<br><strong>${rows.at(-1)[1]} kr.</strong> ved ${rows.at(-1)[0]} stk.</p><p><a href="/priser/#froegaver">Se alle priser</a><br><a href="${ask}">Få et tilbud</a></p>` : `<p>Pris på forespørgsel</p><a href="${ask}">Få et tilbud</a>`}</div>
+<div class="bund">${rows ? `<p><strong>${money(rows[0][1], price.euro[0][0])}</strong> ved ${rows[0][0]} stk.<br><strong>${money(rows.at(-1)[1], price.euro.at(-1)[0])}</strong> ved ${rows.at(-1)[0]} stk.</p><p><a href="/priser/#froegaver">Se alle priser</a><br><a href="${ask}">Få et tilbud</a></p>` : `<p>Pris på forespørgsel</p><a href="${ask}">Få et tilbud</a>`}</div>
 </li>`;
   }).join("\n")}
 </ul>
@@ -421,7 +436,7 @@ ${quote("Skal vi producere for jer?", "Fortæl os om jeres idé, så vender vi t
 const list = JSON.stringify(gifts.filter((g) => g.id !== "terrakottapotte" && g.forside !== false).map(({ id, navn, foto }) => ({ id, navn, foto }))).replace(/</g, "\\u003c");
 const marker = /\/\*gaver\*\/.*?\/\*slut\*\//s;
 if (!marker.test(home)) throw new Error("Fandt ikke /*gaver*/ i index.html");
-fs.writeFileSync(new URL("public/index.html", root), home.replace(marker, () => `/*gaver*/${list}/*slut*/`));
+save("", home.replace(marker, () => `/*gaver*/${list}/*slut*/`));
 
 // Forhandlerlogin. Siden bag login ligger i src/sider.js og ikke i public/, så den kun kan ses efter login.
 const formCss = `.boks{max-width:460px;background:#FFFFFF;border-radius:28px;padding:clamp(22px,4vw,36px);box-sizing:border-box}
@@ -471,6 +486,7 @@ writePage({
   }, {
     forkert: "E-mail eller adgangskode er forkert. Efter 10 forkerte forsøg lukkes der for login i 15 minutter.",
     vent: "Du har prøvet for mange gange. Vent et minut, og prøv igen.",
+    inaktiv: "Du er logget ud, fordi der ikke har været aktivitet i 15 minutter.",
     udloebet: "Linket er brugt eller udløbet. Bed om et nyt.",
     fejl: "Noget gik galt. Prøv igen senere.",
   })}</script>`),
@@ -540,3 +556,23 @@ main h3{${display};font-weight:700;font-size:21px;line-height:1.2;margin:0 0 10p
 fs.writeFileSync(new URL("src/sider.js", root), `// Bygget af scripts/build-sider.mjs. Ret rammen der. Indholdet ligger i src/forhandler.js.
 export const ramme = ${JSON.stringify(shell)};
 `);
+
+const graphics = [...new Set([...read("public/js/grafiktest.js").matchAll(/\bT\(("(?:[^"\\]|\\.)+")/g)].map((m) => JSON.parse(m[1])))];
+// Workeren bruger den samme ordbog til siderne bag login og til mails
+fs.writeFileSync(new URL("src/ordbog.js", root), `// Bygget af scripts/build-sider.mjs ud fra scripts/oversaettelser.json.
+export const ordbog = ${JSON.stringify(ordbog)};
+export const GRAPHICS = ${JSON.stringify(graphics)};
+`);
+const { previews } = await import("../src/forhandler.js");
+for (const [lang, r] of Object.entries(report)) {
+  for (const html of previews()) translateHtml(html, lang, ordbog[lang], r);
+  for (const key of graphics) (Object.hasOwn(ordbog[lang], key) ? r.used : r.missing).add(key);
+}
+let gaps = 0;
+for (const [lang, { missing }] of Object.entries(report)) {
+  gaps += missing.size;
+  if (missing.size) console.warn(`\nMangler på ${LANGS[lang][0].toLowerCase()} (vises på dansk):\n${[...missing].map((s) => `  ${s}`).join("\n")}`);
+}
+const unused = Object.keys(table).filter((k) => !Object.values(report).some((r) => r.used.has(k)));
+if (unused.length) console.warn(`\nBruges ikke længere og kan slettes i oversaettelser.json:\n${unused.map((s) => `  ${s}`).join("\n")}`);
+console.log(gaps ? `\n${gaps} oversættelser mangler.` : "\nAlle tekster er oversat.");

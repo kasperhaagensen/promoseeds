@@ -17,6 +17,17 @@ Ny forside til [promoseeds.flowers](https://promoseeds.flowers), kørt som en Cl
 - `wrangler.json` – Cloudflare-konfiguration, inkl. Hyperdrive-binding `HYPERDRIVE` til PlanetScale Postgres-databasen `promoseds`.
 - `schema.sql` – tabellen `newsletter_subscribers`. Den oprettes også automatisk ved første tilmelding.
 
+## Sprog
+
+Dansk er kilden. Norsk, svensk og finsk ligger på `/no/`, `/sv/` og `/fi/` og bygges ud fra de danske sider med `npm run build:sider`.
+
+- Oversættelserne står i `scripts/oversaettelser.json` med den danske tekst som nøgle. `"="` betyder, at teksten er ens på alle sprog.
+- Når en dansk tekst ændres, viser `npm run build:sider`, hvilke tekster der mangler at blive oversat. Indtil da står de på dansk på de øvrige sprog.
+- Kroner vises kun på dansk. Europriserne er listepriser i `scripts/priser.json` og regnes ikke om. I andre tekster skrives begge som `{{17 øre||0,023 €}}`.
+- Mails til forhandlere ligger i `src/mails.js`, og sprogvælgeren og reglerne i `src/oversaet.js`.
+- Forhandlerprisernes oversættelser ligger i selve `priser.json` i R2 under `oversaettelser`.
+- Når det endelige domæne er valgt, bør siderne have `hreflang`-links med fulde adresser.
+
 ## Ubivox
 
 Formularen på forsiden kan både tilmelde og afmelde på Ubivox-listen **Nyhedsbrev** (`UBIVOX_LIST` i `wrangler.json`).
@@ -52,6 +63,8 @@ Det kræver i Cloudflare under Compute → Email Service:
 - `src/forhandler.js`: siderne bag login (priser, Test din grafik, fotoarkiv, og for admin: Forhandlere og Læg filer op). Rammen bygges til `src/sider.js`.
 - En ny forhandler giver en mail til `CONTACT_TO`, tilmeldes nyhedsbrevet og skal godkendes af admin på `/forhandler/brugere/`.
 - Priser og fotos ligger i den private R2-bøtte `promoseeds-fotoarkiv` og må ikke lægges i repoet. De lægges op på `/forhandler/filer/`.
+- Man logges ud efter 15 minutter uden aktivitet (`IDLE_MINUTES` i `src/auth.js`, `public/js/aktiv.js`) og senest efter 12 timer.
+- Prislisten som PDF ligger som `data/katalog.pdf` i samme bøtte og hentes på `/forhandler/priser/katalog.pdf`.
 - `public/js/grafiktest.js` kontrollerer trykfiler i browseren med pdf.js og pdf-lib (`public/js/pdf/`).
 - Mails til forhandlere (godkendelse og glemt adgangskode) kræver Workers Paid. På Workers Free sendes der kun til bekræftede adresser.
 

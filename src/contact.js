@@ -1,3 +1,5 @@
+import { LANGS, langOf, prefix } from "./oversaet.js";
+
 // Kontaktformularen på /kontakt/. Sender en mail via Cloudflare Email Service (binding EMAIL).
 const EMAIL_RE = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
 const SUBJECTS = { tilbud: "Tilbud", forhandler: "Forhandler", kontakt: "Henvendelse" };
@@ -10,7 +12,7 @@ function reply(request, status, code, reason) {
   if ((request.headers.get("Accept") || "").includes("application/json")) {
     return Response.json({ ok: status < 300, code, reason }, { status });
   }
-  return Response.redirect(new URL(`/kontakt/?svar=${code}`, request.url).toString(), 303);
+  return Response.redirect(new URL(`${prefix(langOf(request))}/kontakt/?svar=${code}`, request.url).toString(), 303);
 }
 
 export async function contact(request, env) {
@@ -53,6 +55,7 @@ ${message}
 ---
 Kom fra siden: ${line(data.fra, 300) || "ukendt"}
 Trykkede på: ${about}
+Sprog: ${LANGS[langOf(request)][0]}
 `,
     });
     return reply(request, 200, "sendt");

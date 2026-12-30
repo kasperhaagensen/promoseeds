@@ -11,7 +11,10 @@ const DIE = /stans|cut ?contour|\bdie\b|dieline|kiss ?cut|^template$|werktekenin
 const GUIDES = /mm white trim|maximum width|max\.?\s*width|mm bleed|Delete layer STANS/i;
 const $ = (id) => document.getElementById(id);
 const nf = (n, d = 2) => Number(n.toFixed(d)).toLocaleString("da-DK");
-const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+// Tekster står på dansk i T(…). På de andre sprog kommer oversættelserne med i siden.
+const words = JSON.parse($("ordbog")?.textContent || "{}");
+const T = (text, ...values) => (words[text] || text).replace(/\{(\d)\}/g, (_, i) => values[i]);
+const SIZES = "62,09 x 158 mm, 87,09 x 254 mm, 101,6 x 305 mm";
 
 const mul = (m, n) => [m[0] * n[0] + m[1] * n[2], m[0] * n[1] + m[1] * n[3], m[2] * n[0] + m[3] * n[2], m[2] * n[1] + m[3] * n[3], m[4] * n[0] + m[5] * n[2] + n[4], m[4] * n[1] + m[5] * n[3] + n[5]];
 
@@ -56,7 +59,7 @@ async function inspect(L, doc, page) {
   const get = (d, k) => (d instanceof PDFDict ? look(d.get(PDFName.of(k))) : undefined);
   const name = (o) => (o instanceof PDFName ? o.decodeText() : undefined);
   const num = (o) => (o instanceof PDFNumber ? o.asNumber() : undefined);
-  const found = { images: [], colours: new Map(), spots: new Set(), fonts: new Map(), rich: 0, noOverprint: 0, blackText: 0, unread: 0 };
+  const found = { images: [], lines: [], colours: new Map(), spots: new Set(), fonts: new Map(), rich: 0, noOverprint: 0, blackText: 0, unread: 0 };
   const uses = (kind) => found.colours.set(kind, (found.colours.get(kind) || 0) + 1);
 
   // Farverum som { kind: "cmyk" | "gray" | "rgb" | "lab" | "spot" | "pattern" | "ukendt", names }
@@ -120,7 +123,10 @@ async function inspect(L, doc, page) {
   function run(bytes, res, start, depth) {
     let g = { m: start, fill: { kind: "gray" }, stroke: { kind: "gray" }, fv: [0], op: false, tr: 0 };
     const stack = [];
-    let args = [], inline = null;
+    let args = [], inline = null, path = [], at = null;
+    // Rette linjer gemmes, så klippehjørnerne kan findes
+    const point = (x, y) => [x * g.m[0] + y * g.m[2] + g.m[4], x * g.m[1] + y * g.m[3] + g.m[5]];
+    const keep = () => { found.lines.push(...path); path = []; };
     const nums = () => args.filter((a) => a.t === "num").map((a) => a.v);
     const last = () => args.filter((a) => a.t === "name").at(-1)?.v;
     const pattern = (c) => {
@@ -166,9 +172,21 @@ async function inspect(L, doc, page) {
           if (op !== undefined) g.op = String(op) === "true";
           break;
         }
-        case "f": case "F": case "f*": fill(); break;
-        case "S": case "s": stroke(); break;
-        case "B": case "B*": case "b": case "b*": fill(); stroke(); break;
+        case "m": at = point(n[0], n[1]); break;
+        case "l": { const to = point(n[0], n[1]); if (at) path.push([...at, ...to]); at = to; break; }
+        case "c": at = point(n[4], n[5]); break;
+        case "v": case "y": at = point(n[2], n[3]); break;
+        case "re": {
+          // Et meget smalt rektangel er også en streg
+          const [x, y] = point(n[0], n[1]), [X, Y] = point(n[0] + n[2], n[1] + n[3]);
+          if (Math.abs(X - x) < 1.5) path.push([(x + X) / 2, y, (x + X) / 2, Y]);
+          else if (Math.abs(Y - y) < 1.5) path.push([x, (y + Y) / 2, X, (y + Y) / 2]);
+          break;
+        }
+        case "n": path = []; break;
+        case "f": case "F": case "f*": fill(); keep(); break;
+        case "S": case "s": stroke(); keep(); break;
+        case "B": case "B*": case "b": case "b*": fill(); stroke(); keep(); break;
         case "sh": shading(get(get(res, "Shading"), last()), res); break;
         case "Tr": g.tr = n[0] || 0; break;
         case "Tf": font(get(get(res, "Font"), last())); break;
@@ -213,27 +231,59 @@ async function inspect(L, doc, page) {
   return found;
 }
 
-// Finder arket på siden. Returnerer mål i punkter fra sidens nederste venstre hjørne.
-function findSheet(page) {
+// Klippehjørnerne er korte streger uden for arket. Lodrette streger giver arkets sider, vandrette giver top og bund.
+function cropMarks(lines) {
+  const short = (v) => v > 1 * MM && v < 20 * MM, V = [], H = [];
+  for (const [x, y, X, Y] of lines) {
+    if (Math.abs(x - X) < 0.2 && short(Math.abs(y - Y))) V.push({ at: (x + X) / 2, from: Math.min(y, Y), to: Math.max(y, Y) });
+    if (Math.abs(y - Y) < 0.2 && short(Math.abs(x - X))) H.push({ at: (y + Y) / 2, from: Math.min(x, X), to: Math.max(x, X) });
+  }
+  const pairs = (list, size) => {
+    const at = [...new Set(list.map((l) => Math.round(l.at * 10) / 10))], out = [];
+    for (const a of at) for (const b of at) if (b > a && (size ? Math.abs((b - a) / MM - size) <= 0.7 : b - a > 40 * MM)) out.push([a, b]);
+    return out.sort((a, b) => b[1] - b[0] - a[1] + a[0]);
+  };
+  const near = (a, b) => Math.abs(a - b) < 0.2, slack = 0.5 * MM;
+  // Hvert af de fire hjørner skal have en lodret og en vandret streg, som ligger uden for arket
+  const corners = (x0, x1, y0, y1) => [x0, x1].every((x) => V.some((v) => near(v.at, x) && v.from >= y1 - slack) && V.some((v) => near(v.at, x) && v.to <= y0 + slack))
+    && [y0, y1].every((y) => H.some((h) => near(h.at, y) && h.from >= x1 - slack) && H.some((h) => near(h.at, y) && h.to <= x0 + slack));
+  const find = (w, h) => {
+    for (const [x0, x1] of pairs(V, w)) for (const [y0, y1] of pairs(H, h)) if (corners(x0, x1, y0, y1)) return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    return null;
+  };
+  for (const s of SHEETS) for (const [w, h] of [[s.w, s.h], [s.h, s.w], [s.w, s.h / 2]]) { const hit = find(w, h); if (hit) return hit; }
+  return V.length + H.length < 400 ? find() : null;
+}
+
+// Finder arket på siden: først PDF'ens TrimBox, så de tegnede klippehjørner og til sidst selve siden.
+// Returnerer mål i punkter fra sidens nederste venstre hjørne.
+function findSheet(page, lines) {
   const box = (b) => ({ x: b.x, y: b.y, w: b.width, h: b.height });
-  const media = box(page.getMediaBox());
-  const near = (a, b, tol = 0.7) => Math.abs(a / MM - b) <= tol;
-  for (const [kind, b] of [["trim", box(page.getTrimBox())], ["art", box(page.getArtBox())], ["media", media]]) {
+  const media = box(page.getMediaBox()), near = (a, b, tol = 0.7) => Math.abs(a / MM - b) <= tol;
+  const trim = box(page.getTrimBox()), marks = cropMarks(lines);
+  const smaller = trim.w < media.w - MM || trim.h < media.h - MM;
+  const BY = { trim: T("Målt efter klippemålet i PDF'en (TrimBox)."), marks: T("Målt mellem klippehjørnerne."), page: T("Målt på hele siden, fordi filen ikke har klippehjørner.") };
+  const options = [smaller && [BY.trim, trim], marks && [BY.marks, marks], [BY.page, media]].filter(Boolean);
+  for (const [by, b] of options) {
     for (const s of SHEETS) {
-      if (near(b.w, s.w) && near(b.h, s.h)) return { s, media, x: b.x, y: b.y, w: b.w, h: b.h };
+      if (near(b.w, s.w) && near(b.h, s.h)) return { s, media, by, x: b.x, y: b.y, w: b.w, h: b.h };
       if (near(b.w, s.h) && near(b.h, s.w)) return { s, turned: true };
       if (near(b.w, s.w) && near(b.h, s.h / 2)) return { s, half: true };
-      if (kind !== "art" && near(b.w, s.page[0], 1) && near(b.h, s.page[1], 1)) {
-        return { s, media, template: true, x: b.x + s.page[2] * MM, y: b.y + b.h - (s.page[3] + s.h) * MM, w: s.w * MM, h: s.h * MM };
-      }
-      // Arket med 3 mm til beskæring hele vejen rundt eller kun foroven og forneden
-      if (kind === "media") for (const side of [0, 3]) if (near(b.w, s.w + 2 * side) && near(b.h, s.h + 6)) {
-        return { s, media, x: b.x + side * MM, y: b.y + 3 * MM, w: b.w - 2 * side * MM, h: b.h - 6 * MM };
-      }
     }
   }
-  const t = box(page.getTrimBox());
-  return { size: `${nf(t.w / MM, 1)} x ${nf(t.h / MM, 1)} mm` };
+  const template = T("Målt ud fra pladsen i vores skabelon."), middle = T("Målt fra midten af siden, fordi filen ikke har klippehjørner.");
+  for (const b of smaller ? [trim, media] : [media]) for (const s of SHEETS) if (near(b.w, s.page[0], 1) && near(b.h, s.page[1], 1)) {
+    return { s, media, by: template, x: b.x + s.page[2] * MM, y: b.y + b.h - (s.page[3] + s.h) * MM, w: s.w * MM, h: s.h * MM };
+  }
+  // Uden klippemål: arket ligger midt på siden med lige meget luft hele vejen rundt eller 3 mm foroven og forneden
+  if (!smaller && !marks) for (const s of SHEETS) {
+    const dx = media.w / MM - s.w, dy = media.h / MM - s.h;
+    if (dx > -0.7 && dy > 0 && dy <= 60 && (Math.abs(dx - dy) <= 1 || (dx < 0.7 && Math.abs(dy - 6) <= 0.7))) {
+      return { s, media, by: middle, x: media.x + (dx / 2) * MM, y: media.y + (dy / 2) * MM, w: s.w * MM, h: s.h * MM };
+    }
+  }
+  const [by, b] = options[0];
+  return { by, size: `${nf(b.w / MM, 1)} x ${nf(b.h / MM, 1)} mm` };
 }
 
 // Måler på det tegnede billede, om der er farve et sted. Mål i mm fra arkets øverste venstre hjørne.
@@ -253,48 +303,49 @@ function sampler(canvas, sheet, scale, view) {
   return { px, py, ink: (...a) => area(...a, ink), dark: (...a) => area(...a, dark) };
 }
 
+const known = (text) => Object.assign(new Error(text), { known: true });
 let pdfjs, pdflib;
 async function test(file) {
   const out = [];
   const add = (state, title, text) => out.push({ state, title, text });
   const bytes = new Uint8Array(await file.arrayBuffer());
-  if (!String.fromCharCode(...bytes.subarray(0, 1024)).includes("%PDF")) throw new Error("Filen er ikke en PDF. Gem eller eksportér den som PDF, og prøv igen.");
+  if (!String.fromCharCode(...bytes.subarray(0, 1024)).includes("%PDF")) throw known(T("Filen er ikke en PDF. Gem eller eksportér den som PDF, og prøv igen."));
   [pdfjs, pdflib] = await Promise.all([pdfjs || import("/js/pdf/pdf.min.mjs"), pdflib || import("/js/pdf/pdf-lib.esm.min.js")]);
   pdfjs.GlobalWorkerOptions.workerSrc = "/js/pdf/pdf.worker.min.mjs";
   let doc;
   try {
     doc = await pdflib.PDFDocument.load(bytes, { updateMetadata: false });
   } catch (e) {
-    throw new Error(/encrypt/i.test(e.message) ? "PDF'en er låst med en adgangskode eller rettigheder. Gem den uden beskyttelse, og prøv igen." : "PDF'en kan ikke læses. Eksportér den igen, og prøv en gang til.");
+    throw known(/encrypt/i.test(e.message) ? T("PDF'en er låst med en adgangskode eller rettigheder. Gem den uden beskyttelse, og prøv igen.") : T("PDF'en kan ikke læses. Eksportér den igen, og prøv en gang til."));
   }
-  const page = doc.getPage(0), sheet = findSheet(page), found = await inspect(pdflib, doc, page);
+  const page = doc.getPage(0), found = await inspect(pdflib, doc, page), sheet = findSheet(page, found.lines);
 
   // Størrelse
   if (sheet.x === undefined) {
-    if (sheet.turned) add("fejl", "Størrelse", `Arket ligger ned. Vend det, så det er ${nf(sheet.s.w)} mm bredt og ${nf(sheet.s.h)} mm højt.`);
-    else if (sheet.half) add("fejl", "Størrelse", `Filen har kun én side af posen. Forside og bagside skal ligge på samme ark på ${nf(sheet.s.w)} x ${nf(sheet.s.h)} mm.`);
-    else add("fejl", "Størrelse", `Filen er ${sheet.size}. Den skal være 62,09 x 158 mm, 87,09 x 254 mm eller 101,6 x 305 mm plus beskæring.`);
-  } else add("ok", "Størrelse", `Passer til frøposen på ${sheet.s.name}.`);
-  if (doc.getPageCount() > 1) add("fejl", "Antal sider", `Filen har ${doc.getPageCount()} sider. Forside og bagside skal ligge på én side. Her er kun side 1 testet.`);
+    if (sheet.turned) add("fejl", T("Størrelse"), T("Arket ligger ned. Vend det, så det er {0} mm bredt og {1} mm højt.", nf(sheet.s.w), nf(sheet.s.h)));
+    else if (sheet.half) add("fejl", T("Størrelse"), T("Filen har kun én side af posen. Forside og bagside skal ligge på samme ark på {0} x {1} mm.", nf(sheet.s.w), nf(sheet.s.h)));
+    else add("fejl", T("Størrelse"), `${T("Arket er {0}. Det skal have et af disse mål: {1}.", sheet.size, SIZES)} ${sheet.by}`);
+  } else add("ok", T("Størrelse"), `${T("Passer til frøposen på {0}.", sheet.s.name)} ${sheet.by}`);
+  if (doc.getPageCount() > 1) add("fejl", T("Antal sider"), T("Filen har {0} sider. Forside og bagside skal ligge på én side. Her er kun side 1 testet.", doc.getPageCount()));
 
   // Farver
   const wrong = [["rgb", "RGB"], ["lab", "Lab"]].filter(([k]) => found.colours.has(k)).map(([, n]) => n);
   const spots = [...found.spots].filter((s) => !DIE.test(s)), odd = spots.filter((s) => !/pantone|\bpms\b/i.test(s));
-  if (wrong.length) add("fejl", "Farver", `Filen bruger ${wrong.join(" og ")}. Lav farverne om til CMYK eller PANTONE.`);
-  else if (odd.length) add("tjek", "Farver", `Filen har specialfarver, som ikke hedder PANTONE: ${odd.join(", ")}. Lav dem om til CMYK, eller vælg en PANTONE-farve.`);
-  else add("ok", "Farver", spots.length ? `CMYK og ${spots.join(", ")}.` : "Alle farver er i CMYK.");
-  if (found.colours.has("ukendt")) add("tjek", "Ukendt farverum", "Mindst ét billede har et farverum, som testen ikke kan læse. Tjek selv, at det er CMYK.");
+  if (wrong.length) add("fejl", T("Farver"), T("Filen bruger {0}. Lav farverne om til CMYK eller PANTONE.", wrong.join(" + ")));
+  else if (odd.length) add("tjek", T("Farver"), T("Filen har specialfarver, som ikke hedder PANTONE: {0}. Lav dem om til CMYK, eller vælg en PANTONE-farve.", odd.join(", ")));
+  else add("ok", T("Farver"), spots.length ? `CMYK + ${spots.join(", ")}` : T("Alle farver er i CMYK."));
+  if (found.colours.has("ukendt")) add("tjek", T("Ukendt farverum"), T("Mindst ét billede har et farverum, som testen ikke kan læse. Tjek selv, at det er CMYK."));
 
   // Billeder
   const low = found.images.filter((i) => i.dpi < MIN_DPI - 0.5);
-  if (low.length) add("fejl", "Billeder", `${plural(low.length, "billede har", "billeder har")} for lav opløsning. Det laveste er ${Math.round(Math.min(...low.map((i) => i.dpi)))} DPI. Kravet er mindst ${MIN_DPI} DPI. De er vist med rød ramme.`);
-  else if (found.images.length) add("ok", "Billeder", `${plural(found.images.length, "billede", "billeder")}, laveste opløsning ${Math.round(Math.min(...found.images.map((i) => i.dpi)))} DPI.`);
-  else add("ok", "Billeder", "Der er ingen billeder i filen, kun tekst og tegning.");
+  if (low.length) add("fejl", T("Billeder"), T("Antal billeder med for lav opløsning: {0}. Det laveste er {1} DPI. Kravet er mindst {2} DPI. De er vist med rød ramme.", low.length, Math.round(Math.min(...low.map((i) => i.dpi))), MIN_DPI));
+  else if (found.images.length) add("ok", T("Billeder"), T("Antal billeder: {0}. Laveste opløsning er {1} DPI.", found.images.length, Math.round(Math.min(...found.images.map((i) => i.dpi)))));
+  else add("ok", T("Billeder"), T("Der er ingen billeder i filen, kun tekst og tegning."));
 
   // Tegn siden, så kanterne kan måles
   const pdf = await pdfjs.getDocument({ data: bytes.slice(), wasmUrl: "/js/pdf/wasm/", iccUrl: "/js/pdf/iccs/", isEvalSupported: false }).promise;
   const p = await pdf.getPage(1);
-  const words = (await p.getTextContent()).items.map((i) => i.str).join(" ");
+  const content = (await p.getTextContent()).items.map((i) => i.str);
   const b = p.view, view = { x: b[0], y: b[1], w: b[2] - b[0], h: b[3] - b[1] };
   const scale = Math.min(200 / 72, 4000 / Math.max(view.w, view.h));
   const canvas = document.createElement("canvas");
@@ -303,14 +354,14 @@ async function test(file) {
 
   // Hjælpelinjer
   const layer = found.layers.find((l) => DIE.test(l)), spot = [...found.spots].find((s) => DIE.test(s));
-  if (layer || spot || GUIDES.test(words)) add("fejl", "Hjælpelinjer", layer ? `Laget "${layer}" er stadig i filen. Slet det, før I eksporterer.` : spot ? `Stansefarven "${spot}" er stadig i filen. Slet hjælpelinjerne, før I eksporterer.` : "Skabelonens hjælpetekster er stadig i filen. Slet laget STANS, før I eksporterer.");
-  else add("ok", "Hjælpelinjer", "Vi fandt ikke lag eller hjælpetekster fra skabelonen.");
+  if (layer || spot || GUIDES.test(content.join(" "))) add("fejl", T("Hjælpelinjer"), layer ? T("Laget \"{0}\" er stadig i filen. Slet det, før I eksporterer.", layer) : spot ? T("Stansefarven \"{0}\" er stadig i filen. Slet hjælpelinjerne, før I eksporterer.", spot) : T("Skabelonens hjælpetekster er stadig i filen. Slet laget STANS, før I eksporterer."));
+  else add("ok", T("Hjælpelinjer"), T("Vi fandt ikke lag eller hjælpetekster fra skabelonen."));
 
   if (sheet.x !== undefined) {
     const s = sheet.s, m = sampler(canvas, sheet, scale, view), W = sheet.w / MM, H = sheet.h / MM;
     const left = m.ink(0.4, 0.5, 3.7, H - 0.5), right = m.ink(W - 3.7, 0.5, W - 0.4, H - 0.5);
-    if (left > 0.002 || right > 0.002) add("fejl", "Hvid kant i siderne", `Der er tryk i den hvide kant ${left > 0.002 && right > 0.002 ? "i begge sider" : left > 0.002 ? "i venstre side" : "i højre side"}. Hold 4 mm fri i hver side, så trykket højst er ${nf(s.print)} mm bredt.`);
-    else add("ok", "Hvid kant i siderne", "De 4 mm i hver side er fri for tryk.");
+    if (left > 0.002 || right > 0.002) add("tjek", T("Hvid kant i siderne"), `${left > 0.002 && right > 0.002 ? T("Der er tryk i den hvide kant i begge sider.") : left > 0.002 ? T("Der er tryk i den hvide kant i venstre side.") : T("Der er tryk i den hvide kant i højre side.")} ${T("Der skal være 4 mm hvid kant i hver side. Ved oplag under 10.000 stk. kan vi nogle gange trykke helt ud til kanten. Spørg os først, om det kan godkendes: info@promoseeds.flowers.")}`);
+    else add("ok", T("Hvid kant i siderne"), T("De 4 mm i hver side er fri for tryk."));
 
     // Når farven når kanten, skal den fortsætte 3 mm ud
     const room = Math.min((sheet.media.y + sheet.media.h - sheet.y - sheet.h) / MM, (sheet.y - sheet.media.y) / MM);
@@ -320,30 +371,32 @@ async function test(file) {
       const inside = m.ink(6.5, a0, W - 4.5, a1);
       if (inside > 0.3) { any = true; if (room < 2.8 || m.ink(6.5, b0, W - 4.5, b1) < inside * 0.8) bad.push(label); }
     }
-    if (bad.length) add("fejl", "Beskæring", `Baggrunden går ikke 3 mm ud over kanten ${bad.join(" og ")}.`);
-    else if (any) add("ok", "Beskæring", "Baggrunden går 3 mm ud over kanten.");
-    else add("ok", "Beskæring", "Der er ingen baggrundsfarve, som går helt til kanten.");
+    if (bad.length) add("fejl", T("Beskæring"), bad.length > 1 ? T("Baggrunden går ikke 3 mm ud over kanten foroven og forneden.") : bad[0] === "foroven" ? T("Baggrunden går ikke 3 mm ud over kanten foroven.") : T("Baggrunden går ikke 3 mm ud over kanten forneden."));
+    else if (any) add("ok", T("Beskæring"), T("Baggrunden går 3 mm ud over kanten."));
+    else add("ok", T("Beskæring"), T("Der er ingen baggrundsfarve, som går helt til kanten."));
 
-    if (m.dark(4.4, 0.3, 5.6, 6.6) > 0.85) add("ok", "Sort markering", "Den sorte markering på 2 x 10 mm er på plads øverst til venstre.");
-    else add("fejl", "Sort markering", "Den sorte markering på 2 x 10 mm mangler øverst til venstre på bagsiden. Den ligger i skabelonen.");
+    if (m.dark(4.4, 0.3, 5.6, 6.6) > 0.85) add("ok", T("Sort markering"), T("Den sorte markering på 2 x 10 mm er på plads øverst til venstre."));
+    else add("fejl", T("Sort markering"), T("Den sorte markering på 2 x 10 mm mangler øverst til venstre på bagsiden. Den ligger i skabelonen."));
   }
 
   // Sort tekst
-  if (found.rich) add("fejl", "Sort tekst", "Noget af den sorte tekst er blandet af flere farver. Brug ren 100% sort.");
-  else if (found.noOverprint) add("fejl", "Sort tekst", "Den sorte tekst er 100% sort, men ikke sat til overprint.");
-  else if (found.blackText) add("ok", "Sort tekst", "100% sort og sat til overprint.");
-  else add("tjek", "Sort tekst", "Vi fandt ingen sort tekst. Er teksten lavet om til kurver, så tjek selv, at den er 100% sort og sat til overprint.");
+  if (found.rich) add("fejl", T("Sort tekst"), T("Noget af den sorte tekst er blandet af flere farver. Brug ren 100% sort."));
+  else if (found.noOverprint) add("fejl", T("Sort tekst"), T("Den sorte tekst er 100% sort, men ikke sat til overprint."));
+  else if (found.blackText) add("ok", T("Sort tekst"), T("100% sort og sat til overprint."));
+  else add("tjek", T("Sort tekst"), T("Vi fandt ingen sort tekst. Er teksten lavet om til kurver, så tjek selv, at den er 100% sort og sat til overprint."));
 
   // Skrifter
   const missing = [...found.fonts].filter(([, ok]) => !ok).map(([n]) => n);
-  if (missing.length) add("fejl", "Skrifter", `Disse skrifter er ikke lagt ind i filen: ${missing.join(", ")}. Indlejr dem, eller lav teksten om til kurver.`);
-  else add("ok", "Skrifter", found.fonts.size ? "Alle skrifter er lagt ind i filen." : "Al tekst er lavet om til kurver.");
+  if (missing.length) add("fejl", T("Skrifter"), T("Disse skrifter er ikke lagt ind i filen: {0}. Indlejr dem, eller lav teksten om til kurver.", missing.join(", ")));
+  else add("ok", T("Skrifter"), found.fonts.size ? T("Alle skrifter er lagt ind i filen.") : T("Al tekst er lavet om til kurver."));
 
   // Frøkodelinje
-  if (/NL-?\s?\d{6,}/.test(words) || /Lot\s*(no|nr)/i.test(words)) add("ok", "Frøkodelinje", "Linjen med frøkode og lotnummer er med.");
-  else add("tjek", "Frøkodelinje", "Vi kan ikke finde linjen med frøkode og lotnummer. Den er lovpligtig og ligger i skabelonen. Er den lavet om til kurver, kan testen ikke læse den.");
-  if (found.unread) add("tjek", "Ulæselig del", "En del af filen kunne ikke læses, så testen er ikke fuldstændig.");
-  add("tjek", "Det kan testen ikke se", "Læs selv teksten igennem, og husk plads på 51 x 10 mm til plantepas på bagsiden, hvis jeres frø kræver det.");
+  // Linjen må stå hvor som helst og vende alle veje. Mellemrum fjernes, fordi teksten kan være delt op i stumper.
+  const packed = content.join("").replace(/\s+/g, ""), seed = /NL[-–—]?\d{5,}/i.test(packed), lot = /lot[.:]*(nr|no|n°|num)/i.test(packed);
+  if (seed && lot) add("ok", T("Frøkodelinje"), T("Linjen med NL-nummer og Lot nr. er med."));
+  else add("tjek", T("Frøkodelinje"), `${seed ? T("Vi fandt NL-nummeret, men ikke Lot nr.") : lot ? T("Vi fandt Lot nr., men ikke NL-nummeret.") : T("Vi fandt hverken NL-nummer eller Lot nr.")} ${T("Linjen er lovpligtig, men må stå hvor som helst på posen. Er teksten lavet om til kurver, kan testen ikke læse den, så tjek selv, at den er med.")}`);
+  if (found.unread) add("tjek", T("Ulæselig del"), T("En del af filen kunne ikke læses, så testen er ikke fuldstændig."));
+  add("tjek", T("Det kan testen ikke se"), T("Læs selv teksten igennem, og husk plads på 51 x 10 mm til plantepas på bagsiden, hvis jeres frø kræver det."));
   return { out, canvas, sheet, view, scale, low };
 }
 
@@ -366,18 +419,18 @@ function draw({ canvas, sheet, view, scale, low }) {
   for (const i of low) rect(i.box[0], i.box[1], i.box[2] - i.box[0], i.box[3] - i.box[1], "#D11A1A");
 }
 
-const LABEL = { ok: "OK", fejl: "Skal rettes", tjek: "Tjek selv" }, ORDER = { fejl: 0, tjek: 1, ok: 2 };
+const LABEL = { ok: "OK", fejl: T("Skal rettes"), tjek: T("Tjek selv") }, ORDER = { fejl: 0, tjek: 1, ok: 2 };
 let turn = 0;
 async function start(file) {
   if (!file) return;
   const mine = ++turn;
   $("resultat").hidden = true;
-  $("status").textContent = `Tester ${file.name} …`;
+  $("status").textContent = T("Tester {0} …", file.name);
   try {
     const r = await test(file);
     if (mine !== turn) return;
     const errors = r.out.filter((o) => o.state === "fejl").length;
-    $("dom").textContent = errors ? `${plural(errors, "ting skal rettes", "ting skal rettes")}` : "Filen overholder de krav, vi kan teste";
+    $("dom").textContent = errors ? T("Antal ting, der skal rettes: {0}", errors) : r.out.filter((o) => o.state === "tjek").length > 1 ? T("Ingen fejl, men tjek selv punkterne herunder") : T("Filen overholder de krav, vi kan teste");
     $("punkter").replaceChildren(...r.out.sort((a, b) => ORDER[a.state] - ORDER[b.state]).map((o) => {
       const li = document.createElement("li"), tag = document.createElement("span"), t = document.createElement("strong"), p = document.createElement("p");
       tag.className = `maerke ${o.state}`; tag.textContent = LABEL[o.state]; t.textContent = o.title; p.textContent = o.text;
@@ -386,11 +439,11 @@ async function start(file) {
     }));
     $("resultat").hidden = false;
     draw(r);
-    $("status").textContent = `${file.name} er testet.`;
+    $("status").textContent = T("{0} er testet.", file.name);
   } catch (e) {
     if (mine !== turn) return;
     console.error(e);
-    $("status").textContent = /^(Filen|PDF'en)/.test(e.message) ? e.message : "Testen gik i stå. Prøv at eksportere PDF'en igen, eller skriv til os.";
+    $("status").textContent = e.known ? e.message : T("Testen gik i stå. Prøv at eksportere PDF'en igen, eller skriv til os.");
   }
 }
 const zone = $("zone");

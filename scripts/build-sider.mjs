@@ -126,7 +126,7 @@ writePage({
 <p style="font-size: 20px; margin: 0 0 16px">${esc(fp.intro[0])}</p>
 ${fp.intro.slice(1).map((p) => `<p style="margin: 0 0 12px; color: #3A4D40">${esc(p)}</p>`).join("\n")}
 </div>
-<img src="/img/froeposer/froeposer.webp" alt="Frøposer med kundetryk i tomatfiberpapir og i papir/PE" width="1000" height="667" style="flex: 1 1 480px; min-width: 0; max-width: 100%; height: auto; border-radius: 28px">
+<img src="/img/froeposer/top.webp" alt="Frøposer med tryk for Søstrene Grene, Skoringen og Kolumbus" width="1200" height="1058" style="flex: 1 1 480px; min-width: 0; max-width: 100%; height: auto; border-radius: 28px">
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
 <section class="kort" style="grid-column: 1 / -1">

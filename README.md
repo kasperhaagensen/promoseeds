@@ -20,6 +20,7 @@ Tilføj disse som **Secret** i Cloudflare (Workers & Pages → promoseeds → Se
 |---|---|
 | `UBIVOX_ACCOUNT` | Kundenavnet fra jeres Ubivox-adresse: `<kundenavn>.clients.ubivox.com` |
 | `UBIVOX_API_KEY` | API-nøglen: Ubivox → Konto → Brugere og sikkerhed → API-godkendelse → Ny adgangskode |
+| `UBIVOX_API_URL` | Valgfri. Den fulde API-adresse, hvis Ubivox viser en anden end `<kundenavn>.clients.ubivox.com/xmlrpc/` |
 | `UBIVOX_USERNAME` | Valgfri. Kun hvis API-brugernavnet er et andet end kundenavnet |
 
 Uden dem gemmes tilmeldinger kun i databasen. Fejl mod Ubivox gemmes i kolonnen `ubivox_error`,

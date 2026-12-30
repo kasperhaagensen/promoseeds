@@ -48,16 +48,22 @@ function credentials(env) {
   };
 }
 
+// UBIVOX_API_URL: den fulde API-adresse fra Ubivox' API-side, hvis den ikke er <kunde>.clients.ubivox.com
+function apiUrl(env) {
+  if (env.UBIVOX_API_URL) return env.UBIVOX_API_URL;
+  return `https://${env.UBIVOX_ACCOUNT}.clients.ubivox.com/xmlrpc/`;
+}
+
 export function ubivoxConfigured(env) {
   const c = credentials(env);
-  return Boolean(env.UBIVOX_ACCOUNT && c.user && c.key);
+  return Boolean((env.UBIVOX_API_URL || env.UBIVOX_ACCOUNT) && c.user && c.key);
 }
 
 async function rawCall(env, method, params) {
   const body =
     `<?xml version="1.0" encoding="UTF-8"?><methodCall><methodName>${method}</methodName>` +
     `<params>${params.map((p) => `<param>${encodeValue(p)}</param>`).join("")}</params></methodCall>`;
-  const res = await fetch(`https://${env.UBIVOX_ACCOUNT}.clients.ubivox.com/xmlrpc/`, {
+  const res = await fetch(apiUrl(env), {
     method: "POST",
     headers: {
       "Content-Type": "text/xml; charset=utf-8",

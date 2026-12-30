@@ -6,9 +6,9 @@ const line = (v, max) => String(v ?? "").replace(/[\p{Cc}\u2028\u2029]+/gu, " ")
 const block = (v) => String(v ?? "").replace(/\r\n?/g, "\n").trim();
 
 // Koderne oversættes til tekst på /kontakt/
-function reply(request, status, code) {
+function reply(request, status, code, reason) {
   if ((request.headers.get("Accept") || "").includes("application/json")) {
-    return Response.json({ ok: status < 300, code }, { status });
+    return Response.json({ ok: status < 300, code, reason }, { status });
   }
   return Response.redirect(new URL(`/kontakt/?svar=${code}`, request.url).toString(), 303);
 }
@@ -58,6 +58,7 @@ Trykkede på: ${about}
     return reply(request, 200, "sendt");
   } catch (err) {
     console.error("contact mail failed", err?.code, err?.message);
-    return reply(request, 502, "fejl");
+    // Fejlkoden fra Email Service viser, hvad der mangler i opsætningen
+    return reply(request, 502, "fejl", err?.code || String(err?.message || err).slice(0, 200));
   }
 }

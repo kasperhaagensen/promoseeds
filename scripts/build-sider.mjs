@@ -24,7 +24,7 @@ const display = "font-family: 'Bricolage Grotesque', sans-serif";
 
 const card = (s, i) => `<li class="card">
 <div class="foto"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#2F5A3E" stroke-width="1.5" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"></path></svg>${
-  s.foto ? `<img src="${esc(s.foto)}" alt="" ${i < 4 ? "" : 'loading="lazy" '}onerror="this.remove()">` : ""}</div>
+  s.foto ? `<img src="${esc(s.foto)}" alt="" ${i < 4 ? "" : 'loading="lazy" '}onerror="this.remove()">` : "<span>Foto er på vej</span>"}</div>
 <h3>${esc(s.navn).replace(/(?<=[a-zæøå])blanding$/, "&shy;blanding")}</h3>
 ${s.sort ? `<p>${esc(s.sort)}</p>` : ""}
 <p class="nr">${[s.gram && `${esc(s.gram)} g`, s.froe && `ca. ${s.froe} frø`].filter(Boolean).join(" · ")}<br>Varenr. ${esc(s.varenr)}</p>
@@ -83,6 +83,7 @@ const typeCss = `.tabs a{padding:11px 20px;border-radius:999px;border:1.5px soli
 .maerker{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px!important}.maerker span{background:#DCE6D6;color:#2F5A3E;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
 .card h3,.card p{overflow-wrap:break-word;hyphens:auto}
 .foto{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#DCE6D6;display:flex;align-items:center;justify-content:center}
+.foto:has(span){flex-direction:column;gap:10px;color:#2F5A3E;font-size:15px;font-weight:500}
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(max-width:540px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:10px 10px 16px;border-radius:20px}.card h3{font-size:18px;margin:12px 4px 4px;overflow-wrap:break-word;hyphens:auto}.card p{margin-left:4px;margin-right:4px}}`;
 

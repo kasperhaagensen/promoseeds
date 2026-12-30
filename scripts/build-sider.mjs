@@ -105,7 +105,7 @@ ${types.map((o) => `<a href="/${o.slug}/"${o === t ? ' aria-current="page"' : ""
 </div>
 <img src="/img/froe/${t.slug}.webp" alt="" style="flex: 1 1 420px; min-width: 0; max-width: 100%; height: clamp(200px, 26vw, 320px); object-fit: cover; border-radius: 28px">
 </div>
-${t.grupper.map((g) => `${g.titel ? `<h2 style="${display}; font-weight: 800; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.03em; line-height: 1.05; margin: 56px 0 8px">${esc(g.titel)}</h2>\n<p style="margin: 0 0 24px; color: #3A4D40">${esc(g.note)}</p>` : `<h2 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Sorter</h2>`}
+${t.grupper.map((g) => `${g.titel ? `<h2 style="${display}; font-weight: 800; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.03em; line-height: 1.05; margin: 56px 0 8px">${esc(g.titel)}</h2>\n<p style="margin: 0 0 24px; color: #3A4D40">${esc(g.note)}</p>` : `<h2 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Sorter</h2>${g.note ? `\n<p style="margin: 0 0 24px; color: #3A4D40">${esc(g.note)}</p>` : ""}`}
 <ul class="grid">
 ${g.sorter.map(card).join("\n")}
 </ul>`).join("\n")}

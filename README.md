@@ -5,7 +5,7 @@ Ny forside til [promoseeds.flowers](https://promoseeds.flowers), kørt som en Cl
 ## Struktur
 
 - `public/index.html` – selve forsiden (statisk HTML + inline CSS).
-- `public/krydderurter/`, `public/groentsager/`, `public/blomster/` – frøtyperne. Ret dem i `scripts/froetyper.json`, og kør `npm run build:sider`. `"skjult": true` tager en sort af siden uden at slette den. Kør den også, når top eller bund ændres i forsiden.
+- `public/krydderurter/`, `public/groentsager/`, `public/blomster/`, `public/blandinger/`, `public/specialiteter/` – frøtyperne. Ret dem i `scripts/froetyper.json`, og kør `npm run build:sider`. `"skjult": true` tager en sort af siden uden at slette den. Kør den også, når top eller bund ændres i forsiden.
 - `public/froeposer/` – frøposer. Ret siden i `scripts/froeposer.json`, og kør `npm run build:sider`.
 - `public/priser/` – kundepriser. Ret priserne i `scripts/priser.json`, og kør `npm run build:sider`.
 - `public/kontakt/` – kontaktformularen. Den ligger i `scripts/build-sider.mjs` og sender til `POST /api/kontakt` (`src/contact.js`).

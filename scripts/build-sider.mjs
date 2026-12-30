@@ -115,6 +115,10 @@ ${quote("Har I fundet jeres frø?", "Skriv til os med sort og varenummer, så ve
 }
 
 const fp = JSON.parse(read("scripts/froeposer.json"));
+// Vises både på /froeposer/ og /kundecases/
+const cases = `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
+${fp.eksempler.map((e) => `<figure style="margin: 0; background: #FFFFFF; border-radius: 28px; padding: 14px 14px 18px"><img src="${esc(e.foto)}" alt="Frøposer med tryk for ${esc(e.kunde)}" width="1000" height="750" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 18px"><figcaption style="margin: 14px 8px 0; font-weight: 600">${esc(e.kunde)}</figcaption></figure>`).join("\n")}
+</div>`;
 const mm = (n) => String(n).replace(".", ",");
 writePage({
   slug: "froeposer",
@@ -157,9 +161,8 @@ ${fp.tryk.map((p) => `<li>${esc(p)}</li>`).join("\n")}
 </div>
 <section style="margin: 56px 0">
 <h2 style="${display}; font-weight: 800; font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 24px">Frøposer, vi har lavet</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
-${fp.eksempler.map((e) => `<figure style="margin: 0; background: #FFFFFF; border-radius: 28px; padding: 14px 14px 18px"><img src="${esc(e.foto)}" alt="Frøposer med tryk for ${esc(e.kunde)}" width="1000" height="750" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 18px"><figcaption style="margin: 14px 8px 0; font-weight: 600">${esc(e.kunde)}</figcaption></figure>`).join("\n")}
-</div>
+${cases}
+<p style="margin: 20px 0 0; font-weight: 600"><a href="/kundecases/">Se kundecases →</a></p>
 </section>
 <section style="background: #FFFFFF; border-radius: 28px; overflow: hidden; margin-top: 20px; display: flex; flex-wrap: wrap; align-items: stretch">
 <img src="/img/froeposer/urter-i-potter.webp" alt="" loading="lazy" style="flex: 1 1 480px; min-width: 0; max-width: 100%; height: 260px; object-fit: cover">
@@ -357,5 +360,40 @@ ${gifts.map((g) => {
   }).join("\n")}
 </ul>
 ${quote("Har I en anden idé?", "Vi laver også specialproduktion på vores egen frøfabrik.")}
+</main>`,
+});
+
+const head = (name, intro) => `<nav aria-label="Brødkrumme" style="font-size: 15px; color: #4A5D50"><a href="/">Forside</a> / ${esc(name)}</nav>
+<h1 style="${display}; font-weight: 800; font-size: clamp(40px, 6vw, 68px); line-height: 1.0; letter-spacing: -0.035em; margin: 20px 0 16px">${esc(name)}</h1>
+<p style="font-size: 20px; max-width: 680px; margin: 0 0 36px; color: #3A4D40">${esc(intro)}</p>`;
+writePage({
+  slug: "kundecases",
+  title: "Kundecases – Promo Seeds",
+  description: "Se frøposer, vi har lavet for blandt andre Viborg Kommune, Region Sjælland og Clever.",
+  css: "",
+  main: `<main style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px">
+${head("Kundecases", "Et udvalg af de opgaver, vi har løst for vores kunder.")}
+<h2 style="${display}; font-weight: 800; font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 24px">Frøposer, vi har lavet</h2>
+${cases}
+<p style="margin: 20px 0 0; font-weight: 600"><a href="/froeposer/">Læs om frøposer →</a></p>
+${quote("Skal vi lave jeres frøpose?", "Skriv til os med størrelse, oplag og frøtype, så vender vi tilbage med et tilbud.")}
+</main>`,
+});
+
+const steps = JSON.parse(read("scripts/froefabrik.json"));
+writePage({
+  slug: "froefabrik",
+  title: "Vores frøfabrik – Promo Seeds",
+  description: "Fra frøavl og rensning til design, pakning og lager. Se, hvordan jeres frøposer bliver til på vores egen frøfabrik.",
+  css: `.trin{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px}
+.trin li{background:#FFFFFF;border-radius:28px;padding:14px 14px 24px;min-width:0}
+.trin img{display:block;width:100%;height:auto;border-radius:18px}
+.trin h2{${display};font-weight:800;font-size:24px;letter-spacing:-0.02em;line-height:1.15;margin:18px 10px 6px}.trin p{margin:0 10px;color:#3A4D40;font-size:16px}`,
+  main: `<main style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px">
+${head("Vores frøfabrik", "Jeres frøposer bliver udviklet og produceret på vores egen frøfabrik. Derfor kan vi arbejde fleksibelt og følge opgaven hele vejen fra frø til færdig pose.")}
+<ul class="trin">
+${steps.map((s, i) => `<li><img src="${esc(s.foto)}" alt="${esc(s.alt)}" width="960" height="720"${i > 3 ? ' loading="lazy"' : ""}><h2>${esc(s.navn)}</h2><p>${esc(s.tekst)}</p></li>`).join("\n")}
+</ul>
+${quote("Skal vi producere for jer?", "Fortæl os om jeres idé, så vender vi tilbage med et tilbud.")}
 </main>`,
 });

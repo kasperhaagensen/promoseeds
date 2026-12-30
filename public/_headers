@@ -19,3 +19,7 @@
   Cache-Control: no-store
 /froegaver/
   Cache-Control: no-store
+/kundecases/
+  Cache-Control: no-store
+/froefabrik/
+  Cache-Control: no-store

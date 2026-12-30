@@ -1,0 +1,10 @@
+[
+{"navn": "Frøavl", "tekst": "Planterne dyrkes, til de sætter frø.", "foto": "/img/froefabrik/froeavl.webp", "alt": "Mark med blomstrende løg"},
+{"navn": "Rensning", "tekst": "Frøene renses, før de pakkes.", "foto": "/img/froefabrik/rensning.webp", "alt": "Medarbejder kontrollerer frø ved en rensemaskine"},
+{"navn": "Laboratorium", "tekst": "Her arbejder vi med prøver af frøene.", "foto": "/img/froefabrik/laboratorium.webp", "alt": "Medarbejder i kittel med prøver foran et klimaskab"},
+{"navn": "Forsøgshave", "tekst": "Sorterne afprøves i haven.", "foto": "/img/froefabrik/forsoegshave.webp", "alt": "Medarbejder med en nyhøstet rodfrugt i haven"},
+{"navn": "Designafdeling", "tekst": "Designere og produktspecialister hjælper jer fra idé til færdig pose.", "foto": "/img/froefabrik/designafdeling.webp", "alt": "To medarbejdere vælger farver ud fra farveprøver"},
+{"navn": "Pakning", "tekst": "Maskinerne pakker efter antal, vægt eller volumen. Logo, koder og tekst kan trykkes på posen undervejs.", "foto": "/img/froefabrik/pakning.webp", "alt": "Medarbejder betjener en pakkemaskine"},
+{"navn": "Lager", "tekst": "De færdige frøposer plukkes og gøres klar.", "foto": "/img/froefabrik/lager.webp", "alt": "Medarbejder plukker frøposer på lageret"},
+{"navn": "Engros", "tekst": "Større mængder frø ligger klar i sække.", "foto": "/img/froefabrik/engros.webp", "alt": "To medarbejdere og en truck ved reoler med frøsække"}
+]

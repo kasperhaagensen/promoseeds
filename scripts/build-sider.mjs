@@ -7,6 +7,8 @@ const root = new URL("../", import.meta.url);
 const read = (p) => fs.readFileSync(new URL(p, root), "utf8");
 const home = read("public/index.html");
 const types = JSON.parse(read("scripts/froetyper.json"));
+// "skjult": true tager en sort af siden uden at slette den
+for (const g of types.flatMap((t) => t.grupper)) g.sorter = g.sorter.filter((s) => !s.skjult);
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const between = (from, to) => {

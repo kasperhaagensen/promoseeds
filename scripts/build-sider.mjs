@@ -455,18 +455,19 @@ writePage({
 <label>Adgangskode<input name="password" type="password" required maxlength="200" autocomplete="current-password"></label>
 <button class="knap" type="submit">Log ind</button>
 </form>
-<details><summary>Ny bruger eller glemt adgangskode?</summary>
+<details><summary>Glemt adgangskode, eller første gang?</summary>
 <form action="/api/adgangskode/link" method="post">
 <label>E-mail<input name="email" type="email" required maxlength="254" autocomplete="username"></label>
 <button class="knap" type="submit">Send mig et link</button>
 </form>
 </details>
 </div>
-<p style="margin: 24px 0 0">Er I ikke forhandler endnu? <a href="/kontakt/?om=forhandler" style="font-weight: 600">Skriv til os</a>.</p>
+<p style="margin: 24px 0 0">Er I ikke forhandler endnu? <a href="/forhandler/opret/" style="font-weight: 600">Opret jer her</a>.</p>
 <script>${answers({
     sendt: "Hvis adressen er oprettet, har vi sendt et link til at vælge adgangskode. Tjek også spam.",
     gemt: "Adgangskoden er gemt. Log ind med den nye adgangskode.",
     ud: "Du er logget ud.",
+    oprettet: "Tak, vi har modtaget jeres oplysninger. I kan logge ind nu og ser forhandlersiderne, så snart vi har godkendt jer.",
   }, {
     forkert: "E-mail eller adgangskode er forkert. Efter 10 forkerte forsøg lukkes der for login i 15 minutter.",
     vent: "Du har prøvet for mange gange. Vent et minut, og prøv igen.",
@@ -492,16 +493,50 @@ writePage({
 <script>document.querySelector('[name=token]').value = decodeURIComponent(location.hash.slice(1));
 ${answers({}, { kort: "Adgangskoden skal være på mindst 12 tegn.", forskellig: "De to adgangskoder er ikke ens." })}</script>`),
 });
-const dealer = pageHtml({
-  title: "Forhandler – Promo Seeds",
-  description: "Side for forhandlere.",
+writePage({
+  slug: "forhandler/opret",
+  title: "Bliv forhandler – Promo Seeds",
+  description: "Opret jer som forhandler hos Promo Seeds.",
   css: formCss,
-  main: wrap(`${head("Velkommen", "Du er logget ind som %%EMAIL%%.")}
-<div class="boks" style="max-width: 640px"><p style="margin: 0 0 20px">Her kommer indholdet til forhandlere.</p>
-<form action="/api/logud" method="post"><button class="knap" type="submit">Log ud</button></form></div>`),
+  main: wrap(`${head("Bliv forhandler", "Udfyld felterne. Vi ser på jeres oplysninger og giver jer adgang til forhandlerpriser, grafiktest og fotoarkiv.")}
+<p id="svar" role="status"></p>
+<div class="boks">
+<form action="/api/forhandler/opret" method="post">
+<label>Virksomhed<input name="firma" required maxlength="160" autocomplete="organization"></label>
+<label>Navn<input name="navn" required maxlength="120" autocomplete="name"></label>
+<label>E-mail<input name="email" type="email" required maxlength="254" autocomplete="username"></label>
+<label>Telefon (valgfrit)<input name="telefon" type="tel" maxlength="40" autocomplete="tel"></label>
+<label>Vælg adgangskode (mindst 12 tegn)<input name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></label>
+<div style="position: absolute; left: -9999px" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Lad feltet være tomt"></div>
+<p style="margin: 0; font-size: 15px; color: #3A4D40">Når I opretter jer, bliver e-mailen også tilmeldt Promo Seeds' nyhedsbrev. I får en mail, hvor I bekræfter tilmeldingen, og I kan altid afmelde jer igen.</p>
+<button class="knap" type="submit">Opret os som forhandler</button>
+</form>
+</div>
+<p style="margin: 24px 0 0">Har I allerede en bruger? <a href="/forhandler/login/" style="font-weight: 600">Log ind</a>.</p>
+<script>${answers({}, {
+    mangler: "Udfyld virksomhed, navn og e-mail.",
+    ugyldig: "E-mailadressen ser ikke rigtig ud. Prøv igen.",
+    kort: "Adgangskoden skal være på mindst 12 tegn.",
+    vent: "Du har prøvet for mange gange. Vent et minut, og prøv igen.",
+    fejl: "Noget gik galt. Prøv igen senere.",
+  })}</script>`),
 });
-fs.writeFileSync(new URL("src/sider.js", root), `// Bygget af scripts/build-sider.mjs. Ret siden der.
-const html = ${JSON.stringify(dealer)};
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-export const forhandlerside = (user) => html.replace("%%EMAIL%%", () => esc(user.email));
+const shell = pageHtml({
+  title: "%%TITEL%%",
+  description: "Side for forhandlere.",
+  css: `${formCss}
+.faner{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 36px;align-items:center}
+.faner a{padding:10px 18px;border-radius:999px;border:1.5px solid #14251B;text-decoration:none;font-weight:600}.faner a[aria-current]{background:#14251B;color:#FFFFFF}
+.faner form{margin-left:auto}.faner button,.let{border:none;background:none;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;color:#14251B;padding:10px 4px}
+.kort{background:#FFFFFF;border-radius:28px;padding:clamp(18px,3vw,30px);box-sizing:border-box;min-width:0}
+.gitter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px;align-items:start}
+main h2{${display};font-weight:800;font-size:clamp(26px,3.4vw,38px);letter-spacing:-0.02em;line-height:1.1;margin:48px 0 10px}
+main h3{${display};font-weight:700;font-size:21px;line-height:1.2;margin:0 0 10px}
+.tal{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}.tal th,.tal td{text-align:right;padding:7px 6px;border-top:1px solid #DCE6D6}.tal th{border-top:none;font-size:14px;color:#4A5D50;font-weight:600}.tal th:first-child,.tal td:first-child{text-align:left}
+.svar{padding:16px 20px;border-radius:14px;background:#DCE6D6;font-weight:500;margin:0 0 24px}.svar.fejl{background:#F2D9C7}
+.knap{display:inline-block;text-decoration:none}a.knap:hover{color:#FFFFFF}.knap:disabled{opacity:.5;cursor:default}`,
+  main: wrap("%%INDHOLD%%"),
+});
+fs.writeFileSync(new URL("src/sider.js", root), `// Bygget af scripts/build-sider.mjs. Ret rammen der. Indholdet ligger i src/forhandler.js.
+export const ramme = ${JSON.stringify(shell)};
 `);

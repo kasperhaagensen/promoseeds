@@ -24,6 +24,9 @@
   "send_email": [
     { "name": "EMAIL" }
   ],
+  "r2_buckets": [
+    { "binding": "ARKIV", "bucket_name": "promoseeds-fotoarkiv" }
+  ],
   "ratelimits": [
     {
       "name": "NEWSLETTER_LIMIT",

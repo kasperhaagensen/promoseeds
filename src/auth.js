@@ -2,7 +2,7 @@
 // Kun saltede scrypt-hashes af adgangskoder og SHA-256 af tokens gemmes.
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import postgres from "postgres";
-import { forhandlerside } from "./sider.js";
+import { subscribe } from "./ubivox.js";
 
 const COOKIE = "__Host-session";
 const SESSION_HOURS = 12;
@@ -27,7 +27,7 @@ export async function checkPassword(password, stored) {
   return timingSafeEqual(got, Buffer.from(key, "base64")) && Boolean(stored);
 }
 
-async function withDb(env, run) {
+export async function withDb(env, run) {
   const sql = postgres(env.HYPERDRIVE.connectionString, { max: 1, fetch_types: false, connect_timeout: 10 });
   try {
     if (!schemaReady) {
@@ -48,6 +48,9 @@ async function withDb(env, run) {
         user_id bigint not null references site_users(id) on delete cascade,
         created_at timestamptz not null default now(),
         expires_at timestamptz not null)`;
+      for (const col of ["company text", "name text", "phone text", "approved_at timestamptz", "newsletter text"]) {
+        await sql.unsafe(`alter table site_users add column if not exists ${col}`);
+      }
       if (env.ADMIN_EMAIL) {
         await sql`insert into site_users (email, role) values (${env.ADMIN_EMAIL.toLowerCase()}, 'admin') on conflict (email) do nothing`;
       }
@@ -59,18 +62,18 @@ async function withDb(env, run) {
   }
 }
 
-const go = (request, path, headers = {}) =>
+export const go = (request, path, headers = {}) =>
   new Response(null, { status: 303, headers: { Location: new URL(path, request.url).toString(), "Cache-Control": "no-store", ...headers } });
 const cookie = (value, maxAge) => `${COOKIE}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
 const sessionToken = (request) =>
   (request.headers.get("Cookie") || "").split(/;\s*/).find((c) => c.startsWith(`${COOKIE}=`))?.slice(COOKIE.length + 1);
 
 // now() i alle opslag sørger for, at Hyperdrive ikke svarer fra sin cache
-async function currentUser(request, env) {
+export async function currentUser(request, env) {
   const token = sessionToken(request);
   if (!token) return null;
   return withDb(env, async (sql) => (await sql`
-    select u.id, u.email, u.role from site_sessions s join site_users u on u.id = s.user_id
+    select u.id, u.email, u.role, u.name, u.company, (u.role = 'admin' or u.approved_at is not null) as approved from site_sessions s join site_users u on u.id = s.user_id
     where s.token_hash = ${sha256(token)} and s.expires_at > now()`)[0] || null);
 }
 
@@ -158,24 +161,79 @@ async function setPassword(request, env, data) {
   }));
 }
 
-export async function auth(request, env, ctx) {
+const line = (v, max) => String(v ?? "").replace(/[\p{Cc}\u2028\u2029]+/gu, " ").trim().slice(0, max);
+const EMAIL_RE = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
+
+// Forhandlere opretter sig selv, men ser intet, før admin har godkendt dem
+async function signup(request, env, ctx, data, recordSubscribe) {
+  const back = (code) => go(request, `/forhandler/opret/?svar=${code}`);
+  const done = () => go(request, "/forhandler/login/?svar=oprettet");
+  // Spam-fælde: rigtige brugere udfylder ikke det skjulte felt
+  if (data.website) return done();
+  const company = line(data.firma, 160), name = line(data.navn, 120), phone = line(data.telefon, 40);
+  const email = line(data.email, 255).toLowerCase();
+  const password = String(data.password || "");
+  if (!company || !name || !email) return back("mangler");
+  if (!EMAIL_RE.test(email) || email.length > 254) return back("ugyldig");
+  if (password.length < MIN_LENGTH || password.length > 200) return back("kort");
+  const hash = await hashPassword(password);
+  const [user] = await withDb(env, (sql) => sql`
+    insert into site_users (email, password_hash, company, name, phone)
+    values (${email}, ${hash}, ${company}, ${name}, ${phone || null}) on conflict (email) do nothing returning id`);
+  // Samme svar, hvis adressen allerede findes. Den gamle bruger ændres ikke.
+  if (!user) return done();
   const url = new URL(request.url);
-  try {
-    if (url.pathname === "/forhandler" || url.pathname === "/forhandler/") {
-      const user = await currentUser(request, env);
-      if (!user) return go(request, "/forhandler/login/");
-      return new Response(forhandlerside(user), {
-        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "private, no-store", "X-Frame-Options": "DENY", "X-Robots-Tag": "noindex" },
-      });
+  const consent = `Tilmeldt via forhandleroprettelse på ${url.host} ${new Date().toISOString()} fra IP ${request.headers.get("CF-Connecting-IP") || "ukendt"}`;
+  ctx.waitUntil((async () => {
+    // En fejl i nyhedsbrevet må ikke stoppe hverken brugeren eller mailen til os
+    let news, error = null;
+    try {
+      const result = await subscribe(env, email, consent);
+      news = result === "exists" ? "stod allerede på listen" : result === "active" ? "tilmeldt" : "afventer bekræftelse fra forhandleren";
+      if (result === "exists") error = "member_exists";
+    } catch (err) {
+      error = String(err?.message || err).slice(0, 500);
+      news = "tilmelding mislykkedes";
+      console.error("dealer newsletter failed", error);
     }
+    await Promise.allSettled([
+      recordSubscribe(env, email, error),
+      withDb(env, (sql) => sql`update site_users set newsletter = ${news} where id = ${user.id}`),
+      env.EMAIL.send({
+        from: { email: env.CONTACT_FROM, name: "Promo Seeds hjemmeside" },
+        to: env.CONTACT_TO,
+        replyTo: { email, name },
+        subject: `Ny forhandler: ${company}`,
+        text: `En forhandler har oprettet sig og venter på din godkendelse.
+
+Virksomhed: ${company}
+Navn: ${name}
+E-mail: ${email}
+Telefon: ${phone || "ikke oplyst"}
+Nyhedsbrev: ${news}
+
+Godkend eller afvis her:
+${url.origin}/forhandler/brugere/
+`,
+      }).catch((err) => console.error("dealer mail failed", err?.code, err?.message)),
+    ]);
+  })());
+  return done();
+}
+
+export async function auth(request, env, ctx, recordSubscribe) {
+  const url = new URL(request.url);
+  const failed = url.pathname === "/api/forhandler/opret" ? "/forhandler/opret/" : "/forhandler/login/";
+  try {
     if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });
     // Kun formularer på vores egen side må logge ind, ud eller skifte adgangskode
     if (request.headers.get("Origin") !== url.origin) return new Response("Forbidden", { status: 403 });
     const ip = request.headers.get("CF-Connecting-IP") || "ukendt";
-    if (env.LOGIN_LIMIT && !(await env.LOGIN_LIMIT.limit({ key: ip })).success) return go(request, "/forhandler/login/?svar=vent");
+    if (env.LOGIN_LIMIT && !(await env.LOGIN_LIMIT.limit({ key: ip })).success) return go(request, `${failed}?svar=vent`);
     if (url.pathname === "/api/logud") return await logout(request, env);
 
     const data = Object.fromEntries(await request.formData());
+    if (url.pathname === "/api/forhandler/opret") return await signup(request, env, ctx, data, recordSubscribe);
     if (url.pathname === "/api/login") return await login(request, env, data);
     if (url.pathname === "/api/adgangskode") return await setPassword(request, env, data);
     if (url.pathname === "/api/adgangskode/link") {
@@ -187,6 +245,6 @@ export async function auth(request, env, ctx) {
     return new Response("Not Found", { status: 404 });
   } catch (err) {
     console.error("auth failed", url.pathname, err?.code, err?.message);
-    return go(request, "/forhandler/login/?svar=fejl");
+    return go(request, `${failed}?svar=fejl`);
   }
 }

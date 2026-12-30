@@ -1,0 +1,97 @@
+// Lægger priser og fotos i det private arkiv. Virker kun for en bruger, der er logget ind som admin.
+const log = document.getElementById("log");
+const say = (text) => { const li = document.createElement("li"); li.textContent = text; log.append(li); return li; };
+
+async function unzip(blob) {
+  const buf = await blob.arrayBuffer(), v = new DataView(buf), files = [];
+  let end = buf.byteLength - 22;
+  while (end >= 0 && v.getUint32(end, true) !== 0x06054b50) end--;
+  if (end < 0) throw new Error("ZIP-filen kan ikke læses");
+  let p = v.getUint32(end + 16, true);
+  for (let i = 0, n = v.getUint16(end + 10, true); i < n; i++) {
+    const method = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true);
+    const nameLen = v.getUint16(p + 28, true), at = v.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(new Uint8Array(buf, p + 46, nameLen));
+    p += 46 + nameLen + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+    if (name.endsWith("/") || /(^|\/)(\.|__MACOSX)/.test(name)) continue;
+    const start = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true);
+    const raw = new Blob([new Uint8Array(buf, start, size)]);
+    const data = method === 0 ? raw : await new Response(raw.stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob();
+    files.push(new File([data], name));
+  }
+  return files;
+}
+
+// Fjerner EXIF (blandt andet GPS) fra JPG uden at komprimere igen. Et roteret billede tegnes om, så det vender rigtigt.
+async function cleanJpeg(file) {
+  const buf = await file.arrayBuffer(), v = new DataView(buf), keep = [new Uint8Array(buf, 0, 2)];
+  let p = 2, turned = false;
+  while (p + 4 <= buf.byteLength && v.getUint8(p) === 0xff) {
+    const marker = v.getUint8(p + 1);
+    if (marker === 0xda) { keep.push(new Uint8Array(buf, p)); break; }
+    const len = 2 + v.getUint16(p + 2);
+    if (marker === 0xe1 && v.getUint32(p + 4) === 0x45786966) {
+      const t = p + 10, le = v.getUint16(t) === 0x4949, dir = t + v.getUint32(t + 4, le);
+      for (let i = 0, n = v.getUint16(dir, le); i < n; i++) if (v.getUint16(dir + 2 + i * 12, le) === 0x0112) turned = v.getUint16(dir + 10 + i * 12, le) > 1;
+    }
+    if (marker !== 0xe1 && marker !== 0xed && marker !== 0xfe) keep.push(new Uint8Array(buf, p, len));
+    p += len;
+  }
+  return turned ? null : new Blob(keep, { type: "image/jpeg" });
+}
+
+const jpeg = (image, w, h, quality) => {
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(image, 0, 0, w, h);
+  return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("Billedet kan ikke læses"))), "image/jpeg", quality));
+};
+async function put(url, body) {
+  const r = await fetch(url, { method: "PUT", body });
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `Serveren svarede ${r.status}`);
+}
+const slug = (s) => s.toLowerCase().replace(/æ/g, "ae").replace(/ø/g, "oe").replace(/å/g, "aa").normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "foto";
+
+async function photo(file, info) {
+  const base = file.name.split("/").pop(), stem = base.replace(/\.\w+$/, "");
+  let ext = base.split(".").pop().toLowerCase().replace("jpeg", "jpg"), body = file;
+  const image = await createImageBitmap(file).catch(() => { throw new Error("billedet kan ikke læses"); });
+  if (ext === "jpg") body = (await cleanJpeg(file)) || (await jpeg(image, image.width, image.height, 0.95));
+  const scale = Math.min(1, 700 / Math.max(image.width, image.height));
+  const small = await jpeg(image, Math.round(image.width * scale), Math.round(image.height * scale), 0.82);
+  const id = `${slug(stem)}.${ext}`;
+  const q = new URLSearchParams({ navn: info?.navn || stem, gruppe: info?.gruppe || document.getElementById("gruppe").value.trim() || "Fotos", b: image.width, h: image.height });
+  await put(`/api/arkiv/lille/${id}`, small);
+  await put(`/api/arkiv/foto/${id}?${q}`, body);
+}
+
+const input = document.getElementById("filer");
+input.addEventListener("change", async () => {
+  input.disabled = true;
+  log.textContent = "";
+  let ok = 0, bad = 0;
+  const files = [];
+  for (const f of input.files) {
+    if (/\.zip$/i.test(f.name)) {
+      try { files.push(...(await unzip(f))); } catch (e) { bad++; say(`${f.name}: ${e.message}`); }
+    } else files.push(f);
+  }
+  // fotos.json i en ZIP-fil giver hvert foto navn og gruppe
+  const listed = files.find((f) => /(^|\/)fotos\.json$/i.test(f.name));
+  let info = {};
+  if (listed) try { info = JSON.parse(await listed.text()); } catch { say("fotos.json kan ikke læses"); }
+  for (const f of files) {
+    if (f === listed) continue;
+    const name = f.name.split("/").pop(), row = say(`${name}: lægges op …`);
+    try {
+      if (/\.json$/i.test(name)) await put("/api/arkiv/priser", f);
+      else if (/\.(jpe?g|png|webp)$/i.test(name)) await photo(f, info[name]);
+      else throw new Error("filtypen kan ikke bruges");
+      row.textContent = `${name}: lagt op`; ok++;
+    } catch (e) { row.textContent = `${name}: ikke lagt op, ${e.message}`; bad++; }
+  }
+  const sum = say(bad ? `Færdig. ${ok} lagt op, ${bad} fejlede.` : `Færdig. ${ok} filer er lagt op.`);
+  sum.style.fontWeight = "600";
+  input.disabled = false; input.value = "";
+});

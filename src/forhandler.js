@@ -1,0 +1,229 @@
+// Siderne bag forhandlerlogin. Priser og fotos ligger i den private R2-bøtte (binding ARKIV), aldrig i public/ eller i koden.
+import { currentUser, go, withDb } from "./auth.js";
+import { ramme } from "./sider.js";
+
+const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const HEADERS = { "Cache-Control": "private, no-store", "X-Frame-Options": "DENY", "X-Robots-Tag": "noindex", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin" };
+const PRICES = "data/priser.json";
+const PHOTO = /^[a-z0-9-]{1,80}\.(jpg|png|webp)$/;
+const MIME = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
+const MAX_BYTES = 95 * 1024 * 1024;
+
+const TABS = [["/forhandler/", "Forside"], ["/forhandler/priser/", "Priser 2027"], ["/forhandler/test-din-grafik/", "Test din grafik"], ["/forhandler/fotoarkiv/", "Fotoarkiv"]];
+const ADMIN_TABS = [["/forhandler/brugere/", "Forhandlere"], ["/forhandler/filer/", "Læg filer op"]];
+const LOGOUT = `<form action="/api/logud" method="post"><button type="submit">Log ud</button></form>`;
+
+function page(user, path, title, intro, body, status = 200) {
+  const tabs = !user.approved ? [] : user.role === "admin" ? [...TABS, ...ADMIN_TABS] : TABS;
+  const content = `<nav class="faner" aria-label="Forhandler">${tabs.map(([href, name]) => `<a href="${href}"${href === path ? ' aria-current="page"' : ""}>${name}</a>`).join("")}${LOGOUT}</nav>
+<h1 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 5.4vw, 60px); line-height: 1.0; letter-spacing: -0.035em; margin: 0 0 16px">${esc(title)}</h1>
+<p style="font-size: 20px; max-width: 700px; margin: 0 0 32px; color: #3A4D40">${intro}</p>
+${body}`;
+  const html = ramme.replace("%%TITEL%%", () => `${esc(title)} – Promo Seeds`).replace("%%INDHOLD%%", () => content);
+  return new Response(html, { status, headers: { ...HEADERS, "Content-Type": "text/html; charset=utf-8" } });
+}
+
+const card = (href, title, text) => `<a class="kort" href="${href}" style="text-decoration: none"><h3>${title}</h3><p style="margin: 0; color: #3A4D40">${text}</p></a>`;
+const front = (user) => page(user, "/forhandler/", "Velkommen", `Du er logget ind som ${esc(user.email)}.`, `<div class="gitter">
+${card("/forhandler/priser/", "Priser 2027", "Forhandlerpriser på frøposer og frøgaver.")}
+${card("/forhandler/test-din-grafik/", "Test din grafik", "Se, om jeres trykfil overholder vores krav, før I sender den.")}
+${card("/forhandler/fotoarkiv/", "Fotoarkiv", "Hent fotos i høj opløsning til jeres egen markedsføring.")}
+</div>`);
+
+// Prisdata: { intro, sektioner: [{ titel, tekst, tabeller: [{ titel, tekst, kolonner, raekker }] }] }
+const table = (t) => `<div class="kort"><h3>${esc(t.titel)}</h3>${t.tekst ? `<p style="margin: 0 0 12px; font-size: 15px; color: #3A4D40">${esc(t.tekst)}</p>` : ""}
+<table class="tal"><thead><tr>${t.kolonner.map((k) => `<th scope="col">${esc(k)}</th>`).join("")}</tr></thead>
+<tbody>${t.raekker.map((r) => `<tr>${r.map((c, i) => `<td${i === r.length - 1 && r.length < t.kolonner.length ? ` colspan="${t.kolonner.length - r.length + 1}"` : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+async function prices(user, env) {
+  const file = await env.ARKIV.get(PRICES);
+  if (!file) return page(user, "/forhandler/priser/", "Priser 2027", "Priserne er ikke lagt op endnu.", user.role === "admin" ? `<a class="knap" href="/forhandler/filer/">Læg priserne op</a>` : "");
+  const data = JSON.parse(await file.text());
+  return page(user, "/forhandler/priser/", "Priser 2027", esc(data.intro), data.sektioner.map((s) => `<section><h2>${esc(s.titel)}</h2>
+${(s.tekst ? [].concat(s.tekst) : []).map((t) => `<p style="margin: 0 0 14px; max-width: 760px; color: #3A4D40">${esc(t)}</p>`).join("")}
+<div class="gitter" style="margin-top: 20px">${(s.tabeller || []).map(table).join("\n")}</div></section>`).join("\n"));
+}
+const text = (v) => typeof v === "string";
+const validPrices = (d) => d && text(d.intro) && Array.isArray(d.sektioner) && d.sektioner.every((s) => text(s.titel) && (s.tabeller || []).every((t) =>
+  text(t.titel) && Array.isArray(t.kolonner) && Array.isArray(t.raekker) && t.raekker.every((r) => Array.isArray(r) && r.length <= t.kolonner.length)));
+
+async function photos(env) {
+  const list = [];
+  let cursor;
+  do {
+    const part = await env.ARKIV.list({ prefix: "foto/", cursor, include: ["customMetadata"] });
+    for (const o of part.objects) {
+      const m = o.customMetadata || {};
+      const dec = (v) => { try { return decodeURIComponent(v || ""); } catch { return ""; } };
+      list.push({ id: o.key.slice(5), name: dec(m.navn) || o.key.slice(5), group: dec(m.gruppe) || "Fotos", w: +m.b || 0, h: +m.h || 0, size: o.size });
+    }
+    cursor = part.truncated ? part.cursor : undefined;
+  } while (cursor);
+  return list.sort((a, b) => a.group.localeCompare(b.group, "da") || a.name.localeCompare(b.name, "da"));
+}
+const mb = (n) => `${(n / 1048576).toFixed(1).replace(".", ",")} MB`;
+async function archive(user, env) {
+  const all = await photos(env);
+  if (!all.length) return page(user, "/forhandler/fotoarkiv/", "Fotoarkiv", "Der er ikke lagt fotos op endnu.", user.role === "admin" ? `<a class="knap" href="/forhandler/filer/">Læg fotos op</a>` : "");
+  const groups = [...new Set(all.map((p) => p.group))];
+  const body = `<style>.arkiv{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}.arkiv img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#EEF2EA;border-radius:16px}.arkiv .kort{padding:14px 14px 18px}.arkiv h3{margin:14px 6px 2px;overflow-wrap:anywhere}.arkiv p{margin:0 6px;font-size:15px;color:#4A5D50}</style>
+${groups.map((g) => `<h2>${esc(g)}</h2><ul class="arkiv">${all.filter((p) => p.group === g).map((p) => `<li class="kort"><img src="/forhandler/foto/lille/${p.id}" alt="${esc(p.name)}" loading="lazy"><h3>${esc(p.name)}</h3><p>${p.w ? `${p.w} x ${p.h} pixels · ` : ""}${mb(p.size)}</p><p style="margin-top: 10px"><a href="/forhandler/foto/${p.id}" download style="font-weight: 600">Hent foto</a></p></li>`).join("")}</ul>`).join("\n")}`;
+  return page(user, "/forhandler/fotoarkiv/", "Fotoarkiv", "Fotos i høj opløsning til jeres markedsføring af vores produkter.", body);
+}
+async function photo(env, id, small) {
+  if (!PHOTO.test(id)) return new Response("Not Found", { status: 404, headers: HEADERS });
+  const file = await env.ARKIV.get(`${small ? "lille" : "foto"}/${id}`);
+  if (!file) return new Response("Not Found", { status: 404, headers: HEADERS });
+  const headers = { ...HEADERS, "Content-Type": small ? "image/jpeg" : MIME[id.split(".").pop()], "Content-Length": String(file.size) };
+  if (!small) headers["Content-Disposition"] = `attachment; filename="promoseeds-${id}"`;
+  return new Response(file.body, { headers });
+}
+
+const NOTES = {
+  godkendt: "Forhandleren er godkendt og har fået en mail om det.",
+  udenmail: "Forhandleren er godkendt, men mailen til forhandleren kunne ikke sendes. Skriv selv til dem, at de kan logge ind.",
+  slettet: "Brugeren er slettet.",
+};
+async function users(user, env, url) {
+  const rows = await withDb(env, (sql) => sql`
+    select id, email, company, name, phone, newsletter, approved_at is not null as approved,
+      to_char(created_at at time zone 'Europe/Copenhagen', 'DD.MM.YYYY HH24:MI') as created
+    from site_users where role <> 'admin' and now() is not null order by approved_at is not null, created_at desc`);
+  const note = Object.hasOwn(NOTES, url.searchParams.get("svar")) ? NOTES[url.searchParams.get("svar")] : "";
+  const button = (id, action, label, cls) => `<form action="/api/brugere" method="post"><input type="hidden" name="id" value="${id}"><input type="hidden" name="handling" value="${action}"><button class="${cls}" type="submit">${label}</button></form>`;
+  const item = (r) => `<div class="kort"><h3>${esc(r.company)}</h3><p style="margin: 0 0 14px; color: #3A4D40; overflow-wrap: anywhere">${esc(r.name)}<br><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>${r.phone ? `<br>${esc(r.phone)}` : ""}<br>Oprettet ${r.created}${r.newsletter ? `<br>Nyhedsbrev: ${esc(r.newsletter)}` : ""}</p>
+${r.approved ? "" : button(r.id, "godkend", "Godkend", "knap")}<details style="margin-top: 10px"><summary style="cursor: pointer; font-weight: 600">${r.approved ? "Slet bruger" : "Afvis"}</summary>${button(r.id, "slet", "Ja, slet brugeren", "let")}</details></div>`;
+  const waiting = rows.filter((r) => !r.approved), active = rows.filter((r) => r.approved);
+  const list = (l, none) => (l.length ? `<div class="gitter" style="margin-top: 20px">${l.map(item).join("")}</div>` : `<p style="margin: 0">${none}</p>`);
+  return page(user, "/forhandler/brugere/", "Forhandlere", `Nye forhandlere opretter sig på <a href="/forhandler/opret/">siden Bliv forhandler</a>. De ser først priserne, når du har godkendt dem.`,
+    `${note ? `<p class="svar" role="status">${note}</p>` : ""}<h2 style="margin-top: 0">Venter på godkendelse</h2>${list(waiting, "Ingen venter lige nu.")}<h2>Godkendte</h2>${list(active, "Ingen endnu.")}`);
+}
+async function changeUser(request, env, url) {
+  const data = Object.fromEntries(await request.formData());
+  const id = String(data.id || "");
+  const back = (code) => go(request, `/forhandler/brugere/${code ? `?svar=${code}` : ""}`);
+  if (!/^\d{1,18}$/.test(id)) return back();
+  if (data.handling === "slet") {
+    const gone = await withDb(env, (sql) => sql`delete from site_users where id = ${id} and role <> 'admin' returning id`);
+    return back(gone.length ? "slettet" : "");
+  }
+  if (data.handling !== "godkend") return back();
+  const [r] = await withDb(env, (sql) => sql`update site_users set approved_at = now() where id = ${id} and role <> 'admin' and approved_at is null returning email, name`);
+  if (!r) return back();
+  try {
+    await env.EMAIL.send({
+      from: { email: env.CONTACT_FROM, name: "Promo Seeds" },
+      to: r.email,
+      replyTo: env.CONTACT_TO,
+      subject: "I er godkendt som forhandler hos Promo Seeds",
+      text: `Hej ${r.name}
+
+I er nu godkendt som forhandler. Log ind her for at se priser, teste jeres grafik og hente fotos:
+${url.origin}/forhandler/login/
+
+Venlig hilsen
+Promo Seeds
+`,
+    });
+    return back("godkendt");
+  } catch (err) {
+    console.error("approval mail failed", err?.code, err?.message);
+    return back("udenmail");
+  }
+}
+
+const upload = (user, list) => page(user, "/forhandler/filer/", "Læg filer op", "Her lægger du priser og fotos ind bag login. Kun godkendte forhandlere kan se dem.", `<div class="kort" style="max-width: 720px">
+<h3>Vælg filer</h3>
+<p style="margin: 0 0 16px; color: #3A4D40">Fotos skal være JPG, PNG eller WebP. Prisfilen er en JSON-fil. Du kan også vælge en ZIP-fil med det hele i. Et foto med samme filnavn erstatter det gamle.</p>
+<p style="margin: 0 0 16px"><label style="font-weight: 600">Gruppe til fotos<br><input id="gruppe" value="Fotos" maxlength="60" style="font: inherit; padding: 11px 14px; border: 1.5px solid #7C8F80; border-radius: 14px; margin-top: 6px; max-width: 100%; box-sizing: border-box"></label></p>
+<input id="filer" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.json,.zip" aria-label="Vælg filer" style="font: inherit; max-width: 100%">
+<ul id="log" role="status" style="margin: 18px 0 0; padding-left: 20px"></ul></div>
+<h2>Fotos i arkivet</h2>${list.length ? `<ul style="list-style: none; margin: 0; padding: 0; max-width: 720px">${list.map((p) => `<li class="kort" style="padding: 12px 18px; margin-bottom: 10px; border-radius: 18px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center"><img src="/forhandler/foto/lille/${p.id}" alt="" loading="lazy" style="width: 64px; height: 48px; object-fit: cover; border-radius: 8px"><span style="flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere">${esc(p.name)}<br><small>${esc(p.group)} · ${mb(p.size)}</small></span><details><summary style="cursor: pointer; font-weight: 600">Slet</summary><form action="/api/arkiv/slet" method="post"><input type="hidden" name="id" value="${p.id}"><button class="let" type="submit">Ja, slet fotoet</button></form></details></li>`).join("")}</ul>` : "<p>Ingen endnu.</p>"}
+<script type="module" src="/js/filer.js"></script>`);
+
+async function store(request, env, url) {
+  const answer = (status, error) => Response.json({ ok: status < 300, error }, { status, headers: HEADERS });
+  const size = Number(request.headers.get("Content-Length"));
+  if (!request.body || !size) return answer(400, "Filen er tom");
+  if (size > MAX_BYTES) return answer(413, "Filen er større end 95 MB");
+  if (url.pathname === "/api/arkiv/priser") {
+    if (size > 500000) return answer(413, "Prisfilen er for stor");
+    const raw = await request.text();
+    try {
+      if (!validPrices(JSON.parse(raw))) return answer(400, "Prisfilen har ikke det rigtige indhold");
+    } catch {
+      return answer(400, "Prisfilen kan ikke læses");
+    }
+    await env.ARKIV.put(PRICES, raw, { httpMetadata: { contentType: "application/json" } });
+    return answer(200);
+  }
+  const [, kind, id] = url.pathname.match(/^\/api\/arkiv\/(foto|lille)\/([^/]+)$/) || [];
+  if (!kind || !PHOTO.test(id)) return answer(400, "Filnavnet kan ikke bruges");
+  const meta = (k, max) => encodeURIComponent((url.searchParams.get(k) || "").slice(0, max));
+  await env.ARKIV.put(`${kind}/${id}`, request.body, {
+    httpMetadata: { contentType: kind === "lille" ? "image/jpeg" : MIME[id.split(".").pop()] },
+    customMetadata: kind === "foto" ? { navn: meta("navn", 120), gruppe: meta("gruppe", 60), b: meta("b", 6), h: meta("h", 6) } : {},
+  });
+  return answer(200);
+}
+
+const artwork = (user) => page(user, "/forhandler/test-din-grafik/", "Test din grafik", "Vælg jeres trykfil som PDF, så ser I med det samme, om den overholder vores krav. Filen bliver på jeres egen computer og sendes ikke til os.", `<style>
+#zone{border:2px dashed #7C8F80;border-radius:24px;padding:34px 24px;text-align:center;background:#FFFFFF}#zone.over{background:#DCE6D6}
+#resultat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}@media(max-width:820px){#resultat{grid-template-columns:minmax(0,1fr)}}
+.punkter{list-style:none;margin:0;padding:0}.punkter li{border-top:1px solid #DCE6D6;padding:14px 0}.punkter strong{display:block}.punkter p{margin:2px 0 0;font-size:16px;color:#3A4D40}
+.maerke{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;margin-bottom:4px;background:#DCE6D6;color:#2F5A3E}.maerke.fejl{background:#B3401A;color:#FFFFFF}.maerke.tjek{background:#F6E3B0;color:#5A4300}
+#billede{width:100%;height:auto;display:block;background:#FFFFFF;border:1px solid #DCE6D6}</style>
+<div id="zone"><p style="margin: 0 0 14px; font-weight: 600">Træk jeres PDF herover, eller vælg den her</p><input id="fil" type="file" accept=".pdf,.ai,application/pdf" aria-label="Vælg PDF" style="font: inherit; max-width: 100%"></div>
+<p id="status" role="status" style="margin: 18px 0 0; font-weight: 600"></p>
+<div id="resultat" hidden><div class="kort"><h3 id="dom"></h3><ul class="punkter" id="punkter"></ul></div><div class="kort"><h3>Jeres fil</h3><canvas id="billede" role="img" aria-label="Forhåndsvisning af trykfilen med hjælpelinjer"></canvas><p style="margin: 12px 0 0; font-size: 15px; color: #3A4D40">Blå streg: her skæres og foldes. Orange streg: tryk skal være inden for den, og baggrunden skal gå helt ud til den foroven og forneden. Rød ramme: billede med for lav opløsning.</p></div></div>
+<h2>Det skal filen overholde</h2>
+<ul style="max-width: 760px; margin: 0; padding-left: 22px">
+<li>Forside og bagside ligger i samme fil på én side. Arket er 62,09 x 158 mm, 87,09 x 254 mm eller 101,6 x 305 mm.</li>
+<li>3 mm til beskæring foroven og forneden og 4 mm hvid kant i hver side.</li>
+<li>Farver i CMYK eller PANTONE.</li>
+<li>Billeder på mindst 210 DPI.</li>
+<li>Sort er 100% sort og sat til overprint.</li>
+<li>Laget STANS og hjælpelinjerne er slettet.</li>
+<li>Frøkodelinjen og den sorte markering på 2 x 10 mm er med.</li>
+</ul>
+<p style="margin: 18px 0 0"><a href="/froeposer/" style="font-weight: 600">Hent vores trykskabeloner</a></p>
+<script type="module" src="/js/grafiktest.js"></script>`);
+
+export async function dealer(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname;
+  const api = path.startsWith("/api/");
+  try {
+    const user = await currentUser(request, env);
+    if (!user) return api ? new Response("Unauthorized", { status: 401, headers: HEADERS }) : go(request, "/forhandler/login/");
+    const admin = user.role === "admin";
+    if (api) {
+      if (!admin || request.headers.get("Origin") !== url.origin) return new Response("Forbidden", { status: 403, headers: HEADERS });
+      if (request.method === "PUT") return await store(request, env, url);
+      if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405, headers: { ...HEADERS, Allow: "POST, PUT" } });
+      if (path === "/api/brugere") return await changeUser(request, env, url);
+      if (path === "/api/arkiv/slet") {
+        const id = String((await request.formData()).get("id") || "");
+        if (PHOTO.test(id)) await env.ARKIV.delete([`foto/${id}`, `lille/${id}`]);
+        return go(request, "/forhandler/filer/");
+      }
+      return new Response("Not Found", { status: 404, headers: HEADERS });
+    }
+    if (!user.approved) {
+      if (path !== "/forhandler/") return go(request, "/forhandler/");
+      return page(user, path, "Tak, vi ser på det", `${esc(user.company)} er oprettet som forhandler. I kan se priser, teste grafik og hente fotos, så snart vi har godkendt jer. Skriv til <a href="mailto:info@promoseeds.flowers">info@promoseeds.flowers</a>, hvis det haster.`, "");
+    }
+    const [, small, id] = path.match(/^\/forhandler\/foto\/(lille\/)?([^/]+)$/) || [];
+    if (id) return await photo(env, id, small);
+    if (!path.endsWith("/")) return go(request, `${path}/`);
+    if (path === "/forhandler/") return front(user);
+    if (path === "/forhandler/priser/") return await prices(user, env);
+    if (path === "/forhandler/test-din-grafik/") return artwork(user);
+    if (path === "/forhandler/fotoarkiv/") return await archive(user, env);
+    if (admin && path === "/forhandler/brugere/") return await users(user, env, url);
+    if (admin && path === "/forhandler/filer/") return upload(user, await photos(env));
+    return page(user, path, "Siden findes ikke", `Gå til <a href="/forhandler/">forsiden for forhandlere</a>.`, "", 404);
+  } catch (err) {
+    console.error("dealer page failed", path, err?.code, err?.message);
+    return api ? Response.json({ ok: false, error: "Noget gik galt" }, { status: 500, headers: HEADERS }) : go(request, "/forhandler/login/?svar=fejl");
+  }
+}

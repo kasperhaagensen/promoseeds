@@ -48,9 +48,12 @@ Det kræver i Cloudflare under Compute → Email Service:
 
 ## Forhandlerlogin
 
-`src/auth.js` håndterer login, og siden bag login bygges til `src/sider.js`. `ADMIN_EMAIL` i `wrangler.json` oprettes automatisk som admin uden adgangskode.
-Adgangskoden vælges via et link på mail ("Ny bruger eller glemt adgangskode?" på `/forhandler/login/`). Skriv aldrig adgangskoder i koden.
-En ny forhandler oprettes i databasen: `insert into site_users (email) values ('navn@firma.dk');`. Links til andre adresser end bekræftede kræver Workers Paid.
+- `src/auth.js`: login, adgangskoder og oprettelse på `/forhandler/opret/`. `ADMIN_EMAIL` i `wrangler.json` oprettes som admin uden adgangskode, som så vælges via et link på mail. Skriv aldrig adgangskoder i koden.
+- `src/forhandler.js`: siderne bag login (priser, Test din grafik, fotoarkiv, og for admin: Forhandlere og Læg filer op). Rammen bygges til `src/sider.js`.
+- En ny forhandler giver en mail til `CONTACT_TO`, tilmeldes nyhedsbrevet og skal godkendes af admin på `/forhandler/brugere/`.
+- Priser og fotos ligger i den private R2-bøtte `promoseeds-fotoarkiv` og må ikke lægges i repoet. De lægges op på `/forhandler/filer/`.
+- `public/js/grafiktest.js` kontrollerer trykfiler i browseren med pdf.js og pdf-lib (`public/js/pdf/`).
+- Mails til forhandlere (godkendelse og glemt adgangskode) kræver Workers Paid. På Workers Free sendes der kun til bekræftede adresser.
 
 ## Udrulning
 

@@ -18,7 +18,12 @@ create table if not exists site_users (
   password_hash text,
   failed_logins int not null default 0,
   locked_until timestamptz,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  company text,
+  name text,
+  phone text,
+  approved_at timestamptz, -- tom, indtil admin har godkendt
+  newsletter text
 );
 create table if not exists site_sessions (
   token_hash text primary key,

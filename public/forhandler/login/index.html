@@ -89,16 +89,16 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <label>Adgangskode<input name="password" type="password" required maxlength="200" autocomplete="current-password"></label>
 <button class="knap" type="submit">Log ind</button>
 </form>
-<details><summary>Ny bruger eller glemt adgangskode?</summary>
+<details><summary>Glemt adgangskode, eller første gang?</summary>
 <form action="/api/adgangskode/link" method="post">
 <label>E-mail<input name="email" type="email" required maxlength="254" autocomplete="username"></label>
 <button class="knap" type="submit">Send mig et link</button>
 </form>
 </details>
 </div>
-<p style="margin: 24px 0 0">Er I ikke forhandler endnu? <a href="/kontakt/?om=forhandler" style="font-weight: 600">Skriv til os</a>.</p>
+<p style="margin: 24px 0 0">Er I ikke forhandler endnu? <a href="/forhandler/opret/" style="font-weight: 600">Opret jer her</a>.</p>
 <script>(function () {
-  var ok = {"sendt":"Hvis adressen er oprettet, har vi sendt et link til at vælge adgangskode. Tjek også spam.","gemt":"Adgangskoden er gemt. Log ind med den nye adgangskode.","ud":"Du er logget ud."}, fejl = {"forkert":"E-mail eller adgangskode er forkert. Efter 10 forkerte forsøg lukkes der for login i 15 minutter.","vent":"Du har prøvet for mange gange. Vent et minut, og prøv igen.","udloebet":"Linket er brugt eller udløbet. Bed om et nyt.","fejl":"Noget gik galt. Prøv igen senere."};
+  var ok = {"sendt":"Hvis adressen er oprettet, har vi sendt et link til at vælge adgangskode. Tjek også spam.","gemt":"Adgangskoden er gemt. Log ind med den nye adgangskode.","ud":"Du er logget ud.","oprettet":"Tak, vi har modtaget jeres oplysninger. I kan logge ind nu og ser forhandlersiderne, så snart vi har godkendt jer."}, fejl = {"forkert":"E-mail eller adgangskode er forkert. Efter 10 forkerte forsøg lukkes der for login i 15 minutter.","vent":"Du har prøvet for mange gange. Vent et minut, og prøv igen.","udloebet":"Linket er brugt eller udløbet. Bed om et nyt.","fejl":"Noget gik galt. Prøv igen senere."};
   var kode = new URLSearchParams(location.search).get('svar');
   var felt = document.getElementById('svar');
   if (Object.prototype.hasOwnProperty.call(ok, kode)) felt.textContent = ok[kode];

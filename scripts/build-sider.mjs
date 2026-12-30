@@ -31,8 +31,8 @@ ${s.sort ? `<p>${esc(s.sort)}</p>` : ""}
 ${s.oeko || s.plantepas ? `<p class="maerker">${s.oeko ? `<span>${s.oeko === "kun" ? "Økologisk" : "Fås også økologisk"}</span>` : ""}${s.plantepas ? "<span>Kræver plantepas</span>" : ""}</p>` : ""}
 </li>`;
 
-function writePage({ slug, title, description, css, main }) {
-  const html = `<!doctype html>
+function pageHtml({ title, description, css, main }) {
+  return `<!doctype html>
 <html lang="da">
 <head>
 <meta charset="utf-8">
@@ -59,6 +59,11 @@ ${footer}
 </body>
 </html>
 `;
+}
+
+function writePage(page) {
+  const { slug } = page;
+  const html = pageHtml(page);
   const dir = new URL(`public/${slug}/`, root);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(new URL("index.html", dir), html);
@@ -409,3 +414,86 @@ const list = JSON.stringify(gifts.filter((g) => g.id !== "terrakottapotte").map(
 const marker = /\/\*gaver\*\/.*?\/\*slut\*\//s;
 if (!marker.test(home)) throw new Error("Fandt ikke /*gaver*/ i index.html");
 fs.writeFileSync(new URL("public/index.html", root), home.replace(marker, () => `/*gaver*/${list}/*slut*/`));
+
+// Forhandlerlogin. Siden bag login ligger i src/sider.js og ikke i public/, så den kun kan ses efter login.
+const formCss = `.boks{max-width:460px;background:#FFFFFF;border-radius:28px;padding:clamp(22px,4vw,36px);box-sizing:border-box}
+.boks form{display:flex;flex-direction:column;gap:18px}
+.boks label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:16px}
+.boks input{box-sizing:border-box;width:100%;border:1.5px solid #7C8F80;border-radius:14px;background:#FFFFFF;color:#14251B;padding:13px 16px;font:inherit;font-weight:400}
+.knap{align-self:flex-start;border:none;border-radius:999px;background:#D9622B;color:#FFFFFF;font:inherit;font-weight:600;padding:14px 28px;cursor:pointer}
+.boks input:focus-visible,.knap:focus-visible{outline:3px solid #D9622B;outline-offset:2px}
+.boks details{margin-top:26px;border-top:1px solid #DCE6D6;padding-top:20px}.boks summary{cursor:pointer;font-weight:600}.boks details form{margin-top:16px}
+#svar{max-width:460px;box-sizing:border-box;margin:0 0 20px;padding:16px 20px;border-radius:14px;background:#DCE6D6;font-weight:500}#svar:empty{display:none}#svar[data-fejl]{background:#F2D9C7}`;
+const answers = (ok, bad) => `(function () {
+  var ok = ${JSON.stringify(ok)}, fejl = ${JSON.stringify(bad)};
+  var kode = new URLSearchParams(location.search).get('svar');
+  var felt = document.getElementById('svar');
+  if (Object.prototype.hasOwnProperty.call(ok, kode)) felt.textContent = ok[kode];
+  else if (Object.prototype.hasOwnProperty.call(fejl, kode)) { felt.textContent = fejl[kode]; felt.setAttribute('data-fejl', ''); }
+})();`;
+const wrap = (html) => `<main style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px">
+${html}
+</main>`;
+writePage({
+  slug: "forhandler/login",
+  title: "Forhandler login – Promo Seeds",
+  description: "Log ind som forhandler hos Promo Seeds.",
+  css: formCss,
+  main: wrap(`${head("Forhandler login", "Log ind med jeres e-mail og adgangskode.")}
+<p id="svar" role="status"></p>
+<div class="boks">
+<form action="/api/login" method="post">
+<label>E-mail<input name="email" type="email" required maxlength="254" autocomplete="username"></label>
+<label>Adgangskode<input name="password" type="password" required maxlength="200" autocomplete="current-password"></label>
+<button class="knap" type="submit">Log ind</button>
+</form>
+<details><summary>Ny bruger eller glemt adgangskode?</summary>
+<form action="/api/adgangskode/link" method="post">
+<label>E-mail<input name="email" type="email" required maxlength="254" autocomplete="username"></label>
+<button class="knap" type="submit">Send mig et link</button>
+</form>
+</details>
+</div>
+<p style="margin: 24px 0 0">Er I ikke forhandler endnu? <a href="/kontakt/?om=forhandler" style="font-weight: 600">Skriv til os</a>.</p>
+<script>${answers({
+    sendt: "Hvis adressen er oprettet, har vi sendt et link til at vælge adgangskode. Tjek også spam.",
+    gemt: "Adgangskoden er gemt. Log ind med den nye adgangskode.",
+    ud: "Du er logget ud.",
+  }, {
+    forkert: "E-mail eller adgangskode er forkert. Efter 10 forkerte forsøg lukkes der for login i 15 minutter.",
+    vent: "Du har prøvet for mange gange. Vent et minut, og prøv igen.",
+    udloebet: "Linket er brugt eller udløbet. Bed om et nyt.",
+    fejl: "Noget gik galt. Prøv igen senere.",
+  })}</script>`),
+});
+writePage({
+  slug: "forhandler/adgangskode",
+  title: "Vælg adgangskode – Promo Seeds",
+  description: "Vælg adgangskode til forhandlerlogin.",
+  css: formCss,
+  main: wrap(`${head("Vælg adgangskode", "Brug mindst 12 tegn, og brug ikke en adgangskode, I har andre steder.")}
+<p id="svar" role="status"></p>
+<div class="boks">
+<form action="/api/adgangskode" method="post">
+<label>Ny adgangskode<input name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></label>
+<label>Gentag adgangskoden<input name="gentag" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></label>
+<input type="hidden" name="token">
+<button class="knap" type="submit">Gem adgangskode</button>
+</form>
+</div>
+<script>document.querySelector('[name=token]').value = decodeURIComponent(location.hash.slice(1));
+${answers({}, { kort: "Adgangskoden skal være på mindst 12 tegn.", forskellig: "De to adgangskoder er ikke ens." })}</script>`),
+});
+const dealer = pageHtml({
+  title: "Forhandler – Promo Seeds",
+  description: "Side for forhandlere.",
+  css: formCss,
+  main: wrap(`${head("Velkommen", "Du er logget ind som %%EMAIL%%.")}
+<div class="boks" style="max-width: 640px"><p style="margin: 0 0 20px">Her kommer indholdet til forhandlere.</p>
+<form action="/api/logud" method="post"><button class="knap" type="submit">Log ud</button></form></div>`),
+});
+fs.writeFileSync(new URL("src/sider.js", root), `// Bygget af scripts/build-sider.mjs. Ret siden der.
+const html = ${JSON.stringify(dealer)};
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const forhandlerside = (user) => html.replace("%%EMAIL%%", () => esc(user.email));
+`);

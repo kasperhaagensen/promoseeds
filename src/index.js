@@ -1,6 +1,7 @@
 import postgres from "postgres";
 import { status, subscribe, unsubscribe, ubivoxConfigured } from "./ubivox.js";
 import { contact } from "./contact.js";
+import { auth } from "./auth.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 let schemaReady = false;
@@ -109,6 +110,9 @@ export default {
         return new Response("Too Many Requests", { status: 429 });
       }
       return Response.json(await status(env), { headers: { "Cache-Control": "no-store" } });
+    }
+    if (/^\/(forhandler\/?|api\/(login|logud|adgangskode(\/link)?))$/.test(url.pathname)) {
+      return auth(request, env, ctx);
     }
     if (url.pathname === "/api/kontakt") {
       if (request.method !== "POST") {

@@ -8,7 +8,7 @@
   "skabeloner": ["/filer/trykskabelon-62x79.pdf", "/filer/trykskabelon-87x127.pdf", "/filer/trykskabelon-101x152.pdf"],
   "tryk": [
     "4-farvet tryk på begge sider er med som standard, med motiv efter ønske",
-    "Trykfiler leveres i CMYK, 300 DPI"
+    "Trykfiler leveres i CMYK, mindst 210 DPI"
   ],
   "oplag": "Alle størrelser fås fra 500 stk. med 4-farvet tryk på begge sider og standardfrøsort til hurtig levering.",
   "eksempler": [

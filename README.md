@@ -46,6 +46,12 @@ Det kræver i Cloudflare under Compute → Email Service:
 - **Email Sending:** `web.promoseeds.flowers` er tilføjet som afsenderdomæne.
 - **Destination addresses:** `info@promoseeds.flowers` er tilføjet og bekræftet (krav på Workers Free).
 
+## Forhandlerlogin
+
+`src/auth.js` håndterer login, og siden bag login bygges til `src/sider.js`. `ADMIN_EMAIL` i `wrangler.json` oprettes automatisk som admin uden adgangskode.
+Adgangskoden vælges via et link på mail ("Ny bruger eller glemt adgangskode?" på `/forhandler/login/`). Skriv aldrig adgangskoder i koden.
+En ny forhandler oprettes i databasen: `insert into site_users (email) values ('navn@firma.dk');`. Links til andre adresser end bekræftede kræver Workers Paid.
+
 ## Udrulning
 
 Workeren `promoseeds` bygges af Cloudflare fra `main`. Manuelt: `npm install` og `npx wrangler deploy`.

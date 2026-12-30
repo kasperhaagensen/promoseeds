@@ -1,17 +1,16 @@
 import postgres from "postgres";
-import { createSubscription, ubivoxConfigured, UbivoxFault } from "./ubivox.js";
+import { subscribe, unsubscribe, ubivoxConfigured } from "./ubivox.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 let schemaReady = false;
 
-function reply(request, status, body) {
+// Koderne oversættes til tekst i public/index.html
+function reply(request, status, code) {
   const wantsJson = (request.headers.get("Accept") || "").includes("application/json");
-  if (wantsJson) {
-    return Response.json(body, { status });
-  }
+  if (wantsJson) return Response.json({ ok: status < 300, code }, { status });
   // Uden JavaScript: send brugeren tilbage til forsiden med en besked
   const back = new URL("/", request.url);
-  back.searchParams.set("tilmeldt", status < 300 ? (body.confirm ? "bekraeft" : "1") : "0");
+  back.searchParams.set("nyhedsbrev", code);
   back.hash = "nyhedsbrev";
   return Response.redirect(back.toString(), 303);
 }
@@ -27,70 +26,76 @@ async function ensureSchema(sql) {
     )`;
   await sql`alter table newsletter_subscribers add column if not exists ubivox_synced_at timestamptz`;
   await sql`alter table newsletter_subscribers add column if not exists ubivox_error text`;
+  await sql`alter table newsletter_subscribers add column if not exists unsubscribed_at timestamptz`;
   schemaReady = true;
 }
 
-async function subscribe(request, env, ctx) {
-  let email = "";
-  let honeypot = "";
-  const type = request.headers.get("Content-Type") || "";
-  if (type.includes("application/json")) {
-    const data = await request.json().catch(() => ({}));
-    email = String(data.email || "");
-    honeypot = String(data.website || "");
-  } else {
-    const form = await request.formData();
-    email = String(form.get("email") || "");
-    honeypot = String(form.get("website") || "");
+// Databasen er kun en kopi. Ubivox bestemmer, hvem der er tilmeldt,
+// så en databasefejl må ikke stoppe en til- eller afmelding.
+async function record(env, write) {
+  let sql;
+  try {
+    sql = postgres(env.HYPERDRIVE.connectionString, { max: 1, fetch_types: false, connect_timeout: 10 });
+    await ensureSchema(sql);
+    await write(sql);
+  } catch (err) {
+    console.error("newsletter database write failed", err);
+  } finally {
+    await sql?.end({ timeout: 5 }).catch(() => {});
   }
-  email = email.trim().toLowerCase();
+}
+
+const recordSubscribe = (env, email, error) => record(env, (sql) => sql`
+  insert into newsletter_subscribers (email, language, ubivox_synced_at, ubivox_error)
+  values (${email}, 'da', ${error ? null : new Date().toISOString()}, ${error})
+  on conflict (email) do update set
+    ubivox_synced_at = coalesce(excluded.ubivox_synced_at, newsletter_subscribers.ubivox_synced_at),
+    ubivox_error = excluded.ubivox_error,
+    unsubscribed_at = case when excluded.ubivox_error is null then null
+                           else newsletter_subscribers.unsubscribed_at end`);
+
+const recordUnsubscribe = (env, email) => record(env, (sql) => sql`
+  update newsletter_subscribers set unsubscribed_at = now() where email = ${email}`);
+
+async function newsletter(request, env, ctx) {
+  let data;
+  try {
+    data = (request.headers.get("Content-Type") || "").includes("application/json")
+      ? await request.json()
+      : Object.fromEntries(await request.formData());
+  } catch {
+    return reply(request, 400, "fejl");
+  }
+  const email = String(data?.email || "").trim().toLowerCase();
+  const leaving = data?.intent === "afmeld";
 
   // Spam-fælde: rigtige brugere udfylder ikke det skjulte felt
-  if (honeypot) return reply(request, 200, { ok: true });
-  if (!EMAIL_RE.test(email) || email.length > 254) {
-    return reply(request, 400, { ok: false, error: "Skriv en gyldig e-mailadresse." });
+  if (data?.website) return reply(request, 200, leaving ? "afmeldt" : "bekraeft");
+  if (!EMAIL_RE.test(email) || email.length > 254) return reply(request, 400, "ugyldig");
+
+  const ip = request.headers.get("CF-Connecting-IP") || "ukendt";
+  if (env.NEWSLETTER_LIMIT) {
+    const { success } = await env.NEWSLETTER_LIMIT.limit({ key: ip });
+    if (!success) return reply(request, 429, "vent");
   }
 
-  const sql = postgres(env.HYPERDRIVE.connectionString, { max: 5, fetch_types: false });
   try {
-    // 1) Gem altid i databasen (backup og mulighed for at synkronisere igen)
-    await ensureSchema(sql);
-    await sql`
-      insert into newsletter_subscribers (email, language)
-      values (${email}, 'da')
-      on conflict (email) do nothing`;
-
-    // 2) Send til Ubivox, hvis det er sat op
-    let confirm = false;
-    if (ubivoxConfigured(env)) {
-      const consent =
-        `Tilmeldt via formular på ${new URL(request.url).host} ` +
-        `${new Date().toISOString()} fra IP ${request.headers.get("CF-Connecting-IP") || "ukendt"}`;
-      try {
-        const result = await createSubscription(env, email, consent);
-        confirm = result.optin && result.status === "created";
-        await sql`
-          update newsletter_subscribers
-          set ubivox_synced_at = now(), ubivox_error = null
-          where email = ${email}`;
-      } catch (err) {
-        console.error("Ubivox subscription failed", err);
-        if (err instanceof UbivoxFault && err.code === 1001) {
-          return reply(request, 400, { ok: false, error: "Skriv en gyldig e-mailadresse." });
-        }
-        // Adressen er gemt i databasen og kan synkroniseres senere
-        await sql`
-          update newsletter_subscribers
-          set ubivox_error = ${String(err.message).slice(0, 500)}
-          where email = ${email}`;
-      }
+    if (!ubivoxConfigured(env)) throw new Error("UBIVOX_API_KEY eller UBIVOX_PASSWORD mangler");
+    if (leaving) {
+      await unsubscribe(env, email);
+      ctx.waitUntil(recordUnsubscribe(env, email));
+      // Samme svar, uanset om adressen stod på listen, så man ikke kan slå andre op
+      return reply(request, 200, "afmeldt");
     }
-    return reply(request, 200, { ok: true, confirm });
+    const consent = `Tilmeldt via formular på ${new URL(request.url).host} ${new Date().toISOString()} fra IP ${ip}`;
+    const result = await subscribe(env, email, consent);
+    ctx.waitUntil(recordSubscribe(env, email, result === "exists" ? "member_exists" : null));
+    // "exists" får samme svar som en ny tilmelding af samme grund
+    return reply(request, 200, result === "active" ? "tilmeldt" : "bekraeft");
   } catch (err) {
-    console.error("newsletter subscription failed", err);
-    return reply(request, 500, { ok: false, error: "Noget gik galt. Prøv igen senere." });
-  } finally {
-    ctx.waitUntil(sql.end());
+    console.error(`newsletter ${leaving ? "unsubscribe" : "subscribe"} failed`, err);
+    if (!leaving) ctx.waitUntil(recordSubscribe(env, email, String(err.message).slice(0, 500)));
+    return reply(request, 502, "fejl");
   }
 }
 
@@ -101,7 +106,7 @@ export default {
       if (request.method !== "POST") {
         return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });
       }
-      return subscribe(request, env, ctx);
+      return newsletter(request, env, ctx);
     }
     return env.ASSETS.fetch(request);
   },

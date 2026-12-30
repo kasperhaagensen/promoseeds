@@ -14,10 +14,17 @@
       "id": "1a82d48b23e34a799716165b587fdbd4"
     }
   ],
+  "keep_vars": true,
   "vars": {
-    "UBIVOX_LIST": "Nyhedsbrev",
-    "UBIVOX_OPTIN": "true"
+    "UBIVOX_LIST": "Nyhedsbrev"
   },
+  "ratelimits": [
+    {
+      "name": "NEWSLETTER_LIMIT",
+      "namespace_id": "2027",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
   "observability": {
     "enabled": true
   }

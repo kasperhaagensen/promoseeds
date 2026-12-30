@@ -1,141 +1,99 @@
-// Minimal XML-RPC-klient til Ubivox.
-// Dokumentation: https://kb.ubivox.com/api/latest/html/methods.html
+// Klient til Ubivox' REST-API.
+// Dokumentation: https://documentation.ubivox.com/
+// Kræver UBIVOX_API_KEY (API-nøgle) og UBIVOX_PASSWORD (API secret).
 
-function xmlEscape(s) {
-  return String(s)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
+const API = "https://api.ubivox.com/loyalty";
 
-function xmlUnescape(s) {
-  return String(s)
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&amp;/g, "&");
-}
-
-function encodeValue(v) {
-  if (typeof v === "boolean") return `<value><boolean>${v ? 1 : 0}</boolean></value>`;
-  if (typeof v === "number" && Number.isInteger(v)) return `<value><int>${v}</int></value>`;
-  if (Array.isArray(v)) return `<value><array><data>${v.map(encodeValue).join("")}</data></array></value>`;
-  return `<value><string>${xmlEscape(v)}</string></value>`;
-}
-
-// Læser en <value>…</value> som tal eller tekst
-function scalar(valueXml) {
-  const m = valueXml.match(/<(int|i4|string)>([\s\S]*?)<\/\1>/);
-  const raw = m ? m[2] : valueXml.replace(/<\/?value>/g, "");
-  return xmlUnescape(raw.trim());
-}
-
-export class UbivoxFault extends Error {
-  constructor(code, message) {
-    super(`Ubivox fault ${code}: ${message}`);
-    this.code = code;
+export class UbivoxError extends Error {
+  constructor(status, body) {
+    super(`Ubivox HTTP ${status}: ${body.slice(0, 200)}`);
+    this.status = status;
+    this.body = body;
   }
 }
 
-// API-nøglen er den adgangskode, Ubivox laver under Konto → Brugere og sikkerhed → API-godkendelse.
-// Brugernavnet er kundenavnet; som standard det samme som kontonavnet i adressen.
 function credentials(env) {
   return {
-    user: env.UBIVOX_USERNAME || env.UBIVOX_ACCOUNT,
-    key: env.UBIVOX_API_KEY || env.UBIVOX_PASSWORD,
+    key: String(env.UBIVOX_API_KEY || "").trim(),
+    secret: String(env.UBIVOX_PASSWORD || "").trim(),
   };
 }
 
-// UBIVOX_API_URL: den fulde API-adresse fra Ubivox' API-side, hvis den ikke er <kunde>.clients.ubivox.com
-function apiUrl(env) {
-  if (env.UBIVOX_API_URL) return env.UBIVOX_API_URL;
-  return `https://${env.UBIVOX_ACCOUNT}.clients.ubivox.com/xmlrpc/`;
-}
-
 export function ubivoxConfigured(env) {
-  const c = credentials(env);
-  return Boolean((env.UBIVOX_API_URL || env.UBIVOX_ACCOUNT) && c.user && c.key);
+  const { key, secret } = credentials(env);
+  return Boolean(key && secret);
 }
 
-async function rawCall(env, method, params) {
-  const body =
-    `<?xml version="1.0" encoding="UTF-8"?><methodCall><methodName>${method}</methodName>` +
-    `<params>${params.map((p) => `<param>${encodeValue(p)}</param>`).join("")}</params></methodCall>`;
-  const res = await fetch(apiUrl(env), {
-    method: "POST",
+// Signaturen er base64 af HMAC-SHA256 skrevet som hex-tekst (ikke af de rå bytes)
+async function authHeaders(env) {
+  const { key, secret } = credentials(env);
+  const timestamp = new Date().toUTCString();
+  const enc = new TextEncoder();
+  const hmacKey = await crypto.subtle.importKey(
+    "raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", hmacKey, enc.encode(timestamp));
+  const hex = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return {
+    "X-Request-Timestamp": timestamp,
+    Authorization: "Basic " + btoa(`${key}:${btoa(hex)}`),
+  };
+}
+
+async function call(env, method, path, body) {
+  const res = await fetch(API + path, {
+    method,
     headers: {
-      "Content-Type": "text/xml; charset=utf-8",
-      Authorization: "Basic " + btoa(`${credentials(env).user}:${credentials(env).key}`),
+      Accept: "application/json",
+      ...(body ? { "Content-Type": "application/json" } : {}),
+      ...(await authHeaders(env)),
     },
-    body,
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(10000),
   });
   const text = await res.text();
-  if (!res.ok) throw new Error(`Ubivox HTTP ${res.status}: ${text.slice(0, 200)}`);
-  if (text.includes("<fault>")) {
-    const code = Number((text.match(/<name>faultCode<\/name>\s*<value>\s*<(?:int|i4)>(-?\d+)</) || [])[1]);
-    const msg = (text.match(/<name>faultString<\/name>\s*(<value>[\s\S]*?<\/value>)/) || [])[1] || "";
-    throw new UbivoxFault(code, scalar(msg));
-  }
-  return text;
+  if (!res.ok) throw new UbivoxError(res.status, text);
+  return text ? JSON.parse(text) : null;
 }
 
-// Ubivox bruger navnerummet "mailer"; ældre konti "ubivox"
-async function call(env, method, params) {
+// UBIVOX_LIST er listens navn ("Nyhedsbrev") eller dens ID
+let cachedList = null;
+async function resolveList(env) {
+  const wanted = String(env.UBIVOX_LIST || "Nyhedsbrev").trim();
+  if (/^\d+$/.test(wanted)) return Number(wanted);
+  if (cachedList?.name === wanted) return cachedList.id;
+
+  const lists = await call(env, "GET", "/v1/lists");
+  const matches = lists.filter((l) => String(l.name).trim().toLowerCase() === wanted.toLowerCase());
+  if (matches.length !== 1) {
+    throw new Error(`Fandt ${matches.length} Ubivox-lister med navnet "${wanted}"`);
+  }
+  cachedList = { name: wanted, id: Number(matches[0].id) };
+  return cachedList.id;
+}
+
+// Returnerer "pending" (Ubivox afventer bekræftelse), "active" eller
+// "exists" (allerede tilmeldt, eller tidligere afmeldt og derfor spærret).
+export async function subscribe(env, email, consent) {
+  const list = await resolveList(env);
   try {
-    return await rawCall(env, `mailer.${method}`, params);
+    const res = await call(env, "POST", `/v1/lists/${list}/members`, { email, consent });
+    return res?.status === "temporary" ? "pending" : "active";
   } catch (e) {
-    if (e instanceof UbivoxFault && e.code === 6002) return rawCall(env, `ubivox.${method}`, params);
+    if (e instanceof UbivoxError && e.status === 400 && e.body.includes("member_exists")) return "exists";
     throw e;
   }
 }
 
-// UBIVOX_LIST kan være ID'er ("42" eller "42,60") eller listens navn ("Nyhedsbrev")
-let cachedLists = null;
-async function resolveLists(env) {
-  const wanted = String(env.UBIVOX_LIST || "Nyhedsbrev").trim();
-  if (/^\d+(\s*,\s*\d+)*$/.test(wanted)) return wanted.split(",").map((s) => parseInt(s, 10));
-  if (cachedLists && cachedLists.name === wanted) return cachedLists.ids;
-
-  const xml = await call(env, "list_maillists", []);
-  const lists = [...xml.matchAll(/<struct>([\s\S]*?)<\/struct>/g)].map((m) => {
-    const fields = {};
-    for (const f of m[1].matchAll(/<member>\s*<name>([\s\S]*?)<\/name>\s*(<value>[\s\S]*?<\/value>)\s*<\/member>/g)) {
-      fields[f[1].trim()] = scalar(f[2]);
-    }
-    return fields;
-  });
-  const match = lists.find((l) => (l.title || "").trim().toLowerCase() === wanted.toLowerCase());
-  if (!match) {
-    throw new Error(`Ubivox-listen "${wanted}" findes ikke. Lister: ${lists.map((l) => `${l.id}=${l.title}`).join(", ")}`);
-  }
-  cachedLists = { name: wanted, ids: [parseInt(match.id, 10)] };
-  return cachedLists.ids;
-}
-
-// Opretter tilmelding på listen. Ubivox sender selv bekræftelsesmail, når optin er true.
-export async function createSubscription(env, email, consentText) {
-  const lists = await resolveLists(env);
-  const optin = String(env.UBIVOX_OPTIN ?? "true") !== "false";
-
-  let status = "created";
+// Returnerer true, hvis adressen blev afmeldt, og false, hvis den ikke stod på listen.
+export async function unsubscribe(env, email) {
+  const list = await resolveList(env);
+  // Uden "lists" afmelder Ubivox adressen fra alle kontoens lister
+  if (!Number.isInteger(list) || list <= 0) throw new Error("Ugyldigt Ubivox-liste-ID");
   try {
-    await call(env, "create_subscription", [email, lists, optin]);
+    await call(env, "DELETE", "/v2/lists/members/byfield", { field: "email", value: email, lists: [list] });
+    return true;
   } catch (e) {
-    if (e instanceof UbivoxFault && e.code === 1003) status = "already";
-    else throw e;
+    if (e instanceof UbivoxError && e.status === 400 && e.body.includes("does not have a member")) return false;
+    throw e;
   }
-
-  // Gem samtykke-detaljer (GDPR). Fejl her stopper ikke tilmeldingen.
-  if (status === "created" && consentText) {
-    for (const list of lists) {
-      try {
-        await call(env, "set_subscription_consent_details", [email, list, consentText]);
-      } catch (e) {
-        console.warn("Ubivox consent details not saved", e.message);
-      }
-    }
-  }
-  return { status, optin, lists };
 }

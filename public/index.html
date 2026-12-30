@@ -174,6 +174,7 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="Din e-mail" style="flex: 1 1 240px; min-width: 0; height: 52px; border-radius: 999px; border: none; padding: 0 22px; font-size: 16px; font-family: inherit">
 <div aria-hidden="true" style="position: absolute; left: -9999px"><label for="nl-website">Lad dette felt være tomt</label><input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <button type="submit" style="height: 52px; padding: 0 26px; border-radius: 999px; border: none; background: #D9622B; color: #FFFFFF; font-weight: 600; font-size: 16px; font-family: inherit; cursor: pointer">Tilmeld</button>
+<div style="flex: 1 1 100%; color: #DCE6D6; font-size: 15px">Vil du ikke have nyhedsbrevet længere? Skriv din e-mail i feltet, og <button type="submit" name="intent" value="afmeld" style="padding: 0; border: none; background: none; color: #FFFFFF; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer">afmeld dig her</button>.</div>
 </form>
 <p id="nl-status" role="status" style="margin: 12px 0 0; min-height: 1.5em; color: #FFFFFF; font-weight: 500"></p>
 </div>
@@ -183,26 +184,32 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 (function () {
   var form = document.getElementById('nl-form');
   var status = document.getElementById('nl-status');
-  var params = new URLSearchParams(location.search);
-  var CONFIRM_MSG = 'Tak! Tjek din indbakke og bekræft tilmeldingen.';
-  if (params.get('tilmeldt') === '1') status.textContent = 'Tak! Du er nu tilmeldt nyhedsbrevet.';
-  if (params.get('tilmeldt') === 'bekraeft') status.textContent = CONFIRM_MSG;
-  if (params.get('tilmeldt') === '0') status.textContent = 'Noget gik galt. Prøv igen.';
+  var MESSAGES = {
+    bekraeft: 'Tak! Tjek din indbakke, og bekræft tilmeldingen. Får du ingen mail, er adressen måske allerede tilmeldt eller tidligere afmeldt. Så skriv til info@promoseeds.dk.',
+    tilmeldt: 'Tak! Du er nu tilmeldt nyhedsbrevet.',
+    afmeldt: 'Adressen får ikke længere nyhedsbrevet.',
+    ugyldig: 'Skriv en gyldig e-mailadresse.',
+    vent: 'Du har prøvet for mange gange. Vent et minut, og prøv igen.',
+    fejl: 'Noget gik galt. Prøv igen senere, eller skriv til info@promoseeds.dk.'
+  };
+  function show(code) {
+    status.textContent = Object.prototype.hasOwnProperty.call(MESSAGES, code) ? MESSAGES[code] : MESSAGES.fejl;
+  }
+  var code = new URLSearchParams(location.search).get('nyhedsbrev');
+  if (code) show(code);
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var button = form.querySelector('button');
-    button.disabled = true;
-    status.textContent = 'Tilmelder …';
-    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-      .then(function (res) {
-        status.textContent = res.ok
-          ? (res.d.confirm ? CONFIRM_MSG : 'Tak! Du er nu tilmeldt nyhedsbrevet.')
-          : (res.d.error || 'Noget gik galt. Prøv igen.');
-        if (res.ok) form.reset();
-      })
-      .catch(function () { status.textContent = 'Noget gik galt. Prøv igen.'; })
-      .finally(function () { button.disabled = false; });
+    var leaving = Boolean(e.submitter && e.submitter.value === 'afmeld');
+    var data = new FormData(form);
+    if (leaving) data.set('intent', 'afmeld');
+    var buttons = form.querySelectorAll('button');
+    buttons.forEach(function (b) { b.disabled = true; });
+    status.textContent = leaving ? 'Afmelder …' : 'Tilmelder …';
+    fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { show(d.code); if (d.ok) form.reset(); })
+      .catch(function () { show('fejl'); })
+      .finally(function () { buttons.forEach(function (b) { b.disabled = false; }); });
   });
 })();
 </script>

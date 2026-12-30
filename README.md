@@ -5,26 +5,28 @@ Ny forside til [promoseeds.flowers](https://promoseeds.flowers), kørt som en Cl
 ## Struktur
 
 - `public/index.html` – selve forsiden (statisk HTML + inline CSS).
-- `src/index.js` – Worker, der serverer siden og modtager tilmeldinger til nyhedsbrevet på `POST /api/newsletter`.
+- `src/index.js` – Worker, der serverer siden og modtager til- og afmeldinger til nyhedsbrevet på `POST /api/newsletter`.
 - `wrangler.json` – Cloudflare-konfiguration, inkl. Hyperdrive-binding `HYPERDRIVE` til PlanetScale Postgres-databasen `promoseds`.
 - `schema.sql` – tabellen `newsletter_subscribers`. Den oprettes også automatisk ved første tilmelding.
 
 ## Ubivox
 
-Tilmeldinger gemmes i databasen og sendes til Ubivox-listen **Nyhedsbrev** (sat i `wrangler.json` under `vars`).
-Ubivox sender selv bekræftelsesmailen (double opt-in, `UBIVOX_OPTIN`).
+Formularen på forsiden kan både tilmelde og afmelde på Ubivox-listen **Nyhedsbrev** (`UBIVOX_LIST` i `wrangler.json`).
+Den bruger Ubivox' REST-API: <https://documentation.ubivox.com/>.
+
+- **Tilmelding:** Listen har double opt-in, så kontakten bliver først aktiv efter bekræftelse.
+- **Afmelding:** Kontakten får status `removed` på denne ene liste. Listen har `block_subscribe` slået til,
+  så en afmeldt adresse kan ikke tilmeldes igen via formularen.
 
 Tilføj disse som **Secret** i Cloudflare (Workers & Pages → promoseeds → Settings → Variables and Secrets):
 
 | Navn | Værdi |
 |---|---|
-| `UBIVOX_ACCOUNT` | Kundenavnet fra jeres Ubivox-adresse: `<kundenavn>.clients.ubivox.com` |
-| `UBIVOX_API_KEY` | API-nøglen: Ubivox → Konto → Brugere og sikkerhed → API-godkendelse → Ny adgangskode |
-| `UBIVOX_API_URL` | Valgfri. Den fulde API-adresse, hvis Ubivox viser en anden end `<kundenavn>.clients.ubivox.com/xmlrpc/` |
-| `UBIVOX_USERNAME` | Valgfri. Kun hvis API-brugernavnet er et andet end kundenavnet |
+| `UBIVOX_API_KEY` | API-nøglen fra Ubivox' kontooplysninger |
+| `UBIVOX_PASSWORD` | API secret samme sted |
 
-Uden dem gemmes tilmeldinger kun i databasen. Fejl mod Ubivox gemmes i kolonnen `ubivox_error`,
-og vellykkede synkroniseringer får tidsstempel i `ubivox_synced_at`.
+`keep_vars` i `wrangler.json` sørger for, at variabler sat i Cloudflare ikke slettes ved udrulning.
+Databasen er kun en kopi. Fejl gemmes i `ubivox_error`, og afmeldinger får tidsstempel i `unsubscribed_at`.
 
 ## Udrulning
 

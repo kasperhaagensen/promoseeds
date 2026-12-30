@@ -249,7 +249,7 @@ th:first-child{text-align:left;padding-left:0}th:last-child,td:last-child{paddin
 <p style="margin: 0; color: #3A4D40">Med 4-farvet tryk på begge sider. Specialiteter og blomsterblandinger har et tillæg på {{17 øre||0,023 €}} pr. frøpose.</p>
 <div class="gitter">
 ${pr.froeposer.map((m) => `<section class="kort"><h3>${esc(m.navn)}</h3><p>${esc(m.note)}</p>
-${priceTable(`Frøposer i ${m.navn}, {{kr.||euro}} pr. stk. uden moms`, ["Antal", ...pr.stoerrelser.map(([s, f]) => `${esc(s)}<small>Tryk ${esc(f)}</small>`)], both(m), true)}</section>`).join("\n")}
+${priceTable(`Frøposer i ${m.navn}, {{kr.||euro}} pr. stk. uden moms`, ["Antal", ...pr.stoerrelser.map(([s]) => esc(s))], both(m), true)}</section>`).join("\n")}
 </div>
 <p style="margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 600"><span style="font-weight: 400">Se frølisterne:</span>${types.map((o) => `<a href="/${o.slug}/">${esc(o.titel)}</a>`).join("")}</p>
 
@@ -454,14 +454,17 @@ function sowing() {
     return `<p ${kind} data-fra="${a.at}" data-til="${b.at}">${label}<br><strong>${a.name === b.name ? a.name : `${a.name} – ${b.name}`}</strong></p>`;
   };
   const pairs = (v) => (!v ? [] : Array.isArray(v[0]) ? v : [v]);
-  const cards = types.flatMap((t) => t.grupper.flatMap((g) => g.sorter).filter((s) => s.foto && times[s.varenr]).map((s) => {
+  // Karse kan sås hele året og er derfor aldrig særligt aktuel. Passionsfrugt og rødgran giver først noget efter lang tid.
+  const slow = ["B55541", "B55590"];
+  const seasonal = (v) => pairs(v).filter(([a, b]) => !(a === "01-1" && b === "12-2"));
+  const cards = types.flatMap((t) => t.grupper.flatMap((g) => g.sorter).filter((s) => s.foto && !slow.includes(s.varenr) && times[s.varenr]).map((s) => {
     const time = times[s.varenr];
     known.add(s.varenr);
-    const lines = [...pairs(time.ude).map((p) => line("data-ude", "Sås udendørs", p)), ...pairs(time.inde).map((p) => line("data-inde", "Forspires indendørs", p))].join("");
+    const lines = [...seasonal(time.ude).map((p) => line("data-ude", "Sås udendørs", p)), ...seasonal(time.inde).map((p) => line("data-inde", "Forspires indendørs", p))].join("");
     return lines && `<li data-nr="${esc(s.varenr)}" data-navn="${esc(s.navn)}" data-type="${t.slug}"${time.skoen ? " data-skoen" : ""}><a href="/${t.slug}/#${esc(s.varenr)}"><img src="${esc(s.foto)}" alt="" loading="lazy"><h3>${esc(s.navn)}</h3>${s.sort ? `<p>${esc(s.sort)}</p>` : ""}<div>${lines}<span data-naeste>Næste såtid</span></div></a></li>`;
   })).filter(Boolean);
   const without = types.flatMap((t) => t.grupper.flatMap((g) => g.sorter)).filter((s) => !known.has(s.varenr)).map((s) => s.varenr);
-  if (without.length) console.warn(`Uden såtid eller foto, vises ikke på forsiden: ${without.join(", ")}`);
+  if (without.length) console.warn(`Vises ikke blandt de aktuelle frø på forsiden: ${without.join(", ")}`);
   return `
 <section id="saatid" hidden style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 24px">
 <style>#saatid ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}#saatid li a{display:block;height:100%;box-sizing:border-box;background:#FFFFFF;border-radius:24px;padding:14px 14px 22px;text-decoration:none;color:#14251B}#saatid img{display:block;width:100%;height:230px;object-fit:cover;border-radius:16px;background:#DCE6D6}#saatid h3{${display};font-weight:700;font-size:22px;line-height:1.2;margin:16px 8px 2px}#saatid li p{margin:0 8px;color:#4A5D50;font-size:15px}#saatid li div{margin-top:12px}#saatid li div p{color:#3A4D40}#saatid strong{color:#2F5A3E;font-size:18px}#saatid li span{display:inline-block;margin:10px 8px 0;background:#DCE6D6;color:#2F5A3E;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}</style>

@@ -18,8 +18,8 @@ for (const card of source.content.querySelectorAll("li")) {
     const span = [Number(line.dataset.fra), Number(line.dataset.til)];
     const o = { card, line, name: card.dataset.navn, type: card.dataset.type, outdoor: line.hasAttribute("data-ude"), mix: shuffle(card.dataset.nr) };
     const guess = card.hasAttribute("data-skoen") ? 1 : 0;
-    // Først dem, hvor såtiden begynder, så dem, hvor den er i gang. Skøn kommer efter de sikre.
-    if ([...target].some((h) => has(span, h))) now3.push({ ...o, rank: (target.has(span[0]) ? 0 : 2) + guess });
+    // Jo kortere tid siden såtiden begyndte, jo højere oppe. Skøn kommer efter de sikre.
+    if ([...target].some((h) => has(span, h))) now3.push({ ...o, rank: (target.has(span[0]) ? 0 : (last - span[0] + 24) % 24) * 2 + guess });
     else later.push({ ...o, next: true, rank: ((span[0] - last + 24) % 24) * 2 + guess });
   }
 }

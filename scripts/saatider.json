@@ -1,0 +1,1420 @@
+{
+"B10080": {
+"inde": [
+"02-1",
+"05-2"
+],
+"ude": null,
+"blomst": null,
+"hoest": [
+"04-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B10120": {
+"inde": [
+"02-1",
+"05-2"
+],
+"ude": null,
+"blomst": null,
+"hoest": [
+"04-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B10170": {
+"inde": [
+"02-1",
+"05-2"
+],
+"ude": null,
+"blomst": null,
+"hoest": [
+"04-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B10250": {
+"inde": [
+"03-1",
+"05-2"
+],
+"ude": [
+"04-1",
+"08-2"
+],
+"blomst": null,
+"hoest": [
+"06-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B10500": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": [
+"05-1",
+"06-2"
+],
+"blomst": null,
+"hoest": [
+"06-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B10550": {
+"inde": null,
+"ude": [
+"04-1",
+"08-2"
+],
+"blomst": null,
+"hoest": [
+"05-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B11000": {
+"inde": null,
+"ude": [
+"04-1",
+"05-2"
+],
+"blomst": [
+"06-1",
+"10-2"
+],
+"hoest": [
+"06-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B11550": {
+"inde": [
+"03-1",
+"05-2"
+],
+"ude": [
+"05-1",
+"06-2"
+],
+"blomst": null,
+"hoest": [
+"07-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B11100": {
+"inde": null,
+"ude": [
+"04-1",
+"06-2"
+],
+"blomst": [
+"06-1",
+"09-2"
+],
+"hoest": [
+"06-1",
+"09-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B11200": {
+"inde": null,
+"ude": [
+"04-1",
+"07-2"
+],
+"blomst": null,
+"hoest": [
+"06-1",
+"09-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B11680": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": [
+[
+"05-1",
+"05-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": [
+"06-1",
+"09-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B11900": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": null,
+"blomst": null,
+"hoest": [
+"07-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B12250": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": [
+"04-1",
+"05-2"
+],
+"blomst": null,
+"hoest": [
+"07-1",
+"09-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B12350": {
+"inde": [
+"04-1",
+"04-2"
+],
+"ude": [
+"05-1",
+"06-2"
+],
+"blomst": null,
+"hoest": [
+"08-1",
+"09-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B12600": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": [
+"05-1",
+"06-2"
+],
+"blomst": null,
+"hoest": [
+"06-1",
+"09-2"
+],
+"skoen": true,
+"blomst_naeste_aar": false
+},
+"B24600": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": null,
+"hoest": [
+"06-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B24650": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": null,
+"hoest": [
+"06-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B28700": {
+"inde": [
+"01-1",
+"12-2"
+],
+"ude": null,
+"blomst": null,
+"hoest": [
+"01-1",
+"12-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B20720": {
+"inde": [
+"02-1",
+"03-2"
+],
+"ude": null,
+"blomst": null,
+"hoest": [
+"07-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B21050": {
+"inde": null,
+"ude": [
+"05-1",
+"06-2"
+],
+"blomst": null,
+"hoest": [
+"08-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B21760": {
+"inde": [
+"04-1",
+"05-2"
+],
+"ude": [
+"06-1",
+"06-2"
+],
+"blomst": null,
+"hoest": [
+"07-1",
+"09-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B24200": {
+"inde": [
+"04-1",
+"05-2"
+],
+"ude": [
+"05-2",
+"06-2"
+],
+"blomst": null,
+"hoest": [
+"08-1",
+"09-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B25460": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"05-2"
+],
+[
+"07-1",
+"08-2"
+]
+],
+"blomst": null,
+"hoest": [
+"05-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B25560": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"05-2"
+],
+[
+"07-1",
+"08-2"
+]
+],
+"blomst": null,
+"hoest": [
+"05-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B25600": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"05-2"
+],
+[
+"07-1",
+"08-2"
+]
+],
+"blomst": null,
+"hoest": [
+"05-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B25990": {
+"inde": null,
+"ude": [
+"04-1",
+"09-2"
+],
+"blomst": null,
+"hoest": [
+"05-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B26030": {
+"inde": null,
+"ude": [
+"04-1",
+"08-2"
+],
+"blomst": null,
+"hoest": [
+"06-1",
+"09-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B26100": {
+"inde": null,
+"ude": [
+"04-1",
+"07-2"
+],
+"blomst": null,
+"hoest": [
+"06-1",
+"09-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B27620": {
+"inde": null,
+"ude": [
+"05-1",
+"07-2"
+],
+"blomst": null,
+"hoest": [
+"07-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B28830": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": [
+"04-1",
+"07-2"
+],
+"blomst": null,
+"hoest": [
+"06-1",
+"09-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B29350": {
+"inde": null,
+"ude": [
+"04-1",
+"06-2"
+],
+"blomst": null,
+"hoest": [
+"07-1",
+"09-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B29500": {
+"inde": null,
+"ude": [
+"04-1",
+"06-2"
+],
+"blomst": null,
+"hoest": [
+"08-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B29930": {
+"inde": null,
+"ude": [
+[
+"05-1",
+"06-2"
+],
+[
+"08-1",
+"09-2"
+]
+],
+"blomst": [
+"06-1",
+"09-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B33700": {
+"inde": null,
+"ude": [
+"04-1",
+"06-1"
+],
+"blomst": null,
+"hoest": [
+"07-1",
+"08-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B35580": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"08-1",
+"09-2"
+]
+],
+"blomst": null,
+"hoest": [
+"06-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B38520": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"05-2"
+],
+[
+"08-1",
+"09-1"
+]
+],
+"blomst": [
+"06-1",
+"07-2"
+],
+"hoest": null,
+"skoen": true,
+"blomst_naeste_aar": false
+},
+"B40200": {
+"inde": null,
+"ude": [
+"03-1",
+"05-2"
+],
+"blomst": [
+"06-1",
+"07-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B40400": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": null,
+"blomst": [
+"07-1",
+"10-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B40850": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": [
+"06-1",
+"09-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B40860": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": [
+"06-1",
+"09-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B40950": {
+"inde": null,
+"ude": [
+"04-1",
+"06-2"
+],
+"blomst": [
+"06-1",
+"09-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B41030": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": null,
+"blomst": [
+"07-1",
+"10-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B41087": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": null,
+"blomst": [
+"07-1",
+"10-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B41650": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": [
+"06-1",
+"09-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B41670": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": [
+"06-1",
+"09-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B42160": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": [
+"05-1",
+"05-2"
+],
+"blomst": [
+"07-1",
+"10-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B42200": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": [
+"05-1",
+"06-2"
+],
+"blomst": [
+"07-1",
+"10-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B42250": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": [
+"05-1",
+"05-2"
+],
+"blomst": [
+"07-1",
+"10-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B43420": {
+"inde": null,
+"ude": [
+"04-2",
+"06-2"
+],
+"blomst": [
+"07-1",
+"09-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B43460": {
+"inde": null,
+"ude": [
+"04-2",
+"06-2"
+],
+"blomst": [
+"07-1",
+"09-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"BE43415": {
+"inde": null,
+"ude": [
+"04-2",
+"06-2"
+],
+"blomst": [
+"07-1",
+"09-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B43650": {
+"inde": null,
+"ude": [
+"05-1",
+"06-2"
+],
+"blomst": [
+"06-1",
+"08-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B43900": {
+"inde": [
+"02-1",
+"04-2"
+],
+"ude": null,
+"blomst": [
+"06-1",
+"09-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B45350": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"10-1",
+"11-2"
+]
+],
+"blomst": [
+"07-1",
+"09-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B45470": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"05-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": [
+"06-1",
+"08-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B45500": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"05-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": [
+"06-1",
+"07-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B46830": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": [
+"04-2",
+"05-2"
+],
+"blomst": [
+"07-1",
+"09-2"
+],
+"hoest": null,
+"skoen": true,
+"blomst_naeste_aar": false
+},
+"B48100": {
+"inde": [
+"04-1",
+"04-2"
+],
+"ude": [
+"05-1",
+"06-2"
+],
+"blomst": [
+"06-1",
+"10-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B48600": {
+"inde": [
+"03-1",
+"05-2"
+],
+"ude": [
+"05-2",
+"06-2"
+],
+"blomst": [
+"07-1",
+"09-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B50720": {
+"inde": [
+"02-1",
+"04-2"
+],
+"ude": [
+"05-1",
+"09-2"
+],
+"blomst": [
+"06-1",
+"08-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": true
+},
+"B51100": {
+"inde": [
+"02-1",
+"04-2"
+],
+"ude": [
+"05-1",
+"09-2"
+],
+"blomst": [
+"05-1",
+"06-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": true
+},
+"B53150": {
+"inde": [
+"02-1",
+"04-2"
+],
+"ude": [
+"05-1",
+"09-2"
+],
+"blomst": [
+"06-1",
+"08-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": true
+},
+"B54150": {
+"inde": [
+"02-1",
+"04-2"
+],
+"ude": [
+"05-1",
+"09-2"
+],
+"blomst": [
+"06-1",
+"08-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": true
+},
+"B56000": {
+"inde": null,
+"ude": [
+"04-1",
+"09-2"
+],
+"blomst": [
+"07-1",
+"09-2"
+],
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B48780": {
+"inde": null,
+"ude": [
+"04-1",
+"05-2"
+],
+"blomst": [
+"06-1",
+"09-2"
+],
+"hoest": null,
+"skoen": true,
+"blomst_naeste_aar": false
+},
+"B48800": {
+"inde": null,
+"ude": [
+"05-1",
+"06-2"
+],
+"blomst": [
+"06-1",
+"09-2"
+],
+"hoest": null,
+"skoen": true,
+"blomst_naeste_aar": false
+},
+"B48890": {
+"inde": null,
+"ude": [
+"04-1",
+"06-2"
+],
+"blomst": [
+"06-2",
+"09-2"
+],
+"hoest": null,
+"skoen": true,
+"blomst_naeste_aar": false
+},
+"B49080": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": [
+"06-1",
+"10-2"
+],
+"hoest": null,
+"skoen": true,
+"blomst_naeste_aar": false
+},
+"B49031": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": [
+"06-1",
+"10-2"
+],
+"hoest": null,
+"skoen": true,
+"blomst_naeste_aar": false
+},
+"B49081": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": [
+"06-1",
+"10-2"
+],
+"hoest": null,
+"skoen": true,
+"blomst_naeste_aar": false
+},
+"B49032": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": [
+"06-1",
+"10-2"
+],
+"hoest": null,
+"skoen": true,
+"blomst_naeste_aar": false
+},
+"B49087": {
+"inde": null,
+"ude": [
+"04-1",
+"06-2"
+],
+"blomst": [
+"07-1",
+"09-2"
+],
+"hoest": null,
+"skoen": true,
+"blomst_naeste_aar": false
+},
+"B49100": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": [
+"06-1",
+"09-2"
+],
+"hoest": null,
+"skoen": true,
+"blomst_naeste_aar": false
+},
+"B49034": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": [
+"06-1",
+"09-2"
+],
+"hoest": null,
+"skoen": true,
+"blomst_naeste_aar": false
+},
+"B49113": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": [
+"06-1",
+"10-2"
+],
+"hoest": null,
+"skoen": true,
+"blomst_naeste_aar": false
+},
+"B49160": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": [
+"06-1",
+"09-2"
+],
+"hoest": null,
+"skoen": true,
+"blomst_naeste_aar": false
+},
+"B49221": {
+"inde": null,
+"ude": [
+[
+"04-1",
+"06-2"
+],
+[
+"09-1",
+"10-2"
+]
+],
+"blomst": [
+"06-1",
+"09-2"
+],
+"hoest": null,
+"skoen": true,
+"blomst_naeste_aar": false
+},
+"B20000": {
+"inde": [
+"02-1",
+"04-2"
+],
+"ude": [
+"05-1",
+"06-2"
+],
+"blomst": null,
+"hoest": [
+"07-1",
+"09-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B24360": {
+"inde": [
+"02-1",
+"03-2"
+],
+"ude": null,
+"blomst": null,
+"hoest": [
+"07-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B24500": {
+"inde": [
+"02-1",
+"03-2"
+],
+"ude": null,
+"blomst": null,
+"hoest": [
+"07-1",
+"10-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B28260": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": null,
+"blomst": null,
+"hoest": [
+"07-1",
+"09-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B28520": {
+"inde": [
+"03-1",
+"04-2"
+],
+"ude": null,
+"blomst": null,
+"hoest": [
+"07-2",
+"09-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B29600": {
+"inde": [
+"05-1",
+"05-2"
+],
+"ude": [
+"05-2",
+"06-2"
+],
+"blomst": null,
+"hoest": [
+"07-1",
+"09-2"
+],
+"skoen": false,
+"blomst_naeste_aar": false
+},
+"B55541": {
+"inde": [
+"03-1",
+"05-2"
+],
+"ude": null,
+"blomst": [
+"06-1",
+"09-2"
+],
+"hoest": [
+"08-1",
+"10-2"
+],
+"skoen": true,
+"blomst_naeste_aar": true
+},
+"B55590": {
+"inde": null,
+"ude": [
+"05-1",
+"05-2"
+],
+"blomst": null,
+"hoest": null,
+"skoen": false,
+"blomst_naeste_aar": false
+}
+}

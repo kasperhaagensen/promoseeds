@@ -1203,12 +1203,6 @@
   "fi": "Määrä",
   "en": "Quantity"
  },
- "Tryk # x # mm": {
-  "no": "Trykk # x # mm",
-  "sv": "Tryck # x # mm",
-  "fi": "Painatus # x # mm",
-  "en": "Print # x # mm"
- },
  "Over 100.000": {
   "no": "Over 100.000",
   "sv": "Över 100.000",

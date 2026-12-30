@@ -97,3 +97,18 @@ export async function unsubscribe(env, email) {
     throw e;
   }
 }
+
+// Læser kun: kan siden logge ind i Ubivox og finde listen? Indeholder ingen nøgler eller kontaktdata.
+export async function status(env) {
+  const { key, secret } = credentials(env);
+  const result = { UBIVOX_API_KEY: Boolean(key), UBIVOX_PASSWORD: Boolean(secret), ubivox: "ikke sat op" };
+  if (!key || !secret) return result;
+  try {
+    await resolveList(env);
+    result.ubivox = "ok";
+  } catch (e) {
+    console.error("Ubivox status check failed", e);
+    result.ubivox = e instanceof UbivoxError ? `HTTP ${e.status}` : `fejl: ${e.name}`;
+  }
+  return result;
+}

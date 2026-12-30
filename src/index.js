@@ -1,5 +1,5 @@
 import postgres from "postgres";
-import { subscribe, unsubscribe, ubivoxConfigured } from "./ubivox.js";
+import { status, subscribe, unsubscribe, ubivoxConfigured } from "./ubivox.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 let schemaReady = false;
@@ -102,6 +102,13 @@ async function newsletter(request, env, ctx) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/newsletter/status" && request.method === "GET") {
+      const ip = request.headers.get("CF-Connecting-IP") || "ukendt";
+      if (env.NEWSLETTER_LIMIT && !(await env.NEWSLETTER_LIMIT.limit({ key: `status:${ip}` })).success) {
+        return new Response("Too Many Requests", { status: 429 });
+      }
+      return Response.json(await status(env), { headers: { "Cache-Control": "no-store" } });
+    }
     if (url.pathname === "/api/newsletter") {
       if (request.method !== "POST") {
         return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });

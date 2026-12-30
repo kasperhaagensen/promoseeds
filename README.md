@@ -25,6 +25,8 @@ Tilføj disse som **Secret** i Cloudflare (Workers & Pages → promoseeds → Se
 | `UBIVOX_API_KEY` | API-nøglen fra Ubivox' kontooplysninger |
 | `UBIVOX_PASSWORD` | API secret samme sted |
 
+`GET /api/newsletter/status` viser, om nøglerne er sat, og om siden kan logge ind i Ubivox.
+
 `keep_vars` i `wrangler.json` sørger for, at variabler sat i Cloudflare ikke slettes ved udrulning.
 Databasen er kun en kopi. Fejl gemmes i `ubivox_error`, og afmeldinger får tidsstempel i `unsubscribed_at`.
 

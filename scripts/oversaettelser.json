@@ -3482,5 +3482,11 @@
   "sv": "december",
   "fi": "joulukuu",
   "en": "December"
+ },
+ "Nyhedsbrev": {
+  "no": "Nyhetsbrev",
+  "sv": "Nyhetsbrev",
+  "fi": "Uutiskirje",
+  "en": "Newsletter"
  }
 }

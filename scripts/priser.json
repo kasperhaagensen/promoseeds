@@ -1,0 +1,10 @@
+{
+  "prisliste": { "fil": "/filer/kundeprisliste-2027.pdf", "titel": "Kundeprisliste 2027" },
+  "materiale": "Papir/PE med 4-farvet tryk på begge sider",
+  "antal": ["1.000", "5.000", "10.000", "50.000"],
+  "eksempler": [
+    { "stoerrelse": "62,09 x 80 mm", "priser": ["8,15", "2,76", "2,04", "1,40"] },
+    { "stoerrelse": "87,09 x 127 mm", "priser": ["10,65", "3,70", "2,78", "1,77"] },
+    { "stoerrelse": "101,6 x 152,5 mm", "priser": ["10,92", "3,95", "3,07", "2,10"] }
+  ]
+}

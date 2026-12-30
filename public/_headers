@@ -9,3 +9,5 @@
   Cache-Control: no-store
 /froeposer/
   Cache-Control: no-store
+/priser/
+  Cache-Control: no-store

@@ -1,4 +1,4 @@
-// Bygger undersiderne i public/: frøtyperne ud fra froetyper.json og frøposer ud fra froeposer.json.
+// Bygger undersiderne i public/: frøtyperne ud fra froetyper.json frøposer ud fra froeposer.json og priser ud fra priser.json.
 // Top og bund hentes fra public/index.html, så de kun skal rettes ét sted.
 // Kør: npm run build:sider
 import fs from "node:fs";
@@ -165,6 +165,44 @@ ${fp.eksempler.map((e) => `<figure style="margin: 0; background: #FFFFFF; border
 <p style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 600">${types.map((o) => `<a href="/${o.slug}/">${esc(o.titel)}</a>`).join("")}</p>
 </div>
 </section>
+<p style="margin: 24px 0 0; font-weight: 600"><a href="/priser/">Se priser på frøposer →</a></p>
 ${quote("Skal vi lave jeres frøpose?", "Skriv til os med størrelse, oplag og frøtype, så vender vi tilbage med et tilbud.", "Tilbud på frøposer")}
+</main>`,
+});
+
+const pr = JSON.parse(read("scripts/priser.json"));
+writePage({
+  slug: "priser",
+  title: "Kundepriser 2027 – Promo Seeds",
+  description: "Se priseksempler på frøposer med eget tryk, og hent hele kundeprislisten for 2027. Alle priser er ekskl. moms.",
+  css: `.priser{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.priser caption{text-align:left;color:#4A5D50;padding-bottom:18px}
+.priser th,.priser td{padding:14px 12px;text-align:right;border-top:1px solid #DCE6D6}
+.priser th:first-child{text-align:left;padding-left:0}.priser thead th{border-top:none;color:#4A5D50;font-size:15px}
+.priser tbody th{font-weight:600}.priser td{white-space:nowrap}
+.kort{background:#FFFFFF;border-radius:28px;padding:32px}
+.kort h2{${display};font-weight:800;font-size:30px;letter-spacing:-0.02em;line-height:1.1;margin:0 0 10px}
+@media(max-width:640px){.kort{padding:24px 20px}.priser thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.priser,.priser tbody,.priser caption{display:block}.priser tr{display:grid;grid-template-columns:1fr;padding:14px 0;border-top:1px solid #DCE6D6}.priser tbody th{grid-column:1/-1;border:none;padding:0 0 6px}.priser td{border:none;padding:4px 0;display:flex;justify-content:space-between}.priser td::before{content:attr(data-antal);color:#4A5D50}}`,
+  main: `<main style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px">
+<nav aria-label="Brødkrumme" style="font-size: 15px; color: #4A5D50"><a href="/">Forside</a> / Priser</nav>
+<h1 style="${display}; font-weight: 800; font-size: clamp(40px, 6vw, 68px); line-height: 1.0; letter-spacing: -0.035em; margin: 20px 0 16px">Kundepriser</h1>
+<p style="font-size: 20px; max-width: 640px; margin: 0 0 28px; color: #3A4D40">Her er nogle eksempler på, hvad frøposer koster. I prislisten finder I alle oplag og materialer samt priser på urtepotter og andre vækstgaver.</p>
+<a href="${pr.prisliste.fil}" target="_blank" rel="noopener" style="display: inline-block; background: #D9622B; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 15px 26px; border-radius: 999px; margin-bottom: 40px">Åbn ${esc(pr.prisliste.titel)} (PDF)</a>
+<section class="kort">
+<h2>Priseksempler på frøposer</h2>
+<table class="priser">
+<caption>${esc(pr.materiale)}. Pris pr. stk. i kr., ekskl. moms.</caption>
+<thead><tr><th scope="col">Størrelse</th>${pr.antal.map((a) => `<th scope="col">${a} stk.</th>`).join("")}</tr></thead>
+<tbody>
+${pr.eksempler.map((e) => `<tr><th scope="row">${esc(e.stoerrelse)}</th>${e.priser.map((x, i) => `<td data-antal="${pr.antal[i]} stk.">${x} kr.</td>`).join("")}</tr>`).join("\n")}
+</tbody>
+</table>
+</section>
+<p style="margin: 20px 4px 0; color: #4A5D50; font-size: 15px">Alle priser er ekskl. moms. Der er forbehold for fejl og mangler. Specialiteter og blomsterblandinger har et tillæg på 12 øre pr. frøpose.</p>
+<section class="kort" style="margin-top: 32px; background: #DCE6D6">
+<h2>Vil I være forhandler?</h2>
+<p style="margin: 0">Ønsker I at blive forhandler af vores produkter, så kontakt os på <a href="mailto:info@promoseeds.flowers?subject=Forhandler" style="font-weight: 600">info@promoseeds.flowers</a>.</p>
+</section>
+${quote("Skal vi regne på jeres opgave?", "Skriv til os med størrelse, oplag og frøtype, så vender vi tilbage med et tilbud.", "Tilbud")}
 </main>`,
 });

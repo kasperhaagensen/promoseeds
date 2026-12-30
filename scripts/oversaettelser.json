@@ -3374,5 +3374,113 @@
   "fi": "Jokin meni pieleen",
   "en": "Something went wrong"
  },
- "# MB": "="
+ "# MB": "=",
+ "Aktuelle frø at bestille nu": {
+  "no": "Aktuelle frø å bestille nå",
+  "sv": "Aktuella fröer att beställa nu",
+  "fi": "Ajankohtaiset siemenet tilattavaksi nyt",
+  "en": "Seeds to order now"
+ },
+ "Bestiller I i dag, er det tid til at så disse sorter om 6-8 uger.": {
+  "no": "Bestiller dere i dag, er det tid for å så disse sortene om 6-8 uker.",
+  "sv": "Beställer ni i dag är det dags att så de här sorterna om 6-8 veckor.",
+  "fi": "Jos tilaatte tänään, näiden lajikkeiden kylvöaika on 6-8 viikon kuluttua.",
+  "en": "If you order today, it will be time to sow these varieties in 6-8 weeks."
+ },
+ "Det er lavsæson for såning. Her er de næste sorter, der skal sås.": {
+  "no": "Det er lavsesong for såing. Her er de neste sortene som skal sås.",
+  "sv": "Det är lågsäsong för sådd. Här är de nästa sorterna som ska sås.",
+  "fi": "Kylvössä on hiljainen kausi. Tässä ovat seuraavaksi kylvettävät lajikkeet.",
+  "en": "It is low season for sowing. Here are the next varieties to sow."
+ },
+ "Sås udendørs": {
+  "no": "Sås utendørs",
+  "sv": "Sås utomhus",
+  "fi": "Kylvö ulos",
+  "en": "Sow outdoors"
+ },
+ "Forspires indendørs": {
+  "no": "Forspires innendørs",
+  "sv": "Förodlas inomhus",
+  "fi": "Esikasvatus sisällä",
+  "en": "Start indoors"
+ },
+ "Næste såtid": {
+  "no": "Neste såtid",
+  "sv": "Nästa såtid",
+  "fi": "Seuraava kylvöaika",
+  "en": "Next sowing time"
+ },
+ "januar": {
+  "no": "januar",
+  "sv": "januari",
+  "fi": "tammikuu",
+  "en": "January"
+ },
+ "februar": {
+  "no": "februar",
+  "sv": "februari",
+  "fi": "helmikuu",
+  "en": "February"
+ },
+ "marts": {
+  "no": "mars",
+  "sv": "mars",
+  "fi": "maaliskuu",
+  "en": "March"
+ },
+ "april": {
+  "no": "april",
+  "sv": "april",
+  "fi": "huhtikuu",
+  "en": "April"
+ },
+ "maj": {
+  "no": "mai",
+  "sv": "maj",
+  "fi": "toukokuu",
+  "en": "May"
+ },
+ "juni": {
+  "no": "juni",
+  "sv": "juni",
+  "fi": "kesäkuu",
+  "en": "June"
+ },
+ "juli": {
+  "no": "juli",
+  "sv": "juli",
+  "fi": "heinäkuu",
+  "en": "July"
+ },
+ "august": {
+  "no": "august",
+  "sv": "augusti",
+  "fi": "elokuu",
+  "en": "August"
+ },
+ "september": {
+  "no": "september",
+  "sv": "september",
+  "fi": "syyskuu",
+  "en": "September"
+ },
+ "oktober": {
+  "no": "oktober",
+  "sv": "oktober",
+  "fi": "lokakuu",
+  "en": "October"
+ },
+ "november": {
+  "no": "november",
+  "sv": "november",
+  "fi": "marraskuu",
+  "en": "November"
+ },
+ "december": {
+  "no": "desember",
+  "sv": "december",
+  "fi": "joulukuu",
+  "en": "December"
+ }
 }

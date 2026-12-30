@@ -24,7 +24,7 @@ const top = between('<div style="background: #14251B; color: #DCE6D6; font-size:
 const footer = between("<footer", "</footer>");
 const display = "font-family: 'Bricolage Grotesque', sans-serif";
 
-const card = (s, i) => `<li class="card">
+const card = (s, i) => `<li class="card" id="${esc(s.varenr)}">
 <div class="foto"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#2F5A3E" stroke-width="1.5" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"></path></svg>${
   s.foto ? `<img src="${esc(s.foto)}" alt="" ${i < 4 ? "" : 'loading="lazy" '}onerror="this.remove()">` : "<span>Foto er på vej</span>"}</div>
 <h3>${esc(s.navn).replace(/(?<=[a-zæøå])blanding$/, "&shy;blanding")}</h3>
@@ -98,6 +98,7 @@ const typeCss = `.tabs a{padding:11px 20px;border-radius:999px;border:1.5px soli
 .tabs a[aria-current]{background:#14251B;color:#FFFFFF}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}
 .card{background:#FFFFFF;border-radius:24px;padding:14px 14px 20px}
+.card{scroll-margin-top:24px}.card:target{outline:3px solid #D9622B;outline-offset:3px}
 .card h3{${display};font-weight:700;font-size:21px;line-height:1.2;margin:16px 8px 4px}
 .card p{margin:0 8px;color:#4A5D50;font-size:15px}
 .card .nr{margin-top:8px;font-size:14px}
@@ -438,7 +439,46 @@ ${quote("Skal vi producere for jer?", "Fortæl os om jeres idé, så vender vi t
 const list = JSON.stringify(gifts.filter((g) => g.id !== "terrakottapotte" && g.forside !== false).map(({ id, navn, foto }) => ({ id, navn, foto }))).replace(/</g, "\\u003c");
 const marker = /\/\*gaver\*\/.*?\/\*slut\*\//s;
 if (!marker.test(home)) throw new Error("Fandt ikke /*gaver*/ i index.html");
-save("", home.replace(marker, () => `/*gaver*/${list}/*slut*/`));
+
+// Forsiden viser tre sorter, der skal sås 6-8 uger efter i dag. public/js/saatid.js vælger dem efter datoen.
+// saatider.json: { "B10080": { inde: ["03-1", "04-2"], ude: [...], skoen: true } }. -1 er første og -2 anden halvdel af måneden. Slut er med.
+const MONTHS = "januar februar marts april maj juni juli august september oktober november december".split(" ");
+function sowing() {
+  const times = JSON.parse(read("scripts/saatider.json")), known = new Set();
+  const line = (kind, label, [from, to]) => {
+    const [a, b] = [from, to].map((v) => {
+      const [, m, h] = v.match(/^(0[1-9]|1[0-2])-([12])$/) || [];
+      if (!m) throw new Error(`saatider.json: ${v} er ikke en halv måned`);
+      return { at: (m - 1) * 2 + (h - 1), name: MONTHS[m - 1] };
+    });
+    return `<p ${kind} data-fra="${a.at}" data-til="${b.at}">${label}<br><strong>${a.name === b.name ? a.name : `${a.name} – ${b.name}`}</strong></p>`;
+  };
+  const pairs = (v) => (!v ? [] : Array.isArray(v[0]) ? v : [v]);
+  const cards = types.flatMap((t) => t.grupper.flatMap((g) => g.sorter).filter((s) => s.foto && times[s.varenr]).map((s) => {
+    const time = times[s.varenr];
+    known.add(s.varenr);
+    const lines = [...pairs(time.ude).map((p) => line("data-ude", "Sås udendørs", p)), ...pairs(time.inde).map((p) => line("data-inde", "Forspires indendørs", p))].join("");
+    return lines && `<li data-nr="${esc(s.varenr)}" data-navn="${esc(s.navn)}" data-type="${t.slug}"${time.skoen ? " data-skoen" : ""}><a href="/${t.slug}/#${esc(s.varenr)}"><img src="${esc(s.foto)}" alt="" loading="lazy"><h3>${esc(s.navn)}</h3>${s.sort ? `<p>${esc(s.sort)}</p>` : ""}<div>${lines}<span data-naeste>Næste såtid</span></div></a></li>`;
+  })).filter(Boolean);
+  const without = types.flatMap((t) => t.grupper.flatMap((g) => g.sorter)).filter((s) => !known.has(s.varenr)).map((s) => s.varenr);
+  if (without.length) console.warn(`Uden såtid eller foto, vises ikke på forsiden: ${without.join(", ")}`);
+  return `
+<section id="saatid" hidden style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 24px">
+<style>#saatid ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}#saatid li a{display:block;height:100%;box-sizing:border-box;background:#FFFFFF;border-radius:24px;padding:14px 14px 22px;text-decoration:none;color:#14251B}#saatid img{display:block;width:100%;height:230px;object-fit:cover;border-radius:16px;background:#DCE6D6}#saatid h3{${display};font-weight:700;font-size:22px;line-height:1.2;margin:16px 8px 2px}#saatid li p{margin:0 8px;color:#4A5D50;font-size:15px}#saatid li div{margin-top:12px}#saatid li div p{color:#3A4D40}#saatid strong{color:#2F5A3E;font-size:18px}#saatid li span{display:inline-block;margin:10px 8px 0;background:#DCE6D6;color:#2F5A3E;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}</style>
+<h2 style="${display}; font-weight: 800; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 12px">Aktuelle frø at bestille nu</h2>
+<p data-nu style="margin: 0; max-width: 640px; color: #4A5D50">Bestiller I i dag, er det tid til at så disse sorter om 6-8 uger.</p>
+<p data-senere style="margin: 0; max-width: 640px; color: #4A5D50">Det er lavsæson for såning. Her er de næste sorter, der skal sås.</p>
+<ul></ul>
+<template id="saatid-sorter"><ul>
+${cards.join("\n")}
+</ul></template>
+</section>
+<script type="module" src="/js/saatid.js"></script>
+`;
+}
+const season = /<!--saatid-->[\s\S]*?<!--\/saatid-->/;
+if (!season.test(home)) throw new Error("Fandt ikke <!--saatid--> i index.html");
+save("", home.replace(marker, () => `/*gaver*/${list}/*slut*/`).replace(season, () => `<!--saatid-->${fs.existsSync(new URL("scripts/saatider.json", root)) ? sowing() : ""}<!--/saatid-->`));
 
 // Forhandlerlogin. Siden bag login ligger i src/sider.js og ikke i public/, så den kun kan ses efter login.
 const formCss = `.boks{max-width:460px;background:#FFFFFF;border-radius:28px;padding:clamp(22px,4vw,36px);box-sizing:border-box}
@@ -581,6 +621,6 @@ for (const [lang, { missing }] of Object.entries(report)) {
   gaps += missing.size;
   if (missing.size) console.warn(`\nMangler på ${LANGS[lang][0].toLowerCase()} (vises på dansk):\n${[...missing].map((s) => `  ${s}`).join("\n")}`);
 }
-const unused = Object.keys(table).filter((k) => !Object.hasOwn(priceTexts, k) && !Object.values(report).some((r) => r.used.has(k)));
+const unused = Object.keys(table).filter((k) => !Object.hasOwn(priceTexts, k) && !MONTHS.includes(k) && !Object.values(report).some((r) => r.used.has(k)));
 if (unused.length) console.warn(`\nBruges ikke længere og kan slettes i oversaettelser.json:\n${unused.map((s) => `  ${s}`).join("\n")}`);
 console.log(gaps ? `\n${gaps} oversættelser mangler.` : "\nAlle tekster er oversat.");

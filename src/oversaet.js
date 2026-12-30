@@ -50,6 +50,7 @@ export function translator(words, lang, { missing, used } = {}) {
       if (pattern !== undefined) { let i = 0; return pattern.replace(/#/g, () => numbers[i++]); }
     }
     let m;
+    if ((m = s.match(/^(\p{Ll}+) – (\p{Ll}+)$/u)) && Object.hasOwn(words, m[1]) && Object.hasOwn(words, m[2])) return `${sub(m[1])} – ${sub(m[2])}`;
     if ((m = s.match(/^\/ (.+)$/))) return `/ ${sub(m[1])}`;
     if ((m = s.match(/^(.+) →$/))) return `${sub(m[1])} →`;
     if ((m = s.match(/^(.+) – Promo Seeds$/))) return `${sub(m[1])} – Promo Seeds`;

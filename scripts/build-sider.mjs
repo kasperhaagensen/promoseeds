@@ -120,8 +120,8 @@ ${quote("Har I fundet jeres frø?", "Skriv til os med sort og varenummer, så ve
 }
 
 const fp = JSON.parse(read("scripts/froeposer.json"));
-// Vises både på /froeposer/ og /kundecases/
-const cases = `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
+// Alle vises på /kundecases/. /froeposer/ viser fire tilfældige.
+const cases = `<div data-cases style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
 ${fp.eksempler.map((e) => `<figure style="margin: 0; background: #FFFFFF; border-radius: 28px; padding: 14px 14px 18px"><img src="${esc(e.foto)}" alt="Frøposer med tryk for ${esc(e.kunde)}" width="1000" height="750" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 18px"><figcaption style="margin: 14px 8px 0; font-weight: 600">${esc(e.kunde)}</figcaption></figure>`).join("\n")}
 </div>`;
 const mm = (n) => String(n).replace(".", ",");
@@ -172,7 +172,14 @@ ${fp.stoerrelser.map(([w, h], i) => `<li><a href="${esc(fp.skabeloner[i])}" down
 <section style="margin: 56px 0">
 <h2 style="${display}; font-weight: 800; font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 24px">Frøposer, vi har lavet</h2>
 ${cases}
-<p style="margin: 20px 0 0; font-weight: 600"><a href="/kundecases/">Se kundecases →</a></p>
+<script>
+(function () {
+  // Fire tilfældige kundecases ved hvert besøg
+  var kasse = document.querySelector('[data-cases]'), alle = [].slice.call(kasse.children);
+  while (alle.length > 4) kasse.removeChild(alle.splice(Math.floor(Math.random() * alle.length), 1)[0]);
+})();
+</script>
+<p style="margin: 20px 0 0; font-weight: 600"><a href="/kundecases/">Se alle kundecases →</a></p>
 </section>
 <section style="background: #FFFFFF; border-radius: 28px; overflow: hidden; margin-top: 20px; display: flex; flex-wrap: wrap; align-items: stretch">
 <img src="/img/froeposer/urter-i-potter.webp" alt="" loading="lazy" style="flex: 1 1 480px; min-width: 0; max-width: 100%; height: 260px; object-fit: cover">

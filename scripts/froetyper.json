@@ -1,21 +1,21 @@
 [
  {"slug": "krydderurter", "titel": "Krydderurter", "intro": "Krydderurter til vindueskarm, altan og køkkenhave. Vælg den urt, der passer til jeres budskab.", "grupper": [
   {"titel": null, "note": null, "sorter": [
-   {"varenr": "B10080", "navn": "Citronbasilikum", "sort": "", "gram": "0,1", "froe": 60, "oeko": false, "plantepas": false, "foto": null},
+   {"varenr": "B10080", "navn": "Citronbasilikum", "sort": "", "gram": "0,1", "froe": 60, "oeko": false, "plantepas": false, "foto": "/img/froe/10080.webp"},
    {"varenr": "B10120", "navn": "Basilikum", "sort": "lilla", "gram": "0,1", "froe": 60, "oeko": false, "plantepas": false, "foto": "/img/froe/10120.webp"},
    {"varenr": "B10170", "navn": "Basilikum", "sort": "grøn", "gram": "0,1", "froe": 60, "oeko": true, "plantepas": false, "foto": "/img/froe/10150.webp"},
    {"varenr": "B10250", "navn": "Purløg", "sort": "", "gram": "0,1", "froe": 80, "oeko": false, "plantepas": false, "foto": "/img/froe/10250.webp"},
-   {"varenr": "B10500", "navn": "Citronmelisse", "sort": "", "gram": "0,1", "froe": 180, "oeko": false, "plantepas": false, "foto": null},
-   {"varenr": "B10550", "navn": "Dild", "sort": "almindelig", "gram": "0,2", "froe": 140, "oeko": true, "plantepas": false, "foto": null},
-   {"varenr": "B11000", "navn": "Kamille", "sort": "", "gram": "0,08", "froe": 800, "oeko": false, "plantepas": false, "foto": null},
+   {"varenr": "B10500", "navn": "Citronmelisse", "sort": "", "gram": "0,1", "froe": 180, "oeko": false, "plantepas": false, "foto": "/img/froe/10500.webp"},
+   {"varenr": "B10550", "navn": "Dild", "sort": "almindelig", "gram": "0,2", "froe": 140, "oeko": true, "plantepas": false, "foto": "/img/froe/10550.webp"},
+   {"varenr": "B11000", "navn": "Kamille", "sort": "", "gram": "0,08", "froe": 800, "oeko": false, "plantepas": false, "foto": "/img/froe/11000.webp"},
    {"varenr": "B11550", "navn": "Oregano", "sort": "", "gram": "0,05", "froe": 400, "oeko": false, "plantepas": false, "foto": "/img/froe/11550.webp"},
    {"varenr": "B11100", "navn": "Hjulkrone", "sort": "", "gram": "0,5", "froe": 25, "oeko": true, "plantepas": false, "foto": "/img/froe/11100.webp"},
    {"varenr": "B11200", "navn": "Koriander", "sort": "", "gram": "0,4", "froe": 40, "oeko": true, "plantepas": false, "foto": "/img/froe/11200.webp"},
-   {"varenr": "B11680", "navn": "Katteurt", "sort": "Nepeta cataria", "gram": "0,1", "froe": 150, "oeko": false, "plantepas": false, "foto": null},
+   {"varenr": "B11680", "navn": "Katteurt", "sort": "Nepeta cataria", "gram": "0,1", "froe": 150, "oeko": false, "plantepas": false, "foto": "/img/froe/11680.webp"},
    {"varenr": "B11900", "navn": "Salvie", "sort": "bredbladet", "gram": "0,15", "froe": 18, "oeko": true, "plantepas": false, "foto": "/img/froe/11900.webp"},
    {"varenr": "B12250", "navn": "Timian", "sort": "", "gram": "0,08", "froe": 256, "oeko": false, "plantepas": false, "foto": "/img/froe/12250.webp"},
    {"varenr": "B12350", "navn": "Fennikel", "sort": "Doux de Florence", "gram": "0,2", "froe": 50, "oeko": false, "plantepas": false, "foto": "/img/froe/12350.webp"},
-   {"varenr": "B12600", "navn": "Krydderurteblanding", "sort": "", "gram": "0,25", "froe": null, "oeko": false, "plantepas": false, "foto": null},
+   {"varenr": "B12600", "navn": "Krydderurteblanding", "sort": "", "gram": "0,25", "froe": null, "oeko": false, "plantepas": false, "foto": "/img/froe/12600.webp"},
    {"varenr": "B24600", "navn": "Persille", "sort": "almindelig, glatbladet", "gram": "0,2", "froe": 100, "oeko": false, "plantepas": false, "foto": "/img/froe/24600.webp"},
    {"varenr": "B24650", "navn": "Persille", "sort": "Moss Curled, kruset", "gram": "0,2", "froe": 100, "oeko": false, "plantepas": false, "foto": "/img/froe/24650.webp"},
    {"varenr": "B28700", "navn": "Karse", "sort": "almindelig", "gram": "1", "froe": 400, "oeko": true, "plantepas": false, "foto": "/img/froe/28700.webp"}
@@ -23,32 +23,32 @@
  ]},
  {"slug": "groentsager", "titel": "Grøntsager", "intro": "Grøntsager og bær, som modtageren selv kan så. Vælg den sort, der passer til jeres budskab.", "grupper": [
   {"titel": null, "note": null, "sorter": [
-   {"varenr": "B20720", "navn": "Aubergine", "sort": "Black Beauty", "gram": "0,2", "froe": 45, "oeko": false, "plantepas": false, "foto": null},
+   {"varenr": "B20720", "navn": "Aubergine", "sort": "Black Beauty", "gram": "0,2", "froe": 45, "oeko": false, "plantepas": false, "foto": "/img/froe/20720.webp"},
    {"varenr": "B21050", "navn": "Rødbede", "sort": "Detroit", "gram": "0,5", "froe": 35, "oeko": false, "plantepas": false, "foto": "/img/froe/21050.webp"},
-   {"varenr": "B21760", "navn": "Agurk", "sort": "Marketmore", "gram": "0,25", "froe": 10, "oeko": false, "plantepas": false, "foto": null},
+   {"varenr": "B21760", "navn": "Agurk", "sort": "Marketmore", "gram": "0,25", "froe": 10, "oeko": false, "plantepas": false, "foto": "/img/froe/21760.webp"},
    {"varenr": "B24200", "navn": "Sukkermajs", "sort": "Golden Bantam", "gram": "1,25", "froe": 6, "oeko": false, "plantepas": false, "foto": "/img/froe/24200.webp"},
    {"varenr": "B25460", "navn": "Radise", "sort": "French Breakfast 3", "gram": "0,5", "froe": 60, "oeko": false, "plantepas": false, "foto": "/img/froe/25460.webp"},
    {"varenr": "B25560", "navn": "Radise", "sort": "Cherry Belle", "gram": "0,5", "froe": 60, "oeko": false, "plantepas": false, "foto": "/img/froe/25560.webp"},
    {"varenr": "B25600", "navn": "Radise", "sort": "blanding af runde sorter", "gram": "0,5", "froe": 60, "oeko": false, "plantepas": false, "foto": "/img/froe/25600.webp"},
    {"varenr": "B25990", "navn": "Rucola", "sort": "dyrket", "gram": "0,25", "froe": 150, "oeko": true, "plantepas": false, "foto": "/img/froe/25990.webp"},
    {"varenr": "B26030", "navn": "Babyleaf-blanding", "sort": "", "gram": "0,25", "froe": 250, "oeko": false, "plantepas": false, "foto": "/img/froe/26030.webp"},
-   {"varenr": "B26100", "navn": "Hovedsalat", "sort": "May King", "gram": "0,125", "froe": 125, "oeko": false, "plantepas": false, "foto": null},
+   {"varenr": "B26100", "navn": "Hovedsalat", "sort": "May King", "gram": "0,125", "froe": 125, "oeko": false, "plantepas": false, "foto": "/img/froe/26100.webp"},
    {"varenr": "B27620", "navn": "Bladbede", "sort": "Rhubarb Chard, rød", "gram": "0,5", "froe": 40, "oeko": false, "plantepas": false, "foto": "/img/froe/27620.webp"},
-   {"varenr": "B28830", "navn": "Forårsløg", "sort": "Long White Ishikura", "gram": "0,1", "froe": 25, "oeko": false, "plantepas": false, "foto": null},
+   {"varenr": "B28830", "navn": "Forårsløg", "sort": "Long White Ishikura", "gram": "0,1", "froe": 25, "oeko": false, "plantepas": false, "foto": "/img/froe/28830.webp"},
    {"varenr": "B29350", "navn": "Gulerod", "sort": "Nantes 2", "gram": "0,25", "froe": 250, "oeko": false, "plantepas": false, "foto": "/img/froe/29350.webp"},
    {"varenr": "B29500", "navn": "Gulerod", "sort": "Autumn King", "gram": "0,25", "froe": 250, "oeko": false, "plantepas": false, "foto": "/img/froe/29500.webp"},
-   {"varenr": "B29930", "navn": "Hvidkløver", "sort": "", "gram": "0,2", "froe": 300, "oeko": false, "plantepas": false, "foto": null},
-   {"varenr": "B33700", "navn": "Ærter", "sort": "Meteor", "gram": "1,5", "froe": 6, "oeko": false, "plantepas": true, "foto": null},
+   {"varenr": "B29930", "navn": "Hvidkløver", "sort": "", "gram": "0,2", "froe": 300, "oeko": false, "plantepas": false, "foto": "/img/froe/29930.webp"},
+   {"varenr": "B33700", "navn": "Ærter", "sort": "Meteor", "gram": "1,5", "froe": 6, "oeko": false, "plantepas": true, "foto": "/img/froe/33700.webp"},
    {"varenr": "B35580", "navn": "Spinat", "sort": "Securo", "gram": "0,75", "froe": 55, "oeko": false, "plantepas": false, "foto": "/img/froe/35580.webp"},
-   {"varenr": "B38520", "navn": "Italiensk rajgræs", "sort": "Lolium multiflorum", "gram": "0,75", "froe": 185, "oeko": false, "plantepas": false, "foto": null}
+   {"varenr": "B38520", "navn": "Italiensk rajgræs", "sort": "Lolium multiflorum", "gram": "0,75", "froe": 185, "oeko": false, "plantepas": false, "foto": "/img/froe/38520.webp"}
   ]},
-  {"titel": "Specialiteter", "note": "Tillæg på 12 øre pr. frøpose, ekskl. moms.", "sorter": [
-   {"varenr": "B20000", "navn": "Alpejordbær", "sort": "", "gram": null, "froe": 10, "oeko": false, "plantepas": false, "foto": null},
+  {"titel": "Specialiteter", "note": "Tillæg på 12 øre pr. frøpose, uden moms.", "sorter": [
+   {"varenr": "B20000", "navn": "Alpejordbær", "sort": "", "gram": null, "froe": 10, "oeko": false, "plantepas": false, "foto": "/img/froe/20000.webp"},
    {"varenr": "B24360", "navn": "Peberfrugt", "sort": "California Wonder", "gram": "0,2", "froe": 25, "oeko": false, "plantepas": true, "foto": "/img/froe/24360.webp"},
    {"varenr": "B24500", "navn": "Chili", "sort": "Cayenne, lang og slank", "gram": "0,2", "froe": 30, "oeko": false, "plantepas": true, "foto": "/img/froe/24500.webp"},
    {"varenr": "B28260", "navn": "Cherrytomat", "sort": "Red Cherry – Cerise, småfrugtet", "gram": "0,15", "froe": 75, "oeko": false, "plantepas": true, "foto": "/img/froe/28260.webp"},
-   {"varenr": "B28520", "navn": "Tomat", "sort": "Roma VF", "gram": "0,2", "froe": 80, "oeko": false, "plantepas": true, "foto": null},
-   {"varenr": "B29600", "navn": "Squash", "sort": "Black Beauty", "gram": "1", "froe": 8, "oeko": false, "plantepas": false, "foto": null}
+   {"varenr": "B28520", "navn": "Tomat", "sort": "Roma VF", "gram": "0,2", "froe": 80, "oeko": false, "plantepas": true, "foto": "/img/froe/28520.webp"},
+   {"varenr": "B29600", "navn": "Squash", "sort": "Black Beauty", "gram": "1", "froe": 8, "oeko": false, "plantepas": false, "foto": "/img/froe/29600.webp"}
   ]}
  ]},
  {"slug": "blomster", "titel": "Blomster", "intro": "Enkelte sorter og færdige blandinger, blandt andet til bier. Vælg den blomst, der passer til jeres budskab.", "grupper": [
@@ -56,34 +56,34 @@
    {"varenr": "B40200", "navn": "Klinte", "sort": "Agrostemma githago Milas", "gram": "0,5", "froe": 85, "oeko": false, "plantepas": false, "foto": "/img/froe/40200.webp"},
    {"varenr": "B40400", "navn": "Løvemund", "sort": "høj, blandede farver", "gram": "0,08", "froe": 600, "oeko": false, "plantepas": false, "foto": "/img/froe/40400.webp"},
    {"varenr": "B40850", "navn": "Morgenfrue", "sort": "dobbeltblomstret, blandede farver", "gram": "0,5", "froe": 45, "oeko": false, "plantepas": false, "foto": "/img/froe/40850.webp"},
-   {"varenr": "B40860", "navn": "Morgenfrue", "sort": "Golden Emperor, gyldengul", "gram": "0,5", "froe": 45, "oeko": false, "plantepas": false, "foto": null},
+   {"varenr": "B40860", "navn": "Morgenfrue", "sort": "Golden Emperor, gyldengul", "gram": "0,5", "froe": 45, "oeko": false, "plantepas": false, "foto": "/img/froe/40860.webp"},
    {"varenr": "B40950", "navn": "Skønhedsøje", "sort": "høj, blandede farver", "gram": "0,15", "froe": 330, "oeko": false, "plantepas": false, "foto": "/img/froe/40950.webp"},
-   {"varenr": "B41030", "navn": "Sommerasters", "sort": "Dwarf Resistant, lav, blandede farver", "gram": "0,15", "froe": 65, "oeko": false, "plantepas": false, "foto": null},
-   {"varenr": "B41087", "navn": "Sommerasters", "sort": "pæonblomstret, sølvblå", "gram": "0,15", "froe": 65, "oeko": false, "plantepas": false, "foto": null},
+   {"varenr": "B41030", "navn": "Sommerasters", "sort": "Dwarf Resistant, lav, blandede farver", "gram": "0,15", "froe": 65, "oeko": false, "plantepas": false, "foto": "/img/froe/41030.webp"},
+   {"varenr": "B41087", "navn": "Sommerasters", "sort": "pæonblomstret, sølvblå", "gram": "0,15", "froe": 65, "oeko": false, "plantepas": false, "foto": "/img/froe/41087.webp"},
    {"varenr": "B41650", "navn": "Kornblomst", "sort": "dobbeltblomstret, blandede farver", "gram": "0,25", "froe": 55, "oeko": false, "plantepas": false, "foto": "/img/froe/41650.webp"},
-   {"varenr": "B41670", "navn": "Kornblomst", "sort": "Blue Ball, blå", "gram": "0,25", "froe": 55, "oeko": false, "plantepas": false, "foto": null},
-   {"varenr": "B42160", "navn": "Stolt kavaler", "sort": "Dwarf Sensation, lav, blandede farver", "gram": "0,4", "froe": 60, "oeko": false, "plantepas": false, "foto": null},
+   {"varenr": "B41670", "navn": "Kornblomst", "sort": "Blue Ball, blå", "gram": "0,25", "froe": 55, "oeko": false, "plantepas": false, "foto": "/img/froe/41670.webp"},
+   {"varenr": "B42160", "navn": "Stolt kavaler", "sort": "Dwarf Sensation, lav, blandede farver", "gram": "0,4", "froe": 60, "oeko": false, "plantepas": false, "foto": "/img/froe/42160.webp"},
    {"varenr": "B42200", "navn": "Jomfruskørt", "sort": "Convolvulus tricolor, blandede farver", "gram": "0,5", "froe": 50, "oeko": false, "plantepas": false, "foto": "/img/froe/42200.webp"},
-   {"varenr": "B42250", "navn": "Stolt kavaler", "sort": "Sensation, blandede farver", "gram": "0,4", "froe": 60, "oeko": false, "plantepas": false, "foto": null},
+   {"varenr": "B42250", "navn": "Stolt kavaler", "sort": "Sensation, blandede farver", "gram": "0,4", "froe": 60, "oeko": false, "plantepas": false, "foto": "/img/froe/42250.webp"},
    {"varenr": "B43420", "navn": "Solsikke", "sort": "Giganteus, høj", "gram": "0,8", "froe": 12, "oeko": false, "plantepas": true, "foto": "/img/froe/43420.webp"},
-   {"varenr": "B43460", "navn": "Solsikke", "sort": "Sunspot, lav", "gram": "0,5", "froe": 10, "oeko": false, "plantepas": true, "foto": null},
-   {"varenr": "BE43415", "navn": "Solsikke", "sort": "Peredovick, mellemhøj", "gram": "0,5", "froe": 7, "oeko": "kun", "plantepas": true, "foto": null},
+   {"varenr": "B43460", "navn": "Solsikke", "sort": "Sunspot, lav", "gram": "0,5", "froe": 10, "oeko": false, "plantepas": true, "foto": "/img/froe/43460.webp"},
+   {"varenr": "BE43415", "navn": "Solsikke", "sort": "Peredovick, mellemhøj", "gram": "0,5", "froe": 7, "oeko": "kun", "plantepas": true, "foto": "/img/froe/43415.webp"},
    {"varenr": "B43900", "navn": "Purpur-pragtsnerle", "sort": "Ipomoea purpurea, blandede farver", "gram": "0,5", "froe": 25, "oeko": false, "plantepas": false, "foto": "/img/froe/43900.webp"},
    {"varenr": "B45350", "navn": "Jomfru i det grønne", "sort": "Persian Jewels, blandede farver", "gram": "0,2", "froe": 70, "oeko": false, "plantepas": false, "foto": "/img/froe/45350.webp"},
-   {"varenr": "B45470", "navn": "Valmue", "sort": "enkeltblomstret, rød", "gram": "0,1", "froe": 900, "oeko": true, "plantepas": false, "foto": null},
+   {"varenr": "B45470", "navn": "Valmue", "sort": "enkeltblomstret, rød", "gram": "0,1", "froe": 900, "oeko": true, "plantepas": false, "foto": "/img/froe/45470.webp"},
    {"varenr": "B48100", "navn": "Tallerkensmækker", "sort": "Tom Thumb, blandede farver", "gram": "1", "froe": 8, "oeko": false, "plantepas": false, "foto": "/img/froe/48100.webp"},
    {"varenr": "B48600", "navn": "Frøkenhat", "sort": "dahliablomstret, blandede farver", "gram": "0,25", "froe": 30, "oeko": false, "plantepas": false, "foto": "/img/froe/48600.webp"},
    {"varenr": "B50720", "navn": "Studenternellike", "sort": "høj, dobbeltblomstret, blandede farver", "gram": "0,15", "froe": 135, "oeko": false, "plantepas": false, "foto": "/img/froe/50720.webp"},
-   {"varenr": "B51100", "navn": "Forglemmigej", "sort": "blå", "gram": "0,1", "froe": 150, "oeko": false, "plantepas": false, "foto": null},
+   {"varenr": "B51100", "navn": "Forglemmigej", "sort": "blå", "gram": "0,1", "froe": 150, "oeko": false, "plantepas": false, "foto": "/img/froe/51100.webp"},
    {"varenr": "B53150", "navn": "Hvid okseøje", "sort": "May Queen", "gram": "0,1", "froe": 150, "oeko": false, "plantepas": false, "foto": "/img/froe/53150.webp"},
    {"varenr": "B54150", "navn": "Flerårig hør", "sort": "Linum perenne", "gram": "0,2", "froe": 130, "oeko": false, "plantepas": false, "foto": "/img/froe/54150.webp"},
    {"varenr": "B56000", "navn": "Honningurt", "sort": "tiltrækker bier", "gram": "0,5", "froe": 250, "oeko": true, "plantepas": false, "foto": "/img/froe/56000.webp"}
   ]},
-  {"titel": "Blomsterblandinger", "note": "Tillæg på 12 øre pr. frøpose, ekskl. moms.", "sorter": [
+  {"titel": "Blomsterblandinger", "note": "Tillæg på 12 øre pr. frøpose, uden moms.", "sorter": [
    {"varenr": "B48780", "navn": "Sommerblomster", "sort": "", "gram": "0,75", "froe": null, "oeko": false, "plantepas": false, "foto": "/img/froe/48780.webp"},
-   {"varenr": "B48800", "navn": "Snitblomster", "sort": "", "gram": "0,75", "froe": null, "oeko": false, "plantepas": true, "foto": null},
+   {"varenr": "B48800", "navn": "Snitblomster", "sort": "", "gram": "0,75", "froe": null, "oeko": false, "plantepas": true, "foto": "/img/froe/48800.webp"},
    {"varenr": "B48890", "navn": "Tübinger biblanding", "sort": "", "gram": "0,75", "froe": null, "oeko": true, "plantepas": false, "foto": "/img/froe/48890.webp"},
-   {"varenr": "B49080", "navn": "Sommerfugleblanding", "sort": "", "gram": "0,75", "froe": null, "oeko": false, "plantepas": true, "foto": null},
+   {"varenr": "B49080", "navn": "Sommerfugleblanding", "sort": "", "gram": "0,75", "froe": null, "oeko": false, "plantepas": true, "foto": "/img/froe/49080.webp"},
    {"varenr": "B49031", "navn": "Sommerfugleblanding", "sort": "uden plantepas", "gram": "0,75", "froe": null, "oeko": false, "plantepas": false, "foto": null},
    {"varenr": "B49081", "navn": "Biblanding", "sort": "", "gram": "0,75", "froe": null, "oeko": false, "plantepas": true, "foto": "/img/froe/49081.webp"},
    {"varenr": "B49032", "navn": "Biblanding", "sort": "uden plantepas", "gram": "0,75", "froe": null, "oeko": false, "plantepas": false, "foto": null},
@@ -97,9 +97,9 @@
    {"varenr": "B49720", "navn": "Jordforbedrende blanding", "sort": "", "gram": "0,75", "froe": null, "oeko": false, "plantepas": false, "foto": null},
    {"varenr": "B49730", "navn": "Blanding til tør jord", "sort": "", "gram": "0,75", "froe": null, "oeko": false, "plantepas": false, "foto": null}
   ]},
-  {"titel": "Specialiteter", "note": "Tillæg på 12 øre pr. frøpose, ekskl. moms.", "sorter": [
-   {"varenr": "B55541", "navn": "Passionsfrugt", "sort": "Purple Giant", "gram": "0,25", "froe": 15, "oeko": false, "plantepas": false, "foto": null},
-   {"varenr": "B55590", "navn": "Rødgran", "sort": "Picea abies, juletræ", "gram": "0,125", "froe": 15, "oeko": false, "plantepas": false, "foto": null}
+  {"titel": "Specialiteter", "note": "Tillæg på 12 øre pr. frøpose, uden moms.", "sorter": [
+   {"varenr": "B55541", "navn": "Passionsfrugt", "sort": "Purple Giant", "gram": "0,25", "froe": 15, "oeko": false, "plantepas": false, "foto": "/img/froe/55541.webp"},
+   {"varenr": "B55590", "navn": "Rødgran", "sort": "Picea abies, juletræ", "gram": "0,125", "froe": 15, "oeko": false, "plantepas": false, "foto": "/img/froe/55590.webp"}
   ]}
  ]}
 ]

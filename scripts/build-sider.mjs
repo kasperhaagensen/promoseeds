@@ -171,37 +171,69 @@ ${quote("Skal vi lave jeres frøpose?", "Skriv til os med størrelse, oplag og f
 });
 
 const pr = JSON.parse(read("scripts/priser.json"));
+const priceTable = (caption, heads, rows, last) => `<div class="rul" tabindex="0" role="region" aria-label="${esc(caption)}"><table>
+<caption>${esc(caption)}</caption>
+<thead><tr>${heads.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead>
+<tbody>
+${rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("\n")}${last ? `\n<tr><th scope="row">Over 100.000</th><td colspan="${heads.length - 1}">på forespørgsel</td></tr>` : ""}
+</tbody>
+</table></div>`;
 writePage({
   slug: "priser",
   title: "Kundepriser 2027 – Promo Seeds",
-  description: "Se priseksempler på frøposer med eget tryk, og hent hele kundeprislisten for 2027. Alle priser er ekskl. moms.",
-  css: `.priser{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.priser caption{text-align:left;color:#4A5D50;padding-bottom:18px}
-.priser th,.priser td{padding:14px 12px;text-align:right;border-top:1px solid #DCE6D6}
-.priser th:first-child{text-align:left;padding-left:0}.priser thead th{border-top:none;color:#4A5D50;font-size:15px}
-.priser tbody th{font-weight:600}.priser td{white-space:nowrap}
-.kort{background:#FFFFFF;border-radius:28px;padding:32px}
-.kort h2{${display};font-weight:800;font-size:30px;letter-spacing:-0.02em;line-height:1.1;margin:0 0 10px}
-@media(max-width:640px){.kort{padding:24px 20px}.priser thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.priser,.priser tbody,.priser caption{display:block}.priser tr{display:grid;grid-template-columns:1fr;padding:14px 0;border-top:1px solid #DCE6D6}.priser tbody th{grid-column:1/-1;border:none;padding:0 0 6px}.priser td{border:none;padding:4px 0;display:flex;justify-content:space-between}.priser td::before{content:attr(data-antal);color:#4A5D50}}`,
+  description: "Kundepriser for 2027 på frøposer med eget tryk, urtepotter og andre vækstgaver. Alle priser er uden moms.",
+  css: `.kort{background:#FFFFFF;border-radius:28px;padding:32px;min-width:0;box-sizing:border-box}
+.kort h3,.kort h2{${display};font-weight:800;font-size:26px;letter-spacing:-0.02em;line-height:1.15;margin:0 0 6px}
+.kort p{margin:0;color:#4A5D50}
+.afsnit{${display};font-weight:800;font-size:clamp(30px,4vw,44px);letter-spacing:-0.03em;line-height:1.05;margin:64px 0 10px}
+.gitter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px;margin-top:24px;align-items:start}
+.rul{overflow-x:auto;margin-top:18px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}
+caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+th,td{padding:9px 8px;text-align:right;border-top:1px solid #DCE6D6;white-space:nowrap}
+thead th{border-top:none;font-size:14px;vertical-align:bottom;line-height:1.35}thead small{display:block;font-weight:400;color:#4A5D50;font-size:13px}
+th:first-child{text-align:left;padding-left:0}th:last-child,td:last-child{padding-right:0}tbody th{font-weight:500}
+.fx{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:18px}.fx strong{display:block;${display};font-weight:800;font-size:40px;letter-spacing:-0.02em;line-height:1.1}
+@media(max-width:540px){.kort{padding:24px 18px}table{font-size:15px}th,td{padding:9px 5px}thead th{font-size:13px;white-space:normal}thead small{font-size:12px}}`,
   main: `<main style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px">
 <nav aria-label="Brødkrumme" style="font-size: 15px; color: #4A5D50"><a href="/">Forside</a> / Priser</nav>
-<h1 style="${display}; font-weight: 800; font-size: clamp(40px, 6vw, 68px); line-height: 1.0; letter-spacing: -0.035em; margin: 20px 0 16px">Kundepriser</h1>
-<p style="font-size: 20px; max-width: 640px; margin: 0 0 28px; color: #3A4D40">Her er nogle eksempler på, hvad frøposer koster. I prislisten finder I alle oplag og materialer samt priser på urtepotter og andre vækstgaver.</p>
-<a href="${pr.prisliste.fil}" target="_blank" rel="noopener" style="display: inline-block; background: #D9622B; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 15px 26px; border-radius: 999px; margin-bottom: 40px">Åbn ${esc(pr.prisliste.titel)} (PDF)</a>
-<section class="kort">
-<h2>Priseksempler på frøposer</h2>
-<table class="priser">
-<caption>${esc(pr.materiale)}. Pris pr. stk. i kr., ekskl. moms.</caption>
-<thead><tr><th scope="col">Størrelse</th>${pr.antal.map((a) => `<th scope="col">${a} stk.</th>`).join("")}</tr></thead>
-<tbody>
-${pr.eksempler.map((e) => `<tr><th scope="row">${esc(e.stoerrelse)}</th>${e.priser.map((x, i) => `<td data-antal="${pr.antal[i]} stk.">${x} kr.</td>`).join("")}</tr>`).join("\n")}
-</tbody>
-</table>
+<h1 style="${display}; font-weight: 800; font-size: clamp(40px, 6vw, 68px); line-height: 1.0; letter-spacing: -0.035em; margin: 20px 0 16px">Kundepriser 2027</h1>
+<p style="font-size: 20px; max-width: 640px; margin: 0 0 28px; color: #3A4D40">Priser på frøposer med eget tryk, urtepotter og andre vækstgaver. Alle priser er pr. stk. i danske kroner og uden moms.</p>
+<section class="kort" style="background: #14251B; color: #FFFFFF">
+<h2>Priseksempel</h2>
+<p style="color: #B9C8B4">${esc(pr.fremhaevetTekst)}</p>
+<div class="fx">${pr.fremhaevet.map(([a, k]) => `<div><strong>${k} kr.</strong>pr. stk. ved ${a} stk.</div>`).join("")}</div>
 </section>
-<p style="margin: 20px 4px 0; color: #4A5D50; font-size: 15px">Alle priser er ekskl. moms. Der er forbehold for fejl og mangler. Specialiteter og blomsterblandinger har et tillæg på 12 øre pr. frøpose.</p>
-<section class="kort" style="margin-top: 32px; background: #DCE6D6">
+
+<h2 class="afsnit">Frøposer</h2>
+<p style="margin: 0; color: #3A4D40">Med 4-farvet tryk på begge sider. Specialiteter og blomsterblandinger har et tillæg på 12 øre pr. frøpose.</p>
+<div class="gitter">
+${pr.froeposer.map((m) => `<section class="kort"><h3>${esc(m.navn)}</h3><p>${esc(m.note)}</p>
+${priceTable(`Frøposer i ${m.navn}, kr. pr. stk. uden moms`, ["Antal", ...pr.stoerrelser.map(([s, f]) => `${esc(s)}<small>Tryk ${esc(f)}</small>`)], m.raekker, true)}</section>`).join("\n")}
+</div>
+<p style="margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 600"><span style="font-weight: 400">Se frølisterne:</span>${types.map((o) => `<a href="/${o.slug}/">${esc(o.titel)}</a>`).join("")}</p>
+
+<h2 class="afsnit">Vækstgaver</h2>
+<p style="margin: 0; color: #3A4D40">Vælg fx purløg, persille, basilikum, jordbær, sommerblomster, solsikke, tallerkensmækker, forglemmigej eller juletræ. Andre sorter fås på forespørgsel.</p>
+<div class="gitter" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr))">
+${pr.vaekstgaver.map((g) => `<section class="kort" style="padding: 26px 24px"><h3 style="font-size: 23px">${esc(g.navn)}</h3><p style="font-size: 15px">${esc(g.tekst)}</p>
+${priceTable(`${g.navn}, kr. pr. stk. uden moms`, ["Antal", "Kr. pr. stk."], g.raekker)}
+<p style="font-size: 14px; margin-top: 14px">${esc(g.pakning)}</p></section>`).join("\n")}
+</div>
+
+<h2 class="afsnit">Vilkår for frøposer</h2>
+<div class="gitter">
+<section class="kort"><h3>Over- og underlevering</h3><p>Ved hver produktion kan antallet afvige fra det bestilte.</p>
+${priceTable("Mulig afvigelse i antal", ["Antal frøposer", "Afvigelse"], pr.tolerance.map(([a, b]) => [a, `± ${b} %`]))}</section>
+<section class="kort"><h3>Flere designs</h3><p>Ved ordrer på op til 25.000 frøposer bruger I prisen for det samlede antal og lægger 120 euro til én gang for hvert ekstra design. Flere designs over 25.000 stk. fås på forespørgsel.</p>
+<h3 style="margin-top: 28px">Særlig pakning</h3>
+${priceTable("Tillæg for særlig pakning", ["Pakning", "Tillæg pr. frøpose"], [["Løst i karton, under 200 stk.", "0,023 euro"], ["Løst i karton, under 500 stk.", "0,017 euro"], ["I bakke", "på forespørgsel"]])}</section>
+</div>
+<p style="margin: 20px 4px 0; color: #4A5D50; font-size: 15px">Alle priser er uden moms. Der er forbehold for fejl og udeladelser i priser og produktspecifikationer.</p>
+
+<section class="kort" style="margin-top: 56px; background: #DCE6D6">
 <h2>Vil I være forhandler?</h2>
-<p style="margin: 0">Ønsker I at blive forhandler af vores produkter, så kontakt os på <a href="mailto:info@promoseeds.flowers?subject=Forhandler" style="font-weight: 600">info@promoseeds.flowers</a>.</p>
+<p style="color: #14251B">Ønsker I at blive forhandler af vores produkter, så kontakt os på <a href="mailto:info@promoseeds.flowers?subject=Forhandler" style="font-weight: 600">info@promoseeds.flowers</a>.</p>
 </section>
 ${quote("Skal vi regne på jeres opgave?", "Skriv til os med størrelse, oplag og frøtype, så vender vi tilbage med et tilbud.", "Tilbud")}
 </main>`,

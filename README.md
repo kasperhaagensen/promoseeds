@@ -10,6 +10,7 @@ Ny forside til [promoseeds.flowers](https://promoseeds.flowers), kørt som en Cl
 - `public/froegaver/` – frøgaver. Tekster og fotos rettes i `scripts/froegaver.json`, priser i `scripts/priser.json` (samme `navn`).
 - `public/froefabrik/` – frøfabrikken. Rettes i `scripts/froefabrik.json`.
 - `public/kundecases/` – samme eksempler som på frøposesiden, fra `scripts/froeposer.json`.
+- `public/filer/` – trykskabeloner. Erstat en fil med samme navn for at opdatere den.
 - `public/priser/` – kundepriser. Ret priserne i `scripts/priser.json`, og kør `npm run build:sider`.
 - `public/kontakt/` – kontaktformularen. Den ligger i `scripts/build-sider.mjs` og sender til `POST /api/kontakt` (`src/contact.js`).
 - `src/index.js` – Worker, der serverer siden og modtager til- og afmeldinger til nyhedsbrevet på `POST /api/newsletter`.

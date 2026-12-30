@@ -23,3 +23,5 @@
   Cache-Control: no-store
 /froefabrik/
   Cache-Control: no-store
+/filer/*
+  Cache-Control: no-cache

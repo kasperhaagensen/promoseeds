@@ -157,6 +157,11 @@ ${fp.tryk.map((p) => `<li>${esc(p)}</li>`).join("\n")}
 <section class="kort">
 <h2>Oplag</h2>
 <p style="margin: 0">${esc(fp.oplag)}</p>
+<h2 style="margin-top: 32px">Trykskabeloner</h2>
+<p style="margin: 0 0 12px">Hent skabelonen til jeres størrelse som PDF:</p>
+<ul>
+${fp.stoerrelser.map(([w, h], i) => `<li><a href="${esc(fp.skabeloner[i])}" download style="font-weight: 600">${mm(w)} x ${mm(h)} mm</a></li>`).join("\n")}
+</ul>
 </section>
 </div>
 <section style="margin: 56px 0">

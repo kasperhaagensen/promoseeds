@@ -229,7 +229,7 @@ th:first-child{text-align:left;padding-left:0}th:last-child,td:last-child{paddin
 </section>
 
 <h2 class="afsnit">Frøposer</h2>
-<p style="margin: 0; color: #3A4D40">Med 4-farvet tryk på begge sider. Specialiteter og blomsterblandinger har et tillæg på 12 øre pr. frøpose.</p>
+<p style="margin: 0; color: #3A4D40">Med 4-farvet tryk på begge sider. Specialiteter og blomsterblandinger har et tillæg på 17 øre pr. frøpose.</p>
 <div class="gitter">
 ${pr.froeposer.map((m) => `<section class="kort"><h3>${esc(m.navn)}</h3><p>${esc(m.note)}</p>
 ${priceTable(`Frøposer i ${m.navn}, kr. pr. stk. uden moms`, ["Antal", ...pr.stoerrelser.map(([s, f]) => `${esc(s)}<small>Tryk ${esc(f)}</small>`)], m.raekker, true)}</section>`).join("\n")}

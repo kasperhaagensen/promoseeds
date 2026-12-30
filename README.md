@@ -5,6 +5,7 @@ Ny forside til [promoseeds.flowers](https://promoseeds.flowers), kørt som en Cl
 ## Struktur
 
 - `public/index.html` – selve forsiden (statisk HTML + inline CSS).
+- `public/krydderurter/`, `public/groentsager/`, `public/blomster/` – frøtyperne. Ret dem i `scripts/froetyper.json`, og kør `npm run build:froetyper`. Kør den også, når top eller bund ændres i forsiden.
 - `src/index.js` – Worker, der serverer siden og modtager til- og afmeldinger til nyhedsbrevet på `POST /api/newsletter`.
 - `wrangler.json` – Cloudflare-konfiguration, inkl. Hyperdrive-binding `HYPERDRIVE` til PlanetScale Postgres-databasen `promoseds`.
 - `schema.sql` – tabellen `newsletter_subscribers`. Den oprettes også automatisk ved første tilmelding.

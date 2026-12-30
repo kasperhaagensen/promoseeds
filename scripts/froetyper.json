@@ -75,7 +75,7 @@
    {"varenr": "B56000", "navn": "Honningurt", "sort": "tiltrækker bier", "gram": "0,5", "froe": 250, "oeko": true, "plantepas": false, "foto": "/img/froe/56000.webp"}
   ]}
  ]},
- {"slug": "blandinger", "titel": "Blandinger", "intro": "Færdige blomsterblandinger, blandt andet til bier, sommerfugle og fugle. Vælg den blanding, der passer til jeres budskab.", "grupper": [
+ {"slug": "blandinger", "titel": "Frøblandinger", "intro": "Færdige blomsterblandinger, blandt andet til bier, sommerfugle og fugle. Vælg den blanding, der passer til jeres budskab.", "grupper": [
   {"titel": null, "note": "Tillæg på 12 øre pr. frøpose, uden moms.", "sorter": [
    {"varenr": "B48780", "navn": "Sommerblomster", "sort": "", "gram": "0,75", "froe": null, "oeko": false, "plantepas": false, "foto": "/img/froe/48780.webp"},
    {"varenr": "B48800", "navn": "Snitblomster", "sort": "", "gram": "0,75", "froe": null, "oeko": false, "plantepas": true, "foto": "/img/froe/48800.webp"},

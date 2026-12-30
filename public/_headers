@@ -11,3 +11,5 @@
   Cache-Control: no-store
 /priser/
   Cache-Control: no-store
+/kontakt/
+  Cache-Control: no-store

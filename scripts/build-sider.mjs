@@ -63,12 +63,12 @@ ${footer}
   console.log(slug);
 }
 
-const quote = (heading, text, subject) => `<section style="background: #2F5A3E; color: #EEF2EA; border-radius: 32px; padding: 40px; margin-top: 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+const quote = (heading, text) => `<section style="background: #2F5A3E; color: #EEF2EA; border-radius: 32px; padding: 40px; margin-top: 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
 <div style="flex: 1 1 320px; min-width: 0">
 <h2 style="${display}; font-weight: 800; font-size: 34px; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 10px">${esc(heading)}</h2>
 <p style="margin: 0; color: #DCE6D6">${esc(text)}</p>
 </div>
-<a href="mailto:info@promoseeds.flowers?subject=${encodeURIComponent(subject)}" style="background: #D9622B; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px">Få et tilbud</a>
+<a href="/kontakt/?om=tilbud" style="background: #D9622B; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px">Få et tilbud</a>
 </section>`;
 
 const typeCss = `.tabs a{padding:11px 20px;border-radius:999px;border:1.5px solid #14251B;text-decoration:none;font-weight:600}
@@ -106,7 +106,7 @@ ${t.grupper.map((g) => `${g.titel ? `<h2 style="${display}; font-weight: 800; fo
 <ul class="grid">
 ${g.sorter.map(card).join("\n")}
 </ul>`).join("\n")}
-${quote("Har I fundet jeres frø?", "Skriv til os med sort og varenummer, så vender vi tilbage med et tilbud.", `Tilbud på frø: ${t.titel}`)}
+${quote("Har I fundet jeres frø?", "Skriv til os med sort og varenummer, så vender vi tilbage med et tilbud.")}
 </main>`,
   });
 }
@@ -166,7 +166,7 @@ ${fp.eksempler.map((e) => `<figure style="margin: 0; background: #FFFFFF; border
 </div>
 </section>
 <p style="margin: 24px 0 0; font-weight: 600"><a href="/priser/">Se priser på frøposer →</a></p>
-${quote("Skal vi lave jeres frøpose?", "Skriv til os med størrelse, oplag og frøtype, så vender vi tilbage med et tilbud.", "Tilbud på frøposer")}
+${quote("Skal vi lave jeres frøpose?", "Skriv til os med størrelse, oplag og frøtype, så vender vi tilbage med et tilbud.")}
 </main>`,
 });
 
@@ -221,20 +221,101 @@ ${priceTable(`${g.navn}, kr. pr. stk. uden moms`, ["Antal", "Kr. pr. stk."], g.r
 <p style="font-size: 14px; margin-top: 14px">${esc(g.pakning)}</p></section>`).join("\n")}
 </div>
 
-<h2 class="afsnit">Vilkår for frøposer</h2>
-<div class="gitter">
-<section class="kort"><h3>Over- og underlevering</h3><p>Ved hver produktion kan antallet afvige fra det bestilte.</p>
-${priceTable("Mulig afvigelse i antal", ["Antal frøposer", "Afvigelse"], pr.tolerance.map(([a, b]) => [a, `± ${b} %`]))}</section>
-<section class="kort"><h3>Flere designs</h3><p>Ved ordrer på op til 25.000 frøposer bruger I prisen for det samlede antal og lægger 120 euro til én gang for hvert ekstra design. Flere designs over 25.000 stk. fås på forespørgsel.</p>
-<h3 style="margin-top: 28px">Særlig pakning</h3>
-${priceTable("Tillæg for særlig pakning", ["Pakning", "Tillæg pr. frøpose"], [["Løst i karton, under 200 stk.", "0,023 euro"], ["Løst i karton, under 500 stk.", "0,017 euro"], ["I bakke", "på forespørgsel"]])}</section>
+<h2 class="afsnit">Over- og underlevering</h2>
+<p style="margin: 0; color: #3A4D40">Ved hver produktion af frøposer kan antallet afvige fra det bestilte.</p>
+<div class="kort" style="max-width: 560px; margin-top: 24px; padding-top: 14px">
+${priceTable("Mulig afvigelse i antal", ["Antal frøposer", "Afvigelse"], pr.tolerance.map(([a, b]) => [a, `± ${b} %`]))}
 </div>
 <p style="margin: 20px 4px 0; color: #4A5D50; font-size: 15px">Alle priser er uden moms. Der er forbehold for fejl og udeladelser i priser og produktspecifikationer.</p>
 
 <section class="kort" style="margin-top: 56px; background: #DCE6D6">
 <h2>Vil I være forhandler?</h2>
-<p style="color: #14251B">Ønsker I at blive forhandler af vores produkter, så kontakt os på <a href="mailto:info@promoseeds.flowers?subject=Forhandler" style="font-weight: 600">info@promoseeds.flowers</a>.</p>
+<p style="color: #14251B">Ønsker I at blive forhandler af vores produkter, så <a href="/kontakt/?om=forhandler" style="font-weight: 600">skriv til os her</a>. Mailen går til info@promoseeds.flowers.</p>
 </section>
-${quote("Skal vi regne på jeres opgave?", "Skriv til os med størrelse, oplag og frøtype, så vender vi tilbage med et tilbud.", "Tilbud")}
+${quote("Skal vi regne på jeres opgave?", "Skriv til os med størrelse, oplag og frøtype, så vender vi tilbage med et tilbud.")}
+</main>`,
+});
+
+writePage({
+  slug: "kontakt",
+  title: "Kontakt – Promo Seeds",
+  description: "Skriv til Promo Seeds om frøposer, vækstgaver og andre grønne reklameprodukter.",
+  css: `.felt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.felt label{font-weight:600;font-size:16px}
+.felt input,.felt textarea{box-sizing:border-box;width:100%;border:1.5px solid #7C8F80;border-radius:14px;background:#FFFFFF;color:#14251B;padding:13px 16px;font:inherit}
+.felt textarea{min-height:170px;resize:vertical}
+.felt input:focus-visible,.felt textarea:focus-visible,#k-form button:focus-visible{outline:3px solid #D9622B;outline-offset:2px}
+#k-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.hel{grid-column:1/-1}
+#k-form button{border:none;border-radius:999px;background:#D9622B;color:#FFFFFF;font:inherit;font-weight:600;padding:16px 30px;cursor:pointer}#k-form button:disabled{opacity:.6;cursor:default}
+#k-status:empty{display:none}#k-status{margin:0;padding:16px 20px;border-radius:14px;background:#DCE6D6;font-weight:500}#k-status[data-fejl]{background:#F2D9C7}
+[hidden]{display:none!important}`,
+  main: `<main style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px">
+<nav aria-label="Brødkrumme" style="font-size: 15px; color: #4A5D50"><a href="/">Forside</a> / Kontakt</nav>
+<h1 style="${display}; font-weight: 800; font-size: clamp(40px, 6vw, 68px); line-height: 1.0; letter-spacing: -0.035em; margin: 20px 0 16px">Skriv til os</h1>
+<p style="font-size: 20px; max-width: 640px; margin: 0 0 32px; color: #3A4D40">Fortæl, hvad I ønsker, så vender vi tilbage på mail.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 2 1 480px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: clamp(22px, 4vw, 36px)">
+<form id="k-form" action="/api/kontakt" method="post">
+<div class="felt"><label for="k-navn">Navn</label><input id="k-navn" name="navn" required maxlength="120" autocomplete="name"></div>
+<div class="felt"><label for="k-virksomhed">Virksomhed</label><input id="k-virksomhed" name="virksomhed" required maxlength="160" autocomplete="organization"></div>
+<div class="felt hel"><label for="k-email">Din e-mail</label><input id="k-email" name="email" type="email" required maxlength="254" autocomplete="email"></div>
+<div class="felt hel"><label for="k-besked">Hvad ønsker I fra os?</label><textarea id="k-besked" name="besked" required maxlength="5000" placeholder="Fx størrelse, oplag, frøtype og hvornår I skal bruge det"></textarea></div>
+<div aria-hidden="true" style="position: absolute; left: -9999px"><label for="k-website">Lad dette felt være tomt</label><input id="k-website" name="website" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="fra"><input type="hidden" name="om">
+<div class="hel"><button type="submit">Send</button></div>
+</form>
+<p id="k-status" role="status"></p>
+</div>
+<aside style="flex: 1 1 260px; min-width: 0; box-sizing: border-box; background: #DCE6D6; border-radius: 28px; padding: 32px">
+<h2 style="${display}; font-weight: 800; font-size: 26px; letter-spacing: -0.02em; margin: 0 0 12px">Promo Seeds Scandinavia ApS</h2>
+<p style="margin: 0 0 16px">Brede 75<br>DK-2800 Kongens Lyngby</p>
+<p style="margin: 0"><a href="tel:+4570203333">+45 7020 3333</a><br>info@promoseeds.flowers</p>
+</aside>
+</div>
+<script>
+(function () {
+  var form = document.getElementById('k-form');
+  var status = document.getElementById('k-status');
+  var button = form.querySelector('button');
+  var query = new URLSearchParams(location.search);
+  var MESSAGES = {
+    sendt: 'Tak for din besked. Vi har modtaget den og svarer på mail.',
+    ugyldig: 'Skriv en gyldig e-mailadresse.',
+    mangler: 'Udfyld alle felter.',
+    lang: 'Beskeden er for lang. Skriv højst 5.000 tegn.',
+    vent: 'Du har prøvet for mange gange. Vent et minut, og prøv igen.',
+    fejl: 'Beskeden blev ikke sendt. Prøv igen senere, ring på +45 7020 3333, eller skriv til info@promoseeds.flowers.'
+  };
+  function show(code) {
+    if (!Object.prototype.hasOwnProperty.call(MESSAGES, code)) code = 'fejl';
+    form.hidden = code === 'sendt';
+    status.style.marginTop = form.hidden ? '0' : '20px';
+    status.toggleAttribute('data-fejl', code !== 'sendt');
+    status.textContent = MESSAGES[code];
+  }
+  // Siden, kunden kom fra, sendes med i mailen
+  var from = '';
+  try {
+    var ref = new URL(document.referrer);
+    from = ref.origin + ref.pathname;
+    if (ref.origin === location.origin && ref.pathname === location.pathname) from = sessionStorage.getItem('kontakt-fra') || '';
+    else sessionStorage.setItem('kontakt-fra', from);
+  } catch (e) {}
+  form.elements.fra.value = from || 'Direkte på kontaktsiden';
+  form.elements.om.value = query.get('om') || 'kontakt';
+  if (query.get('svar')) show(query.get('svar'));
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    button.disabled = true;
+    button.textContent = 'Sender …';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { show(d.code); })
+      .catch(function () { show('fejl'); })
+      .finally(function () { button.disabled = false; button.textContent = 'Send'; });
+  });
+})();
+</script>
 </main>`,
 });

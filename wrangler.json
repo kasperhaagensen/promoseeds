@@ -16,8 +16,13 @@
   ],
   "keep_vars": true,
   "vars": {
-    "UBIVOX_LIST": "Nyhedsbrev"
+    "UBIVOX_LIST": "Nyhedsbrev",
+    "CONTACT_TO": "info@promoseeds.flowers",
+    "CONTACT_FROM": "kontakt@web.promoseeds.flowers"
   },
+  "send_email": [
+    { "name": "EMAIL" }
+  ],
   "ratelimits": [
     {
       "name": "NEWSLETTER_LIMIT",

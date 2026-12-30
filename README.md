@@ -8,6 +8,7 @@ Ny forside til [promoseeds.flowers](https://promoseeds.flowers), kørt som en Cl
 - `public/krydderurter/`, `public/groentsager/`, `public/blomster/` – frøtyperne. Ret dem i `scripts/froetyper.json`, og kør `npm run build:sider`. Kør den også, når top eller bund ændres i forsiden.
 - `public/froeposer/` – frøposer. Ret siden i `scripts/froeposer.json`, og kør `npm run build:sider`.
 - `public/priser/` – kundepriser. Ret priserne i `scripts/priser.json`, og kør `npm run build:sider`.
+- `public/kontakt/` – kontaktformularen. Den ligger i `scripts/build-sider.mjs` og sender til `POST /api/kontakt` (`src/contact.js`).
 - `src/index.js` – Worker, der serverer siden og modtager til- og afmeldinger til nyhedsbrevet på `POST /api/newsletter`.
 - `wrangler.json` – Cloudflare-konfiguration, inkl. Hyperdrive-binding `HYPERDRIVE` til PlanetScale Postgres-databasen `promoseds`.
 - `schema.sql` – tabellen `newsletter_subscribers`. Den oprettes også automatisk ved første tilmelding.
@@ -32,6 +33,14 @@ Tilføj disse som **Secret** i Cloudflare (Workers & Pages → promoseeds → Se
 
 `keep_vars` i `wrangler.json` sørger for, at variabler sat i Cloudflare ikke slettes ved udrulning.
 Databasen er kun en kopi. Fejl gemmes i `ubivox_error`, og afmeldinger får tidsstempel i `unsubscribed_at`.
+
+## Kontaktformular
+
+Mailen sendes med Cloudflare Email Service fra `CONTACT_FROM` til `CONTACT_TO` (`wrangler.json`), og svar går til kunden.
+Det kræver i Cloudflare under Compute → Email Service:
+
+- **Email Sending:** `web.promoseeds.flowers` er tilføjet som afsenderdomæne.
+- **Destination addresses:** `info@promoseeds.flowers` er tilføjet og bekræftet (krav på Workers Free).
 
 ## Udrulning
 

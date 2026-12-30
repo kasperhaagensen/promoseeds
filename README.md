@@ -18,9 +18,9 @@ Tilføj disse som **Secret** i Cloudflare (Workers & Pages → promoseeds → Se
 
 | Navn | Værdi |
 |---|---|
-| `UBIVOX_ACCOUNT` | Kontonavnet fra jeres Ubivox-adresse: `<konto>.clients.ubivox.com` |
-| `UBIVOX_USERNAME` | API-brugernavn (Ubivox → Konto → Brugere og adgang) |
-| `UBIVOX_PASSWORD` | API-adgangskode |
+| `UBIVOX_ACCOUNT` | Kundenavnet fra jeres Ubivox-adresse: `<kundenavn>.clients.ubivox.com` |
+| `UBIVOX_API_KEY` | API-nøglen: Ubivox → Konto → Brugere og sikkerhed → API-godkendelse → Ny adgangskode |
+| `UBIVOX_USERNAME` | Valgfri. Kun hvis API-brugernavnet er et andet end kundenavnet |
 
 Uden dem gemmes tilmeldinger kun i databasen. Fejl mod Ubivox gemmes i kolonnen `ubivox_error`,
 og vellykkede synkroniseringer får tidsstempel i `ubivox_synced_at`.

@@ -39,8 +39,18 @@ export class UbivoxFault extends Error {
   }
 }
 
+// API-nøglen er den adgangskode, Ubivox laver under Konto → Brugere og sikkerhed → API-godkendelse.
+// Brugernavnet er kundenavnet; som standard det samme som kontonavnet i adressen.
+function credentials(env) {
+  return {
+    user: env.UBIVOX_USERNAME || env.UBIVOX_ACCOUNT,
+    key: env.UBIVOX_API_KEY || env.UBIVOX_PASSWORD,
+  };
+}
+
 export function ubivoxConfigured(env) {
-  return Boolean(env.UBIVOX_ACCOUNT && env.UBIVOX_USERNAME && env.UBIVOX_PASSWORD);
+  const c = credentials(env);
+  return Boolean(env.UBIVOX_ACCOUNT && c.user && c.key);
 }
 
 async function rawCall(env, method, params) {
@@ -51,7 +61,7 @@ async function rawCall(env, method, params) {
     method: "POST",
     headers: {
       "Content-Type": "text/xml; charset=utf-8",
-      Authorization: "Basic " + btoa(`${env.UBIVOX_USERNAME}:${env.UBIVOX_PASSWORD}`),
+      Authorization: "Basic " + btoa(`${credentials(env).user}:${credentials(env).key}`),
     },
     body,
   });

@@ -7,7 +7,7 @@ Ny forside til [promoseeds.flowers](https://promoseeds.flowers), kørt som en Cl
 - `public/index.html` – selve forsiden (statisk HTML + inline CSS).
 - `public/krydderurter/`, `public/groentsager/`, `public/blomster/`, `public/blandinger/`, `public/specialiteter/` – frøtyperne. Ret dem i `scripts/froetyper.json`, og kør `npm run build:sider`. `"skjult": true` tager en sort af siden uden at slette den. Kør den også, når top eller bund ændres i forsiden.
 - `public/froeposer/` – frøposer. Ret siden i `scripts/froeposer.json`, og kør `npm run build:sider`.
-- `public/froegaver/` – frøgaver. Tekster og fotos rettes i `scripts/froegaver.json`, priser i `scripts/priser.json` (samme `navn`).
+- `public/froegaver/` – frøgaver. Tekster og fotos rettes i `scripts/froegaver.json`, priser i `scripts/priser.json` (samme `navn`). Forsidens kort Gaveæsker og Plantekit viser tilfældige gaver herfra.
 - `public/froefabrik/` – frøfabrikken. Rettes i `scripts/froefabrik.json`.
 - `public/kundecases/` – samme eksempler som på frøposesiden, fra `scripts/froeposer.json`.
 - `public/filer/` – trykskabeloner. Erstat en fil med samme navn for at opdatere den.

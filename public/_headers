@@ -1,0 +1,9 @@
+# Browseren må ikke gemme siderne, så opdateringer ses med det samme
+/
+  Cache-Control: no-store
+/krydderurter/
+  Cache-Control: no-store
+/groentsager/
+  Cache-Control: no-store
+/blomster/
+  Cache-Control: no-store

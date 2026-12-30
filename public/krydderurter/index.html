@@ -40,6 +40,15 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 </div>
 
 <header style="background: #EEF2EA; border-bottom: 1px solid #CFDACB">
+<style>
+.undermenu{position:relative}
+.undermenu>div{position:absolute;z-index:10;top:100%;left:-16px;min-width:170px;padding:8px;background:#FFFFFF;border-radius:16px;box-shadow:0 10px 30px rgba(20,37,27,.18);display:flex;flex-direction:column;visibility:hidden;opacity:0}
+.undermenu>button{padding:0;border:none;background:none;color:#14251B;font:inherit;cursor:pointer}
+.undermenu>button[aria-expanded=true]+div{visibility:visible;opacity:1}
+@media(hover:hover){.undermenu:hover>div{visibility:visible;opacity:1}}
+.undermenu>div a{padding:9px 12px;border-radius:10px;text-decoration:none}
+.undermenu>div a:hover{background:#EEF2EA}
+</style>
 <div style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
 <a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #14251B">
 <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><ellipse cx="17" cy="20" rx="9" ry="12" fill="#2F5A3E"></ellipse><path d="M17 9 C 17 4, 21 2, 25 2 C 25 6, 22 9, 17 9 Z" fill="#D9622B"></path></svg>
@@ -50,7 +59,8 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <a href="#" style="text-decoration: none">Frøposer</a>
 <a href="#" style="text-decoration: none">Frøgaver</a>
 <a href="#" style="text-decoration: none">Vækstgaver</a>
-<a href="/#froetyper" style="text-decoration: none">Frøtyper</a>
+<div class="undermenu"><button type="button" aria-expanded="false" aria-controls="froetyper-menu">Frøtyper <span aria-hidden="true" style="font-size: 11px">▾</span></button>
+<div id="froetyper-menu"><a href="/krydderurter/">Krydderurter</a><a href="/groentsager/">Grøntsager</a><a href="/blomster/">Blomster</a></div></div>
 <a href="#" style="text-decoration: none">Priser</a>
 <a href="#" style="text-decoration: none">Vores frøfabrik</a>
 <a href="#" style="text-decoration: none">Kundecases</a>
@@ -60,6 +70,16 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <a href="#" style="background: #14251B; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px">Få et tilbud</a>
 </div>
 </div>
+<script>
+(function () {
+  var menu = document.querySelector('.undermenu');
+  var button = menu.querySelector('button');
+  function open(on) { button.setAttribute('aria-expanded', String(on)); }
+  button.addEventListener('click', function () { open(button.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+})();
+</script>
 </header>
 
 <main style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px">

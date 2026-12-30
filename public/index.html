@@ -30,6 +30,15 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 </div>
 
 <header style="background: #EEF2EA; border-bottom: 1px solid #CFDACB">
+<style>
+.undermenu{position:relative}
+.undermenu>div{position:absolute;z-index:10;top:100%;left:-16px;min-width:170px;padding:8px;background:#FFFFFF;border-radius:16px;box-shadow:0 10px 30px rgba(20,37,27,.18);display:flex;flex-direction:column;visibility:hidden;opacity:0}
+.undermenu>button{padding:0;border:none;background:none;color:#14251B;font:inherit;cursor:pointer}
+.undermenu>button[aria-expanded=true]+div{visibility:visible;opacity:1}
+@media(hover:hover){.undermenu:hover>div{visibility:visible;opacity:1}}
+.undermenu>div a{padding:9px 12px;border-radius:10px;text-decoration:none}
+.undermenu>div a:hover{background:#EEF2EA}
+</style>
 <div style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
 <a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #14251B">
 <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><ellipse cx="17" cy="20" rx="9" ry="12" fill="#2F5A3E"></ellipse><path d="M17 9 C 17 4, 21 2, 25 2 C 25 6, 22 9, 17 9 Z" fill="#D9622B"></path></svg>
@@ -40,7 +49,8 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <a href="#" style="text-decoration: none">Frøposer</a>
 <a href="#" style="text-decoration: none">Frøgaver</a>
 <a href="#" style="text-decoration: none">Vækstgaver</a>
-<a href="/#froetyper" style="text-decoration: none">Frøtyper</a>
+<div class="undermenu"><button type="button" aria-expanded="false" aria-controls="froetyper-menu">Frøtyper <span aria-hidden="true" style="font-size: 11px">▾</span></button>
+<div id="froetyper-menu"><a href="/krydderurter/">Krydderurter</a><a href="/groentsager/">Grøntsager</a><a href="/blomster/">Blomster</a></div></div>
 <a href="#" style="text-decoration: none">Priser</a>
 <a href="#" style="text-decoration: none">Vores frøfabrik</a>
 <a href="#" style="text-decoration: none">Kundecases</a>
@@ -50,6 +60,16 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <a href="#" style="background: #14251B; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px">Få et tilbud</a>
 </div>
 </div>
+<script>
+(function () {
+  var menu = document.querySelector('.undermenu');
+  var button = menu.querySelector('button');
+  function open(on) { button.setAttribute('aria-expanded', String(on)); }
+  button.addEventListener('click', function () { open(button.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('click', function (e) { if (!menu.contains(e.target)) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+})();
+</script>
 </header>
 
 <section style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
@@ -126,9 +146,9 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <p style="margin: 0; color: #4A5D50">Vælg frøtype, der passer til budskabet og modtageren.</p>
 </div>
 <div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px">
-<a href="/krydderurter/" style="background: #EEF2EA; border-radius: 20px; padding: 22px; text-decoration: none; color: #14251B; font-weight: 600; display: flex; flex-direction: column; gap: 10px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2F5A3E" stroke-width="1.8" aria-hidden="true"><path d="M12 21c-5-2-7-7-7-12 4 0 7 2 7 6 0-4 3-6 7-6 0 5-2 10-7 12z"></path></svg>Krydderurter</a>
-<a href="/groentsager/" style="background: #EEF2EA; border-radius: 20px; padding: 22px; text-decoration: none; color: #14251B; font-weight: 600; display: flex; flex-direction: column; gap: 10px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2F5A3E" stroke-width="1.8" aria-hidden="true"><path d="M8 9c-2 3-2 9 4 12 6-3 6-9 4-12z"></path><path d="M12 9V4M12 6l3-2M12 6L9 4"></path></svg>Grøntsager</a>
-<a href="/blomster/" style="background: #EEF2EA; border-radius: 20px; padding: 22px; text-decoration: none; color: #14251B; font-weight: 600; display: flex; flex-direction: column; gap: 10px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9622B" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="10" r="2.5"></circle><path d="M12 7.5c0-3 -3-4-3-1.5 0 2 3 1.5 3 1.5zM12 7.5c0-3 3-4 3-1.5 0 2-3 1.5-3 1.5zM9.5 10c-3 0-4 3-1.5 3 2 0 1.5-3 1.5-3zM14.5 10c3 0 4 3 1.5 3-2 0-1.5-3-1.5-3z"></path><path d="M12 12.5V21"></path></svg>Blomster</a>
+<a href="/krydderurter/" style="background: #EEF2EA; border-radius: 20px; padding: 10px 10px 16px; text-decoration: none; color: #14251B; font-weight: 600; display: flex; flex-direction: column; gap: 12px"><img src="/img/froe/krydderurter.webp" alt="" loading="lazy" style="width: 100%; height: 130px; object-fit: cover; border-radius: 14px"><span style="padding: 0 8px">Krydderurter →</span></a>
+<a href="/groentsager/" style="background: #EEF2EA; border-radius: 20px; padding: 10px 10px 16px; text-decoration: none; color: #14251B; font-weight: 600; display: flex; flex-direction: column; gap: 12px"><img src="/img/froe/groentsager.webp" alt="" loading="lazy" style="width: 100%; height: 130px; object-fit: cover; border-radius: 14px"><span style="padding: 0 8px">Grøntsager →</span></a>
+<a href="/blomster/" style="background: #EEF2EA; border-radius: 20px; padding: 10px 10px 16px; text-decoration: none; color: #14251B; font-weight: 600; display: flex; flex-direction: column; gap: 12px"><img src="/img/froe/blomster.webp" alt="" loading="lazy" style="width: 100%; height: 130px; object-fit: cover; border-radius: 14px"><span style="padding: 0 8px">Blomster →</span></a>
 </div>
 </div>
 </section>

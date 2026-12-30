@@ -92,5 +92,43 @@
   "bredde": 209,
   "hoejde": 263
  }
+},
+{
+ "id": "vaekstkort",
+ "navn": "Vækstkort",
+ "tekst": "Et foldet kort med jeres logo på forsiden og en frøpose indeni. Der er også plads til en hilsen eller QR-koder, der fører til jeres hjemmeside.",
+ "foto": "/img/froegaver/vaekstkort.webp",
+ "bredde": 542,
+ "hoejde": 520,
+ "ekstra": {
+  "foto": "/img/froegaver/vaekstkort-indeni.webp",
+  "alt": "Vækstkort åbnet med QR-koder og frøpose",
+  "bredde": 693,
+  "hoejde": 520
+ }
+},
+{
+ "id": "flaskehaenger",
+ "navn": "Flaskehænger med frø",
+ "tekst": "En frøpose med hul, der hænges om halsen på en flaske. Trykkes med jeres eget design og er en lille ekstra gave til den, der får flasken.",
+ "foto": "/img/froegaver/flaskehaenger.webp",
+ "bredde": 149,
+ "hoejde": 137,
+ "forside": false
+},
+{
+ "id": "coupon-gift",
+ "navn": "Coupon gift",
+ "tekst": "Et lille foldet kort med frø, trykt i jeres eget design. Indeni er der plads til en såvejledning, så modtageren kan komme i gang med det samme.",
+ "foto": "/img/froegaver/coupon-gift.webp",
+ "bredde": 132,
+ "hoejde": 98,
+ "forside": false,
+ "ekstra": {
+  "foto": "/img/froegaver/coupon-gift-aaben.webp",
+  "alt": "Coupon gift åbnet med såvejledning",
+  "bredde": 127,
+  "hoejde": 106
+ }
 }
 ]

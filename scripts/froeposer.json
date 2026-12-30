@@ -15,6 +15,14 @@
     {"kunde": "Viborg Kommune", "foto": "/img/froeposer/viborg-kommune.webp"},
     {"kunde": "Region Sjælland", "foto": "/img/froeposer/region-sjaelland.webp"},
     {"kunde": "Ilomantsin Apteekki", "foto": "/img/froeposer/ilomantsin-apteekki.webp"},
-    {"kunde": "Clever", "foto": "/img/froeposer/clever.webp"}
+    {"kunde": "Clever", "foto": "/img/froeposer/clever.webp"},
+    {"kunde": "FynBus", "foto": "/img/froeposer/fynbus.webp"},
+    {"kunde": "OK-mærket", "foto": "/img/froeposer/ok-maerket.webp"},
+    {"kunde": "Bostadsbolaget", "foto": "/img/froeposer/bostadsbolaget.webp"},
+    {"kunde": "PROFILbureauet", "foto": "/img/froeposer/profilbureauet.webp"},
+    {"kunde": "SF, Margrete Auken og Kira Marie Peter-Hansen", "foto": "/img/froeposer/sf-auken-peter-hansen.webp"},
+    {"kunde": "SF, Rasmus Nordqvist", "foto": "/img/froeposer/sf-rasmus-nordqvist.webp"},
+    {"kunde": "Moderaterne", "foto": "/img/froeposer/moderaterne.webp"},
+    {"kunde": "Radikale Venstre, Sophie Hæstorp Andersen og Nikolaj Bøgh", "foto": "/img/froeposer/flere-partier.webp"}
   ]
 }

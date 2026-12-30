@@ -410,7 +410,8 @@ ${quote("Skal vi producere for jer?", "Fortæl os om jeres idé, så vender vi t
 
 // Forsiden viser tilfældige frøgaver på kortene Gaveæsker og Plantekit.
 // Terrakottapotten udelades, fordi den allerede har sit eget kort (Urtepotter).
-const list = JSON.stringify(gifts.filter((g) => g.id !== "terrakottapotte").map(({ id, navn, foto }) => ({ id, navn, foto }))).replace(/</g, "\\u003c");
+// "forside": false holder gaver med meget små billeder væk fra forsiden.
+const list = JSON.stringify(gifts.filter((g) => g.id !== "terrakottapotte" && g.forside !== false).map(({ id, navn, foto }) => ({ id, navn, foto }))).replace(/</g, "\\u003c");
 const marker = /\/\*gaver\*\/.*?\/\*slut\*\//s;
 if (!marker.test(home)) throw new Error("Fandt ikke /*gaver*/ i index.html");
 fs.writeFileSync(new URL("public/index.html", root), home.replace(marker, () => `/*gaver*/${list}/*slut*/`));

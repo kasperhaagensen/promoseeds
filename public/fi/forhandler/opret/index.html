@@ -29,9 +29,9 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <a href="/fi/kontakt/" style="color: #DCE6D6; text-decoration: none">info@promoseeds.flowers</a>
 <a href="tel:+4570203333" style="color: #DCE6D6; text-decoration: none">+45 7020 3333</a>
 </div>
-<div style="display: flex; gap: 18px; align-items: center">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; justify-content: space-between">
 <span>Toimistot: Kööpenhamina · Helsinki</span>
-<!--sprog--><nav aria-label="Valitse kieli" style="display: flex; gap: 4px"><a href="/forhandler/opret/" lang="da" hreflang="da" title="Dansk" aria-label="Dansk" data-sprog style="padding: 4px 9px; border-radius: 999px; text-decoration: none; color: #FFFFFF">DK</a><a href="/sv/forhandler/opret/" lang="sv" hreflang="sv" title="Svenska" aria-label="Svenska" data-sprog style="padding: 4px 9px; border-radius: 999px; text-decoration: none; color: #FFFFFF">SE</a><a href="/no/forhandler/opret/" lang="nb" hreflang="nb" title="Norsk" aria-label="Norsk" data-sprog style="padding: 4px 9px; border-radius: 999px; text-decoration: none; color: #FFFFFF">NO</a><a href="/fi/forhandler/opret/" lang="fi" hreflang="fi" title="Suomi" aria-label="Suomi" data-sprog style="padding: 4px 9px; border-radius: 999px; text-decoration: none; background: #DCE6D6; color: #14251B; font-weight: 600" aria-current="true">FI</a></nav><!--/sprog-->
+<!--sprog--><nav aria-label="Valitse kieli" style="display: flex; gap: 4px; margin-left: auto"><a href="/forhandler/opret/" lang="da" hreflang="da" title="Dansk" aria-label="Dansk" data-sprog style="padding: 4px 9px; border-radius: 999px; text-decoration: none; color: #FFFFFF">DK</a><a href="/sv/forhandler/opret/" lang="sv" hreflang="sv" title="Svenska" aria-label="Svenska" data-sprog style="padding: 4px 9px; border-radius: 999px; text-decoration: none; color: #FFFFFF">SE</a><a href="/no/forhandler/opret/" lang="nb" hreflang="nb" title="Norsk" aria-label="Norsk" data-sprog style="padding: 4px 9px; border-radius: 999px; text-decoration: none; color: #FFFFFF">NO</a><a href="/fi/forhandler/opret/" lang="fi" hreflang="fi" title="Suomi" aria-label="Suomi" data-sprog style="padding: 4px 9px; border-radius: 999px; text-decoration: none; background: #DCE6D6; color: #14251B; font-weight: 600" aria-current="true">FI</a><a href="/en/forhandler/opret/" lang="en" hreflang="en" title="English" aria-label="English" data-sprog style="padding: 4px 9px; border-radius: 999px; text-decoration: none; color: #FFFFFF">EN</a></nav><!--/sprog-->
 </div>
 </div>
 </div>
@@ -84,7 +84,7 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <p style="font-size: 20px; max-width: 680px; margin: 0 0 36px; color: #3A4D40">Täyttäkää kentät. Käymme tietonne läpi ja annamme teille pääsyn jälleenmyyjähintoihin, painotiedoston testiin ja kuva-arkistoon.</p>
 <p id="svar" role="status"></p>
 <div class="boks">
-<form action="/api/forhandler/opret" method="post">
+<form action="/api/forhandler/opret?sprog=fi" method="post">
 <label>Yritys<input name="firma" required maxlength="160" autocomplete="organization"></label>
 <label>Nimi<input name="navn" required maxlength="120" autocomplete="name"></label>
 <label>Sähköposti<input name="email" type="email" required maxlength="254" autocomplete="username"></label>

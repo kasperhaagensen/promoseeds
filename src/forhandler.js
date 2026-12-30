@@ -1,7 +1,7 @@
 // Siderne bag forhandlerlogin. Priser og fotos ligger i den private R2-bøtte (binding ARKIV), aldrig i public/ eller i koden.
 import { currentUser, go, toLogin, withDb } from "./auth.js";
 import { mail } from "./mails.js";
-import { GRAPHICS, ordbog } from "./ordbog.js";
+import { SCRIPTS, ordbog } from "./ordbog.js";
 import { currency, langOf, prefix, switcher, translateHtml } from "./oversaet.js";
 import { ramme } from "./sider.js";
 
@@ -17,19 +17,19 @@ const TABS = [["/forhandler/", "Forside"], ["/forhandler/priser/", "Priser 2027"
 const ADMIN_TABS = [["/forhandler/brugere/", "Forhandlere"], ["/forhandler/filer/", "Læg filer op"]];
 const LOGOUT = `<form action="/api/logud" method="post"><button type="submit">Log ud</button></form>`;
 
-const graphicWords = (words) => Object.fromEntries(GRAPHICS.filter((k) => words[k] && words[k] !== "=").map((k) => [k, words[k]]));
+const scriptWords = (words, name) => Object.fromEntries(SCRIPTS[name].filter((k) => words[k] && words[k] !== "=").map((k) => [k, words[k]]));
 // Siderne skrives på dansk og oversættes til sidst i dealer()
 class Page {
   constructor(html, init) { Object.assign(this, init, { html }); }
   response(lang) {
     let html = switcher(this.html, this.path, lang);
     const words = lang === "da" ? null : { ...ordbog[lang], ...this.words?.[lang] };
-    // Grafiktesten kører i browseren og får sine oversættelser med
-    if (words && this.graphics) html = html.replace('<script type="module"', () => `<script type="application/json" id="ordbog">${JSON.stringify(graphicWords(words)).replace(/</g, "\\u003c")}</script>\n<script type="module"`);
+    // Grafiktesten og upload kører i browseren og får deres oversættelser med
+    if (words && this.script) html = html.replace('<script type="module"', () => `<script type="application/json" id="ordbog">${JSON.stringify(scriptWords(words, this.script)).replace(/</g, "\\u003c")}</script>\n<script type="module"`);
     return new Response(words ? translateHtml(html, lang, words) : currency(html, "da"), { status: this.status, headers: this.headers });
   }
 }
-function page(user, path, title, intro, body, { status = 200, words, graphics } = {}) {
+function page(user, path, title, intro, body, { status = 200, words, script } = {}) {
   const tabs = !user.approved ? [] : user.role === "admin" ? [...TABS, ...ADMIN_TABS] : TABS;
   const content = `<nav class="faner" aria-label="Forhandler">${tabs.map(([href, name]) => `<a href="${href}"${href === path ? ' aria-current="page"' : ""}>${name}</a>`).join("")}${LOGOUT}</nav>
 <h1 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 5.4vw, 60px); line-height: 1.0; letter-spacing: -0.035em; margin: 0 0 16px">${esc(title)}</h1>
@@ -37,7 +37,7 @@ function page(user, path, title, intro, body, { status = 200, words, graphics } 
 ${body}
 <script type="module" src="/js/aktiv.js"></script>`;
   const html = ramme.replace("%%TITEL%%", () => `${esc(title)} – Promo Seeds`).replace("%%INDHOLD%%", () => content);
-  return new Page(html, { path, words, graphics, status, headers: { ...HEADERS, "Content-Type": "text/html; charset=utf-8" } });
+  return new Page(html, { path, words, script, status, headers: { ...HEADERS, "Content-Type": "text/html; charset=utf-8" } });
 }
 
 const card = (href, title, text) => `<a class="kort" href="${href}" style="text-decoration: none"><h3>${title}</h3><p style="margin: 0; color: #3A4D40">${text}</p></a>`;
@@ -120,8 +120,11 @@ async function users(user, env, url) {
       to_char(created_at at time zone 'Europe/Copenhagen', 'DD.MM.YYYY HH24:MI') as created
     from site_users where role <> 'admin' and now() is not null order by approved_at is not null, created_at desc`);
   const note = Object.hasOwn(NOTES, url.searchParams.get("svar")) ? NOTES[url.searchParams.get("svar")] : "";
+  return usersPage(user, rows, note);
+}
+function usersPage(user, rows, note) {
   const button = (id, action, label, cls) => `<form action="/api/brugere" method="post"><input type="hidden" name="id" value="${id}"><input type="hidden" name="handling" value="${action}"><button class="${cls}" type="submit">${label}</button></form>`;
-  const item = (r) => `<div class="kort"><h3>${esc(r.company)}</h3><p style="margin: 0 0 14px; color: #3A4D40; overflow-wrap: anywhere">${esc(r.name)}<br><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>${r.phone ? `<br>${esc(r.phone)}` : ""}<br>Oprettet ${r.created}${r.newsletter ? `<br>Nyhedsbrev: ${esc(r.newsletter)}` : ""}</p>
+  const item = (r) => `<div class="kort"><h3>${esc(r.company)}</h3><p style="margin: 0 0 14px; color: #3A4D40; overflow-wrap: anywhere">${esc(r.name)}<br><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>${r.phone ? `<br>${esc(r.phone)}` : ""}<br>Oprettet ${r.created}${r.newsletter ? `<br><span>Nyhedsbrev:</span> <span>${esc(r.newsletter)}</span>` : ""}</p>
 ${r.approved ? "" : button(r.id, "godkend", "Godkend", "knap")}<details style="margin-top: 10px"><summary style="cursor: pointer; font-weight: 600">${r.approved ? "Slet bruger" : "Afvis"}</summary>${button(r.id, "slet", "Ja, slet brugeren", "let")}</details></div>`;
   const waiting = rows.filter((r) => !r.approved), active = rows.filter((r) => r.approved);
   const list = (l, none) => (l.length ? `<div class="gitter" style="margin-top: 20px">${l.map(item).join("")}</div>` : `<p style="margin: 0">${none}</p>`);
@@ -160,8 +163,8 @@ const upload = (user, list) => page(user, "/forhandler/filer/", "Læg filer op",
 <p style="margin: 0 0 16px"><label style="font-weight: 600">Gruppe til fotos<br><input id="gruppe" value="Fotos" maxlength="60" style="font: inherit; padding: 11px 14px; border: 1.5px solid #7C8F80; border-radius: 14px; margin-top: 6px; max-width: 100%; box-sizing: border-box"></label></p>
 <input id="filer" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.json,.pdf,.zip" aria-label="Vælg filer" style="font: inherit; max-width: 100%">
 <ul id="log" role="status" style="margin: 18px 0 0; padding-left: 20px"></ul></div>
-<h2>Fotos i arkivet</h2>${list.length ? `<ul style="list-style: none; margin: 0; padding: 0; max-width: 720px">${list.map((p) => `<li class="kort" style="padding: 12px 18px; margin-bottom: 10px; border-radius: 18px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center"><img src="/forhandler/foto/lille/${p.id}" alt="" loading="lazy" style="width: 64px; height: 48px; object-fit: cover; border-radius: 8px"><span style="flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere">${esc(p.name)}<br><small>${esc(p.group)} · ${mb(p.size)}</small></span><details><summary style="cursor: pointer; font-weight: 600">Slet</summary><form action="/api/arkiv/slet" method="post"><input type="hidden" name="id" value="${p.id}"><button class="let" type="submit">Ja, slet fotoet</button></form></details></li>`).join("")}</ul>` : "<p>Ingen endnu.</p>"}
-<script type="module" src="/js/filer.js"></script>`);
+<h2>Fotos i arkivet</h2>${list.length ? `<ul style="list-style: none; margin: 0; padding: 0; max-width: 720px">${list.map((p) => `<li class="kort" style="padding: 12px 18px; margin-bottom: 10px; border-radius: 18px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center"><img src="/forhandler/foto/lille/${p.id}" alt="" loading="lazy" style="width: 64px; height: 48px; object-fit: cover; border-radius: 8px"><span style="flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere">${esc(p.name)}<br><small><span>${esc(p.group)}</span> · <span>${mb(p.size)}</span></small></span><details><summary style="cursor: pointer; font-weight: 600">Slet</summary><form action="/api/arkiv/slet" method="post"><input type="hidden" name="id" value="${p.id}"><button class="let" type="submit">Ja, slet fotoet</button></form></details></li>`).join("")}</ul>` : "<p>Ingen endnu.</p>"}
+<script type="module" src="/js/filer.js"></script>`, { script: "filer" });
 
 async function store(request, env, url) {
   const answer = (status, error) => Response.json({ ok: status < 300, error }, { status, headers: HEADERS });
@@ -213,7 +216,7 @@ const artwork = (user) => page(user, "/forhandler/test-din-grafik/", "Test din g
 <li>Frøkodelinjen og den sorte markering på 2 x 10 mm er med.</li>
 </ul>
 <p style="margin: 18px 0 0"><a href="/froeposer/" style="font-weight: 600">Hent vores trykskabeloner</a></p>
-<script type="module" src="/js/grafiktest.js"></script>`, { graphics: true });
+<script type="module" src="/js/grafiktest.js"></script>`, { script: "grafiktest" });
 
 const notFound = (user) => page(user, "/forhandler/", "Siden findes ikke", `<a href="/forhandler/">Gå til forsiden for forhandlere</a>`, "", { status: 404 });
 const waiting = (user) => page(user, "/forhandler/", "Tak, vi ser på det", `<strong>${esc(user.company)}</strong> <span>er oprettet som forhandler. I kan se priser, teste grafik og hente fotos, så snart vi har godkendt jer. Haster det, så skriv til</span> <a href="mailto:info@promoseeds.flowers">info@promoseeds.flowers</a>`, "");
@@ -222,9 +225,13 @@ const waiting = (user) => page(user, "/forhandler/", "Tak, vi ser på det", `<st
 export const previews = () => {
   const user = { email: "", company: "", role: "forhandler", approved: true };
   const photo = { id: "a.jpg", name: "", group: "Fotos", w: 1, h: 1, size: 1 };
-  return [front(user), artwork(user), waiting({ ...user, approved: false }), gallery(user, [photo, { ...photo, name: "Vækstkort, åbent" }, { ...photo, name: "Udvalg af frøposer", group: "Blomsterblandinger" }]), gallery(user, []), noPrices(user), notFound(user), tabsOnly(), page(user, "/forhandler/priser/", "Priser 2027", "", "<a>Hent prislisten som PDF</a>")].map((p) => p.html);
+  return [front(user), artwork(user), waiting({ ...user, approved: false }), gallery(user, [photo, { ...photo, name: "Vækstkort, åbent" }, { ...photo, name: "Udvalg af frøposer", group: "Blomsterblandinger" }]), gallery(user, []), noPrices(user), notFound(user), ...adminPages(photo), page(user, "/forhandler/priser/", "Priser 2027", "", "<a>Hent prislisten som PDF</a>")].map((p) => p.html);
 };
-const tabsOnly = () => page({ role: "admin", approved: true }, "/forhandler/", "Velkommen", "", "");
+const adminPages = (photo) => {
+  const user = { role: "admin", approved: true }, r = { id: 1, created: "01.01.2027 12:00", company: "", name: "", email: "" };
+  const news = ["stod allerede på listen", "tilmeldt", "afventer bekræftelse fra forhandleren", "tilmelding mislykkedes"];
+  return [usersPage(user, [], ""), ...Object.values(NOTES).map((n) => usersPage(user, news.map((newsletter, i) => ({ ...r, newsletter, approved: i > 1 })), n)), upload(user, []), upload(user, [photo]), gallery(user, []), noPrices(user)];
+};
 
 export async function dealer(request, env) {
   const url = new URL(request.url);
@@ -264,8 +271,6 @@ async function route(request, env, url, lang) {
     if (path === "/forhandler/priser/") return await prices(user, env, lang);
     if (path === "/forhandler/test-din-grafik/") return artwork(user);
     if (path === "/forhandler/fotoarkiv/") return await archive(user, env);
-    // Admin-siderne findes kun på dansk
-    if (admin && lang !== "da" && ADMIN_TABS.some(([p]) => p === path)) return new Response(null, { status: 303, headers: { ...HEADERS, Location: `${url.origin}${path}` } });
     if (admin && path === "/forhandler/brugere/") return await users(user, env, url);
     if (admin && path === "/forhandler/filer/") return upload(user, await photos(env));
     return notFound(user);

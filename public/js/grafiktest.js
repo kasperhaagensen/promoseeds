@@ -10,11 +10,14 @@ const SHEETS = [
 const DIE = /stans|cut ?contour|\bdie\b|dieline|kiss ?cut|^template$|werktekening/i;
 const GUIDES = /mm white trim|maximum width|max\.?\s*width|mm bleed|Delete layer STANS/i;
 const $ = (id) => document.getElementById(id);
-const nf = (n, d = 2) => Number(n.toFixed(d)).toLocaleString("da-DK");
+const english = document.documentElement.lang === "en";
+// Tal i teksterne er skrevet på dansk. På engelsk bliver 10.000 til 10,000 og 62,09 til 62.09
+const num = (s) => (english ? s.replace(/\d[\d.,]*\d/g, (n) => n.replace(/\.(?=\d{3}(?!\d))/g, "_").replace(/,/g, ".").replace(/_/g, ",")) : s);
+const nf = (n, d = 2) => Number(n.toFixed(d)).toLocaleString(english ? "en-GB" : "da-DK");
 // Tekster står på dansk i T(…). På de andre sprog kommer oversættelserne med i siden.
 const words = JSON.parse($("ordbog")?.textContent || "{}");
-const T = (text, ...values) => (words[text] || text).replace(/\{(\d)\}/g, (_, i) => values[i]);
-const SIZES = "62,09 x 158 mm, 87,09 x 254 mm, 101,6 x 305 mm";
+const T = (text, ...values) => num(words[text] || text).replace(/\{(\d)\}/g, (_, i) => values[i]);
+const SIZES = num("62,09 x 158 mm, 87,09 x 254 mm, 101,6 x 305 mm");
 
 const mul = (m, n) => [m[0] * n[0] + m[1] * n[2], m[0] * n[1] + m[1] * n[3], m[2] * n[0] + m[3] * n[2], m[2] * n[1] + m[3] * n[3], m[4] * n[0] + m[5] * n[2] + n[4], m[4] * n[1] + m[5] * n[3] + n[5]];
 
@@ -325,7 +328,7 @@ async function test(file) {
     if (sheet.turned) add("fejl", T("Størrelse"), T("Arket ligger ned. Vend det, så det er {0} mm bredt og {1} mm højt.", nf(sheet.s.w), nf(sheet.s.h)));
     else if (sheet.half) add("fejl", T("Størrelse"), T("Filen har kun én side af posen. Forside og bagside skal ligge på samme ark på {0} x {1} mm.", nf(sheet.s.w), nf(sheet.s.h)));
     else add("fejl", T("Størrelse"), `${T("Arket er {0}. Det skal have et af disse mål: {1}.", sheet.size, SIZES)} ${sheet.by}`);
-  } else add("ok", T("Størrelse"), `${T("Passer til frøposen på {0}.", sheet.s.name)} ${sheet.by}`);
+  } else add("ok", T("Størrelse"), `${T("Passer til frøposen på {0}.", num(sheet.s.name))} ${sheet.by}`);
   if (doc.getPageCount() > 1) add("fejl", T("Antal sider"), T("Filen har {0} sider. Forside og bagside skal ligge på én side. Her er kun side 1 testet.", doc.getPageCount()));
 
   // Farver

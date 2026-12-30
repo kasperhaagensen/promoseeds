@@ -19,13 +19,14 @@ Ny forside til [promoseeds.flowers](https://promoseeds.flowers), kørt som en Cl
 
 ## Sprog
 
-Dansk er kilden. Norsk, svensk og finsk ligger på `/no/`, `/sv/` og `/fi/` og bygges ud fra de danske sider med `npm run build:sider`.
+Dansk er kilden. Norsk, svensk, finsk og engelsk ligger på `/no/`, `/sv/`, `/fi/` og `/en/` og bygges ud fra de danske sider med `npm run build:sider`.
 
 - Oversættelserne står i `scripts/oversaettelser.json` med den danske tekst som nøgle. `"="` betyder, at teksten er ens på alle sprog.
 - Når en dansk tekst ændres, viser `npm run build:sider`, hvilke tekster der mangler at blive oversat. Indtil da står de på dansk på de øvrige sprog.
 - Kroner vises kun på dansk. Europriserne er listepriser i `scripts/priser.json` og regnes ikke om. I andre tekster skrives begge som `{{17 øre||0,023 €}}`.
 - Mails til forhandlere ligger i `src/mails.js`, og sprogvælgeren og reglerne i `src/oversaet.js`.
-- Forhandlerprisernes oversættelser ligger i selve `priser.json` i R2 under `oversaettelser`.
+- Teksterne i forhandlernes prisliste ligger uden beløb i `scripts/oversaettelser-prisliste.json`. Prisfilen i R2 kan have egne under `oversaettelser`, som så gælder.
+- Skriv tal på dansk (10.000 og 62,09) i alle sprog. På engelsk vises de som 10,000 og 62.09.
 - Når det endelige domæne er valgt, bør siderne have `hreflang`-links med fulde adresser.
 
 ## Ubivox

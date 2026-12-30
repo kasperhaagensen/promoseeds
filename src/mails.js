@@ -41,6 +41,16 @@ Jos et ole pyytänyt tätä, voit jättää viestin huomiotta.
 
 Promo Seeds
 `],
+    en: ["Choose your password for Promo Seeds", `Hello
+
+Open the link to choose your password for the reseller login:
+{link}
+
+The link works for 1 hour and can be used once.
+If you did not ask for this, you can ignore this email.
+
+Promo Seeds
+`],
   },
   godkendt: {
     da: ["I er godkendt som forhandler hos Promo Seeds", `Hej {navn}
@@ -73,6 +83,14 @@ Teidät on nyt hyväksytty jälleenmyyjäksi. Kirjautukaa sisään tästä, niin
 {link}
 
 Ystävällisin terveisin
+Promo Seeds
+`],
+    en: ["You have been approved as a reseller at Promo Seeds", `Hello {navn}
+
+You have now been approved as a reseller. Log in here to see prices, test your artwork and download photos:
+{link}
+
+Kind regards
 Promo Seeds
 `],
   },

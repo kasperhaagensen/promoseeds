@@ -1,6 +1,6 @@
 // Logger ud efter 15 minutter uden aktivitet. Serveren lukker selv sessionen efter samme tid (src/auth.js).
 const IDLE = 15 * 60 * 1000, PING = 60 * 1000, KEY = "forhandler-aktiv";
-const base = location.pathname.match(/^\/(no|sv|fi)(?=\/)/)?.[0] || "";
+const base = location.pathname.match(/^\/(no|sv|fi|en)(?=\/)/)?.[0] || "";
 const read = () => Number(localStorage.getItem(KEY)) || 0;
 let last = Date.now(), pinged = Date.now(), leaving = false;
 localStorage.setItem(KEY, last);

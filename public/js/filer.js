@@ -1,12 +1,15 @@
 // Lægger priser og fotos i det private arkiv. Virker kun for en bruger, der er logget ind som admin.
 const log = document.getElementById("log");
+// Tekster står på dansk i T(…). På de andre sprog kommer oversættelserne med i siden.
+const words = JSON.parse(document.getElementById("ordbog")?.textContent || "{}");
+const T = (text, ...values) => (words[text] || text).replace(/\{(\d)\}/g, (_, i) => values[i]);
 const say = (text) => { const li = document.createElement("li"); li.textContent = text; log.append(li); return li; };
 
 async function unzip(blob) {
   const buf = await blob.arrayBuffer(), v = new DataView(buf), files = [];
   let end = buf.byteLength - 22;
   while (end >= 0 && v.getUint32(end, true) !== 0x06054b50) end--;
-  if (end < 0) throw new Error("ZIP-filen kan ikke læses");
+  if (end < 0) throw new Error(T("ZIP-filen kan ikke læses"));
   let p = v.getUint32(end + 16, true);
   for (let i = 0, n = v.getUint16(end + 10, true); i < n; i++) {
     const method = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true);
@@ -45,18 +48,18 @@ const jpeg = (image, w, h, quality) => {
   c.width = w; c.height = h;
   const g = c.getContext("2d");
   g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(image, 0, 0, w, h);
-  return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("Billedet kan ikke læses"))), "image/jpeg", quality));
+  return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error(T("billedet kan ikke læses")))), "image/jpeg", quality));
 };
 async function put(url, body) {
   const r = await fetch(url, { method: "PUT", body });
-  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `Serveren svarede ${r.status}`);
+  if (!r.ok) { const { error } = await r.json().catch(() => ({})); throw new Error(error ? T(error) : T("Serveren svarede {0}", r.status)); }
 }
 const slug = (s) => s.toLowerCase().replace(/æ/g, "ae").replace(/ø/g, "oe").replace(/å/g, "aa").normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "foto";
 
 async function photo(file, info) {
   const base = file.name.split("/").pop(), stem = base.replace(/\.\w+$/, "");
   let ext = base.split(".").pop().toLowerCase().replace("jpeg", "jpg"), body = file;
-  const image = await createImageBitmap(file).catch(() => { throw new Error("billedet kan ikke læses"); });
+  const image = await createImageBitmap(file).catch(() => { throw new Error(T("billedet kan ikke læses")); });
   if (ext === "jpg") body = (await cleanJpeg(file)) || (await jpeg(image, image.width, image.height, 0.95));
   const scale = Math.min(1, 700 / Math.max(image.width, image.height));
   const small = await jpeg(image, Math.round(image.width * scale), Math.round(image.height * scale), 0.82);
@@ -81,19 +84,19 @@ input.addEventListener("change", async () => {
   // fotos.json i en ZIP-fil giver hvert foto navn og gruppe
   const listed = files.find((f) => /(^|\/)fotos\.json$/i.test(f.name));
   let info = {};
-  if (listed) try { info = JSON.parse(await listed.text()); } catch { say("fotos.json kan ikke læses"); }
+  if (listed) try { info = JSON.parse(await listed.text()); } catch { say(T("fotos.json kan ikke læses")); }
   for (const f of files) {
     if (f === listed) continue;
-    const name = f.name.split("/").pop(), row = say(`${name}: lægges op …`);
+    const name = f.name.split("/").pop(), row = say(T("{0}: lægges op …", name));
     try {
       if (/\.json$/i.test(name)) await put("/api/arkiv/priser", f);
       else if (/\.pdf$/i.test(name)) await put("/api/arkiv/katalog", f);
       else if (/\.(jpe?g|png|webp)$/i.test(name)) await photo(f, info[name]);
-      else throw new Error("filtypen kan ikke bruges");
-      row.textContent = `${name}: lagt op`; ok++;
-    } catch (e) { row.textContent = `${name}: ikke lagt op, ${e.message}`; bad++; }
+      else throw new Error(T("filtypen kan ikke bruges"));
+      row.textContent = T("{0}: lagt op", name); ok++;
+    } catch (e) { row.textContent = T("{0}: ikke lagt op, {1}", name, e.message); bad++; }
   }
-  const sum = say(bad ? `Færdig. ${ok} lagt op, ${bad} fejlede.` : `Færdig. ${ok} filer er lagt op.`);
+  const sum = say(bad ? T("Færdig. {0} lagt op, {1} fejlede.", ok, bad) : T("Færdig. {0} filer er lagt op.", ok));
   sum.style.fontWeight = "600";
   window.optaget = false;
   input.disabled = false; input.value = "";

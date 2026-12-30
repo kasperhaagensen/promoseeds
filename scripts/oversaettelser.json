@@ -1,2592 +1,3378 @@
 {
-"info@promoseeds.flowers": "=",
-"Promo Seeds": "=",
-"Promo Seeds Scandinavia ApS": "=",
-"Promo Seeds Scandinavia": "=",
-"Brede 75": "=",
-"DK-2800 Kongens Lyngby": "=",
-"Promo Center": "=",
-"Härkähaankuja 2": "=",
-"CVR/VAT 25286952": "=",
-"Facebook": "=",
-"Instagram": "=",
-"© 2026 Promo Seeds Scandinavia ApS": "=",
-"Nepeta cataria": "=",
-"Doux de Florence": "=",
-"Black Beauty": "=",
-"Detroit": "=",
-"Marketmore": "=",
-"Golden Bantam": "=",
-"French Breakfast 3": "=",
-"Cherry Belle": "=",
-"May King": "=",
-"Long White Ishikura": "=",
-"Nantes 2": "=",
-"Autumn King": "=",
-"Meteor": "=",
-"Securo": "=",
-"Lolium multiflorum": "=",
-"Agrostemma githago Milas": "=",
-"Blue Monday / Oxford Blue": "=",
-"May Queen": "=",
-"Linum perenne": "=",
-"California Wonder": "=",
-"Roma VF": "=",
-"Purple Giant": "=",
-"# x # mm": "=",
-"Region Sjælland": "=",
-"Viborg Kommune": "=",
-"Ilomantsin Apteekki": "=",
-"Clever": "=",
-"FynBus": "=",
-"Bostadsbolaget": "=",
-"PROFILbureauet": "=",
-"SF, Rasmus Nordqvist": "=",
-"Moderaterne": "=",
-"Grow Bar": "=",
-"Coupon gift": "=",
-"OK-mærket": {
+ "info@promoseeds.flowers": "=",
+ "Promo Seeds": "=",
+ "Promo Seeds Scandinavia ApS": "=",
+ "Promo Seeds Scandinavia": "=",
+ "Brede 75": "=",
+ "DK-2800 Kongens Lyngby": "=",
+ "Promo Center": "=",
+ "Härkähaankuja 2": "=",
+ "CVR/VAT 25286952": "=",
+ "Facebook": "=",
+ "Instagram": "=",
+ "© 2026 Promo Seeds Scandinavia ApS": "=",
+ "Nepeta cataria": "=",
+ "Doux de Florence": "=",
+ "Black Beauty": "=",
+ "Detroit": "=",
+ "Marketmore": "=",
+ "Golden Bantam": "=",
+ "French Breakfast 3": "=",
+ "Cherry Belle": "=",
+ "May King": "=",
+ "Long White Ishikura": "=",
+ "Nantes 2": "=",
+ "Autumn King": "=",
+ "Meteor": "=",
+ "Securo": "=",
+ "Lolium multiflorum": "=",
+ "Agrostemma githago Milas": "=",
+ "Blue Monday / Oxford Blue": "=",
+ "May Queen": "=",
+ "Linum perenne": "=",
+ "California Wonder": "=",
+ "Roma VF": "=",
+ "Purple Giant": "=",
+ "# x # mm": "=",
+ "Region Sjælland": "=",
+ "Viborg Kommune": "=",
+ "Ilomantsin Apteekki": "=",
+ "Clever": "=",
+ "FynBus": "=",
+ "Bostadsbolaget": "=",
+ "PROFILbureauet": "=",
+ "SF, Rasmus Nordqvist": "=",
+ "Moderaterne": "=",
+ "Grow Bar": "=",
+ "Coupon gift": "=",
+ "OK-mærket": {
   "no": "OK-merket",
   "sv": "OK-märket",
-  "fi": "OK-merkki"
-},
-"SF, Margrete Auken og Kira Marie Peter-Hansen": {
+  "fi": "OK-merkki",
+  "en": "OK mark"
+ },
+ "SF, Margrete Auken og Kira Marie Peter-Hansen": {
   "no": "SF, Margrete Auken og Kira Marie Peter-Hansen",
   "sv": "SF, Margrete Auken och Kira Marie Peter-Hansen",
-  "fi": "SF, Margrete Auken ja Kira Marie Peter-Hansen"
-},
-"Radikale Venstre, Sophie Hæstorp Andersen og Nikolaj Bøgh": {
+  "fi": "SF, Margrete Auken ja Kira Marie Peter-Hansen",
+  "en": "SF, Margrete Auken and Kira Marie Peter-Hansen"
+ },
+ "Radikale Venstre, Sophie Hæstorp Andersen og Nikolaj Bøgh": {
   "no": "Radikale Venstre, Sophie Hæstorp Andersen og Nikolaj Bøgh",
   "sv": "Radikale Venstre, Sophie Hæstorp Andersen och Nikolaj Bøgh",
-  "fi": "Radikale Venstre, Sophie Hæstorp Andersen ja Nikolaj Bøgh"
-},
-"Vælg sprog": {
+  "fi": "Radikale Venstre, Sophie Hæstorp Andersen ja Nikolaj Bøgh",
+  "en": "Radikale Venstre, Sophie Hæstorp Andersen and Nikolaj Bøgh"
+ },
+ "Vælg sprog": {
   "no": "Velg språk",
   "sv": "Välj språk",
-  "fi": "Valitse kieli"
-},
-"Krydderurter": {
+  "fi": "Valitse kieli",
+  "en": "Choose language"
+ },
+ "Krydderurter": {
   "no": "Urter",
   "sv": "Kryddörter",
-  "fi": "Yrtit"
-},
-"frøtyper hos Promo Seeds": {
+  "fi": "Yrtit",
+  "en": "Herbs"
+ },
+ "frøtyper hos Promo Seeds": {
   "no": "frøtyper hos Promo Seeds",
   "sv": "frösorter hos Promo Seeds",
-  "fi": "siemenlajit, Promo Seeds"
-},
-"Krydderurter til vindueskarm, altan og køkkenhave. Vælg den urt, der passer til jeres budskab.": {
+  "fi": "siemenlajit, Promo Seeds",
+  "en": "seed types from Promo Seeds"
+ },
+ "Krydderurter til vindueskarm, altan og køkkenhave. Vælg den urt, der passer til jeres budskab.": {
   "no": "Urter til vinduskarm, balkong og kjøkkenhage. Velg urten som passer til budskapet deres.",
   "sv": "Kryddörter för fönsterbräda, balkong och köksträdgård. Välj den ört som passar ert budskap.",
-  "fi": "Yrttejä ikkunalaudalle, parvekkeelle ja keittiöpuutarhaan. Valitkaa viestiinne sopiva yrtti."
-},
-"# sorter til frøposer og frøgaver.": {
+  "fi": "Yrttejä ikkunalaudalle, parvekkeelle ja keittiöpuutarhaan. Valitkaa viestiinne sopiva yrtti.",
+  "en": "Herbs for the windowsill, balcony and kitchen garden. Choose the herb that suits your message."
+ },
+ "# sorter til frøposer og frøgaver.": {
   "no": "# sorter til frøposer og frøgaver.",
   "sv": "# sorter till fröpåsar och frögåvor.",
-  "fi": "# lajiketta siemenpusseihin ja siemenlahjoihin."
-},
-"Kontorer i København · Helsinki": {
+  "fi": "# lajiketta siemenpusseihin ja siemenlahjoihin.",
+  "en": "# varieties for seed packets and seed gifts."
+ },
+ "Kontorer i København · Helsinki": {
   "no": "Kontorer i København · Helsinki",
   "sv": "Kontor i Köpenhamn · Helsingfors",
-  "fi": "Toimistot: Kööpenhamina · Helsinki"
-},
-"Promo Seeds – til forsiden": {
+  "fi": "Toimistot: Kööpenhamina · Helsinki",
+  "en": "Offices in Copenhagen · Helsinki"
+ },
+ "Promo Seeds – til forsiden": {
   "no": "Promo Seeds – til forsiden",
   "sv": "Promo Seeds – till startsidan",
-  "fi": "Promo Seeds – etusivulle"
-},
-"Hovedmenu": {
+  "fi": "Promo Seeds – etusivulle",
+  "en": "Promo Seeds – go to front page"
+ },
+ "Hovedmenu": {
   "no": "Hovedmeny",
   "sv": "Huvudmeny",
-  "fi": "Päävalikko"
-},
-"Frøposer": {
+  "fi": "Päävalikko",
+  "en": "Main menu"
+ },
+ "Frøposer": {
   "no": "Frøposer",
   "sv": "Fröpåsar",
-  "fi": "Siemenpussit"
-},
-"Frøgaver": {
+  "fi": "Siemenpussit",
+  "en": "Seed packets"
+ },
+ "Frøgaver": {
   "no": "Frøgaver",
   "sv": "Frögåvor",
-  "fi": "Siemenlahjat"
-},
-"Frøtyper": {
+  "fi": "Siemenlahjat",
+  "en": "Seed gifts"
+ },
+ "Frøtyper": {
   "no": "Frøtyper",
   "sv": "Frösorter",
-  "fi": "Siemenlajit"
-},
-"Grøntsager": {
+  "fi": "Siemenlajit",
+  "en": "Seed types"
+ },
+ "Grøntsager": {
   "no": "Grønnsaker",
   "sv": "Grönsaker",
-  "fi": "Vihannekset"
-},
-"Blomster": {
+  "fi": "Vihannekset",
+  "en": "Vegetables"
+ },
+ "Blomster": {
   "no": "Blomster",
   "sv": "Blommor",
-  "fi": "Kukat"
-},
-"Frøblandinger": {
+  "fi": "Kukat",
+  "en": "Flowers"
+ },
+ "Frøblandinger": {
   "no": "Frøblandinger",
   "sv": "Fröblandningar",
-  "fi": "Siemenseokset"
-},
-"Specialiteter": {
+  "fi": "Siemenseokset",
+  "en": "Flower mixtures"
+ },
+ "Specialiteter": {
   "no": "Spesialiteter",
   "sv": "Specialiteter",
-  "fi": "Erikoisuudet"
-},
-"Priser": {
+  "fi": "Erikoisuudet",
+  "en": "Specials"
+ },
+ "Priser": {
   "no": "Priser",
   "sv": "Priser",
-  "fi": "Hinnat"
-},
-"Vores frøfabrik": {
+  "fi": "Hinnat",
+  "en": "Prices"
+ },
+ "Vores frøfabrik": {
   "no": "Vår frøfabrikk",
   "sv": "Vår fröfabrik",
-  "fi": "Siementehtaamme"
-},
-"Kundecases": {
+  "fi": "Siementehtaamme",
+  "en": "Our seed factory"
+ },
+ "Kundecases": {
   "no": "Kundecaser",
   "sv": "Kundcase",
-  "fi": "Asiakastyöt"
-},
-"Søg": {
+  "fi": "Asiakastyöt",
+  "en": "Customer cases"
+ },
+ "Søg": {
   "no": "Søk",
   "sv": "Sök",
-  "fi": "Haku"
-},
-"Forhandler login": {
+  "fi": "Haku",
+  "en": "Search"
+ },
+ "Forhandler login": {
   "no": "Forhandlerinnlogging",
   "sv": "Återförsäljare",
-  "fi": "Jälleenmyyjät"
-},
-"Få et tilbud": {
+  "fi": "Jälleenmyyjät",
+  "en": "Reseller login"
+ },
+ "Få et tilbud": {
   "no": "Få et tilbud",
   "sv": "Få en offert",
-  "fi": "Pyydä tarjous"
-},
-"Brødkrumme": {
+  "fi": "Pyydä tarjous",
+  "en": "Get a quote"
+ },
+ "Brødkrumme": {
   "no": "Brødsmulesti",
   "sv": "Brödsmulor",
-  "fi": "Murupolku"
-},
-"Forside": {
+  "fi": "Murupolku",
+  "en": "Breadcrumb"
+ },
+ "Forside": {
   "no": "Forside",
   "sv": "Start",
-  "fi": "Etusivu"
-},
-"Vægt og antal frø er pr. pose.": {
+  "fi": "Etusivu",
+  "en": "Home"
+ },
+ "Vægt og antal frø er pr. pose.": {
   "no": "Vekt og antall frø er per pose.",
   "sv": "Vikt och antal frön är per påse.",
-  "fi": "Paino ja siementen määrä ovat pussia kohti."
-},
-"Sorter": {
+  "fi": "Paino ja siementen määrä ovat pussia kohti.",
+  "en": "Weight and number of seeds are per packet."
+ },
+ "Sorter": {
   "no": "Sorter",
   "sv": "Sorter",
-  "fi": "Lajikkeet"
-},
-"Citronbasilikum": {
+  "fi": "Lajikkeet",
+  "en": "Varieties"
+ },
+ "Citronbasilikum": {
   "no": "Sitronbasilikum",
   "sv": "Citronbasilika",
-  "fi": "Sitruunabasilika"
-},
-"# g · ca. # frø": {
+  "fi": "Sitruunabasilika",
+  "en": "Lemon basil"
+ },
+ "# g · ca. # frø": {
   "no": "# g · ca. # frø",
   "sv": "# g · ca # frön",
-  "fi": "# g · n. # siementä"
-},
-"ca. # frø": {
+  "fi": "# g · n. # siementä",
+  "en": "# g · approx. # seeds"
+ },
+ "ca. # frø": {
   "no": "ca. # frø",
   "sv": "ca # frön",
-  "fi": "n. # siementä"
-},
-"Varenr. B#": {
+  "fi": "n. # siementä",
+  "en": "approx. # seeds"
+ },
+ "Varenr. B#": {
   "no": "Varenr. B#",
   "sv": "Art.nr B#",
-  "fi": "Tuotenro B#"
-},
-"Varenr. BE#": {
+  "fi": "Tuotenro B#",
+  "en": "Item no. B#"
+ },
+ "Varenr. BE#": {
   "no": "Varenr. BE#",
   "sv": "Art.nr BE#",
-  "fi": "Tuotenro BE#"
-},
-"Basilikum": {
+  "fi": "Tuotenro BE#",
+  "en": "Item no. BE#"
+ },
+ "Basilikum": {
   "no": "Basilikum",
   "sv": "Basilika",
-  "fi": "Basilika"
-},
-"lilla": {
+  "fi": "Basilika",
+  "en": "Basil"
+ },
+ "lilla": {
   "no": "lilla",
   "sv": "lila",
-  "fi": "violetti"
-},
-"grøn": {
+  "fi": "violetti",
+  "en": "purple"
+ },
+ "grøn": {
   "no": "grønn",
   "sv": "grön",
-  "fi": "vihreä"
-},
-"Fås også økologisk": {
+  "fi": "vihreä",
+  "en": "green"
+ },
+ "Fås også økologisk": {
   "no": "Fås også økologisk",
   "sv": "Finns även ekologisk",
-  "fi": "Saatavana myös luomuna"
-},
-"Purløg": {
+  "fi": "Saatavana myös luomuna",
+  "en": "Also available organic"
+ },
+ "Purløg": {
   "no": "Gressløk",
   "sv": "Gräslök",
-  "fi": "Ruohosipuli"
-},
-"Citronmelisse": {
+  "fi": "Ruohosipuli",
+  "en": "Chives"
+ },
+ "Citronmelisse": {
   "no": "Sitronmelisse",
   "sv": "Citronmeliss",
-  "fi": "Sitruunamelissa"
-},
-"Dild": {
+  "fi": "Sitruunamelissa",
+  "en": "Lemon balm"
+ },
+ "Dild": {
   "no": "Dill",
   "sv": "Dill",
-  "fi": "Tilli"
-},
-"almindelig": {
+  "fi": "Tilli",
+  "en": "Dill"
+ },
+ "almindelig": {
   "no": "vanlig",
   "sv": "vanlig",
-  "fi": "tavallinen"
-},
-"Kamille": {
+  "fi": "tavallinen",
+  "en": "common"
+ },
+ "Kamille": {
   "no": "Kamille",
   "sv": "Kamomill",
-  "fi": "Kamomilla"
-},
-"Oregano": {
+  "fi": "Kamomilla",
+  "en": "Chamomile"
+ },
+ "Oregano": {
   "no": "Oregano",
   "sv": "Oregano",
-  "fi": "Oregano"
-},
-"Hjulkrone": {
+  "fi": "Oregano",
+  "en": "Oregano"
+ },
+ "Hjulkrone": {
   "no": "Agurkurt",
   "sv": "Gurkört",
-  "fi": "Purasruoho"
-},
-"Koriander": {
+  "fi": "Purasruoho",
+  "en": "Borage"
+ },
+ "Koriander": {
   "no": "Koriander",
   "sv": "Koriander",
-  "fi": "Korianteri"
-},
-"Katteurt": {
+  "fi": "Korianteri",
+  "en": "Coriander"
+ },
+ "Katteurt": {
   "no": "Kattemynte",
   "sv": "Kattmynta",
-  "fi": "Kissanminttu"
-},
-"Salvie": {
+  "fi": "Kissanminttu",
+  "en": "Catnip"
+ },
+ "Salvie": {
   "no": "Salvie",
   "sv": "Salvia",
-  "fi": "Salvia"
-},
-"bredbladet": {
+  "fi": "Salvia",
+  "en": "Sage"
+ },
+ "bredbladet": {
   "no": "bredbladet",
   "sv": "bredbladig",
-  "fi": "leveälehtinen"
-},
-"Timian": {
+  "fi": "leveälehtinen",
+  "en": "broad-leaved"
+ },
+ "Timian": {
   "no": "Timian",
   "sv": "Timjan",
-  "fi": "Timjami"
-},
-"Fennikel": {
+  "fi": "Timjami",
+  "en": "Thyme"
+ },
+ "Fennikel": {
   "no": "Fennikel",
   "sv": "Fänkål",
-  "fi": "Fenkoli"
-},
-"Krydderurteblanding": {
+  "fi": "Fenkoli",
+  "en": "Fennel"
+ },
+ "Krydderurteblanding": {
   "no": "Urteblanding",
   "sv": "Kryddörtsblandning",
-  "fi": "Yrttiseos"
-},
-"Persille": {
+  "fi": "Yrttiseos",
+  "en": "Mixture of herbs"
+ },
+ "Persille": {
   "no": "Persille",
   "sv": "Persilja",
-  "fi": "Persilja"
-},
-"almindelig, glatbladet": {
+  "fi": "Persilja",
+  "en": "Parsley"
+ },
+ "almindelig, glatbladet": {
   "no": "vanlig, glattbladet",
   "sv": "vanlig, slätbladig",
-  "fi": "tavallinen, sileälehtinen"
-},
-"Moss Curled, kruset": {
+  "fi": "tavallinen, sileälehtinen",
+  "en": "common, plain-leaved"
+ },
+ "Moss Curled, kruset": {
   "no": "Moss Curled, kruset",
   "sv": "Moss Curled, krusig",
-  "fi": "Moss Curled, kähärä"
-},
-"Karse": {
+  "fi": "Moss Curled, kähärä",
+  "en": "Moss Curled, curly"
+ },
+ "Karse": {
   "no": "Karse",
   "sv": "Krasse",
-  "fi": "Vihanneskrassi"
-},
-"Har I fundet jeres frø?": {
+  "fi": "Vihanneskrassi",
+  "en": "Cress"
+ },
+ "Har I fundet jeres frø?": {
   "no": "Har dere funnet frøene deres?",
   "sv": "Har ni hittat era frön?",
-  "fi": "Löysittekö sopivat siemenet?"
-},
-"Skriv til os med sort og varenummer, så vender vi tilbage med et tilbud.": {
+  "fi": "Löysittekö sopivat siemenet?",
+  "en": "Have you found your seeds?"
+ },
+ "Skriv til os med sort og varenummer, så vender vi tilbage med et tilbud.": {
   "no": "Skriv til oss med sort og varenummer, så kommer vi tilbake med et tilbud.",
   "sv": "Skriv till oss med sort och artikelnummer, så återkommer vi med en offert.",
-  "fi": "Lähettäkää meille lajike ja tuotenumero, niin palaamme tarjouksella."
-},
-"Grønne reklameprodukter til hele Norden.": {
+  "fi": "Lähettäkää meille lajike ja tuotenumero, niin palaamme tarjouksella.",
+  "en": "Write to us with the variety and item number, and we will get back to you with a quote."
+ },
+ "Grønne reklameprodukter til hele Norden.": {
   "no": "Grønne reklameprodukter til hele Norden.",
   "sv": "Gröna reklamprodukter för hela Norden.",
-  "fi": "Vihreitä mainostuotteita koko Pohjolaan."
-},
-"Danmark": {
+  "fi": "Vihreitä mainostuotteita koko Pohjolaan.",
+  "en": "Green promotional products for the Nordic countries."
+ },
+ "Danmark": {
   "no": "Danmark",
   "sv": "Danmark",
-  "fi": "Tanska"
-},
-"Finland": {
+  "fi": "Tanska",
+  "en": "Denmark"
+ },
+ "Finland": {
   "no": "Finland",
   "sv": "Finland",
-  "fi": "Suomi"
-},
-"01730 Vantaa": {
+  "fi": "Suomi",
+  "en": "Finland"
+ },
+ "01730 Vantaa": {
   "no": "01730 Vantaa",
   "sv": "01730 Vanda",
-  "fi": "01730 Vantaa"
-},
-"01730 Vantaa, Finland": {
+  "fi": "01730 Vantaa",
+  "en": "01730 Vantaa"
+ },
+ "01730 Vantaa, Finland": {
   "no": "01730 Vantaa, Finland",
   "sv": "01730 Vanda, Finland",
-  "fi": "01730 Vantaa, Suomi"
-},
-"Skriv eller ring": {
+  "fi": "01730 Vantaa, Suomi",
+  "en": "01730 Vantaa, Finland"
+ },
+ "Skriv eller ring": {
   "no": "Skriv eller ring",
   "sv": "Skriv eller ring",
-  "fi": "Kirjoita tai soita"
-},
-"Menu": {
+  "fi": "Kirjoita tai soita",
+  "en": "Write or call"
+ },
+ "Menu": {
   "no": "Meny",
   "sv": "Meny",
-  "fi": "Valikko"
-},
-"Om Promo Seeds": {
+  "fi": "Valikko",
+  "en": "Menu"
+ },
+ "Om Promo Seeds": {
   "no": "Om Promo Seeds",
   "sv": "Om Promo Seeds",
-  "fi": "Tietoa Promo Seedsistä"
-},
-"Kontakt": {
+  "fi": "Tietoa Promo Seedsistä",
+  "en": "About Promo Seeds"
+ },
+ "Kontakt": {
   "no": "Kontakt",
   "sv": "Kontakt",
-  "fi": "Yhteystiedot"
-},
-"Cookies": {
+  "fi": "Yhteystiedot",
+  "en": "Contact"
+ },
+ "Cookies": {
   "no": "Informasjonskapsler",
   "sv": "Cookies",
-  "fi": "Evästeet"
-},
-"Grøntsager og bær, som modtageren selv kan så. Vælg den sort, der passer til jeres budskab.": {
+  "fi": "Evästeet",
+  "en": "Cookies"
+ },
+ "Grøntsager og bær, som modtageren selv kan så. Vælg den sort, der passer til jeres budskab.": {
   "no": "Grønnsaker og bær som mottakeren kan så selv. Velg sorten som passer til budskapet deres.",
   "sv": "Grönsaker och bär som mottagaren själv kan så. Välj den sort som passar ert budskap.",
-  "fi": "Vihanneksia ja marjoja, jotka saaja voi kylvää itse. Valitkaa viestiinne sopiva lajike."
-},
-"Aubergine": {
+  "fi": "Vihanneksia ja marjoja, jotka saaja voi kylvää itse. Valitkaa viestiinne sopiva lajike.",
+  "en": "Vegetables and berries that the recipient can sow. Choose the variety that suits your message."
+ },
+ "Aubergine": {
   "no": "Aubergine",
   "sv": "Aubergine",
-  "fi": "Munakoiso"
-},
-"Rødbede": {
+  "fi": "Munakoiso",
+  "en": "Eggplant"
+ },
+ "Rødbede": {
   "no": "Rødbete",
   "sv": "Rödbeta",
-  "fi": "Punajuuri"
-},
-"Agurk": {
+  "fi": "Punajuuri",
+  "en": "Red beet"
+ },
+ "Agurk": {
   "no": "Agurk",
   "sv": "Gurka",
-  "fi": "Kurkku"
-},
-"Sukkermajs": {
+  "fi": "Kurkku",
+  "en": "Cucumber"
+ },
+ "Sukkermajs": {
   "no": "Sukkermais",
   "sv": "Sockermajs",
-  "fi": "Sokerimaissi"
-},
-"Radise": {
+  "fi": "Sokerimaissi",
+  "en": "Sweet corn"
+ },
+ "Radise": {
   "no": "Reddik",
   "sv": "Rädisa",
-  "fi": "Retiisi"
-},
-"blanding af runde sorter": {
+  "fi": "Retiisi",
+  "en": "Radish"
+ },
+ "blanding af runde sorter": {
   "no": "blanding av runde sorter",
   "sv": "blandning av runda sorter",
-  "fi": "pyöreiden lajikkeiden sekoitus"
-},
-"Rucola": {
+  "fi": "pyöreiden lajikkeiden sekoitus",
+  "en": "mixture of round varieties"
+ },
+ "Rucola": {
   "no": "Ruccola",
   "sv": "Ruccola",
-  "fi": "Rucola"
-},
-"dyrket": {
+  "fi": "Rucola",
+  "en": "Rocket"
+ },
+ "dyrket": {
   "no": "dyrket",
   "sv": "odlad",
-  "fi": "viljelty"
-},
-"Babyleaf-blanding": {
+  "fi": "viljelty",
+  "en": "cultivated"
+ },
+ "Babyleaf-blanding": {
   "no": "Babyleaf-blanding",
   "sv": "Babyleaf-blandning",
-  "fi": "Babyleaf-seos"
-},
-"Hovedsalat": {
+  "fi": "Babyleaf-seos",
+  "en": "Baby leaf mixture"
+ },
+ "Hovedsalat": {
   "no": "Hodesalat",
   "sv": "Huvudsallat",
-  "fi": "Keräsalaatti"
-},
-"Bladbede": {
+  "fi": "Keräsalaatti",
+  "en": "Butterhead lettuce"
+ },
+ "Bladbede": {
   "no": "Mangold",
   "sv": "Mangold",
-  "fi": "Lehtimangoldi"
-},
-"Rhubarb Chard, rød": {
+  "fi": "Lehtimangoldi",
+  "en": "Spinach beet"
+ },
+ "Rhubarb Chard, rød": {
   "no": "Rhubarb Chard, rød",
   "sv": "Rhubarb Chard, röd",
-  "fi": "Rhubarb Chard, punainen"
-},
-"Forårsløg": {
+  "fi": "Rhubarb Chard, punainen",
+  "en": "Rhubarb Chard, red"
+ },
+ "Forårsløg": {
   "no": "Vårløk",
   "sv": "Salladslök",
-  "fi": "Kevätsipuli"
-},
-"Gulerod": {
+  "fi": "Kevätsipuli",
+  "en": "Spring onion"
+ },
+ "Gulerod": {
   "no": "Gulrot",
   "sv": "Morot",
-  "fi": "Porkkana"
-},
-"Hvidkløver": {
+  "fi": "Porkkana",
+  "en": "Carrot"
+ },
+ "Hvidkløver": {
   "no": "Hvitkløver",
   "sv": "Vitklöver",
-  "fi": "Valkoapila"
-},
-"Ærter": {
+  "fi": "Valkoapila",
+  "en": "White clover"
+ },
+ "Ærter": {
   "no": "Erter",
   "sv": "Ärter",
-  "fi": "Herne"
-},
-"Kræver plantepas": {
+  "fi": "Herne",
+  "en": "Peas"
+ },
+ "Kræver plantepas": {
   "no": "Krever plantepass",
   "sv": "Kräver växtpass",
-  "fi": "Vaatii kasvipassin"
-},
-"Spinat": {
+  "fi": "Vaatii kasvipassin",
+  "en": "Requires plant passport"
+ },
+ "Spinat": {
   "no": "Spinat",
   "sv": "Spenat",
-  "fi": "Pinaatti"
-},
-"Italiensk rajgræs": {
+  "fi": "Pinaatti",
+  "en": "Spinach"
+ },
+ "Italiensk rajgræs": {
   "no": "Italiensk raigras",
   "sv": "Italienskt rajgräs",
-  "fi": "Italianraiheinä"
-},
-"Sommerblomster, solsikker og flerårige sorter. Vælg den blomst, der passer til jeres budskab.": {
+  "fi": "Italianraiheinä",
+  "en": "Italian ryegrass"
+ },
+ "Sommerblomster, solsikker og flerårige sorter. Vælg den blomst, der passer til jeres budskab.": {
   "no": "Sommerblomster, solsikker og flerårige sorter. Velg blomsten som passer til budskapet deres.",
   "sv": "Sommarblommor, solrosor och fleråriga sorter. Välj den blomma som passar ert budskap.",
-  "fi": "Kesäkukkia, auringonkukkia ja monivuotisia lajeja. Valitkaa viestiinne sopiva kukka."
-},
-"Klinte": {
+  "fi": "Kesäkukkia, auringonkukkia ja monivuotisia lajeja. Valitkaa viestiinne sopiva kukka.",
+  "en": "Summer flowers, sunflowers and perennials. Choose the flower that suits your message."
+ },
+ "Klinte": {
   "no": "Klinte",
   "sv": "Klätt",
-  "fi": "Aurankukka"
-},
-"Løvemund": {
+  "fi": "Aurankukka",
+  "en": "Corncockle"
+ },
+ "Løvemund": {
   "no": "Løvemunn",
   "sv": "Lejongap",
-  "fi": "Leijonankita"
-},
-"høj, blandede farver": {
+  "fi": "Leijonankita",
+  "en": "Snapdragon"
+ },
+ "høj, blandede farver": {
   "no": "høy, blandede farger",
   "sv": "hög, blandade färger",
-  "fi": "korkea, värisekoitus"
-},
-"Morgenfrue": {
+  "fi": "korkea, värisekoitus",
+  "en": "tall, mixed colours"
+ },
+ "Morgenfrue": {
   "no": "Ringblomst",
   "sv": "Ringblomma",
-  "fi": "Kehäkukka"
-},
-"dobbeltblomstret, blandede farver": {
+  "fi": "Kehäkukka",
+  "en": "Calendula"
+ },
+ "dobbeltblomstret, blandede farver": {
   "no": "fylte blomster, blandede farger",
   "sv": "fylld, blandade färger",
-  "fi": "kerrottu, värisekoitus"
-},
-"Golden Emperor, gyldengul": {
+  "fi": "kerrottu, värisekoitus",
+  "en": "double, mixed colours"
+ },
+ "Golden Emperor, gyldengul": {
   "no": "Golden Emperor, gyllengul",
   "sv": "Golden Emperor, guldgul",
-  "fi": "Golden Emperor, kullankeltainen"
-},
-"Skønhedsøje": {
+  "fi": "Golden Emperor, kullankeltainen",
+  "en": "Golden Emperor, golden yellow"
+ },
+ "Skønhedsøje": {
   "no": "Skjønnhetsøye",
   "sv": "Tigeröga",
-  "fi": "Kaunosilmä"
-},
-"Sommerasters": {
+  "fi": "Kaunosilmä",
+  "en": "Coreopsis"
+ },
+ "Sommerasters": {
   "no": "Sommerasters",
   "sv": "Sommaraster",
-  "fi": "Kesäasteri"
-},
-"Dwarf Resistant, lav, blandede farver": {
+  "fi": "Kesäasteri",
+  "en": "China aster"
+ },
+ "Dwarf Resistant, lav, blandede farver": {
   "no": "Dwarf Resistant, lav, blandede farger",
   "sv": "Dwarf Resistant, låg, blandade färger",
-  "fi": "Dwarf Resistant, matala, värisekoitus"
-},
-"pæonblomstret, sølvblå": {
+  "fi": "Dwarf Resistant, matala, värisekoitus",
+  "en": "Dwarf Resistant, low, mixed colours"
+ },
+ "pæonblomstret, sølvblå": {
   "no": "peonblomstret, sølvblå",
   "sv": "pionblommig, silverblå",
-  "fi": "pionikukkainen, hopeansininen"
-},
-"Kornblomst": {
+  "fi": "pionikukkainen, hopeansininen",
+  "en": "peony-flowered, silvery blue"
+ },
+ "Kornblomst": {
   "no": "Kornblomst",
   "sv": "Blåklint",
-  "fi": "Ruiskaunokki"
-},
-"Blue Ball, blå": {
+  "fi": "Ruiskaunokki",
+  "en": "Cornflower"
+ },
+ "Blue Ball, blå": {
   "no": "Blue Ball, blå",
   "sv": "Blue Ball, blå",
-  "fi": "Blue Ball, sininen"
-},
-"Stolt kavaler": {
+  "fi": "Blue Ball, sininen",
+  "en": "Blue Ball, blue"
+ },
+ "Stolt kavaler": {
   "no": "Pyntekorg",
   "sv": "Rosenskära",
-  "fi": "Punakosmos"
-},
-"Dwarf Sensation, lav, blandede farver": {
+  "fi": "Punakosmos",
+  "en": "Cosmos"
+ },
+ "Dwarf Sensation, lav, blandede farver": {
   "no": "Dwarf Sensation, lav, blandede farger",
   "sv": "Dwarf Sensation, låg, blandade färger",
-  "fi": "Dwarf Sensation, matala, värisekoitus"
-},
-"Jomfruskørt": {
+  "fi": "Dwarf Sensation, matala, värisekoitus",
+  "en": "Dwarf Sensation, low, mixed colours"
+ },
+ "Jomfruskørt": {
   "no": "Trefarget vindel",
   "sv": "Trefärgad vinda",
-  "fi": "Kolmivärikierto"
-},
-"Convolvulus tricolor, blandede farver": {
+  "fi": "Kolmivärikierto",
+  "en": "Dwarf morning glory"
+ },
+ "Convolvulus tricolor, blandede farver": {
   "no": "Convolvulus tricolor, blandede farger",
   "sv": "Convolvulus tricolor, blandade färger",
-  "fi": "Convolvulus tricolor, värisekoitus"
-},
-"Sensation, blandede farver": {
+  "fi": "Convolvulus tricolor, värisekoitus",
+  "en": "Convolvulus tricolor, mixed colours"
+ },
+ "Sensation, blandede farver": {
   "no": "Sensation, blandede farger",
   "sv": "Sensation, blandade färger",
-  "fi": "Sensation, värisekoitus"
-},
-"Solsikke": {
+  "fi": "Sensation, värisekoitus",
+  "en": "Sensation, mixed colours"
+ },
+ "Solsikke": {
   "no": "Solsikke",
   "sv": "Solros",
-  "fi": "Auringonkukka"
-},
-"Giganteus, høj": {
+  "fi": "Auringonkukka",
+  "en": "Sunflower"
+ },
+ "Giganteus, høj": {
   "no": "Giganteus, høy",
   "sv": "Giganteus, hög",
-  "fi": "Giganteus, korkea"
-},
-"Sunspot, lav": {
+  "fi": "Giganteus, korkea",
+  "en": "Giganteus, tall"
+ },
+ "Sunspot, lav": {
   "no": "Sunspot, lav",
   "sv": "Sunspot, låg",
-  "fi": "Sunspot, matala"
-},
-"Peredovick, mellemhøj": {
+  "fi": "Sunspot, matala",
+  "en": "Sunspot, low"
+ },
+ "Peredovick, mellemhøj": {
   "no": "Peredovick, middels høy",
   "sv": "Peredovick, medelhög",
-  "fi": "Peredovick, keskikorkea"
-},
-"Økologisk": {
+  "fi": "Peredovick, keskikorkea",
+  "en": "Peredovick, medium height"
+ },
+ "Økologisk": {
   "no": "Økologisk",
   "sv": "Ekologisk",
-  "fi": "Luomu"
-},
-"Sløjfeblomst": {
+  "fi": "Luomu",
+  "en": "Organic"
+ },
+ "Sløjfeblomst": {
   "no": "Sløyfeblomst",
   "sv": "Iberis",
-  "fi": "Valkosaippo"
-},
-"Iberis amara Empress, hyacintblomstret": {
+  "fi": "Valkosaippo",
+  "en": "Candytuft"
+ },
+ "Iberis amara Empress, hyacintblomstret": {
   "no": "Iberis amara Empress, hyasintblomstret",
   "sv": "Iberis amara Empress, hyacintblommig",
-  "fi": "Iberis amara Empress, hyasinttikukkainen"
-},
-"Purpur-pragtsnerle": {
+  "fi": "Iberis amara Empress, hyasinttikukkainen",
+  "en": "Iberis amara Empress, hyacinth-flowered"
+ },
+ "Purpur-pragtsnerle": {
   "no": "Purpurpraktvindel",
   "sv": "Purpurvinda",
-  "fi": "Aitoelämänlanka"
-},
-"Ipomoea purpurea, blandede farver": {
+  "fi": "Aitoelämänlanka",
+  "en": "Morning glory"
+ },
+ "Ipomoea purpurea, blandede farver": {
   "no": "Ipomoea purpurea, blandede farger",
   "sv": "Ipomoea purpurea, blandade färger",
-  "fi": "Ipomoea purpurea, värisekoitus"
-},
-"Jomfru i det grønne": {
+  "fi": "Ipomoea purpurea, värisekoitus",
+  "en": "Ipomoea purpurea, mixed colours"
+ },
+ "Jomfru i det grønne": {
   "no": "Jomfru i det grønne",
   "sv": "Jungfrun i det gröna",
-  "fi": "Tarhaneito"
-},
-"Persian Jewels, blandede farver": {
+  "fi": "Tarhaneito",
+  "en": "Love-in-a-mist"
+ },
+ "Persian Jewels, blandede farver": {
   "no": "Persian Jewels, blandede farger",
   "sv": "Persian Jewels, blandade färger",
-  "fi": "Persian Jewels, värisekoitus"
-},
-"Valmue": {
+  "fi": "Persian Jewels, värisekoitus",
+  "en": "Persian Jewels, mixed colours"
+ },
+ "Valmue": {
   "no": "Valmue",
   "sv": "Vallmo",
-  "fi": "Unikko"
-},
-"enkeltblomstret, rød": {
+  "fi": "Unikko",
+  "en": "Poppy"
+ },
+ "enkeltblomstret, rød": {
   "no": "enkle blomster, rød",
   "sv": "enkel, röd",
-  "fi": "yksinkertainen, punainen"
-},
-"Pæonvalmue": {
+  "fi": "yksinkertainen, punainen",
+  "en": "single, red"
+ },
+ "Pæonvalmue": {
   "no": "Peonvalmue",
   "sv": "Pionvallmo",
-  "fi": "Pioniunikko"
-},
-"Prydsalvie": {
+  "fi": "Pioniunikko",
+  "en": "Peony poppy"
+ },
+ "Prydsalvie": {
   "no": "Broket salvie",
   "sv": "Broksalvia",
-  "fi": "Kirjosalvia"
-},
-"Tallerkensmækker": {
+  "fi": "Kirjosalvia",
+  "en": "Annual clary sage"
+ },
+ "Tallerkensmækker": {
   "no": "Blomkarse",
   "sv": "Blomsterkrasse",
-  "fi": "Koristekrassi"
-},
-"Tom Thumb, blandede farver": {
+  "fi": "Koristekrassi",
+  "en": "Nasturtium"
+ },
+ "Tom Thumb, blandede farver": {
   "no": "Tom Thumb, blandede farger",
   "sv": "Tom Thumb, blandade färger",
-  "fi": "Tom Thumb, värisekoitus"
-},
-"Frøkenhat": {
+  "fi": "Tom Thumb, värisekoitus",
+  "en": "Tom Thumb, mixed colours"
+ },
+ "Frøkenhat": {
   "no": "Zinnia",
   "sv": "Zinnia",
-  "fi": "Tsinnia"
-},
-"dahliablomstret, blandede farver": {
+  "fi": "Tsinnia",
+  "en": "Zinnia"
+ },
+ "dahliablomstret, blandede farver": {
   "no": "dahliablomstret, blandede farger",
   "sv": "dahliablommig, blandade färger",
-  "fi": "daaliakukkainen, värisekoitus"
-},
-"Studenternellike": {
+  "fi": "daaliakukkainen, värisekoitus",
+  "en": "dahlia-flowered, mixed colours"
+ },
+ "Studenternellike": {
   "no": "Busknellik",
   "sv": "Borstnejlika",
-  "fi": "Harjaneilikka"
-},
-"høj, dobbeltblomstret, blandede farver": {
+  "fi": "Harjaneilikka",
+  "en": "Sweet William"
+ },
+ "høj, dobbeltblomstret, blandede farver": {
   "no": "høy, fylte blomster, blandede farger",
   "sv": "hög, fylld, blandade färger",
-  "fi": "korkea, kerrottu, värisekoitus"
-},
-"Forglemmigej": {
+  "fi": "korkea, kerrottu, värisekoitus",
+  "en": "tall, double, mixed colours"
+ },
+ "Forglemmigej": {
   "no": "Forglemmegei",
   "sv": "Förgätmigej",
-  "fi": "Lemmikki"
-},
-"blå": {
+  "fi": "Lemmikki",
+  "en": "Forget-me-not"
+ },
+ "blå": {
   "no": "blå",
   "sv": "blå",
-  "fi": "sininen"
-},
-"Hvid okseøje": {
+  "fi": "sininen",
+  "en": "blue"
+ },
+ "Hvid okseøje": {
   "no": "Prestekrage",
   "sv": "Prästkrage",
-  "fi": "Päivänkakkara"
-},
-"Flerårig hør": {
+  "fi": "Päivänkakkara",
+  "en": "Oxeye daisy"
+ },
+ "Flerårig hør": {
   "no": "Flerårig lin",
   "sv": "Flerårigt lin",
-  "fi": "Monivuotinen pellava"
-},
-"Honningurt": {
+  "fi": "Monivuotinen pellava",
+  "en": "Perennial flax"
+ },
+ "Honningurt": {
   "no": "Honningurt",
   "sv": "Honungsört",
-  "fi": "Hunajakukka"
-},
-"tiltrækker bier": {
+  "fi": "Hunajakukka",
+  "en": "Phacelia"
+ },
+ "tiltrækker bier": {
   "no": "tiltrekker bier",
   "sv": "lockar bin",
-  "fi": "houkuttelee mehiläisiä"
-},
-"Færdige blomsterblandinger, blandt andet til bier, sommerfugle og fugle. Vælg den blanding, der passer til jeres budskab.": {
+  "fi": "houkuttelee mehiläisiä",
+  "en": "attracts bees"
+ },
+ "Færdige blomsterblandinger, blandt andet til bier, sommerfugle og fugle. Vælg den blanding, der passer til jeres budskab.": {
   "no": "Ferdige blomsterblandinger, blant annet for bier, sommerfugler og fugler. Velg blandingen som passer til budskapet deres.",
   "sv": "Färdiga blomsterblandningar, bland annat för bin, fjärilar och fåglar. Välj den blandning som passar ert budskap.",
-  "fi": "Valmiita kukkaseoksia muun muassa mehiläisille, perhosille ja linnuille. Valitkaa viestiinne sopiva seos."
-},
-"Tillæg på # € pr. frøpose, uden moms.": {
+  "fi": "Valmiita kukkaseoksia muun muassa mehiläisille, perhosille ja linnuille. Valitkaa viestiinne sopiva seos.",
+  "en": "Ready-made flower mixtures, for example for bees, butterflies and birds. Choose the mixture that suits your message."
+ },
+ "Tillæg på # € pr. frøpose, uden moms.": {
   "no": "Tillegg på # € per frøpose, uten mva.",
   "sv": "Tillägg på # € per fröpåse, exkl. moms.",
-  "fi": "Lisähinta # € siemenpussilta, ilman alv:tä."
-},
-"Sommerblomster": {
+  "fi": "Lisähinta # € siemenpussilta, ilman alv:tä.",
+  "en": "Surcharge of # € per seed packet, excl. VAT."
+ },
+ "Sommerblomster": {
   "no": "Sommerblomster",
   "sv": "Sommarblommor",
-  "fi": "Kesäkukat"
-},
-"Snitblomster": {
+  "fi": "Kesäkukat",
+  "en": "Summer flowers"
+ },
+ "Snitblomster": {
   "no": "Snittblomster",
   "sv": "Snittblommor",
-  "fi": "Leikkokukat"
-},
-"Tübinger biblanding": {
+  "fi": "Leikkokukat",
+  "en": "Cut flower mixture"
+ },
+ "Tübinger biblanding": {
   "no": "Tübinger bieblanding",
   "sv": "Tübinger biblandning",
-  "fi": "Tübinger-mehiläisseos"
-},
-"Sommerfugleblanding": {
+  "fi": "Tübinger-mehiläisseos",
+  "en": "Tübinger bee mixture"
+ },
+ "Sommerfugleblanding": {
   "no": "Sommerfuglblanding",
   "sv": "Fjärilsblandning",
-  "fi": "Perhosseos"
-},
-"uden plantepas": {
+  "fi": "Perhosseos",
+  "en": "Butterfly mixture"
+ },
+ "uden plantepas": {
   "no": "uten plantepass",
   "sv": "utan växtpass",
-  "fi": "ilman kasvipassia"
-},
-"Biblanding": {
+  "fi": "ilman kasvipassia",
+  "en": "without plant passport"
+ },
+ "Biblanding": {
   "no": "Bieblanding",
   "sv": "Biblandning",
-  "fi": "Mehiläisseos"
-},
-"Fugleblanding": {
+  "fi": "Mehiläisseos",
+  "en": "Bee mixture"
+ },
+ "Fugleblanding": {
   "no": "Fugleblanding",
   "sv": "Fågelblandning",
-  "fi": "Lintuseos"
-},
-"tiltrækker fugle": {
+  "fi": "Lintuseos",
+  "en": "Bird mixture"
+ },
+ "tiltrækker fugle": {
   "no": "tiltrekker fugler",
   "sv": "lockar fåglar",
-  "fi": "houkuttelee lintuja"
-},
-"Vilde blomster": {
+  "fi": "houkuttelee lintuja",
+  "en": "attracts birds"
+ },
+ "Vilde blomster": {
   "no": "Ville blomster",
   "sv": "Vilda blommor",
-  "fi": "Luonnonkukat"
-},
-"Mariehøneblanding": {
+  "fi": "Luonnonkukat",
+  "en": "Wildflower mixture"
+ },
+ "Mariehøneblanding": {
   "no": "Marihøneblanding",
   "sv": "Nyckelpigeblandning",
-  "fi": "Leppäkerttuseos"
-},
-"Engblomster": {
+  "fi": "Leppäkerttuseos",
+  "en": "Ladybug mixture"
+ },
+ "Engblomster": {
   "no": "Engblomster",
   "sv": "Ängsblommor",
-  "fi": "Niittykukat"
-},
-"Vejkantsblanding": {
+  "fi": "Niittykukat",
+  "en": "Meadow flowers"
+ },
+ "Vejkantsblanding": {
   "no": "Veikantblanding",
   "sv": "Vägkantsblandning",
-  "fi": "Tienvarsiseos"
-},
-"Bær, tomater, chili, passionsfrugt og andre særlige frø. Vælg den sort, der passer til jeres budskab.": {
+  "fi": "Tienvarsiseos",
+  "en": "Roadside mixture"
+ },
+ "Bær, tomater, chili, passionsfrugt og andre særlige frø. Vælg den sort, der passer til jeres budskab.": {
   "no": "Bær, tomater, chili, pasjonsfrukt og andre spesielle frø. Velg sorten som passer til budskapet deres.",
   "sv": "Bär, tomater, chili, passionsfrukt och andra speciella frön. Välj den sort som passar ert budskap.",
-  "fi": "Marjoja, tomaatteja, chiliä, passiohedelmää ja muita erikoisia siemeniä. Valitkaa viestiinne sopiva lajike."
-},
-"Alpejordbær": {
+  "fi": "Marjoja, tomaatteja, chiliä, passiohedelmää ja muita erikoisia siemeniä. Valitkaa viestiinne sopiva lajike.",
+  "en": "Berries, tomatoes, chilli, passion fruit and other special seeds. Choose the variety that suits your message."
+ },
+ "Alpejordbær": {
   "no": "Månedsjordbær",
   "sv": "Månadssmultron",
-  "fi": "Kuukausimansikka"
-},
-"Peberfrugt": {
+  "fi": "Kuukausimansikka",
+  "en": "Alpine strawberry"
+ },
+ "Peberfrugt": {
   "no": "Paprika",
   "sv": "Paprika",
-  "fi": "Paprika"
-},
-"Chili": {
+  "fi": "Paprika",
+  "en": "Sweet pepper"
+ },
+ "Chili": {
   "no": "Chili",
   "sv": "Chili",
-  "fi": "Chili"
-},
-"Cayenne, lang og slank": {
+  "fi": "Chili",
+  "en": "Hot pepper"
+ },
+ "Cayenne, lang og slank": {
   "no": "Cayenne, lang og slank",
   "sv": "Cayenne, lång och smal",
-  "fi": "Cayenne, pitkä ja kapea"
-},
-"Cherrytomat": {
+  "fi": "Cayenne, pitkä ja kapea",
+  "en": "Cayenne, long slim"
+ },
+ "Cherrytomat": {
   "no": "Cherrytomat",
   "sv": "Körsbärstomat",
-  "fi": "Kirsikkatomaatti"
-},
-"Red Cherry – Cerise, småfrugtet": {
+  "fi": "Kirsikkatomaatti",
+  "en": "Cherry tomato"
+ },
+ "Red Cherry – Cerise, småfrugtet": {
   "no": "Red Cherry – Cerise, småfruktet",
   "sv": "Red Cherry – Cerise, småfruktig",
-  "fi": "Red Cherry – Cerise, pienihedelmäinen"
-},
-"Tomat": {
+  "fi": "Red Cherry – Cerise, pienihedelmäinen",
+  "en": "Red Cherry – Cerise, small-fruited"
+ },
+ "Tomat": {
   "no": "Tomat",
   "sv": "Tomat",
-  "fi": "Tomaatti"
-},
-"Squash": {
+  "fi": "Tomaatti",
+  "en": "Tomato"
+ },
+ "Squash": {
   "no": "Squash",
   "sv": "Squash",
-  "fi": "Kesäkurpitsa"
-},
-"Passionsfrugt": {
+  "fi": "Kesäkurpitsa",
+  "en": "Summer squash"
+ },
+ "Passionsfrugt": {
   "no": "Pasjonsfrukt",
   "sv": "Passionsfrukt",
-  "fi": "Passiohedelmä"
-},
-"Rødgran": {
+  "fi": "Passiohedelmä",
+  "en": "Passion fruit"
+ },
+ "Rødgran": {
   "no": "Gran",
   "sv": "Gran",
-  "fi": "Metsäkuusi"
-},
-"Picea abies, juletræ": {
+  "fi": "Metsäkuusi",
+  "en": "Norway spruce"
+ },
+ "Picea abies, juletræ": {
   "no": "Picea abies, juletre",
   "sv": "Picea abies, julgran",
-  "fi": "Picea abies, joulukuusi"
-},
-"Frøposer med eget tryk": {
+  "fi": "Picea abies, joulukuusi",
+  "en": "Picea abies, Christmas tree"
+ },
+ "Frøposer med eget tryk": {
   "no": "Frøposer med eget trykk",
   "sv": "Fröpåsar med eget tryck",
-  "fi": "Siemenpussit omalla painatuksella"
-},
-"Få lavet frøposer, der passer til netop jeres aktivitet, kampagne, tema, produkt eller virksomhedsprofil.": {
+  "fi": "Siemenpussit omalla painatuksella",
+  "en": "Seed packets with your own print"
+ },
+ "Få lavet frøposer, der passer til netop jeres aktivitet, kampagne, tema, produkt eller virksomhedsprofil.": {
   "no": "Få laget frøposer som passer til akkurat deres aktivitet, kampanje, tema, produkt eller bedriftsprofil.",
   "sv": "Låt oss göra fröpåsar som passar just er aktivitet, kampanj, ert tema, er produkt eller företagsprofil.",
-  "fi": "Teetättäkää siemenpusseja, jotka sopivat juuri teidän tapahtumaanne, kampanjaanne, teemaanne, tuotteeseenne tai yritysilmeeseenne."
-},
-"En frøpose kan bruges som budbringer af jeres virksomheds budskaber.": {
+  "fi": "Teetättäkää siemenpusseja, jotka sopivat juuri teidän tapahtumaanne, kampanjaanne, teemaanne, tuotteeseenne tai yritysilmeeseenne.",
+  "en": "Have seed packets made to suit your event, campaign, theme, product or company profile."
+ },
+ "En frøpose kan bruges som budbringer af jeres virksomheds budskaber.": {
   "no": "En frøpose kan brukes til å formidle bedriftens budskap.",
   "sv": "En fröpåse kan användas för att förmedla ert företags budskap.",
-  "fi": "Siemenpussi voi viedä perille yrityksenne viestin."
-},
-"Samtidig er det en lille gave, der skaber glæde. Den gemmes af modtageren og huskes.": {
+  "fi": "Siemenpussi voi viedä perille yrityksenne viestin.",
+  "en": "A seed packet can carry your company's message."
+ },
+ "Samtidig er det en lille gave, der skaber glæde. Den gemmes af modtageren og huskes.": {
   "no": "Samtidig er den en liten gave som skaper glede. Mottakeren tar vare på den og husker den.",
   "sv": "Samtidigt är den en liten gåva som skapar glädje. Mottagaren sparar den och minns den.",
-  "fi": "Samalla se on pieni lahja, joka ilahduttaa. Saaja säilyttää sen ja muistaa sen."
-},
-"Frøposer med tryk for": {
+  "fi": "Samalla se on pieni lahja, joka ilahduttaa. Saaja säilyttää sen ja muistaa sen.",
+  "en": "It is also a small gift that brings joy. The recipient keeps it and remembers it."
+ },
+ "Frøposer med tryk for": {
   "no": "Frøposer med trykk for",
   "sv": "Fröpåsar med tryck för",
-  "fi": "Painetut siemenpussit:"
-},
-"Frøpose med tryk for": {
+  "fi": "Painetut siemenpussit:",
+  "en": "Printed seed packets for"
+ },
+ "Frøpose med tryk for": {
   "no": "Frøpose med trykk for",
   "sv": "Fröpåse med tryck för",
-  "fi": "Painettu siemenpussi:"
-},
-"Frøposer med tryk for Søstrene Grene, Skoringen og Kolumbus": {
+  "fi": "Painettu siemenpussi:",
+  "en": "Printed seed packet for"
+ },
+ "Frøposer med tryk for Søstrene Grene, Skoringen og Kolumbus": {
   "no": "Frøposer med trykk for Søstrene Grene, Skoringen og Kolumbus",
   "sv": "Fröpåsar med tryck för Søstrene Grene, Skoringen och Kolumbus",
-  "fi": "Painetut siemenpussit: Søstrene Grene, Skoringen ja Kolumbus"
-},
-"Størrelser": {
+  "fi": "Painetut siemenpussit: Søstrene Grene, Skoringen ja Kolumbus",
+  "en": "Printed seed packets for Søstrene Grene, Skoringen and Kolumbus"
+ },
+ "Størrelser": {
   "no": "Størrelser",
   "sv": "Storlekar",
-  "fi": "Koot"
-},
-"Frøposer fås i disse standardstørrelser:": {
+  "fi": "Koot",
+  "en": "Sizes"
+ },
+ "Frøposer fås i disse standardstørrelser:": {
   "no": "Frøposer fås i disse standardstørrelsene:",
   "sv": "Fröpåsar finns i dessa standardstorlekar:",
-  "fi": "Siemenpusseja on saatavana näissä vakiokoissa:"
-},
-"Trykmuligheder": {
+  "fi": "Siemenpusseja on saatavana näissä vakiokoissa:",
+  "en": "Seed packets are available in these standard sizes:"
+ },
+ "Trykmuligheder": {
   "no": "Trykkmuligheter",
   "sv": "Tryckmöjligheter",
-  "fi": "Painatusvaihtoehdot"
-},
-"4-farvet tryk på begge sider er med som standard, med motiv efter ønske": {
+  "fi": "Painatusvaihtoehdot",
+  "en": "Print options"
+ },
+ "4-farvet tryk på begge sider er med som standard, med motiv efter ønske": {
   "no": "4-fargers trykk på begge sider er standard, med motiv etter ønske",
   "sv": "4-färgstryck på båda sidorna ingår som standard, med valfritt motiv",
-  "fi": "Neliväripainatus molemmin puolin kuuluu vakiona, aihe toiveiden mukaan"
-},
-"Trykfiler leveres i CMYK, mindst 210 DPI": {
+  "fi": "Neliväripainatus molemmin puolin kuuluu vakiona, aihe toiveiden mukaan",
+  "en": "4-colour print on both sides is included as standard, with the design of your choice"
+ },
+ "Trykfiler leveres i CMYK, mindst 210 DPI": {
   "no": "Trykkfiler leveres i CMYK, minst 210 DPI",
   "sv": "Tryckfiler lämnas i CMYK, minst 210 DPI",
-  "fi": "Painotiedostot toimitetaan CMYK-väreissä, vähintään 210 DPI"
-},
-"Oplag": {
+  "fi": "Painotiedostot toimitetaan CMYK-väreissä, vähintään 210 DPI",
+  "en": "Print files must be supplied in CMYK, at least 210 DPI"
+ },
+ "Oplag": {
   "no": "Opplag",
   "sv": "Upplaga",
-  "fi": "Painosmäärä"
-},
-"Alle størrelser fås fra 500 stk. med 4-farvet tryk på begge sider og standardfrøsort til hurtig levering.": {
+  "fi": "Painosmäärä",
+  "en": "Quantities"
+ },
+ "Alle størrelser fås fra 500 stk. med 4-farvet tryk på begge sider og standardfrøsort til hurtig levering.": {
   "no": "Alle størrelser fås fra 500 stk. med 4-fargers trykk på begge sider og standard frøsort for rask levering.",
   "sv": "Alla storlekar finns från 500 st med 4-färgstryck på båda sidorna och standardfrösort för snabb leverans.",
-  "fi": "Kaikkia kokoja saa alkaen 500 kpl neliväripainatuksella molemmin puolin ja vakiosiemenlajilla nopeaan toimitukseen."
-},
-"Trykskabeloner": {
+  "fi": "Kaikkia kokoja saa alkaen 500 kpl neliväripainatuksella molemmin puolin ja vakiosiemenlajilla nopeaan toimitukseen.",
+  "en": "All sizes are available from 500 pcs. with 4-colour print on both sides and a standard seed variety for fast delivery."
+ },
+ "Trykskabeloner": {
   "no": "Trykkmaler",
   "sv": "Tryckmallar",
-  "fi": "Painopohjat"
-},
-"Hent skabelonen til jeres størrelse som PDF:": {
+  "fi": "Painopohjat",
+  "en": "Print templates"
+ },
+ "Hent skabelonen til jeres størrelse som PDF:": {
   "no": "Last ned malen for deres størrelse som PDF:",
   "sv": "Ladda ner mallen för er storlek som PDF:",
-  "fi": "Ladatkaa kokonne painopohja PDF-tiedostona:"
-},
-"Frøposer, vi har lavet": {
+  "fi": "Ladatkaa kokonne painopohja PDF-tiedostona:",
+  "en": "Download the template for your size as a PDF:"
+ },
+ "Frøposer, vi har lavet": {
   "no": "Frøposer vi har laget",
   "sv": "Fröpåsar vi har gjort",
-  "fi": "Tekemiämme siemenpusseja"
-},
-"Se alle kundecases": {
+  "fi": "Tekemiämme siemenpusseja",
+  "en": "Seed packets we have made"
+ },
+ "Se alle kundecases": {
   "no": "Se alle kundecaser",
   "sv": "Se alla kundcase",
-  "fi": "Katso kaikki asiakastyöt"
-},
-"Vælg frø til posen": {
+  "fi": "Katso kaikki asiakastyöt",
+  "en": "See all customer cases"
+ },
+ "Vælg frø til posen": {
   "no": "Velg frø til posen",
   "sv": "Välj frön till påsen",
-  "fi": "Valitkaa siemenet pussiin"
-},
-"Se priser på frøposer": {
+  "fi": "Valitkaa siemenet pussiin",
+  "en": "Choose seeds for the packet"
+ },
+ "Se priser på frøposer": {
   "no": "Se priser på frøposer",
   "sv": "Se priser på fröpåsar",
-  "fi": "Katso siemenpussien hinnat"
-},
-"Skal vi lave jeres frøpose?": {
+  "fi": "Katso siemenpussien hinnat",
+  "en": "See prices for seed packets"
+ },
+ "Skal vi lave jeres frøpose?": {
   "no": "Skal vi lage frøposen deres?",
   "sv": "Ska vi göra er fröpåse?",
-  "fi": "Teemmekö teidän siemenpussinne?"
-},
-"Skriv til os med størrelse, oplag og frøtype, så vender vi tilbage med et tilbud.": {
+  "fi": "Teemmekö teidän siemenpussinne?",
+  "en": "Shall we make your seed packet?"
+ },
+ "Skriv til os med størrelse, oplag og frøtype, så vender vi tilbage med et tilbud.": {
   "no": "Skriv til oss med størrelse, opplag og frøtype, så kommer vi tilbake med et tilbud.",
   "sv": "Skriv till oss med storlek, upplaga och frösort, så återkommer vi med en offert.",
-  "fi": "Lähettäkää meille koko, painosmäärä ja siemenlaji, niin palaamme tarjouksella."
-},
-"Kundepriser #": {
+  "fi": "Lähettäkää meille koko, painosmäärä ja siemenlaji, niin palaamme tarjouksella.",
+  "en": "Write to us with size, quantity and seed type, and we will get back to you with a quote."
+ },
+ "Kundepriser #": {
   "no": "Kundepriser #",
   "sv": "Kundpriser #",
-  "fi": "Asiakashinnat #"
-},
-"Kundepriser for 2027 på frøposer med eget tryk, urtepotter og andre frøgaver. Alle priser er uden moms.": {
+  "fi": "Asiakashinnat #",
+  "en": "Customer prices #"
+ },
+ "Kundepriser for 2027 på frøposer med eget tryk, urtepotter og andre frøgaver. Alle priser er uden moms.": {
   "no": "Kundepriser for 2027 på frøposer med eget trykk, urtepotter og andre frøgaver. Alle priser er uten mva.",
   "sv": "Kundpriser för 2027 på fröpåsar med eget tryck, krukor och andra frögåvor. Alla priser är exkl. moms.",
-  "fi": "Vuoden 2027 asiakashinnat: siemenpussit omalla painatuksella, ruukut ja muut siemenlahjat. Kaikki hinnat ovat ilman alv:tä."
-},
-"Priser på frøposer med eget tryk, urtepotter og andre frøgaver. Alle priser er pr. stk. i euro og uden moms.": {
+  "fi": "Vuoden 2027 asiakashinnat: siemenpussit omalla painatuksella, ruukut ja muut siemenlahjat. Kaikki hinnat ovat ilman alv:tä.",
+  "en": "Customer prices for 2027 on seed packets with your own print, flower pots and other seed gifts. All prices are excl. VAT."
+ },
+ "Priser på frøposer med eget tryk, urtepotter og andre frøgaver. Alle priser er pr. stk. i euro og uden moms.": {
   "no": "Priser på frøposer med eget trykk, urtepotter og andre frøgaver. Alle priser er per stk. i euro og uten mva.",
   "sv": "Priser på fröpåsar med eget tryck, krukor och andra frögåvor. Alla priser är per styck i euro och exkl. moms.",
-  "fi": "Hinnat: siemenpussit omalla painatuksella, ruukut ja muut siemenlahjat. Kaikki hinnat ovat euroina kappaleelta ja ilman alv:tä."
-},
-"Priseksempel": {
+  "fi": "Hinnat: siemenpussit omalla painatuksella, ruukut ja muut siemenlahjat. Kaikki hinnat ovat euroina kappaleelta ja ilman alv:tä.",
+  "en": "Prices for seed packets with your own print, flower pots and other seed gifts. All prices are per piece in euros and excl. VAT."
+ },
+ "Priseksempel": {
   "no": "Priseksempel",
   "sv": "Prisexempel",
-  "fi": "Hintaesimerkki"
-},
-"Frøposer i papir/PE, 87,09 x 127 mm": {
+  "fi": "Hintaesimerkki",
+  "en": "Price example"
+ },
+ "Frøposer i papir/PE, 87,09 x 127 mm": {
   "no": "Frøposer i papir/PE, 87,09 x 127 mm",
   "sv": "Fröpåsar i papper/PE, 87,09 x 127 mm",
-  "fi": "Siemenpussit, paperi/PE, 87,09 x 127 mm"
-},
-"pr. stk. ved # stk.": {
+  "fi": "Siemenpussit, paperi/PE, 87,09 x 127 mm",
+  "en": "Seed packets in paper/PE, 87,09 x 127 mm"
+ },
+ "pr. stk. ved # stk.": {
   "no": "per stk. ved # stk.",
   "sv": "per styck vid # st",
-  "fi": "kappaleelta, kun määrä on # kpl"
-},
-"Med 4-farvet tryk på begge sider. Specialiteter og blomsterblandinger har et tillæg på 0,023 € pr. frøpose.": {
+  "fi": "kappaleelta, kun määrä on # kpl",
+  "en": "per piece for # pcs."
+ },
+ "Med 4-farvet tryk på begge sider. Specialiteter og blomsterblandinger har et tillæg på 0,023 € pr. frøpose.": {
   "no": "Med 4-fargers trykk på begge sider. Spesialiteter og blomsterblandinger har et tillegg på 0,023 € per frøpose.",
   "sv": "Med 4-färgstryck på båda sidorna. Specialiteter och blomsterblandningar har ett tillägg på 0,023 € per fröpåse.",
-  "fi": "Neliväripainatus molemmin puolin. Erikoisuuksien ja kukkaseosten lisähinta on 0,023 € siemenpussilta."
-},
-"Papir/PE": {
+  "fi": "Neliväripainatus molemmin puolin. Erikoisuuksien ja kukkaseosten lisähinta on 0,023 € siemenpussilta.",
+  "en": "With 4-colour print on both sides. Specials and flower mixtures carry a surcharge of 0,023 € per seed packet."
+ },
+ "Papir/PE": {
   "no": "Papir/PE",
   "sv": "Papper/PE",
-  "fi": "Paperi/PE"
-},
-"FSC-papir, 90/30 g": {
+  "fi": "Paperi/PE",
+  "en": "Paper/PE"
+ },
+ "FSC-papir, 90/30 g": {
   "no": "FSC-papir, 90/30 g",
   "sv": "FSC-papper, 90/30 g",
-  "fi": "FSC-paperi, 90/30 g"
-},
-"Frøposer i Papir/PE": {
+  "fi": "FSC-paperi, 90/30 g",
+  "en": "FSC paper, 90/30 g"
+ },
+ "Frøposer i Papir/PE": {
   "no": "Frøposer i papir/PE",
   "sv": "Fröpåsar i papper/PE",
-  "fi": "Siemenpussit, paperi/PE"
-},
-"euro pr. stk. uden moms": {
+  "fi": "Siemenpussit, paperi/PE",
+  "en": "Seed packets in paper/PE"
+ },
+ "euro pr. stk. uden moms": {
   "no": "euro per stk. uten mva.",
   "sv": "euro per styck exkl. moms",
-  "fi": "euroa kappaleelta ilman alv:tä"
-},
-"Euro pr. stk.": {
+  "fi": "euroa kappaleelta ilman alv:tä",
+  "en": "euros per piece excl. VAT"
+ },
+ "Euro pr. stk.": {
   "no": "Euro per stk.",
   "sv": "Euro per styck",
-  "fi": "Euroa/kpl"
-},
-"Antal": {
+  "fi": "Euroa/kpl",
+  "en": "Euros per piece"
+ },
+ "Antal": {
   "no": "Antall",
   "sv": "Antal",
-  "fi": "Määrä"
-},
-"Tryk # x # mm": {
+  "fi": "Määrä",
+  "en": "Quantity"
+ },
+ "Tryk # x # mm": {
   "no": "Trykk # x # mm",
   "sv": "Tryck # x # mm",
-  "fi": "Painatus # x # mm"
-},
-"Over 100.000": {
+  "fi": "Painatus # x # mm",
+  "en": "Print # x # mm"
+ },
+ "Over 100.000": {
   "no": "Over 100.000",
   "sv": "Över 100.000",
-  "fi": "Yli 100.000"
-},
-"på forespørgsel": {
+  "fi": "Yli 100.000",
+  "en": "Over 100.000"
+ },
+ "på forespørgsel": {
   "no": "på forespørsel",
   "sv": "på förfrågan",
-  "fi": "pyynnöstä"
-},
-"Tomatfiberpapir": {
+  "fi": "pyynnöstä",
+  "en": "upon request"
+ },
+ "Tomatfiberpapir": {
   "no": "Tomatfiberpapir",
   "sv": "Tomatfiberpapper",
-  "fi": "Tomaattikuitupaperi"
-},
-"Tomatfibre tilsat genbrugt FSC-papir for styrke": {
+  "fi": "Tomaattikuitupaperi",
+  "en": "Tomato fibre paper"
+ },
+ "Tomatfibre tilsat genbrugt FSC-papir for styrke": {
   "no": "Tomatfibre tilsatt resirkulert FSC-papir for styrke",
   "sv": "Tomatfibrer med återvunnet FSC-papper för styrka",
-  "fi": "Tomaattikuitua, jota on vahvistettu kierrätetyllä FSC-paperilla"
-},
-"Frøposer i Tomatfiberpapir": {
+  "fi": "Tomaattikuitua, jota on vahvistettu kierrätetyllä FSC-paperilla",
+  "en": "Tomato fibres supplemented with recycled FSC paper for strength"
+ },
+ "Frøposer i Tomatfiberpapir": {
   "no": "Frøposer i tomatfiberpapir",
   "sv": "Fröpåsar i tomatfiberpapper",
-  "fi": "Siemenpussit, tomaattikuitupaperi"
-},
-"Se frølisterne:": {
+  "fi": "Siemenpussit, tomaattikuitupaperi",
+  "en": "Seed packets in tomato fibre paper"
+ },
+ "Se frølisterne:": {
   "no": "Se frølistene:",
   "sv": "Se frölistorna:",
-  "fi": "Katso siemenluettelot:"
-},
-"Vælg fx purløg, persille, basilikum, jordbær, sommerblomster, solsikke, tallerkensmækker, forglemmigej eller juletræ. Andre sorter fås på forespørgsel.": {
+  "fi": "Katso siemenluettelot:",
+  "en": "See the seed lists:"
+ },
+ "Vælg fx purløg, persille, basilikum, jordbær, sommerblomster, solsikke, tallerkensmækker, forglemmigej eller juletræ. Andre sorter fås på forespørgsel.": {
   "no": "Velg for eksempel gressløk, persille, basilikum, jordbær, sommerblomster, solsikke, blomkarse, forglemmegei eller juletre. Andre sorter fås på forespørsel.",
   "sv": "Välj till exempel gräslök, persilja, basilika, jordgubbar, sommarblommor, solros, blomsterkrasse, förgätmigej eller julgran. Andra sorter finns på förfrågan.",
-  "fi": "Valittavana ovat esimerkiksi ruohosipuli, persilja, basilika, mansikka, kesäkukat, auringonkukka, koristekrassi, lemmikki ja joulukuusi. Muita lajikkeita pyynnöstä."
-},
-"Læs om frøgaverne": {
+  "fi": "Valittavana ovat esimerkiksi ruohosipuli, persilja, basilika, mansikka, kesäkukat, auringonkukka, koristekrassi, lemmikki ja joulukuusi. Muita lajikkeita pyynnöstä.",
+  "en": "Choose for example chives, parsley, basil, strawberry, summer flowers, sunflower, nasturtium, forget-me-not or Christmas tree. Other varieties are available upon request."
+ },
+ "Læs om frøgaverne": {
   "no": "Les om frøgavene",
   "sv": "Läs om frögåvorna",
-  "fi": "Lue lisää siemenlahjoista"
-},
-"Terrakottapotte": {
+  "fi": "Lue lisää siemenlahjoista",
+  "en": "Read about the seed gifts"
+ },
+ "Terrakottapotte": {
   "no": "Terrakottapotte",
   "sv": "Terrakottakruka",
-  "fi": "Terrakottaruukku"
-},
-"Terrakottapotte med jordtablet, frøpose og eget omslag.": {
+  "fi": "Terrakottaruukku",
+  "en": "Terracotta pot"
+ },
+ "Terrakottapotte med jordtablet, frøpose og eget omslag.": {
   "no": "Terrakottapotte med jordtablett, frøpose og eget omslag.",
   "sv": "Terrakottakruka med jordtablett, fröpåse och eget omslag.",
-  "fi": "Terrakottaruukku, jossa on multatabletti, siemenpussi ja oma kääre."
-},
-"Pakkes med 30 eller 150 stk. 1-farvet tryk på potten på forespørgsel.": {
+  "fi": "Terrakottaruukku, jossa on multatabletti, siemenpussi ja oma kääre.",
+  "en": "Terracotta pot with soil tablet, seed packet and your own sleeve."
+ },
+ "Pakkes med 30 eller 150 stk. 1-farvet tryk på potten på forespørgsel.": {
   "no": "Pakkes med 30 eller 150 stk. 1-farget trykk på potten på forespørsel.",
   "sv": "Förpackas med 30 eller 150 st. 1-färgstryck på krukan på förfrågan.",
-  "fi": "Pakattu 30 tai 150 kappaleen erissä. Yksivärinen painatus ruukkuun pyynnöstä."
-},
-"Plantbar potte": {
+  "fi": "Pakattu 30 tai 150 kappaleen erissä. Yksivärinen painatus ruukkuun pyynnöstä.",
+  "en": "Packed per 30 or 150. One-colour print on the pot upon request."
+ },
+ "Plantbar potte": {
   "no": "Plantbar potte",
   "sv": "Planteringsbar kruka",
-  "fi": "Istutettava ruukku"
-},
-"Dyrkningspotte af træ, der kan plantes direkte i jorden, hvor den nedbrydes.": {
+  "fi": "Istutettava ruukku",
+  "en": "Sustainable grow gift"
+ },
+ "Dyrkningspotte af træ, der kan plantes direkte i jorden, hvor den nedbrydes.": {
   "no": "Dyrkingspotte av tre som kan plantes rett i jorden, der den brytes ned.",
   "sv": "Odlingskruka av trä som kan planteras direkt i jorden, där den bryts ner.",
-  "fi": "Puinen kasvatusruukku, jonka voi istuttaa suoraan maahan, jossa se hajoaa."
-},
-"Pakkes med 30 eller 150 stk.": {
+  "fi": "Puinen kasvatusruukku, jonka voi istuttaa suoraan maahan, jossa se hajoaa.",
+  "en": "Wooden growing pot that can be planted directly in the ground, where it naturally decomposes."
+ },
+ "Pakkes med 30 eller 150 stk.": {
   "no": "Pakkes med 30 eller 150 stk.",
   "sv": "Förpackas med 30 eller 150 st.",
-  "fi": "Pakattu 30 tai 150 kappaleen erissä."
-},
-"Kokosjord til 1 liter. Tilsæt 400 ml vand, vent 10 minutter, og så. Kun 1,5 cm tyk og velegnet til direct mail.": {
+  "fi": "Pakattu 30 tai 150 kappaleen erissä.",
+  "en": "Packed per 30 or 150."
+ },
+ "Kokosjord til 1 liter. Tilsæt 400 ml vand, vent 10 minutter, og så. Kun 1,5 cm tyk og velegnet til direct mail.": {
   "no": "Kokosjord til 1 liter. Tilsett 400 ml vann, vent i 10 minutter og så. Bare 1,5 cm tykk og godt egnet til direkte post.",
   "sv": "Kokosjord till 1 liter. Tillsätt 400 ml vatten, vänta 10 minuter och så. Endast 1,5 cm tjock och lämplig för direktutskick.",
-  "fi": "Kookosmultaa 1 litraan. Lisää 400 ml vettä, odota 10 minuuttia ja kylvä. Vain 1,5 cm paksu, joten sopii hyvin suorapostitukseen."
-},
-"Pakkes med 40 stk.": {
+  "fi": "Kookosmultaa 1 litraan. Lisää 400 ml vettä, odota 10 minuuttia ja kylvä. Vain 1,5 cm paksu, joten sopii hyvin suorapostitukseen.",
+  "en": "1-litre coconut bar. Add 400 ml water, wait 10 minutes and sow. Just 1,5 cm thick and ideal for direct mail."
+ },
+ "Pakkes med 40 stk.": {
   "no": "Pakkes med 40 stk.",
   "sv": "Förpackas med 40 st.",
-  "fi": "Pakattu 40 kappaleen erissä."
-},
-"Potte med formskåret omslag": {
+  "fi": "Pakattu 40 kappaleen erissä.",
+  "en": "Packed per 40."
+ },
+ "Potte med formskåret omslag": {
   "no": "Potte med formskåret omslag",
   "sv": "Kruka med formskuret omslag",
-  "fi": "Ruukku muotoon leikatulla kääreellä"
-},
-"Terrakottapotte med omslag formet som påskehare eller juletræ. Andre former på forespørgsel.": {
+  "fi": "Ruukku muotoon leikatulla kääreellä",
+  "en": "Pot with customised sleeve"
+ },
+ "Terrakottapotte med omslag formet som påskehare eller juletræ. Andre former på forespørgsel.": {
   "no": "Terrakottapotte med omslag formet som påskehare eller juletre. Andre former på forespørsel.",
   "sv": "Terrakottakruka med omslag format som påskhare eller julgran. Andra former på förfrågan.",
-  "fi": "Terrakottaruukku, jonka kääre on pääsiäisjäniksen tai joulukuusen muotoinen. Muita muotoja pyynnöstä."
-},
-"Pakkes med 20 stk. 1-farvet tryk på potten på forespørgsel.": {
+  "fi": "Terrakottaruukku, jonka kääre on pääsiäisjäniksen tai joulukuusen muotoinen. Muita muotoja pyynnöstä.",
+  "en": "Terracotta pot with a sleeve shaped as an Easter bunny or Christmas tree. Other shapes upon request."
+ },
+ "Pakkes med 20 stk. 1-farvet tryk på potten på forespørgsel.": {
   "no": "Pakkes med 20 stk. 1-farget trykk på potten på forespørsel.",
   "sv": "Förpackas med 20 st. 1-färgstryck på krukan på förfrågan.",
-  "fi": "Pakattu 20 kappaleen erissä. Yksivärinen painatus ruukkuun pyynnöstä."
-},
-"Over- og underlevering": {
+  "fi": "Pakattu 20 kappaleen erissä. Yksivärinen painatus ruukkuun pyynnöstä.",
+  "en": "Packed per 20. One-colour print on the pot upon request."
+ },
+ "Over- og underlevering": {
   "no": "Over- og underlevering",
   "sv": "Över- och underleverans",
-  "fi": "Yli- ja alitoimitus"
-},
-"Ved hver produktion af frøposer kan antallet afvige fra det bestilte.": {
+  "fi": "Yli- ja alitoimitus",
+  "en": "Over- and underdelivery"
+ },
+ "Ved hver produktion af frøposer kan antallet afvige fra det bestilte.": {
   "no": "Ved hver produksjon av frøposer kan antallet avvike fra det bestilte.",
   "sv": "Vid varje produktion av fröpåsar kan antalet avvika från det beställda.",
-  "fi": "Jokaisessa siemenpussien tuotantoerässä määrä voi poiketa tilatusta."
-},
-"Mulig afvigelse i antal": {
+  "fi": "Jokaisessa siemenpussien tuotantoerässä määrä voi poiketa tilatusta.",
+  "en": "Each production of seed packets may deviate from the quantity ordered."
+ },
+ "Mulig afvigelse i antal": {
   "no": "Mulig avvik i antall",
   "sv": "Möjlig avvikelse i antal",
-  "fi": "Mahdollinen määräpoikkeama"
-},
-"Antal frøposer": {
+  "fi": "Mahdollinen määräpoikkeama",
+  "en": "Possible deviation in quantity"
+ },
+ "Antal frøposer": {
   "no": "Antall frøposer",
   "sv": "Antal fröpåsar",
-  "fi": "Siemenpussien määrä"
-},
-"Afvigelse": {
+  "fi": "Siemenpussien määrä",
+  "en": "Number of seed packets"
+ },
+ "Afvigelse": {
   "no": "Avvik",
   "sv": "Avvikelse",
-  "fi": "Poikkeama"
-},
-"Alle priser er uden moms. Der er forbehold for fejl og udeladelser i priser og produktspecifikationer.": {
+  "fi": "Poikkeama",
+  "en": "Tolerance"
+ },
+ "Alle priser er uden moms. Der er forbehold for fejl og udeladelser i priser og produktspecifikationer.": {
   "no": "Alle priser er uten mva. Vi tar forbehold om feil og utelatelser i priser og produktspesifikasjoner.",
   "sv": "Alla priser är exkl. moms. Vi reserverar oss för fel och utelämnanden i priser och produktspecifikationer.",
-  "fi": "Kaikki hinnat ovat ilman alv:tä. Pidätämme oikeuden virheisiin ja puutteisiin hinnoissa ja tuotetiedoissa."
-},
-"Vil I være forhandler?": {
+  "fi": "Kaikki hinnat ovat ilman alv:tä. Pidätämme oikeuden virheisiin ja puutteisiin hinnoissa ja tuotetiedoissa.",
+  "en": "All prices are excl. VAT. All prices and product specifications are subject to errors and omissions."
+ },
+ "Vil I være forhandler?": {
   "no": "Vil dere bli forhandler?",
   "sv": "Vill ni bli återförsäljare?",
-  "fi": "Haluatteko jälleenmyyjäksi?"
-},
-"Ønsker I at blive forhandler af vores produkter, så": {
+  "fi": "Haluatteko jälleenmyyjäksi?",
+  "en": "Would you like to become a reseller?"
+ },
+ "Ønsker I at blive forhandler af vores produkter, så": {
   "no": "Ønsker dere å bli forhandler av produktene våre,",
   "sv": "Vill ni bli återförsäljare av våra produkter,",
-  "fi": "Jos haluatte tuotteidemme jälleenmyyjäksi,"
-},
-"skriv til os her": {
+  "fi": "Jos haluatte tuotteidemme jälleenmyyjäksi,",
+  "en": "If you would like to become a reseller of our products,"
+ },
+ "skriv til os her": {
   "no": "skriv til oss her",
   "sv": "skriv till oss här",
-  "fi": "kirjoittakaa meille tästä"
-},
-". Mailen går til info@promoseeds.flowers.": {
+  "fi": "kirjoittakaa meille tästä",
+  "en": "write to us here"
+ },
+ ". Mailen går til info@promoseeds.flowers.": {
   "no": ". E-posten går til info@promoseeds.flowers.",
   "sv": ". Mejlet går till info@promoseeds.flowers.",
-  "fi": ". Viesti menee osoitteeseen info@promoseeds.flowers."
-},
-"Skal vi regne på jeres opgave?": {
+  "fi": ". Viesti menee osoitteeseen info@promoseeds.flowers.",
+  "en": ". The mail goes to info@promoseeds.flowers."
+ },
+ "Skal vi regne på jeres opgave?": {
   "no": "Skal vi regne på oppdraget deres?",
   "sv": "Ska vi räkna på ert uppdrag?",
-  "fi": "Laskemmeko teille tarjouksen?"
-},
-"Skriv til Promo Seeds om frøposer, frøgaver og andre grønne reklameprodukter.": {
+  "fi": "Laskemmeko teille tarjouksen?",
+  "en": "Shall we price your project?"
+ },
+ "Skriv til Promo Seeds om frøposer, frøgaver og andre grønne reklameprodukter.": {
   "no": "Skriv til Promo Seeds om frøposer, frøgaver og andre grønne reklameprodukter.",
   "sv": "Skriv till Promo Seeds om fröpåsar, frögåvor och andra gröna reklamprodukter.",
-  "fi": "Kirjoittakaa Promo Seedsille siemenpusseista, siemenlahjoista ja muista vihreistä mainostuotteista."
-},
-"Skriv til os": {
+  "fi": "Kirjoittakaa Promo Seedsille siemenpusseista, siemenlahjoista ja muista vihreistä mainostuotteista.",
+  "en": "Write to Promo Seeds about seed packets, seed gifts and other green promotional products."
+ },
+ "Skriv til os": {
   "no": "Skriv til oss",
   "sv": "Skriv till oss",
-  "fi": "Ota yhteyttä"
-},
-"Fortæl, hvad I ønsker, så vender vi tilbage på mail.": {
+  "fi": "Ota yhteyttä",
+  "en": "Write to us"
+ },
+ "Fortæl, hvad I ønsker, så vender vi tilbage på mail.": {
   "no": "Fortell hva dere ønsker, så svarer vi på e-post.",
   "sv": "Berätta vad ni önskar, så återkommer vi via e-post.",
-  "fi": "Kertokaa toiveenne, niin vastaamme sähköpostitse."
-},
-"Navn": {
+  "fi": "Kertokaa toiveenne, niin vastaamme sähköpostitse.",
+  "en": "Tell us what you would like, and we will get back to you by email."
+ },
+ "Navn": {
   "no": "Navn",
   "sv": "Namn",
-  "fi": "Nimi"
-},
-"Virksomhed": {
+  "fi": "Nimi",
+  "en": "Name"
+ },
+ "Virksomhed": {
   "no": "Bedrift",
   "sv": "Företag",
-  "fi": "Yritys"
-},
-"Din e-mail": {
+  "fi": "Yritys",
+  "en": "Company"
+ },
+ "Din e-mail": {
   "no": "Din e-post",
   "sv": "Din e-post",
-  "fi": "Sähköpostiosoitteesi"
-},
-"Hvad ønsker I fra os?": {
+  "fi": "Sähköpostiosoitteesi",
+  "en": "Your email"
+ },
+ "Hvad ønsker I fra os?": {
   "no": "Hva ønsker dere fra oss?",
   "sv": "Vad önskar ni från oss?",
-  "fi": "Mitä toivotte meiltä?"
-},
-"Fx størrelse, oplag, frøtype og hvornår I skal bruge det": {
+  "fi": "Mitä toivotte meiltä?",
+  "en": "What would you like from us?"
+ },
+ "Fx størrelse, oplag, frøtype og hvornår I skal bruge det": {
   "no": "For eksempel størrelse, opplag, frøtype og når dere trenger det",
   "sv": "Till exempel storlek, upplaga, frösort och när ni behöver det",
-  "fi": "Esimerkiksi koko, painosmäärä, siemenlaji ja milloin tarvitsette tuotteet"
-},
-"Lad dette felt være tomt": {
+  "fi": "Esimerkiksi koko, painosmäärä, siemenlaji ja milloin tarvitsette tuotteet",
+  "en": "E.g. size, quantity, seed type and when you need it"
+ },
+ "Lad dette felt være tomt": {
   "no": "La dette feltet stå tomt",
   "sv": "Lämna detta fält tomt",
-  "fi": "Jätä tämä kenttä tyhjäksi"
-},
-"Lad feltet være tomt": {
+  "fi": "Jätä tämä kenttä tyhjäksi",
+  "en": "Leave this field empty"
+ },
+ "Lad feltet være tomt": {
   "no": "La feltet stå tomt",
   "sv": "Lämna fältet tomt",
-  "fi": "Jätä kenttä tyhjäksi"
-},
-"Send": {
+  "fi": "Jätä kenttä tyhjäksi",
+  "en": "Leave the field empty"
+ },
+ "Send": {
   "no": "Send",
   "sv": "Skicka",
-  "fi": "Lähetä"
-},
-"Tak for din besked. Vi har modtaget den og svarer på mail.": {
+  "fi": "Lähetä",
+  "en": "Send"
+ },
+ "Tak for din besked. Vi har modtaget den og svarer på mail.": {
   "no": "Takk for meldingen. Vi har mottatt den og svarer på e-post.",
   "sv": "Tack för ditt meddelande. Vi har tagit emot det och svarar via e-post.",
-  "fi": "Kiitos viestistäsi. Olemme vastaanottaneet sen ja vastaamme sähköpostitse."
-},
-"Skriv en gyldig e-mailadresse.": {
+  "fi": "Kiitos viestistäsi. Olemme vastaanottaneet sen ja vastaamme sähköpostitse.",
+  "en": "Thank you for your message. We have received it and will reply by email."
+ },
+ "Skriv en gyldig e-mailadresse.": {
   "no": "Skriv en gyldig e-postadresse.",
   "sv": "Skriv en giltig e-postadress.",
-  "fi": "Kirjoita kelvollinen sähköpostiosoite."
-},
-"Udfyld alle felter.": {
+  "fi": "Kirjoita kelvollinen sähköpostiosoite.",
+  "en": "Enter a valid email address."
+ },
+ "Udfyld alle felter.": {
   "no": "Fyll ut alle feltene.",
   "sv": "Fyll i alla fält.",
-  "fi": "Täytä kaikki kentät."
-},
-"Beskeden er for lang. Skriv højst 5.000 tegn.": {
+  "fi": "Täytä kaikki kentät.",
+  "en": "Fill in all fields."
+ },
+ "Beskeden er for lang. Skriv højst 5.000 tegn.": {
   "no": "Meldingen er for lang. Skriv høyst 5.000 tegn.",
   "sv": "Meddelandet är för långt. Skriv högst 5.000 tecken.",
-  "fi": "Viesti on liian pitkä. Kirjoita enintään 5.000 merkkiä."
-},
-"Du har prøvet for mange gange. Vent et minut, og prøv igen.": {
+  "fi": "Viesti on liian pitkä. Kirjoita enintään 5.000 merkkiä.",
+  "en": "The message is too long. Write no more than 5.000 characters."
+ },
+ "Du har prøvet for mange gange. Vent et minut, og prøv igen.": {
   "no": "Du har prøvd for mange ganger. Vent et minutt og prøv igjen.",
   "sv": "Du har försökt för många gånger. Vänta en minut och försök igen.",
-  "fi": "Olet yrittänyt liian monta kertaa. Odota minuutti ja yritä uudelleen."
-},
-"Beskeden blev ikke sendt. Prøv igen senere, ring på +45 7020 3333, eller skriv til info@promoseeds.flowers.": {
+  "fi": "Olet yrittänyt liian monta kertaa. Odota minuutti ja yritä uudelleen.",
+  "en": "You have tried too many times. Wait a minute and try again."
+ },
+ "Beskeden blev ikke sendt. Prøv igen senere, ring på +45 7020 3333, eller skriv til info@promoseeds.flowers.": {
   "no": "Meldingen ble ikke sendt. Prøv igjen senere, ring +45 7020 3333 eller skriv til info@promoseeds.flowers.",
   "sv": "Meddelandet skickades inte. Försök igen senare, ring +45 7020 3333 eller skriv till info@promoseeds.flowers.",
-  "fi": "Viestiä ei lähetetty. Yritä myöhemmin uudelleen, soita +45 7020 3333 tai kirjoita osoitteeseen info@promoseeds.flowers."
-},
-"Direkte på kontaktsiden": {
+  "fi": "Viestiä ei lähetetty. Yritä myöhemmin uudelleen, soita +45 7020 3333 tai kirjoita osoitteeseen info@promoseeds.flowers.",
+  "en": "The message was not sent. Try again later, call +45 7020 3333, or write to info@promoseeds.flowers."
+ },
+ "Direkte på kontaktsiden": {
   "no": "Direkte på kontaktsiden",
   "sv": "Direkt på kontaktsidan",
-  "fi": "Suoraan yhteystietosivulla"
-},
-"Vi vil gerne have et tilbud på:": {
+  "fi": "Suoraan yhteystietosivulla",
+  "en": "Directly on the contact page"
+ },
+ "Vi vil gerne have et tilbud på:": {
   "no": "Vi ønsker et tilbud på:",
   "sv": "Vi vill gärna ha en offert på:",
-  "fi": "Haluaisimme tarjouksen tuotteesta:"
-},
-"Sender …": {
+  "fi": "Haluaisimme tarjouksen tuotteesta:",
+  "en": "We would like a quote for:"
+ },
+ "Sender …": {
   "no": "Sender …",
   "sv": "Skickar …",
-  "fi": "Lähetetään …"
-},
-"Frøgaver med jeres budskab": {
+  "fi": "Lähetetään …",
+  "en": "Sending …"
+ },
+ "Frøgaver med jeres budskab": {
   "no": "Frøgaver med deres budskap",
   "sv": "Frögåvor med ert budskap",
-  "fi": "Siemenlahjoja teidän viestillänne"
-},
-"Frøgaver til kunder og medarbejdere: terrakottapotter, Grow Bar, frøbomber, insekthotel og meget mere med jeres eget design.": {
+  "fi": "Siemenlahjoja teidän viestillänne",
+  "en": "Seed gifts with your message"
+ },
+ "Frøgaver til kunder og medarbejdere: terrakottapotter, Grow Bar, frøbomber, insekthotel og meget mere med jeres eget design.": {
   "no": "Frøgaver til kunder og medarbeidere: terrakottapotter, Grow Bar, frøbomber, insekthotell og mye mer med deres eget design.",
   "sv": "Frögåvor till kunder och medarbetare: terrakottakrukor, Grow Bar, fröbomber, insektshotell och mycket mer med er egen design.",
-  "fi": "Siemenlahjoja asiakkaille ja henkilöstölle: terrakottaruukkuja, Grow Bar, siemenpommeja, hyönteishotelli ja paljon muuta omalla designillanne."
-},
-"Gaver, der vokser hos modtageren. Priserne er uden moms.": {
+  "fi": "Siemenlahjoja asiakkaille ja henkilöstölle: terrakottaruukkuja, Grow Bar, siemenpommeja, hyönteishotelli ja paljon muuta omalla designillanne.",
+  "en": "Seed gifts for customers and employees: terracotta pots, Grow Bar, seed bombs, insect hotels and much more with your own design."
+ },
+ "Gaver, der vokser hos modtageren. Priserne er uden moms.": {
   "no": "Gaver som vokser hos mottakeren. Prisene er uten mva.",
   "sv": "Gåvor som växer hos mottagaren. Priserna är exkl. moms.",
-  "fi": "Lahjoja, jotka kasvavat saajansa luona. Hinnat ovat ilman alv:tä."
-},
-"Fejr samarbejdet med en gave, der blomstrer. Terrakottapotten kommer med jordtablet, frøpose og en etiket med jeres eget budskab.": {
+  "fi": "Lahjoja, jotka kasvavat saajansa luona. Hinnat ovat ilman alv:tä.",
+  "en": "Gifts that grow with the recipient. Prices are excl. VAT."
+ },
+ "Fejr samarbejdet med en gave, der blomstrer. Terrakottapotten kommer med jordtablet, frøpose og en etiket med jeres eget budskab.": {
   "no": "Feir samarbeidet med en gave som blomstrer. Terrakottapotten leveres med jordtablett, frøpose og en etikett med deres eget budskap.",
   "sv": "Fira samarbetet med en gåva som blommar. Terrakottakrukan levereras med jordtablett, fröpåse och en etikett med ert eget budskap.",
-  "fi": "Juhlistakaa yhteistyötä lahjalla, joka kukkii. Terrakottaruukun mukana tulee multatabletti, siemenpussi ja etiketti omalla viestillänne."
-},
-"ved # stk.": {
+  "fi": "Juhlistakaa yhteistyötä lahjalla, joka kukkii. Terrakottaruukun mukana tulee multatabletti, siemenpussi ja etiketti omalla viestillänne.",
+  "en": "Celebrate your blossoming collaboration. This charming terracotta pot comes with a soil tablet, a seed packet and a personalised label with your message."
+ },
+ "ved # stk.": {
   "no": "ved # stk.",
   "sv": "vid # st",
-  "fi": ", # kpl"
-},
-"Se alle priser": {
+  "fi": ", # kpl",
+  "en": "for # pcs."
+ },
+ "Se alle priser": {
   "no": "Se alle priser",
   "sv": "Se alla priser",
-  "fi": "Katso kaikki hinnat"
-},
-"En dyrkningspotte af træ. Når frøene er blevet til små planter, sættes hele potten direkte i jorden, hvor den går i opløsning.": {
+  "fi": "Katso kaikki hinnat",
+  "en": "See all prices"
+ },
+ "En dyrkningspotte af træ. Når frøene er blevet til små planter, sættes hele potten direkte i jorden, hvor den går i opløsning.": {
   "no": "En dyrkingspotte av tre. Når frøene har blitt til små planter, settes hele potten rett i jorden, der den løses opp.",
   "sv": "En odlingskruka av trä. När fröna har blivit små plantor sätts hela krukan direkt i jorden, där den löses upp.",
-  "fi": "Puinen kasvatusruukku. Kun siemenistä on kasvanut pieniä taimia, koko ruukku istutetaan suoraan maahan, jossa se hajoaa."
-},
-"Dyrk en minihave med 1 liter kokosjord. Hæld 400 ml vand i posen, vent 10 minutter, og så frøene. Den er kun 1,5 cm tyk og derfor velegnet til direct mail.": {
+  "fi": "Puinen kasvatusruukku. Kun siemenistä on kasvanut pieniä taimia, koko ruukku istutetaan suoraan maahan, jossa se hajoaa.",
+  "en": "Our wooden growing pot offers a sustainable way to grow plants. Once the seeds sprout into small plants, you can plant the entire pot directly into the ground, where it naturally dissolves."
+ },
+ "Dyrk en minihave med 1 liter kokosjord. Hæld 400 ml vand i posen, vent 10 minutter, og så frøene. Den er kun 1,5 cm tyk og derfor velegnet til direct mail.": {
   "no": "Dyrk en minihage med 1 liter kokosjord. Hell 400 ml vann i posen, vent i 10 minutter og så frøene. Den er bare 1,5 cm tykk og derfor godt egnet til direkte post.",
   "sv": "Odla en miniträdgård med 1 liter kokosjord. Häll 400 ml vatten i påsen, vänta 10 minuter och så fröna. Den är bara 1,5 cm tjock och därför lämplig för direktutskick.",
-  "fi": "Kasvata minipuutarha 1 litrassa kookosmultaa. Kaada pussiin 400 ml vettä, odota 10 minuuttia ja kylvä siemenet. Se on vain 1,5 cm paksu ja sopii siksi hyvin suorapostitukseen."
-},
-"En anderledes gave til påske eller en særlig begivenhed. Terrakottapotten får et omslag i jeres design. Standardformerne er påskehare og juletræ, og andre former og frø fås på forespørgsel.": {
+  "fi": "Kasvata minipuutarha 1 litrassa kookosmultaa. Kaada pussiin 400 ml vettä, odota 10 minuuttia ja kylvä siemenet. Se on vain 1,5 cm paksu ja sopii siksi hyvin suorapostitukseen.",
+  "en": "Grow your own mini garden with our 1-litre coconut bar. Just add 400 ml of water to the bag, wait 10 minutes and sow the seeds. It is only 1,5 cm thick and ideal for direct mail."
+ },
+ "En anderledes gave til påske eller en særlig begivenhed. Terrakottapotten får et omslag i jeres design. Standardformerne er påskehare og juletræ, og andre former og frø fås på forespørgsel.": {
   "no": "En annerledes gave til påske eller en spesiell anledning. Terrakottapotten får et omslag i deres design. Standardformene er påskehare og juletre, og andre former og frø fås på forespørsel.",
   "sv": "En annorlunda gåva till påsk eller ett särskilt tillfälle. Terrakottakrukan får ett omslag i er design. Standardformerna är påskhare och julgran, och andra former och frön finns på förfrågan.",
-  "fi": "Erilainen lahja pääsiäiseksi tai erityiseen tilaisuuteen. Terrakottaruukku saa kääreen teidän designillanne. Vakiomuodot ovat pääsiäisjänis ja joulukuusi, muita muotoja ja siemeniä pyynnöstä."
-},
-"Æggebakke med frøbomber": {
+  "fi": "Erilainen lahja pääsiäiseksi tai erityiseen tilaisuuteen. Terrakottaruukku saa kääreen teidän designillanne. Vakiomuodot ovat pääsiäisjänis ja joulukuusi, muita muotoja ja siemeniä pyynnöstä.",
+  "en": "A unique grow gift for Easter or a special event. The terracotta pot gets a sleeve in your design. Standard shapes are an Easter bunny and a Christmas tree, and other shapes and seed varieties are available upon request."
+ },
+ "Æggebakke med frøbomber": {
   "no": "Eggekartong med frøbomber",
   "sv": "Äggkartong med fröbomber",
-  "fi": "Munakenno ja siemenpommit"
-},
-"Seks frøbomber af ler, fyldt med økologiske blomsterfrø, som tiltrækker bier og sommerfugle. De ligger i en æggebakke og er lige til at kaste ud i haven.": {
+  "fi": "Munakenno ja siemenpommit",
+  "en": "Egg box with seed bombs"
+ },
+ "Seks frøbomber af ler, fyldt med økologiske blomsterfrø, som tiltrækker bier og sommerfugle. De ligger i en æggebakke og er lige til at kaste ud i haven.": {
   "no": "Seks frøbomber av leire, fylt med økologiske blomsterfrø som tiltrekker bier og sommerfugler. De ligger i en eggekartong og er klare til å kastes ut i hagen.",
   "sv": "Sex fröbomber av lera, fyllda med ekologiska blomfrön som lockar bin och fjärilar. De ligger i en äggkartong och är redo att kastas ut i trädgården.",
-  "fi": "Kuusi savista siemenpommia täynnä luomukukkien siemeniä, jotka houkuttelevat mehiläisiä ja perhosia. Ne on pakattu munakennoon ja valmiita heitettäviksi puutarhaan."
-},
-"Pris på forespørgsel": {
+  "fi": "Kuusi savista siemenpommia täynnä luomukukkien siemeniä, jotka houkuttelevat mehiläisiä ja perhosia. Ne on pakattu munakennoon ja valmiita heitettäviksi puutarhaan.",
+  "en": "Six clay seed bombs filled with organic flower seeds that attract bees and butterflies. They come in an egg carton and are easy to toss into any garden for a burst of colour."
+ },
+ "Pris på forespørgsel": {
   "no": "Pris på forespørsel",
   "sv": "Pris på förfrågan",
-  "fi": "Hinta pyynnöstä"
-},
-"Havebalje": {
+  "fi": "Hinta pyynnöstä",
+  "en": "Price upon request"
+ },
+ "Havebalje": {
   "no": "Hagebalje",
   "sv": "Trädgårdsbalja",
-  "fi": "Puutarha-amme"
-},
-"En solid balje til at så og dyrke i. Den kan bruges på terrassen, altanen og indendørs, både til forspiring og til færdige planter.": {
+  "fi": "Puutarha-amme",
+  "en": "Garden tub"
+ },
+ "En solid balje til at så og dyrke i. Den kan bruges på terrassen, altanen og indendørs, både til forspiring og til færdige planter.": {
   "no": "En solid balje til å så og dyrke i. Den kan brukes på terrassen, balkongen og innendørs, både til forspiring og til ferdige planter.",
   "sv": "En stadig balja att så och odla i. Den kan användas på terrassen, balkongen och inomhus, både för förodling och för färdiga plantor.",
-  "fi": "Tukeva amme kylvämiseen ja kasvattamiseen. Sitä voi käyttää terassilla, parvekkeella ja sisällä, sekä esikasvatukseen että valmiille taimille."
-},
-"Blomsterflise": {
+  "fi": "Tukeva amme kylvämiseen ja kasvattamiseen. Sitä voi käyttää terassilla, parvekkeella ja sisällä, sekä esikasvatukseen että valmiille taimille.",
+  "en": "A durable tub for sowing and growing. It can be used on patios, balconies and indoors, both for starting seedlings and for greenery."
+ },
+ "Blomsterflise": {
   "no": "Blomsterflis",
   "sv": "Blomsterplatta",
-  "fi": "Kukkalaatta"
-},
-"Tag en flise op, og så blomster i stedet. Færre fliser og flere blomster køler haven om sommeren, hjælper regnvandet væk og giver insekter føde og læ.": {
+  "fi": "Kukkalaatta",
+  "en": "Flower tile"
+ },
+ "Tag en flise op, og så blomster i stedet. Færre fliser og flere blomster køler haven om sommeren, hjælper regnvandet væk og giver insekter føde og læ.": {
   "no": "Ta opp en helle og så blomster i stedet. Færre heller og flere blomster kjøler hagen om sommeren, hjelper regnvannet unna og gir insekter mat og ly.",
   "sv": "Ta upp en platta och så blommor i stället. Färre plattor och fler blommor svalkar trädgården på sommaren, hjälper regnvattnet undan och ger insekter mat och skydd.",
-  "fi": "Nosta yksi laatta pois ja kylvä tilalle kukkia. Vähemmän laattoja ja enemmän kukkia viilentää puutarhaa kesällä, auttaa sadevettä imeytymään ja antaa hyönteisille ravintoa ja suojaa."
-},
-"Dyrkningssæt": {
+  "fi": "Nosta yksi laatta pois ja kylvä tilalle kukkia. Vähemmän laattoja ja enemmän kukkia viilentää puutarhaa kesällä, auttaa sadevettä imeytymään ja antaa hyönteisille ravintoa ja suojaa.",
+  "en": "Flip a tile and sow flowers instead. Fewer tiles and more flowers help cool the garden in summer, let rainwater drain better and give insects food and shelter."
+ },
+ "Dyrkningssæt": {
   "no": "Dyrkesett",
   "sv": "Odlingsset",
-  "fi": "Kasvatussetti"
-},
-"Et sæt til indendørs dyrkning med seks slags frø, jordtabletter og et gennemsigtigt låg. Vælg mellem spiselige blomster, krydderurter og teplanter, eller få jeres eget tema.": {
+  "fi": "Kasvatussetti",
+  "en": "Garden starter kit"
+ },
+ "Et sæt til indendørs dyrkning med seks slags frø, jordtabletter og et gennemsigtigt låg. Vælg mellem spiselige blomster, krydderurter og teplanter, eller få jeres eget tema.": {
   "no": "Et sett til innendørs dyrking med seks slags frø, jordtabletter og et gjennomsiktig lokk. Velg mellom spiselige blomster, urter og teplanter, eller få deres eget tema.",
   "sv": "Ett set för odling inomhus med sex sorters frön, jordtabletter och ett genomskinligt lock. Välj mellan ätbara blommor, kryddörter och teväxter, eller få ert eget tema.",
-  "fi": "Setti sisäkasvatukseen: kuutta eri siementä, multatabletteja ja läpinäkyvä kansi. Valitkaa syötävät kukat, yrtit tai teekasvit tai oma teemanne."
-},
-"Spireglas": {
+  "fi": "Setti sisäkasvatukseen: kuutta eri siementä, multatabletteja ja läpinäkyvä kansi. Valitkaa syötävät kukat, yrtit tai teekasvit tai oma teemanne.",
+  "en": "An indoor gardening kit with six seed varieties, soil tablets and a transparent cover. Choose between edible flowers, herbs and tea plants, or get your own theme."
+ },
+ "Spireglas": {
   "no": "Spireglass",
   "sv": "Groddglas",
-  "fi": "Idätyslasi"
-},
-"Dyrk friske spirer på køkkenbordet helt uden jord. Skyl frøene, og hæld vandet fra, så er der spirer på få dage, for eksempel mungbønnespirer eller en krydret salatblanding.": {
+  "fi": "Idätyslasi",
+  "en": "Sprouting jar"
+ },
+ "Dyrk friske spirer på køkkenbordet helt uden jord. Skyl frøene, og hæld vandet fra, så er der spirer på få dage, for eksempel mungbønnespirer eller en krydret salatblanding.": {
   "no": "Dyrk ferske spirer på kjøkkenbenken helt uten jord. Skyll frøene og hell av vannet, så er det spirer på få dager, for eksempel mungbønnespirer eller en krydret salatblanding.",
   "sv": "Odla färska groddar på köksbänken helt utan jord. Skölj fröna och häll av vattnet, så finns det groddar på några dagar, till exempel mungbönsgroddar eller en kryddig salladsblandning.",
-  "fi": "Kasvata tuoreita ituja keittiön pöydällä täysin ilman multaa. Huuhtele siemenet ja kaada vesi pois, niin idut ovat valmiita muutamassa päivässä, esimerkiksi mungpavun idut tai mausteinen salaattiseos."
-},
-"Havespand": {
+  "fi": "Kasvata tuoreita ituja keittiön pöydällä täysin ilman multaa. Huuhtele siemenet ja kaada vesi pois, niin idut ovat valmiita muutamassa päivässä, esimerkiksi mungpavun idut tai mausteinen salaattiseos.",
+  "en": "Grow fresh sprouts on the kitchen counter with no soil at all. Just rinse and drain the seeds, and they sprout in days, for example mung beans or a spicy salad mix."
+ },
+ "Havespand": {
   "no": "Hagebøtte",
   "sv": "Trädgårdshink",
-  "fi": "Puutarhaämpäri"
-},
-"Et komplet sæt til haven eller altanen: en solid spand, frøpose, jord og et omslag med jeres eget design. Velegnet til både begyndere og øvede.": {
+  "fi": "Puutarhaämpäri",
+  "en": "Garden bucket"
+ },
+ "Et komplet sæt til haven eller altanen: en solid spand, frøpose, jord og et omslag med jeres eget design. Velegnet til både begyndere og øvede.": {
   "no": "Et komplett sett til hagen eller balkongen: en solid bøtte, frøpose, jord og et omslag med deres eget design. Passer både for nybegynnere og erfarne.",
   "sv": "Ett komplett set för trädgården eller balkongen: en stadig hink, fröpåse, jord och ett omslag med er egen design. Passar både nybörjare och vana odlare.",
-  "fi": "Täydellinen setti puutarhaan tai parvekkeelle: tukeva ämpäri, siemenpussi, multaa ja kääre omalla designillanne. Sopii sekä aloittelijoille että kokeneille."
-},
-"Sekskantet insekthotel": {
+  "fi": "Täydellinen setti puutarhaan tai parvekkeelle: tukeva ämpäri, siemenpussi, multaa ja kääre omalla designillanne. Sopii sekä aloittelijoille että kokeneille.",
+  "en": "A complete kit for the garden or balcony: a durable bucket, seed packet, soil and a sleeve with your own design. Ideal for beginners and seasoned gardeners alike."
+ },
+ "Sekskantet insekthotel": {
   "no": "Sekskantet insekthotell",
   "sv": "Sexkantigt insektshotell",
-  "fi": "Kuusikulmainen hyönteishotelli"
-},
-"Insekthotel med gravering": {
+  "fi": "Kuusikulmainen hyönteishotelli",
+  "en": "Hexagon insect hotel"
+ },
+ "Insekthotel med gravering": {
   "no": "Insekthotell med gravering",
   "sv": "Insektshotell med gravyr",
-  "fi": "Hyönteishotelli kaiverruksella"
-},
-"Et håndlavet insekthotel af FSC-træ, hvor bier, mariehøns og sommerfugle kan søge ly. Kan graveres på siden med navn, hilsen eller logo.": {
+  "fi": "Hyönteishotelli kaiverruksella",
+  "en": "Insect hotel with engraving"
+ },
+ "Et håndlavet insekthotel af FSC-træ, hvor bier, mariehøns og sommerfugle kan søge ly. Kan graveres på siden med navn, hilsen eller logo.": {
   "no": "Et håndlaget insekthotell av FSC-tre, der bier, marihøner og sommerfugler kan søke ly. Kan graveres på siden med navn, hilsen eller logo.",
   "sv": "Ett handgjort insektshotell av FSC-trä där bin, nyckelpigor och fjärilar kan söka skydd. Kan graveras på sidan med namn, hälsning eller logotyp.",
-  "fi": "Käsintehty hyönteishotelli FSC-puusta, jossa mehiläiset, leppäkertut ja perhoset voivat suojautua. Kylkeen voi kaivertaa nimen, tervehdyksen tai logon."
-},
-"Vækstkort": {
+  "fi": "Käsintehty hyönteishotelli FSC-puusta, jossa mehiläiset, leppäkertut ja perhoset voivat suojautua. Kylkeen voi kaivertaa nimen, tervehdyksen tai logon.",
+  "en": "A handcrafted insect hotel made of FSC wood, where bees, ladybirds and butterflies can find shelter. The side can be engraved with a name, a greeting or a logo."
+ },
+ "Vækstkort": {
   "no": "Vekstkort",
   "sv": "Växtkort",
-  "fi": "Kasvukortti"
-},
-"Vækstkort åbnet med QR-koder og frøpose": {
+  "fi": "Kasvukortti",
+  "en": "Grow card"
+ },
+ "Vækstkort åbnet med QR-koder og frøpose": {
   "no": "Vekstkort åpnet, med QR-koder og frøpose",
   "sv": "Växtkort öppnat, med QR-koder och fröpåse",
-  "fi": "Kasvukortti avattuna, QR-koodit ja siemenpussi"
-},
-"Vækstkort, åbent": {
+  "fi": "Kasvukortti avattuna, QR-koodit ja siemenpussi",
+  "en": "Grow card opened, with QR codes and a seed packet"
+ },
+ "Vækstkort, åbent": {
   "no": "Vekstkort, åpent",
   "sv": "Växtkort, öppet",
-  "fi": "Kasvukortti avattuna"
-},
-"Et foldet kort med jeres logo på forsiden og en frøpose indeni. Der er også plads til en hilsen eller QR-koder, der fører til jeres hjemmeside.": {
+  "fi": "Kasvukortti avattuna",
+  "en": "Grow card, open"
+ },
+ "Et foldet kort med jeres logo på forsiden og en frøpose indeni. Der er også plads til en hilsen eller QR-koder, der fører til jeres hjemmeside.": {
   "no": "Et brettet kort med logoen deres på forsiden og en frøpose inni. Det er også plass til en hilsen eller QR-koder som fører til nettsiden deres.",
   "sv": "Ett vikt kort med er logotyp på framsidan och en fröpåse inuti. Det finns även plats för en hälsning eller QR-koder som leder till er webbplats.",
-  "fi": "Taitettu kortti, jonka etupuolella on logonne ja sisällä siemenpussi. Tilaa on myös tervehdykselle tai QR-koodeille, jotka vievät verkkosivuillenne."
-},
-"Flaskehænger med frø": {
+  "fi": "Taitettu kortti, jonka etupuolella on logonne ja sisällä siemenpussi. Tilaa on myös tervehdykselle tai QR-koodeille, jotka vievät verkkosivuillenne.",
+  "en": "A folded card with your logo on the front and a seed packet inside. There is also room for a greeting or QR codes that lead to your website."
+ },
+ "Flaskehænger med frø": {
   "no": "Flaskehenger med frø",
   "sv": "Flaskhängare med frön",
-  "fi": "Siemenpussi pullon kaulaan"
-},
-"En frøpose med hul, der hænges om halsen på en flaske. Trykkes med jeres eget design og er en lille ekstra gave til den, der får flasken.": {
+  "fi": "Siemenpussi pullon kaulaan",
+  "en": "Bottle hanger with seeds"
+ },
+ "En frøpose med hul, der hænges om halsen på en flaske. Trykkes med jeres eget design og er en lille ekstra gave til den, der får flasken.": {
   "no": "En frøpose med hull som henges rundt halsen på en flaske. Trykkes med deres eget design og er en liten ekstra gave til den som får flasken.",
   "sv": "En fröpåse med hål som hängs runt halsen på en flaska. Trycks med er egen design och är en liten extra gåva till den som får flaskan.",
-  "fi": "Rei'itetty siemenpussi, joka ripustetaan pullon kaulaan. Painetaan omalla designillanne ja on pieni lisälahja pullon saajalle."
-},
-"Coupon gift åbnet med såvejledning": {
+  "fi": "Rei'itetty siemenpussi, joka ripustetaan pullon kaulaan. Painetaan omalla designillanne ja on pieni lisälahja pullon saajalle.",
+  "en": "A seed packet with a hole that hangs around the neck of a bottle. Printed with your own design, it is a small extra gift for whoever receives the bottle."
+ },
+ "Coupon gift åbnet med såvejledning": {
   "no": "Coupon gift åpnet, med såveiledning",
   "sv": "Coupon gift öppnad, med såanvisning",
-  "fi": "Coupon gift avattuna, kylvöohje"
-},
-"Et lille foldet kort med frø, trykt i jeres eget design. Indeni er der plads til en såvejledning, så modtageren kan komme i gang med det samme.": {
+  "fi": "Coupon gift avattuna, kylvöohje",
+  "en": "Coupon gift opened, with sowing instructions"
+ },
+ "Et lille foldet kort med frø, trykt i jeres eget design. Indeni er der plads til en såvejledning, så modtageren kan komme i gang med det samme.": {
   "no": "Et lite brettet kort med frø, trykt i deres eget design. Inni er det plass til en såveiledning, så mottakeren kan komme i gang med en gang.",
   "sv": "Ett litet vikt kort med frön, tryckt i er egen design. Inuti finns plats för en såanvisning, så att mottagaren kan komma igång direkt.",
-  "fi": "Pieni taitettu kortti, jossa on siemeniä, painettuna omalla designillanne. Sisällä on tilaa kylvöohjeelle, joten saaja pääsee heti alkuun."
-},
-"Har I en anden idé?": {
+  "fi": "Pieni taitettu kortti, jossa on siemeniä, painettuna omalla designillanne. Sisällä on tilaa kylvöohjeelle, joten saaja pääsee heti alkuun.",
+  "en": "A small folded card with seeds, printed in your own design. Inside there is room for sowing instructions, so the recipient can get started right away."
+ },
+ "Har I en anden idé?": {
   "no": "Har dere en annen idé?",
   "sv": "Har ni en annan idé?",
-  "fi": "Onko teillä toinen idea?"
-},
-"Vi laver også specialproduktion på vores egen frøfabrik.": {
+  "fi": "Onko teillä toinen idea?",
+  "en": "Do you have another idea?"
+ },
+ "Vi laver også specialproduktion på vores egen frøfabrik.": {
   "no": "Vi lager også spesialproduksjon på vår egen frøfabrikk.",
   "sv": "Vi gör även specialproduktion i vår egen fröfabrik.",
-  "fi": "Teemme myös erikoistuotantoa omassa siementehtaassamme."
-},
-"Se frøposer, vi har lavet for blandt andre Viborg Kommune, Region Sjælland og Clever.": {
+  "fi": "Teemme myös erikoistuotantoa omassa siementehtaassamme.",
+  "en": "We also make special productions at our own seed factory."
+ },
+ "Se frøposer, vi har lavet for blandt andre Viborg Kommune, Region Sjælland og Clever.": {
   "no": "Se frøposer vi har laget for blant andre Viborg Kommune, Region Sjælland og Clever.",
   "sv": "Se fröpåsar vi har gjort för bland andra Viborg Kommune, Region Sjælland och Clever.",
-  "fi": "Katso siemenpusseja, joita olemme tehneet muun muassa Viborg Kommunelle, Region Sjællandille ja Cleverille."
-},
-"Et udvalg af de opgaver, vi har løst for vores kunder.": {
+  "fi": "Katso siemenpusseja, joita olemme tehneet muun muassa Viborg Kommunelle, Region Sjællandille ja Cleverille.",
+  "en": "See seed packets we have made for Viborg Kommune, Region Sjælland, Clever and others."
+ },
+ "Et udvalg af de opgaver, vi har løst for vores kunder.": {
   "no": "Et utvalg av oppdragene vi har løst for kundene våre.",
   "sv": "Ett urval av de uppdrag vi har gjort för våra kunder.",
-  "fi": "Valikoima asiakkaillemme tekemiämme töitä."
-},
-"Læs om frøposer": {
+  "fi": "Valikoima asiakkaillemme tekemiämme töitä.",
+  "en": "A selection of the projects we have completed for our customers."
+ },
+ "Læs om frøposer": {
   "no": "Les om frøposer",
   "sv": "Läs om fröpåsar",
-  "fi": "Lue siemenpusseista"
-},
-"Fra frøavl og rensning til design, pakning og lager. Se, hvordan jeres frøposer bliver til på vores egen frøfabrik.": {
+  "fi": "Lue siemenpusseista",
+  "en": "Read about seed packets"
+ },
+ "Fra frøavl og rensning til design, pakning og lager. Se, hvordan jeres frøposer bliver til på vores egen frøfabrik.": {
   "no": "Fra frøavl og rensing til design, pakking og lager. Se hvordan frøposene deres blir til på vår egen frøfabrikk.",
   "sv": "Från fröodling och rensning till design, packning och lager. Se hur era fröpåsar blir till i vår egen fröfabrik.",
-  "fi": "Siemenviljelystä ja puhdistuksesta suunnitteluun, pakkaamiseen ja varastointiin. Katsokaa, miten siemenpussinne syntyvät omassa siementehtaassamme."
-},
-"Jeres frøposer bliver udviklet og produceret på vores egen frøfabrik. Derfor kan vi arbejde fleksibelt og følge opgaven hele vejen fra frø til færdig pose.": {
+  "fi": "Siemenviljelystä ja puhdistuksesta suunnitteluun, pakkaamiseen ja varastointiin. Katsokaa, miten siemenpussinne syntyvät omassa siementehtaassamme.",
+  "en": "From seed cultivation and cleaning to design, packaging and warehouse. See how your seed packets are made at our own seed factory."
+ },
+ "Jeres frøposer bliver udviklet og produceret på vores egen frøfabrik. Derfor kan vi arbejde fleksibelt og følge opgaven hele vejen fra frø til færdig pose.": {
   "no": "Frøposene deres blir utviklet og produsert på vår egen frøfabrikk. Derfor kan vi arbeide fleksibelt og følge oppdraget hele veien fra frø til ferdig pose.",
   "sv": "Era fröpåsar utvecklas och tillverkas i vår egen fröfabrik. Därför kan vi arbeta flexibelt och följa uppdraget hela vägen från frö till färdig påse.",
-  "fi": "Siemenpussinne kehitetään ja valmistetaan omassa siementehtaassamme. Siksi voimme työskennellä joustavasti ja seurata työtä koko matkan siemenestä valmiiksi pussiksi."
-},
-"Mark med blomstrende løg": {
+  "fi": "Siemenpussinne kehitetään ja valmistetaan omassa siementehtaassamme. Siksi voimme työskennellä joustavasti ja seurata työtä koko matkan siemenestä valmiiksi pussiksi.",
+  "en": "Your seed packets are developed and produced at our own seed factory. This lets us work flexibly and follow the project all the way from seed to finished packet."
+ },
+ "Mark med blomstrende løg": {
   "no": "Åker med blomstrende løk",
   "sv": "Fält med blommande lök",
-  "fi": "Pelto, jolla sipuli kukkii"
-},
-"Frøavl": {
+  "fi": "Pelto, jolla sipuli kukkii",
+  "en": "Field of flowering onions"
+ },
+ "Frøavl": {
   "no": "Frøavl",
   "sv": "Fröodling",
-  "fi": "Siemenviljely"
-},
-"Planterne dyrkes, til de sætter frø.": {
+  "fi": "Siemenviljely",
+  "en": "Seed cultivation"
+ },
+ "Planterne dyrkes, til de sætter frø.": {
   "no": "Plantene dyrkes til de setter frø.",
   "sv": "Växterna odlas tills de sätter frö.",
-  "fi": "Kasveja viljellään, kunnes ne tekevät siemeniä."
-},
-"Medarbejder kontrollerer frø ved en rensemaskine": {
+  "fi": "Kasveja viljellään, kunnes ne tekevät siemeniä.",
+  "en": "The plants are grown until they set seed."
+ },
+ "Medarbejder kontrollerer frø ved en rensemaskine": {
   "no": "Medarbeider kontrollerer frø ved en rensemaskin",
   "sv": "Medarbetare kontrollerar frön vid en rensmaskin",
-  "fi": "Työntekijä tarkastaa siemeniä puhdistuskoneella"
-},
-"Rensning": {
+  "fi": "Työntekijä tarkastaa siemeniä puhdistuskoneella",
+  "en": "Employee checking seeds at a cleaning machine"
+ },
+ "Rensning": {
   "no": "Rensing",
   "sv": "Rensning",
-  "fi": "Puhdistus"
-},
-"Frøene renses, før de pakkes.": {
+  "fi": "Puhdistus",
+  "en": "Cleaning"
+ },
+ "Frøene renses, før de pakkes.": {
   "no": "Frøene renses før de pakkes.",
   "sv": "Fröna rensas innan de packas.",
-  "fi": "Siemenet puhdistetaan ennen pakkaamista."
-},
-"Medarbejder i kittel med prøver foran et klimaskab": {
+  "fi": "Siemenet puhdistetaan ennen pakkaamista.",
+  "en": "The seeds are cleaned before they are packed."
+ },
+ "Medarbejder i kittel med prøver foran et klimaskab": {
   "no": "Medarbeider i frakk med prøver foran et klimaskap",
   "sv": "Medarbetare i rock med prover framför ett klimatskåp",
-  "fi": "Työtakkiin pukeutunut työntekijä näytteiden kanssa olosuhdekaapin edessä"
-},
-"Laboratorium": {
+  "fi": "Työtakkiin pukeutunut työntekijä näytteiden kanssa olosuhdekaapin edessä",
+  "en": "Employee in a lab coat with samples in front of a climate cabinet"
+ },
+ "Laboratorium": {
   "no": "Laboratorium",
   "sv": "Laboratorium",
-  "fi": "Laboratorio"
-},
-"Her arbejder vi med prøver af frøene.": {
+  "fi": "Laboratorio",
+  "en": "Laboratory"
+ },
+ "Her arbejder vi med prøver af frøene.": {
   "no": "Her arbeider vi med prøver av frøene.",
   "sv": "Här arbetar vi med prover av fröna.",
-  "fi": "Täällä työskentelemme siemennäytteiden parissa."
-},
-"Medarbejder med en nyhøstet rodfrugt i haven": {
+  "fi": "Täällä työskentelemme siemennäytteiden parissa.",
+  "en": "Here we work with samples of the seeds."
+ },
+ "Medarbejder med en nyhøstet rodfrugt i haven": {
   "no": "Medarbeider med en nyhøstet rotfrukt i hagen",
   "sv": "Medarbetare med en nyskördad rotfrukt i trädgården",
-  "fi": "Työntekijä ja vastakorjattu juures puutarhassa"
-},
-"Forsøgshave": {
+  "fi": "Työntekijä ja vastakorjattu juures puutarhassa",
+  "en": "Employee with a freshly harvested root vegetable in the garden"
+ },
+ "Forsøgshave": {
   "no": "Forsøkshage",
   "sv": "Försöksträdgård",
-  "fi": "Koepuutarha"
-},
-"Sorterne afprøves i haven.": {
+  "fi": "Koepuutarha",
+  "en": "Trial garden"
+ },
+ "Sorterne afprøves i haven.": {
   "no": "Sortene prøves ut i hagen.",
   "sv": "Sorterna provas i trädgården.",
-  "fi": "Lajikkeita kokeillaan puutarhassa."
-},
-"To medarbejdere vælger farver ud fra farveprøver": {
+  "fi": "Lajikkeita kokeillaan puutarhassa.",
+  "en": "The varieties are tested in the garden."
+ },
+ "To medarbejdere vælger farver ud fra farveprøver": {
   "no": "To medarbeidere velger farger ut fra fargeprøver",
   "sv": "Två medarbetare väljer färger utifrån färgprover",
-  "fi": "Kaksi työntekijää valitsee värejä värimalleista"
-},
-"Designafdeling": {
+  "fi": "Kaksi työntekijää valitsee värejä värimalleista",
+  "en": "Two employees choosing colours from colour samples"
+ },
+ "Designafdeling": {
   "no": "Designavdeling",
   "sv": "Designavdelning",
-  "fi": "Suunnitteluosasto"
-},
-"Designere og produktspecialister hjælper jer fra idé til færdig pose.": {
+  "fi": "Suunnitteluosasto",
+  "en": "Design department"
+ },
+ "Designere og produktspecialister hjælper jer fra idé til færdig pose.": {
   "no": "Designere og produktspesialister hjelper dere fra idé til ferdig pose.",
   "sv": "Designer och produktspecialister hjälper er från idé till färdig påse.",
-  "fi": "Suunnittelijat ja tuoteasiantuntijat auttavat teitä ideasta valmiiseen pussiin."
-},
-"Medarbejder betjener en pakkemaskine": {
+  "fi": "Suunnittelijat ja tuoteasiantuntijat auttavat teitä ideasta valmiiseen pussiin.",
+  "en": "Designers and product specialists help you from idea to finished packet."
+ },
+ "Medarbejder betjener en pakkemaskine": {
   "no": "Medarbeider betjener en pakkemaskin",
   "sv": "Medarbetare sköter en packmaskin",
-  "fi": "Työntekijä käyttää pakkauskonetta"
-},
-"Pakning": {
+  "fi": "Työntekijä käyttää pakkauskonetta",
+  "en": "Employee operating a packaging machine"
+ },
+ "Pakning": {
   "no": "Pakking",
   "sv": "Packning",
-  "fi": "Pakkaaminen"
-},
-"Maskinerne pakker efter antal, vægt eller volumen. Logo, koder og tekst kan trykkes på posen undervejs.": {
+  "fi": "Pakkaaminen",
+  "en": "Packaging"
+ },
+ "Maskinerne pakker efter antal, vægt eller volumen. Logo, koder og tekst kan trykkes på posen undervejs.": {
   "no": "Maskinene pakker etter antall, vekt eller volum. Logo, koder og tekst kan trykkes på posen underveis.",
   "sv": "Maskinerna packar efter antal, vikt eller volym. Logotyp, koder och text kan tryckas på påsen under tiden.",
-  "fi": "Koneet pakkaavat kappalemäärän, painon tai tilavuuden mukaan. Logo, koodit ja teksti voidaan painaa pussiin samalla."
-},
-"Medarbejder plukker frøposer på lageret": {
+  "fi": "Koneet pakkaavat kappalemäärän, painon tai tilavuuden mukaan. Logo, koodit ja teksti voidaan painaa pussiin samalla.",
+  "en": "The machines pack by number, weight or volume. Logos, codes and text can be printed on the packet along the way."
+ },
+ "Medarbejder plukker frøposer på lageret": {
   "no": "Medarbeider plukker frøposer på lageret",
   "sv": "Medarbetare plockar fröpåsar på lagret",
-  "fi": "Työntekijä kerää siemenpusseja varastossa"
-},
-"Lager": {
+  "fi": "Työntekijä kerää siemenpusseja varastossa",
+  "en": "Employee picking seed packets in the warehouse"
+ },
+ "Lager": {
   "no": "Lager",
   "sv": "Lager",
-  "fi": "Varasto"
-},
-"De færdige frøposer plukkes og gøres klar.": {
+  "fi": "Varasto",
+  "en": "Warehouse"
+ },
+ "De færdige frøposer plukkes og gøres klar.": {
   "no": "De ferdige frøposene plukkes og gjøres klare.",
   "sv": "De färdiga fröpåsarna plockas och görs i ordning.",
-  "fi": "Valmiit siemenpussit kerätään ja valmistellaan."
-},
-"To medarbejdere og en truck ved reoler med frøsække": {
+  "fi": "Valmiit siemenpussit kerätään ja valmistellaan.",
+  "en": "The finished seed packets are picked and prepared."
+ },
+ "To medarbejdere og en truck ved reoler med frøsække": {
   "no": "To medarbeidere og en truck ved reoler med frøsekker",
   "sv": "Två medarbetare och en truck vid hyllor med frösäckar",
-  "fi": "Kaksi työntekijää ja trukki siemensäkkihyllyjen luona"
-},
-"Engros": {
+  "fi": "Kaksi työntekijää ja trukki siemensäkkihyllyjen luona",
+  "en": "Two employees and a forklift by shelves with bags of seeds"
+ },
+ "Engros": {
   "no": "Engros",
   "sv": "Grossist",
-  "fi": "Tukku"
-},
-"Større mængder frø ligger klar i sække.": {
+  "fi": "Tukku",
+  "en": "Wholesale"
+ },
+ "Større mængder frø ligger klar i sække.": {
   "no": "Større mengder frø ligger klare i sekker.",
   "sv": "Större mängder frön ligger redo i säckar.",
-  "fi": "Suuremmat siemenmäärät odottavat valmiina säkeissä."
-},
-"Skal vi producere for jer?": {
+  "fi": "Suuremmat siemenmäärät odottavat valmiina säkeissä.",
+  "en": "Larger quantities of seeds are ready in bags."
+ },
+ "Skal vi producere for jer?": {
   "no": "Skal vi produsere for dere?",
   "sv": "Ska vi producera åt er?",
-  "fi": "Valmistammeko teille?"
-},
-"Fortæl os om jeres idé, så vender vi tilbage med et tilbud.": {
+  "fi": "Valmistammeko teille?",
+  "en": "Shall we produce for you?"
+ },
+ "Fortæl os om jeres idé, så vender vi tilbage med et tilbud.": {
   "no": "Fortell oss om ideen deres, så kommer vi tilbake med et tilbud.",
   "sv": "Berätta om er idé, så återkommer vi med en offert.",
-  "fi": "Kertokaa ideastanne, niin palaamme tarjouksella."
-},
-"Promo Seeds Scandinavia – grønne reklameprodukter": {
+  "fi": "Kertokaa ideastanne, niin palaamme tarjouksella.",
+  "en": "Tell us about your idea, and we will get back to you with a quote."
+ },
+ "Promo Seeds Scandinavia – grønne reklameprodukter": {
   "no": "Promo Seeds Scandinavia – grønne reklameprodukter",
   "sv": "Promo Seeds Scandinavia – gröna reklamprodukter",
-  "fi": "Promo Seeds Scandinavia – vihreät mainostuotteet"
-},
-"Grønne, naturlige reklameprodukter: frøposer og frøgaver med jeres budskab. Kontorer i København og Helsinki.": {
+  "fi": "Promo Seeds Scandinavia – vihreät mainostuotteet",
+  "en": "Promo Seeds Scandinavia – green promotional products"
+ },
+ "Grønne, naturlige reklameprodukter: frøposer og frøgaver med jeres budskab. Kontorer i København og Helsinki.": {
   "no": "Grønne, naturlige reklameprodukter: frøposer og frøgaver med deres budskap. Kontorer i København og Helsinki.",
   "sv": "Gröna, naturliga reklamprodukter: fröpåsar och frögåvor med ert budskap. Kontor i Köpenhamn och Helsingfors.",
-  "fi": "Vihreitä, luonnollisia mainostuotteita: siemenpusseja ja siemenlahjoja teidän viestillänne. Toimistot Kööpenhaminassa ja Helsingissä."
-},
-"Reklame, der": {
+  "fi": "Vihreitä, luonnollisia mainostuotteita: siemenpusseja ja siemenlahjoja teidän viestillänne. Toimistot Kööpenhaminassa ja Helsingissä.",
+  "en": "Green, natural promotional products: seed packets and seed gifts with your message. Offices in Copenhagen and Helsinki."
+ },
+ "Reklame, der": {
   "no": "Reklame som",
   "sv": "Reklam som",
-  "fi": "Mainontaa, joka"
-},
-"spirer": {
+  "fi": "Mainontaa, joka",
+  "en": "Advertising that"
+ },
+ "spirer": {
   "no": "spirer",
   "sv": "gror",
-  "fi": "itää"
-},
-"hos modtageren.": {
+  "fi": "itää",
+  "en": "sprouts"
+ },
+ "hos modtageren.": {
   "no": "hos mottakeren.",
   "sv": "hos mottagaren.",
-  "fi": "saajansa luona."
-},
-"Grønne, naturlige reklameprodukter er oplagte medier, når I vil kommunikere budskaber – og markere, at jeres virksomhed og produkter er grønne.": {
+  "fi": "saajansa luona.",
+  "en": "with the recipient."
+ },
+ "Grønne, naturlige reklameprodukter er oplagte medier, når I vil kommunikere budskaber – og markere, at jeres virksomhed og produkter er grønne.": {
   "no": "Grønne, naturlige reklameprodukter er opplagte medier når dere vil formidle budskap – og vise at bedriften og produktene deres er grønne.",
   "sv": "Gröna, naturliga reklamprodukter är självklara medier när ni vill förmedla budskap – och visa att ert företag och era produkter är gröna.",
-  "fi": "Vihreät, luonnolliset mainostuotteet ovat oiva väline, kun haluatte välittää viestejä – ja osoittaa, että yrityksenne ja tuotteenne ovat vihreitä."
-},
-"Se alle frøgaver": {
+  "fi": "Vihreät, luonnolliset mainostuotteet ovat oiva väline, kun haluatte välittää viestejä – ja osoittaa, että yrityksenne ja tuotteenne ovat vihreitä.",
+  "en": "Green, natural promotional products are an obvious choice when you want to communicate a message – and show that your company and products are green."
+ },
+ "Se alle frøgaver": {
   "no": "Se alle frøgaver",
   "sv": "Se alla frögåvor",
-  "fi": "Katso kaikki siemenlahjat"
-},
-"Se priser": {
+  "fi": "Katso kaikki siemenlahjat",
+  "en": "See all seed gifts"
+ },
+ "Se priser": {
   "no": "Se priser",
   "sv": "Se priser",
-  "fi": "Katso hinnat"
-},
-"Urtepotte med jordbærfrø i trykt omslag": {
+  "fi": "Katso hinnat",
+  "en": "See prices"
+ },
+ "Urtepotte med jordbærfrø i trykt omslag": {
   "no": "Urtepotte med jordbærfrø i trykt omslag",
   "sv": "Kruka med jordgubbsfrön i tryckt omslag",
-  "fi": "Ruukku ja mansikansiemeniä painetussa kääreessä"
-},
-"nordiske markeder": {
+  "fi": "Ruukku ja mansikansiemeniä painetussa kääreessä",
+  "en": "Flower pot with strawberry seeds in a printed sleeve"
+ },
+ "nordiske markeder": {
   "no": "nordiske markeder",
   "sv": "nordiska marknader",
-  "fi": "Pohjoismaiden markkinaa"
-},
-"egne kontorer": {
+  "fi": "Pohjoismaiden markkinaa",
+  "en": "Nordic markets"
+ },
+ "egne kontorer": {
   "no": "egne kontorer",
   "sv": "egna kontor",
-  "fi": "omaa toimistoa"
-},
-"egen frøfabrik": {
+  "fi": "omaa toimistoa",
+  "en": "own offices"
+ },
+ "egen frøfabrik": {
   "no": "egen frøfabrikk",
   "sv": "egen fröfabrik",
-  "fi": "oma siementehdas"
-},
-"Nationale som internationale løsninger – fra idé til færdig gave.": {
+  "fi": "oma siementehdas",
+  "en": "own seed factory"
+ },
+ "Nationale som internationale løsninger – fra idé til færdig gave.": {
   "no": "Nasjonale og internasjonale løsninger – fra idé til ferdig gave.",
   "sv": "Nationella och internationella lösningar – från idé till färdig gåva.",
-  "fi": "Kansallisia ja kansainvälisiä ratkaisuja – ideasta valmiiksi lahjaksi."
-},
-"Vælg jeres grønne budskab": {
+  "fi": "Kansallisia ja kansainvälisiä ratkaisuja – ideasta valmiiksi lahjaksi.",
+  "en": "National and international solutions – from idea to finished gift."
+ },
+ "Vælg jeres grønne budskab": {
   "no": "Velg deres grønne budskap",
   "sv": "Välj ert gröna budskap",
-  "fi": "Valitkaa vihreä viestinne"
-},
-"Se hele sortimentet": {
+  "fi": "Valitkaa vihreä viestinne",
+  "en": "Choose your green message"
+ },
+ "Se hele sortimentet": {
   "no": "Se hele sortimentet",
   "sv": "Se hela sortimentet",
-  "fi": "Katso koko valikoima"
-},
-"Klassikeren med jeres eget design.": {
+  "fi": "Katso koko valikoima",
+  "en": "See the full range"
+ },
+ "Klassikeren med jeres eget design.": {
   "no": "Klassikeren med deres eget design.",
   "sv": "Klassikern med er egen design.",
-  "fi": "Klassikko omalla designillanne."
-},
-"Urtepotter": {
+  "fi": "Klassikko omalla designillanne.",
+  "en": "The classic with your own design."
+ },
+ "Urtepotter": {
   "no": "Urtepotter",
   "sv": "Krukor",
-  "fi": "Ruukut"
-},
-"Frøgave klar til vindueskarmen.": {
+  "fi": "Ruukut",
+  "en": "Flower pots"
+ },
+ "Frøgave klar til vindueskarmen.": {
   "no": "Frøgave klar til vinduskarmen.",
   "sv": "Frögåva redo för fönsterbrädan.",
-  "fi": "Siemenlahja valmiina ikkunalaudalle."
-},
-"Frøpapir": {
+  "fi": "Siemenlahja valmiina ikkunalaudalle.",
+  "en": "A seed gift ready for the windowsill."
+ },
+ "Frøpapir": {
   "no": "Frøpapir",
   "sv": "Fröpapper",
-  "fi": "Siemenpaperi"
-},
-"Papir, der kan plantes.": {
+  "fi": "Siemenpaperi",
+  "en": "Seed paper"
+ },
+ "Papir, der kan plantes.": {
   "no": "Papir som kan plantes.",
   "sv": "Papper som kan planteras.",
-  "fi": "Paperi, jonka voi istuttaa."
-},
-"Gaveæsker": {
+  "fi": "Paperi, jonka voi istuttaa.",
+  "en": "Paper that can be planted."
+ },
+ "Gaveæsker": {
   "no": "Gaveesker",
   "sv": "Presentaskar",
-  "fi": "Lahjapakkaukset"
-},
-"Samlet frøgave i æske.": {
+  "fi": "Lahjapakkaukset",
+  "en": "Gift boxes"
+ },
+ "Samlet frøgave i æske.": {
   "no": "Samlet frøgave i eske.",
   "sv": "Samlad frögåva i ask.",
-  "fi": "Koko siemenlahja rasiassa."
-},
-"Plantekit": {
+  "fi": "Koko siemenlahja rasiassa.",
+  "en": "A complete seed gift in a box."
+ },
+ "Plantekit": {
   "no": "Plantesett",
   "sv": "Odlingskit",
-  "fi": "Istutussetti"
-},
-"Alt der skal til for at så.": {
+  "fi": "Istutussetti",
+  "en": "Plant kit"
+ },
+ "Alt der skal til for at så.": {
   "no": "Alt som trengs for å så.",
   "sv": "Allt som behövs för att så.",
-  "fi": "Kaikki kylvämiseen tarvittava."
-},
-"Special produktion": {
+  "fi": "Kaikki kylvämiseen tarvittava.",
+  "en": "Everything you need to sow."
+ },
+ "Special produktion": {
   "no": "Spesialproduksjon",
   "sv": "Specialproduktion",
-  "fi": "Erikoistuotanto"
-},
-"Har I en idé? Vi producerer den skræddersyet på vores egen frøfabrik.": {
+  "fi": "Erikoistuotanto",
+  "en": "Special production"
+ },
+ "Har I en idé? Vi producerer den skræddersyet på vores egen frøfabrik.": {
   "no": "Har dere en idé? Vi produserer den skreddersydd på vår egen frøfabrikk.",
   "sv": "Har ni en idé? Vi producerar den skräddarsydd i vår egen fröfabrik.",
-  "fi": "Onko teillä idea? Valmistamme sen räätälöitynä omassa siementehtaassamme."
-},
-"Hvad skal der gro?": {
+  "fi": "Onko teillä idea? Valmistamme sen räätälöitynä omassa siementehtaassamme.",
+  "en": "Do you have an idea? We make it to order at our own seed factory."
+ },
+ "Hvad skal der gro?": {
   "no": "Hva skal gro?",
   "sv": "Vad ska växa?",
-  "fi": "Mikä saa kasvaa?"
-},
-"Vælg frøtype, der passer til budskabet og modtageren.": {
+  "fi": "Mikä saa kasvaa?",
+  "en": "What would you like to grow?"
+ },
+ "Vælg frøtype, der passer til budskabet og modtageren.": {
   "no": "Velg en frøtype som passer til budskapet og mottakeren.",
   "sv": "Välj en frösort som passar budskapet och mottagaren.",
-  "fi": "Valitkaa viestiin ja saajalle sopiva siemenlaji."
-},
-"Om Promo Seeds Scandinavia": {
+  "fi": "Valitkaa viestiin ja saajalle sopiva siemenlaji.",
+  "en": "Choose the seed type that suits the message and the recipient."
+ },
+ "Om Promo Seeds Scandinavia": {
   "no": "Om Promo Seeds Scandinavia",
   "sv": "Om Promo Seeds Scandinavia",
-  "fi": "Tietoa Promo Seeds Scandinaviasta"
-},
-"Promo Seeds Scandinavia er den skandinaviske del af Promo Seeds-gruppen. Vi har egne kontorer i København og Helsinki, mens Sverige og Norge betjenes fra København.": {
+  "fi": "Tietoa Promo Seeds Scandinaviasta",
+  "en": "About Promo Seeds Scandinavia"
+ },
+ "Promo Seeds Scandinavia er den skandinaviske del af Promo Seeds-gruppen. Vi har egne kontorer i København og Helsinki, mens Sverige og Norge betjenes fra København.": {
   "no": "Promo Seeds Scandinavia er den skandinaviske delen av Promo Seeds-gruppen. Vi har egne kontorer i København og Helsinki, mens Sverige og Norge betjenes fra København.",
   "sv": "Promo Seeds Scandinavia är den skandinaviska delen av Promo Seeds-gruppen. Vi har egna kontor i Köpenhamn och Helsingfors, medan Sverige och Norge betjänas från Köpenhamn.",
-  "fi": "Promo Seeds Scandinavia on Promo Seeds -ryhmän skandinaavinen osa. Meillä on omat toimistot Kööpenhaminassa ja Helsingissä, ja Ruotsia ja Norjaa palvellaan Kööpenhaminasta."
-},
-"Gennem et årelangt, tæt og dagligt samarbejde på de fire nordiske markeder kan vi levere de rigtige løsninger til vores kunder – nationale som internationale.": {
+  "fi": "Promo Seeds Scandinavia on Promo Seeds -ryhmän skandinaavinen osa. Meillä on omat toimistot Kööpenhaminassa ja Helsingissä, ja Ruotsia ja Norjaa palvellaan Kööpenhaminasta.",
+  "en": "Promo Seeds Scandinavia is the Scandinavian part of the Promo Seeds group. We have our own offices in Copenhagen and Helsinki, while Sweden and Norway are served from Copenhagen."
+ },
+ "Gennem et årelangt, tæt og dagligt samarbejde på de fire nordiske markeder kan vi levere de rigtige løsninger til vores kunder – nationale som internationale.": {
   "no": "Gjennom et mangeårig, tett og daglig samarbeid på de fire nordiske markedene kan vi levere de riktige løsningene til kundene våre – nasjonale som internasjonale.",
   "sv": "Genom ett mångårigt, nära och dagligt samarbete på de fyra nordiska marknaderna kan vi leverera rätt lösningar till våra kunder – nationella som internationella.",
-  "fi": "Pitkäaikaisen, tiiviin ja päivittäisen yhteistyön ansiosta neljällä pohjoismaisella markkinalla voimme tarjota oikeat ratkaisut asiakkaillemme – niin kansallisille kuin kansainvälisillekin."
-},
-"Se vores frøfabrik": {
+  "fi": "Pitkäaikaisen, tiiviin ja päivittäisen yhteistyön ansiosta neljällä pohjoismaisella markkinalla voimme tarjota oikeat ratkaisut asiakkaillemme – niin kansallisille kuin kansainvälisillekin.",
+  "en": "Through many years of close, daily cooperation in the four Nordic markets, we can deliver the right solutions to our customers – national and international."
+ },
+ "Se vores frøfabrik": {
   "no": "Se vår frøfabrikk",
   "sv": "Se vår fröfabrik",
-  "fi": "Tutustu siementehtaaseemme"
-},
-"Se kundecases": {
+  "fi": "Tutustu siementehtaaseemme",
+  "en": "See our seed factory"
+ },
+ "Se kundecases": {
   "no": "Se kundecaser",
   "sv": "Se kundcase",
-  "fi": "Katso asiakastyöt"
-},
-"København": {
+  "fi": "Katso asiakastyöt",
+  "en": "See customer cases"
+ },
+ "København": {
   "no": "København",
   "sv": "Köpenhamn",
-  "fi": "Kööpenhamina"
-},
-"Hovedkontor · Danmark, Sverige & Norge": {
+  "fi": "Kööpenhamina",
+  "en": "Copenhagen"
+ },
+ "Hovedkontor · Danmark, Sverige & Norge": {
   "no": "Hovedkontor · Danmark, Sverige og Norge",
   "sv": "Huvudkontor · Danmark, Sverige och Norge",
-  "fi": "Pääkonttori · Tanska, Ruotsi ja Norja"
-},
-"Helsinki": {
+  "fi": "Pääkonttori · Tanska, Ruotsi ja Norja",
+  "en": "Head office · Denmark, Sweden & Norway"
+ },
+ "Helsinki": {
   "no": "Helsinki",
   "sv": "Helsingfors",
-  "fi": "Helsinki"
-},
-"Stockholm": {
+  "fi": "Helsinki",
+  "en": "Helsinki"
+ },
+ "Stockholm": {
   "no": "Stockholm",
   "sv": "Stockholm",
-  "fi": "Tukholma"
-},
-"Betjenes fra København": {
+  "fi": "Tukholma",
+  "en": "Stockholm"
+ },
+ "Betjenes fra København": {
   "no": "Betjenes fra København",
   "sv": "Betjänas från Köpenhamn",
-  "fi": "Palvellaan Kööpenhaminasta"
-},
-"Oslo": {
+  "fi": "Palvellaan Kööpenhaminasta",
+  "en": "Served from Copenhagen"
+ },
+ "Oslo": {
   "no": "Oslo",
   "sv": "Oslo",
-  "fi": "Oslo"
-},
-"Få nyheder og inspiration": {
+  "fi": "Oslo",
+  "en": "Oslo"
+ },
+ "Få nyheder og inspiration": {
   "no": "Få nyheter og inspirasjon",
   "sv": "Få nyheter och inspiration",
-  "fi": "Uutisia ja inspiraatiota"
-},
-"Vores nyhedsbrev udkommer ca. én gang i kvartalet.": {
+  "fi": "Uutisia ja inspiraatiota",
+  "en": "Get news and inspiration"
+ },
+ "Vores nyhedsbrev udkommer ca. én gang i kvartalet.": {
   "no": "Nyhetsbrevet vårt kommer ut ca. én gang i kvartalet.",
   "sv": "Vårt nyhetsbrev kommer ut ungefär en gång i kvartalet.",
-  "fi": "Uutiskirjeemme ilmestyy noin kerran vuosineljänneksessä."
-},
-"E-mail": {
+  "fi": "Uutiskirjeemme ilmestyy noin kerran vuosineljänneksessä.",
+  "en": "Our newsletter is published about once a quarter."
+ },
+ "E-mail": {
   "no": "E-post",
   "sv": "E-post",
-  "fi": "Sähköposti"
-},
-"Tilmeld": {
+  "fi": "Sähköposti",
+  "en": "Email"
+ },
+ "Tilmeld": {
   "no": "Meld på",
   "sv": "Prenumerera",
-  "fi": "Tilaa"
-},
-"Vil du ikke have nyhedsbrevet længere? Skriv din e-mail i feltet, og": {
+  "fi": "Tilaa",
+  "en": "Subscribe"
+ },
+ "Vil du ikke have nyhedsbrevet længere? Skriv din e-mail i feltet, og": {
   "no": "Vil du ikke ha nyhetsbrevet lenger? Skriv e-posten din i feltet og",
   "sv": "Vill du inte ha nyhetsbrevet längre? Skriv din e-post i fältet och",
-  "fi": "Etkö halua enää uutiskirjettä? Kirjoita sähköpostiosoitteesi kenttään ja"
-},
-"afmeld dig her": {
+  "fi": "Etkö halua enää uutiskirjettä? Kirjoita sähköpostiosoitteesi kenttään ja",
+  "en": "No longer want the newsletter? Enter your email in the field and"
+ },
+ "afmeld dig her": {
   "no": "meld deg av her",
   "sv": "avsluta prenumerationen här",
-  "fi": "peru tilaus tästä"
-},
-"Tak! Tjek din indbakke, og bekræft tilmeldingen. Får du ingen mail, er adressen måske allerede tilmeldt eller tidligere afmeldt. Så skriv til info@promoseeds.flowers.": {
+  "fi": "peru tilaus tästä",
+  "en": "unsubscribe here"
+ },
+ "Tak! Tjek din indbakke, og bekræft tilmeldingen. Får du ingen mail, er adressen måske allerede tilmeldt eller tidligere afmeldt. Så skriv til info@promoseeds.flowers.": {
   "no": "Takk! Sjekk innboksen og bekreft påmeldingen. Får du ingen e-post, er adressen kanskje allerede påmeldt eller tidligere avmeldt. Skriv da til info@promoseeds.flowers.",
   "sv": "Tack! Kolla din inkorg och bekräfta prenumerationen. Får du inget mejl är adressen kanske redan anmäld eller tidigare avanmäld. Skriv då till info@promoseeds.flowers.",
-  "fi": "Kiitos! Tarkista sähköpostisi ja vahvista tilaus. Jos viestiä ei tule, osoite saattaa olla jo tilaajana tai aiemmin poistettu. Kirjoita silloin osoitteeseen info@promoseeds.flowers."
-},
-"Tak! Du er nu tilmeldt nyhedsbrevet.": {
+  "fi": "Kiitos! Tarkista sähköpostisi ja vahvista tilaus. Jos viestiä ei tule, osoite saattaa olla jo tilaajana tai aiemmin poistettu. Kirjoita silloin osoitteeseen info@promoseeds.flowers.",
+  "en": "Thank you! Check your inbox and confirm your subscription. If you do not receive an email, the address may already be subscribed or have been unsubscribed earlier. In that case, write to info@promoseeds.flowers."
+ },
+ "Tak! Du er nu tilmeldt nyhedsbrevet.": {
   "no": "Takk! Du er nå påmeldt nyhetsbrevet.",
   "sv": "Tack! Du prenumererar nu på nyhetsbrevet.",
-  "fi": "Kiitos! Olet nyt uutiskirjeen tilaaja."
-},
-"Adressen får ikke længere nyhedsbrevet.": {
+  "fi": "Kiitos! Olet nyt uutiskirjeen tilaaja.",
+  "en": "Thank you! You are now subscribed to the newsletter."
+ },
+ "Adressen får ikke længere nyhedsbrevet.": {
   "no": "Adressen får ikke lenger nyhetsbrevet.",
   "sv": "Adressen får inte längre nyhetsbrevet.",
-  "fi": "Osoitteeseen ei enää lähetetä uutiskirjettä."
-},
-"Noget gik galt. Prøv igen senere, eller skriv til info@promoseeds.flowers.": {
+  "fi": "Osoitteeseen ei enää lähetetä uutiskirjettä.",
+  "en": "The address will no longer receive the newsletter."
+ },
+ "Noget gik galt. Prøv igen senere, eller skriv til info@promoseeds.flowers.": {
   "no": "Noe gikk galt. Prøv igjen senere, eller skriv til info@promoseeds.flowers.",
   "sv": "Något gick fel. Försök igen senare eller skriv till info@promoseeds.flowers.",
-  "fi": "Jokin meni pieleen. Yritä myöhemmin uudelleen tai kirjoita osoitteeseen info@promoseeds.flowers."
-},
-"Afmelder …": {
+  "fi": "Jokin meni pieleen. Yritä myöhemmin uudelleen tai kirjoita osoitteeseen info@promoseeds.flowers.",
+  "en": "Something went wrong. Try again later, or write to info@promoseeds.flowers."
+ },
+ "Afmelder …": {
   "no": "Melder av …",
   "sv": "Avanmäler …",
-  "fi": "Perutaan tilausta …"
-},
-"Tilmelder …": {
+  "fi": "Perutaan tilausta …",
+  "en": "Unsubscribing …"
+ },
+ "Tilmelder …": {
   "no": "Melder på …",
   "sv": "Anmäler …",
-  "fi": "Tilataan …"
-},
-"Log ind som forhandler hos Promo Seeds.": {
+  "fi": "Tilataan …",
+  "en": "Subscribing …"
+ },
+ "Log ind som forhandler hos Promo Seeds.": {
   "no": "Logg inn som forhandler hos Promo Seeds.",
   "sv": "Logga in som återförsäljare hos Promo Seeds.",
-  "fi": "Kirjaudu sisään Promo Seedsin jälleenmyyjänä."
-},
-"Log ind med jeres e-mail og adgangskode.": {
+  "fi": "Kirjaudu sisään Promo Seedsin jälleenmyyjänä.",
+  "en": "Log in as a reseller at Promo Seeds."
+ },
+ "Log ind med jeres e-mail og adgangskode.": {
   "no": "Logg inn med e-post og passord.",
   "sv": "Logga in med er e-post och ert lösenord.",
-  "fi": "Kirjautukaa sähköpostiosoitteella ja salasanalla."
-},
-"Adgangskode": {
+  "fi": "Kirjautukaa sähköpostiosoitteella ja salasanalla.",
+  "en": "Log in with your email and password."
+ },
+ "Adgangskode": {
   "no": "Passord",
   "sv": "Lösenord",
-  "fi": "Salasana"
-},
-"Log ind": {
+  "fi": "Salasana",
+  "en": "Password"
+ },
+ "Log ind": {
   "no": "Logg inn",
   "sv": "Logga in",
-  "fi": "Kirjaudu sisään"
-},
-"Glemt adgangskode, eller første gang?": {
+  "fi": "Kirjaudu sisään",
+  "en": "Log in"
+ },
+ "Glemt adgangskode, eller første gang?": {
   "no": "Glemt passordet, eller første gang?",
   "sv": "Glömt lösenordet, eller första gången?",
-  "fi": "Unohditko salasanan, tai ensimmäinen kerta?"
-},
-"Send mig et link": {
+  "fi": "Unohditko salasanan, tai ensimmäinen kerta?",
+  "en": "Forgotten your password, or first time here?"
+ },
+ "Send mig et link": {
   "no": "Send meg en lenke",
   "sv": "Skicka en länk",
-  "fi": "Lähetä linkki"
-},
-"Er I ikke forhandler endnu?": {
+  "fi": "Lähetä linkki",
+  "en": "Send me a link"
+ },
+ "Er I ikke forhandler endnu?": {
   "no": "Er dere ikke forhandler ennå?",
   "sv": "Är ni inte återförsäljare än?",
-  "fi": "Ettekö ole vielä jälleenmyyjä?"
-},
-"Opret jer her": {
+  "fi": "Ettekö ole vielä jälleenmyyjä?",
+  "en": "Not a reseller yet?"
+ },
+ "Opret jer her": {
   "no": "Registrer dere her",
   "sv": "Registrera er här",
-  "fi": "Rekisteröitykää tästä"
-},
-"Hvis adressen er oprettet, har vi sendt et link til at vælge adgangskode. Tjek også spam.": {
+  "fi": "Rekisteröitykää tästä",
+  "en": "Sign up here"
+ },
+ "Hvis adressen er oprettet, har vi sendt et link til at vælge adgangskode. Tjek også spam.": {
   "no": "Hvis adressen er registrert, har vi sendt en lenke for å velge passord. Sjekk også søppelpost.",
   "sv": "Om adressen är registrerad har vi skickat en länk för att välja lösenord. Kolla även skräpposten.",
-  "fi": "Jos osoite on rekisteröity, olemme lähettäneet linkin salasanan valitsemiseen. Tarkista myös roskaposti."
-},
-"Adgangskoden er gemt. Log ind med den nye adgangskode.": {
+  "fi": "Jos osoite on rekisteröity, olemme lähettäneet linkin salasanan valitsemiseen. Tarkista myös roskaposti.",
+  "en": "If the address is registered, we have sent a link for choosing a password. Check your spam folder too."
+ },
+ "Adgangskoden er gemt. Log ind med den nye adgangskode.": {
   "no": "Passordet er lagret. Logg inn med det nye passordet.",
   "sv": "Lösenordet är sparat. Logga in med det nya lösenordet.",
-  "fi": "Salasana on tallennettu. Kirjaudu sisään uudella salasanalla."
-},
-"Du er logget ud.": {
+  "fi": "Salasana on tallennettu. Kirjaudu sisään uudella salasanalla.",
+  "en": "The password has been saved. Log in with the new password."
+ },
+ "Du er logget ud.": {
   "no": "Du er logget ut.",
   "sv": "Du är utloggad.",
-  "fi": "Olet kirjautunut ulos."
-},
-"Tak, vi har modtaget jeres oplysninger. I kan logge ind nu og ser forhandlersiderne, så snart vi har godkendt jer.": {
+  "fi": "Olet kirjautunut ulos.",
+  "en": "You are logged out."
+ },
+ "Tak, vi har modtaget jeres oplysninger. I kan logge ind nu og ser forhandlersiderne, så snart vi har godkendt jer.": {
   "no": "Takk, vi har mottatt opplysningene deres. Dere kan logge inn nå og ser forhandlersidene så snart vi har godkjent dere.",
   "sv": "Tack, vi har tagit emot era uppgifter. Ni kan logga in nu och ser återförsäljarsidorna så snart vi har godkänt er.",
-  "fi": "Kiitos, olemme vastaanottaneet tietonne. Voitte kirjautua sisään nyt, ja näette jälleenmyyjien sivut heti, kun olemme hyväksyneet teidät."
-},
-"E-mail eller adgangskode er forkert. Efter 10 forkerte forsøg lukkes der for login i 15 minutter.": {
+  "fi": "Kiitos, olemme vastaanottaneet tietonne. Voitte kirjautua sisään nyt, ja näette jälleenmyyjien sivut heti, kun olemme hyväksyneet teidät.",
+  "en": "Thank you, we have received your details. You can log in now and will see the reseller pages as soon as we have approved you."
+ },
+ "E-mail eller adgangskode er forkert. Efter 10 forkerte forsøg lukkes der for login i 15 minutter.": {
   "no": "E-post eller passord er feil. Etter 10 feil forsøk stenges innloggingen i 15 minutter.",
   "sv": "E-post eller lösenord är fel. Efter 10 felaktiga försök spärras inloggningen i 15 minuter.",
-  "fi": "Sähköposti tai salasana on väärin. 10 väärän yrityksen jälkeen kirjautuminen estetään 15 minuutiksi."
-},
-"Linket er brugt eller udløbet. Bed om et nyt.": {
+  "fi": "Sähköposti tai salasana on väärin. 10 väärän yrityksen jälkeen kirjautuminen estetään 15 minuutiksi.",
+  "en": "Email or password is wrong. After 10 failed attempts, login is locked for 15 minutes."
+ },
+ "Linket er brugt eller udløbet. Bed om et nyt.": {
   "no": "Lenken er brukt eller utløpt. Be om en ny.",
   "sv": "Länken är använd eller har gått ut. Be om en ny.",
-  "fi": "Linkki on käytetty tai vanhentunut. Pyydä uusi."
-},
-"Noget gik galt. Prøv igen senere.": {
+  "fi": "Linkki on käytetty tai vanhentunut. Pyydä uusi.",
+  "en": "The link has been used or has expired. Request a new one."
+ },
+ "Noget gik galt. Prøv igen senere.": {
   "no": "Noe gikk galt. Prøv igjen senere.",
   "sv": "Något gick fel. Försök igen senare.",
-  "fi": "Jokin meni pieleen. Yritä myöhemmin uudelleen."
-},
-"Vælg adgangskode": {
+  "fi": "Jokin meni pieleen. Yritä myöhemmin uudelleen.",
+  "en": "Something went wrong. Try again later."
+ },
+ "Vælg adgangskode": {
   "no": "Velg passord",
   "sv": "Välj lösenord",
-  "fi": "Valitse salasana"
-},
-"Vælg adgangskode til forhandlerlogin.": {
+  "fi": "Valitse salasana",
+  "en": "Choose password"
+ },
+ "Vælg adgangskode til forhandlerlogin.": {
   "no": "Velg passord til forhandlerinnlogging.",
   "sv": "Välj lösenord till återförsäljarinloggningen.",
-  "fi": "Valitse salasana jälleenmyyjän kirjautumiseen."
-},
-"Brug mindst 12 tegn, og brug ikke en adgangskode, I har andre steder.": {
+  "fi": "Valitse salasana jälleenmyyjän kirjautumiseen.",
+  "en": "Choose a password for the reseller login."
+ },
+ "Brug mindst 12 tegn, og brug ikke en adgangskode, I har andre steder.": {
   "no": "Bruk minst 12 tegn, og ikke bruk et passord dere har andre steder.",
   "sv": "Använd minst 12 tecken och inte ett lösenord som ni har på andra ställen.",
-  "fi": "Käytä vähintään 12 merkkiä äläkä käytä muualla käytössä olevaa salasanaa."
-},
-"Ny adgangskode": {
+  "fi": "Käytä vähintään 12 merkkiä äläkä käytä muualla käytössä olevaa salasanaa.",
+  "en": "Use at least 12 characters, and do not use a password you have elsewhere."
+ },
+ "Ny adgangskode": {
   "no": "Nytt passord",
   "sv": "Nytt lösenord",
-  "fi": "Uusi salasana"
-},
-"Gentag adgangskoden": {
+  "fi": "Uusi salasana",
+  "en": "New password"
+ },
+ "Gentag adgangskoden": {
   "no": "Gjenta passordet",
   "sv": "Upprepa lösenordet",
-  "fi": "Toista salasana"
-},
-"Gem adgangskode": {
+  "fi": "Toista salasana",
+  "en": "Repeat the password"
+ },
+ "Gem adgangskode": {
   "no": "Lagre passord",
   "sv": "Spara lösenord",
-  "fi": "Tallenna salasana"
-},
-"Adgangskoden skal være på mindst 12 tegn.": {
+  "fi": "Tallenna salasana",
+  "en": "Save password"
+ },
+ "Adgangskoden skal være på mindst 12 tegn.": {
   "no": "Passordet må ha minst 12 tegn.",
   "sv": "Lösenordet måste ha minst 12 tecken.",
-  "fi": "Salasanassa on oltava vähintään 12 merkkiä."
-},
-"De to adgangskoder er ikke ens.": {
+  "fi": "Salasanassa on oltava vähintään 12 merkkiä.",
+  "en": "The password must be at least 12 characters."
+ },
+ "De to adgangskoder er ikke ens.": {
   "no": "De to passordene er ikke like.",
   "sv": "De två lösenorden är inte lika.",
-  "fi": "Salasanat eivät täsmää."
-},
-"Bliv forhandler": {
+  "fi": "Salasanat eivät täsmää.",
+  "en": "The two passwords are not the same."
+ },
+ "Bliv forhandler": {
   "no": "Bli forhandler",
   "sv": "Bli återförsäljare",
-  "fi": "Jälleenmyyjäksi"
-},
-"Opret jer som forhandler hos Promo Seeds.": {
+  "fi": "Jälleenmyyjäksi",
+  "en": "Become a reseller"
+ },
+ "Opret jer som forhandler hos Promo Seeds.": {
   "no": "Registrer dere som forhandler hos Promo Seeds.",
   "sv": "Registrera er som återförsäljare hos Promo Seeds.",
-  "fi": "Rekisteröitykää Promo Seedsin jälleenmyyjäksi."
-},
-"Udfyld felterne. Vi ser på jeres oplysninger og giver jer adgang til forhandlerpriser, grafiktest og fotoarkiv.": {
+  "fi": "Rekisteröitykää Promo Seedsin jälleenmyyjäksi.",
+  "en": "Sign up as a reseller at Promo Seeds."
+ },
+ "Udfyld felterne. Vi ser på jeres oplysninger og giver jer adgang til forhandlerpriser, grafiktest og fotoarkiv.": {
   "no": "Fyll ut feltene. Vi ser på opplysningene deres og gir dere tilgang til forhandlerpriser, grafikktest og bildearkiv.",
   "sv": "Fyll i fälten. Vi går igenom era uppgifter och ger er tillgång till återförsäljarpriser, grafiktest och bildarkiv.",
-  "fi": "Täyttäkää kentät. Käymme tietonne läpi ja annamme teille pääsyn jälleenmyyjähintoihin, painotiedoston testiin ja kuva-arkistoon."
-},
-"Telefon (valgfrit)": {
+  "fi": "Täyttäkää kentät. Käymme tietonne läpi ja annamme teille pääsyn jälleenmyyjähintoihin, painotiedoston testiin ja kuva-arkistoon.",
+  "en": "Fill in the fields. We will look at your details and give you access to reseller prices, the artwork test and the photo archive."
+ },
+ "Telefon (valgfrit)": {
   "no": "Telefon (valgfritt)",
   "sv": "Telefon (valfritt)",
-  "fi": "Puhelin (valinnainen)"
-},
-"Vælg adgangskode (mindst 12 tegn)": {
+  "fi": "Puhelin (valinnainen)",
+  "en": "Phone (optional)"
+ },
+ "Vælg adgangskode (mindst 12 tegn)": {
   "no": "Velg passord (minst 12 tegn)",
   "sv": "Välj lösenord (minst 12 tecken)",
-  "fi": "Valitse salasana (vähintään 12 merkkiä)"
-},
-"Når I opretter jer, bliver e-mailen også tilmeldt Promo Seeds' nyhedsbrev. I får en mail, hvor I bekræfter tilmeldingen, og I kan altid afmelde jer igen.": {
+  "fi": "Valitse salasana (vähintään 12 merkkiä)",
+  "en": "Choose password (at least 12 characters)"
+ },
+ "Når I opretter jer, bliver e-mailen også tilmeldt Promo Seeds' nyhedsbrev. I får en mail, hvor I bekræfter tilmeldingen, og I kan altid afmelde jer igen.": {
   "no": "Når dere registrerer dere, blir e-posten også påmeldt nyhetsbrevet fra Promo Seeds. Dere får en e-post der dere bekrefter påmeldingen, og dere kan alltid melde dere av igjen.",
   "sv": "När ni registrerar er anmäls e-postadressen även till Promo Seeds nyhetsbrev. Ni får ett mejl där ni bekräftar anmälan, och ni kan alltid avsluta den igen.",
-  "fi": "Kun rekisteröidytte, sähköpostiosoite lisätään myös Promo Seedsin uutiskirjeen tilaajaksi. Saatte viestin, jossa vahvistatte tilauksen, ja voitte aina perua sen."
-},
-"Opret os som forhandler": {
+  "fi": "Kun rekisteröidytte, sähköpostiosoite lisätään myös Promo Seedsin uutiskirjeen tilaajaksi. Saatte viestin, jossa vahvistatte tilauksen, ja voitte aina perua sen.",
+  "en": "When you sign up, the email is also subscribed to the Promo Seeds newsletter. You will receive an email to confirm the subscription, and you can always unsubscribe again."
+ },
+ "Opret os som forhandler": {
   "no": "Registrer oss som forhandler",
   "sv": "Registrera oss som återförsäljare",
-  "fi": "Rekisteröi meidät jälleenmyyjäksi"
-},
-"Har I allerede en bruger?": {
+  "fi": "Rekisteröi meidät jälleenmyyjäksi",
+  "en": "Sign up as a reseller"
+ },
+ "Har I allerede en bruger?": {
   "no": "Har dere allerede en bruker?",
   "sv": "Har ni redan ett konto?",
-  "fi": "Onko teillä jo tunnus?"
-},
-"Udfyld virksomhed, navn og e-mail.": {
+  "fi": "Onko teillä jo tunnus?",
+  "en": "Already have a user?"
+ },
+ "Udfyld virksomhed, navn og e-mail.": {
   "no": "Fyll ut bedrift, navn og e-post.",
   "sv": "Fyll i företag, namn och e-post.",
-  "fi": "Täytä yritys, nimi ja sähköposti."
-},
-"E-mailadressen ser ikke rigtig ud. Prøv igen.": {
+  "fi": "Täytä yritys, nimi ja sähköposti.",
+  "en": "Fill in company, name and email."
+ },
+ "E-mailadressen ser ikke rigtig ud. Prøv igen.": {
   "no": "E-postadressen ser ikke riktig ut. Prøv igjen.",
   "sv": "E-postadressen ser inte rätt ut. Försök igen.",
-  "fi": "Sähköpostiosoite ei näytä oikealta. Yritä uudelleen."
-},
-"Velkommen": {
+  "fi": "Sähköpostiosoite ei näytä oikealta. Yritä uudelleen.",
+  "en": "The email address does not look right. Try again."
+ },
+ "Velkommen": {
   "no": "Velkommen",
   "sv": "Välkommen",
-  "fi": "Tervetuloa"
-},
-"Side for forhandlere.": {
+  "fi": "Tervetuloa",
+  "en": "Welcome"
+ },
+ "Side for forhandlere.": {
   "no": "Side for forhandlere.",
   "sv": "Sida för återförsäljare.",
-  "fi": "Sivu jälleenmyyjille."
-},
-"Forhandler": {
+  "fi": "Sivu jälleenmyyjille.",
+  "en": "Page for resellers."
+ },
+ "Forhandler": {
   "no": "Forhandler",
   "sv": "Återförsäljare",
-  "fi": "Jälleenmyyjä"
-},
-"Priser #": {
+  "fi": "Jälleenmyyjä",
+  "en": "Reseller"
+ },
+ "Priser #": {
   "no": "Priser #",
   "sv": "Priser #",
-  "fi": "Hinnat #"
-},
-"Test din grafik": {
+  "fi": "Hinnat #",
+  "en": "Prices #"
+ },
+ "Test din grafik": {
   "no": "Test grafikken din",
   "sv": "Testa din grafik",
-  "fi": "Testaa painotiedosto"
-},
-"Fotoarkiv": {
+  "fi": "Testaa painotiedosto",
+  "en": "Test your artwork"
+ },
+ "Fotoarkiv": {
   "no": "Bildearkiv",
   "sv": "Bildarkiv",
-  "fi": "Kuva-arkisto"
-},
-"Log ud": {
+  "fi": "Kuva-arkisto",
+  "en": "Photo archive"
+ },
+ "Log ud": {
   "no": "Logg ut",
   "sv": "Logga ut",
-  "fi": "Kirjaudu ulos"
-},
-"Du er logget ind som": {
+  "fi": "Kirjaudu ulos",
+  "en": "Log out"
+ },
+ "Du er logget ind som": {
   "no": "Du er logget inn som",
   "sv": "Du är inloggad som",
-  "fi": "Olet kirjautunut käyttäjänä"
-},
-"Forhandlerpriser på frøposer og frøgaver.": {
+  "fi": "Olet kirjautunut käyttäjänä",
+  "en": "You are logged in as"
+ },
+ "Forhandlerpriser på frøposer og frøgaver.": {
   "no": "Forhandlerpriser på frøposer og frøgaver.",
   "sv": "Återförsäljarpriser på fröpåsar och frögåvor.",
-  "fi": "Siemenpussien ja siemenlahjojen jälleenmyyjähinnat."
-},
-"Se, om jeres trykfil overholder vores krav, før I sender den.": {
+  "fi": "Siemenpussien ja siemenlahjojen jälleenmyyjähinnat.",
+  "en": "Reseller prices for seed packets and seed gifts."
+ },
+ "Se, om jeres trykfil overholder vores krav, før I sender den.": {
   "no": "Se om trykkfilen deres oppfyller kravene våre før dere sender den.",
   "sv": "Se om er tryckfil uppfyller våra krav innan ni skickar den.",
-  "fi": "Tarkistakaa, täyttääkö painotiedostonne vaatimuksemme, ennen kuin lähetätte sen."
-},
-"Hent fotos i høj opløsning til jeres egen markedsføring.": {
+  "fi": "Tarkistakaa, täyttääkö painotiedostonne vaatimuksemme, ennen kuin lähetätte sen.",
+  "en": "See whether your print file meets our requirements before you send it."
+ },
+ "Hent fotos i høj opløsning til jeres egen markedsføring.": {
   "no": "Last ned bilder i høy oppløsning til egen markedsføring.",
   "sv": "Ladda ner högupplösta bilder för er egen marknadsföring.",
-  "fi": "Ladatkaa korkearesoluutioisia kuvia omaan markkinointiinne."
-},
-"Vælg jeres trykfil som PDF, så ser I med det samme, om den overholder vores krav. Filen bliver på jeres egen computer og sendes ikke til os.": {
+  "fi": "Ladatkaa korkearesoluutioisia kuvia omaan markkinointiinne.",
+  "en": "Download high-resolution photos for your own marketing."
+ },
+ "Vælg jeres trykfil som PDF, så ser I med det samme, om den overholder vores krav. Filen bliver på jeres egen computer og sendes ikke til os.": {
   "no": "Velg trykkfilen deres som PDF, så ser dere med en gang om den oppfyller kravene våre. Filen blir på deres egen datamaskin og sendes ikke til oss.",
   "sv": "Välj er tryckfil som PDF, så ser ni direkt om den uppfyller våra krav. Filen stannar på er egen dator och skickas inte till oss.",
-  "fi": "Valitkaa painotiedostonne PDF-muodossa, niin näette heti, täyttääkö se vaatimuksemme. Tiedosto pysyy omalla tietokoneellanne, eikä sitä lähetetä meille."
-},
-"Træk jeres PDF herover, eller vælg den her": {
+  "fi": "Valitkaa painotiedostonne PDF-muodossa, niin näette heti, täyttääkö se vaatimuksemme. Tiedosto pysyy omalla tietokoneellanne, eikä sitä lähetetä meille.",
+  "en": "Choose your print file as a PDF, and you will see right away whether it meets our requirements. The file stays on your own computer and is not sent to us."
+ },
+ "Træk jeres PDF herover, eller vælg den her": {
   "no": "Dra PDF-en hit, eller velg den her",
   "sv": "Dra er PDF hit, eller välj den här",
-  "fi": "Vetäkää PDF tähän tai valitkaa se tästä"
-},
-"Vælg PDF": {
+  "fi": "Vetäkää PDF tähän tai valitkaa se tästä",
+  "en": "Drag your PDF here, or choose it below"
+ },
+ "Vælg PDF": {
   "no": "Velg PDF",
   "sv": "Välj PDF",
-  "fi": "Valitse PDF"
-},
-"Jeres fil": {
+  "fi": "Valitse PDF",
+  "en": "Choose PDF"
+ },
+ "Jeres fil": {
   "no": "Filen deres",
   "sv": "Er fil",
-  "fi": "Tiedostonne"
-},
-"Forhåndsvisning af trykfilen med hjælpelinjer": {
+  "fi": "Tiedostonne",
+  "en": "Your file"
+ },
+ "Forhåndsvisning af trykfilen med hjælpelinjer": {
   "no": "Forhåndsvisning av trykkfilen med hjelpelinjer",
   "sv": "Förhandsvisning av tryckfilen med hjälplinjer",
-  "fi": "Painotiedoston esikatselu apuviivoilla"
-},
-"Blå streg: her skæres og foldes. Orange streg: tryk skal være inden for den, og baggrunden skal gå helt ud til den foroven og forneden. Rød ramme: billede med for lav opløsning.": {
+  "fi": "Painotiedoston esikatselu apuviivoilla",
+  "en": "Preview of the print file with guide lines"
+ },
+ "Blå streg: her skæres og foldes. Orange streg: tryk skal være inden for den, og baggrunden skal gå helt ud til den foroven og forneden. Rød ramme: billede med for lav opløsning.": {
   "no": "Blå strek: her skjæres og brettes det. Oransje strek: trykket må være innenfor den, og bakgrunnen må gå helt ut til den oppe og nede. Rød ramme: bilde med for lav oppløsning.",
   "sv": "Blå linje: här skärs och viks det. Orange linje: trycket ska vara innanför den, och bakgrunden ska gå ända ut till den upptill och nedtill. Röd ram: bild med för låg upplösning.",
-  "fi": "Sininen viiva: leikkaus ja taitto. Oranssi viiva: painatuksen on oltava sen sisäpuolella, ja taustan on ulotuttava siihen asti ylhäällä ja alhaalla. Punainen kehys: kuvan resoluutio on liian pieni."
-},
-"Det skal filen overholde": {
+  "fi": "Sininen viiva: leikkaus ja taitto. Oranssi viiva: painatuksen on oltava sen sisäpuolella, ja taustan on ulotuttava siihen asti ylhäällä ja alhaalla. Punainen kehys: kuvan resoluutio on liian pieni.",
+  "en": "Blue line: cut and fold here. Orange line: print must stay inside it, and the background must extend all the way to it at the top and bottom. Red frame: image with too low resolution."
+ },
+ "Det skal filen overholde": {
   "no": "Dette må filen oppfylle",
   "sv": "Detta måste filen uppfylla",
-  "fi": "Tiedoston vaatimukset"
-},
-"Forside og bagside ligger i samme fil på én side. Arket er 62,09 x 158 mm, 87,09 x 254 mm eller 101,6 x 305 mm.": {
+  "fi": "Tiedoston vaatimukset",
+  "en": "What the file must meet"
+ },
+ "Forside og bagside ligger i samme fil på én side. Arket er 62,09 x 158 mm, 87,09 x 254 mm eller 101,6 x 305 mm.": {
   "no": "Forside og bakside ligger i samme fil på én side. Arket er 62,09 x 158 mm, 87,09 x 254 mm eller 101,6 x 305 mm.",
   "sv": "Framsida och baksida ligger i samma fil på en sida. Arket är 62,09 x 158 mm, 87,09 x 254 mm eller 101,6 x 305 mm.",
-  "fi": "Etu- ja takapuoli ovat samassa tiedostossa yhdellä sivulla. Arkin koko on 62,09 x 158 mm, 87,09 x 254 mm tai 101,6 x 305 mm."
-},
-"Farver i CMYK eller PANTONE.": {
+  "fi": "Etu- ja takapuoli ovat samassa tiedostossa yhdellä sivulla. Arkin koko on 62,09 x 158 mm, 87,09 x 254 mm tai 101,6 x 305 mm.",
+  "en": "Front and back are in the same file on one page. The sheet is 62,09 x 158 mm, 87,09 x 254 mm or 101,6 x 305 mm."
+ },
+ "Farver i CMYK eller PANTONE.": {
   "no": "Farger i CMYK eller PANTONE.",
   "sv": "Färger i CMYK eller PANTONE.",
-  "fi": "Värit CMYK- tai PANTONE-muodossa."
-},
-"Billeder på mindst 210 DPI.": {
+  "fi": "Värit CMYK- tai PANTONE-muodossa.",
+  "en": "Colours in CMYK or PANTONE."
+ },
+ "Billeder på mindst 210 DPI.": {
   "no": "Bilder på minst 210 DPI.",
   "sv": "Bilder på minst 210 DPI.",
-  "fi": "Kuvat vähintään 210 DPI."
-},
-"Sort er 100% sort og sat til overprint.": {
+  "fi": "Kuvat vähintään 210 DPI.",
+  "en": "Images of at least 210 DPI."
+ },
+ "Sort er 100% sort og sat til overprint.": {
   "no": "Svart er 100% svart og satt til overprint.",
   "sv": "Svart är 100% svart och satt till overprint (övertryck).",
-  "fi": "Musta on 100% musta ja asetettu päällepainatukseksi (overprint)."
-},
-"Laget STANS og hjælpelinjerne er slettet.": {
+  "fi": "Musta on 100% musta ja asetettu päällepainatukseksi (overprint).",
+  "en": "Black is 100% black and set to overprint."
+ },
+ "Laget STANS og hjælpelinjerne er slettet.": {
   "no": "Laget STANS og hjelpelinjene er slettet.",
   "sv": "Lagret STANS och hjälplinjerna är borttagna.",
-  "fi": "Taso STANS ja apuviivat on poistettu."
-},
-"Frøkodelinjen og den sorte markering på 2 x 10 mm er med.": {
+  "fi": "Taso STANS ja apuviivat on poistettu.",
+  "en": "The STANS layer and the guide lines have been deleted."
+ },
+ "Frøkodelinjen og den sorte markering på 2 x 10 mm er med.": {
   "no": "Frøkodelinjen og den svarte markeringen på 2 x 10 mm er med.",
   "sv": "Frökodsraden och den svarta markeringen på 2 x 10 mm finns med.",
-  "fi": "Siemenkoodirivi ja musta 2 x 10 mm merkki ovat mukana."
-},
-"Hent vores trykskabeloner": {
+  "fi": "Siemenkoodirivi ja musta 2 x 10 mm merkki ovat mukana.",
+  "en": "The seed code line and the black mark of 2 x 10 mm are included."
+ },
+ "Hent vores trykskabeloner": {
   "no": "Last ned trykkmalene våre",
   "sv": "Ladda ner våra tryckmallar",
-  "fi": "Lataa painopohjamme"
-},
-"Tak, vi ser på det": {
+  "fi": "Lataa painopohjamme",
+  "en": "Download our print templates"
+ },
+ "Tak, vi ser på det": {
   "no": "Takk, vi ser på det",
   "sv": "Tack, vi tittar på det",
-  "fi": "Kiitos, käsittelemme asian"
-},
-"er oprettet som forhandler. I kan se priser, teste grafik og hente fotos, så snart vi har godkendt jer. Haster det, så skriv til": {
+  "fi": "Kiitos, käsittelemme asian",
+  "en": "Thank you, we are looking at it"
+ },
+ "er oprettet som forhandler. I kan se priser, teste grafik og hente fotos, så snart vi har godkendt jer. Haster det, så skriv til": {
   "no": "er registrert som forhandler. Dere kan se priser, teste grafikk og laste ned bilder så snart vi har godkjent dere. Haster det, skriv til",
   "sv": "är registrerat som återförsäljare. Ni kan se priser, testa grafik och ladda ner bilder så snart vi har godkänt er. Är det bråttom, skriv till",
-  "fi": "on rekisteröity jälleenmyyjäksi. Voitte katsoa hintoja, testata painotiedostoja ja ladata kuvia heti, kun olemme hyväksyneet teidät. Jos asia on kiireellinen, kirjoittakaa osoitteeseen"
-},
-"Fotos i høj opløsning til jeres markedsføring af vores produkter.": {
+  "fi": "on rekisteröity jälleenmyyjäksi. Voitte katsoa hintoja, testata painotiedostoja ja ladata kuvia heti, kun olemme hyväksyneet teidät. Jos asia on kiireellinen, kirjoittakaa osoitteeseen",
+  "en": "has been signed up as a reseller. You can see prices, test artwork and download photos as soon as we have approved you. If it is urgent, write to"
+ },
+ "Fotos i høj opløsning til jeres markedsføring af vores produkter.": {
   "no": "Bilder i høy oppløsning til deres markedsføring av produktene våre.",
   "sv": "Högupplösta bilder för er marknadsföring av våra produkter.",
-  "fi": "Korkearesoluutioisia kuvia tuotteidemme markkinointiin."
-},
-"Fotos": {
+  "fi": "Korkearesoluutioisia kuvia tuotteidemme markkinointiin.",
+  "en": "High-resolution photos for your marketing of our products."
+ },
+ "Fotos": {
   "no": "Bilder",
   "sv": "Bilder",
-  "fi": "Kuvat"
-},
-"# x # pixels · # MB": {
+  "fi": "Kuvat",
+  "en": "Photos"
+ },
+ "# x # pixels · # MB": {
   "no": "# x # piksler · # MB",
   "sv": "# x # pixlar · # MB",
-  "fi": "# x # pikseliä · # Mt"
-},
-"Hent foto": {
+  "fi": "# x # pikseliä · # Mt",
+  "en": "# x # pixels · # MB"
+ },
+ "Hent foto": {
   "no": "Last ned bilde",
   "sv": "Ladda ner bild",
-  "fi": "Lataa kuva"
-},
-"Der er ikke lagt fotos op endnu.": {
+  "fi": "Lataa kuva",
+  "en": "Download photo"
+ },
+ "Der er ikke lagt fotos op endnu.": {
   "no": "Det er ikke lagt ut bilder ennå.",
   "sv": "Inga bilder har lagts upp än.",
-  "fi": "Kuvia ei ole vielä lisätty."
-},
-"Priserne er ikke lagt op endnu.": {
+  "fi": "Kuvia ei ole vielä lisätty.",
+  "en": "No photos have been uploaded yet."
+ },
+ "Priserne er ikke lagt op endnu.": {
   "no": "Prisene er ikke lagt ut ennå.",
   "sv": "Priserna har inte lagts upp än.",
-  "fi": "Hintoja ei ole vielä lisätty."
-},
-"Siden findes ikke": {
+  "fi": "Hintoja ei ole vielä lisätty.",
+  "en": "The prices have not been uploaded yet."
+ },
+ "Siden findes ikke": {
   "no": "Siden finnes ikke",
   "sv": "Sidan finns inte",
-  "fi": "Sivua ei löydy"
-},
-"Gå til forsiden for forhandlere": {
+  "fi": "Sivua ei löydy",
+  "en": "Page not found"
+ },
+ "Gå til forsiden for forhandlere": {
   "no": "Gå til forsiden for forhandlere",
   "sv": "Gå till startsidan för återförsäljare",
-  "fi": "Siirry jälleenmyyjien etusivulle"
-},
-"Forhandlere": {
+  "fi": "Siirry jälleenmyyjien etusivulle",
+  "en": "Go to the reseller front page"
+ },
+ "Forhandlere": {
   "no": "Forhandlere",
   "sv": "Återförsäljare",
-  "fi": "Jälleenmyyjät"
-},
-"Læg filer op": {
+  "fi": "Jälleenmyyjät",
+  "en": "Resellers"
+ },
+ "Læg filer op": {
   "no": "Last opp filer",
   "sv": "Ladda upp filer",
-  "fi": "Lisää tiedostoja"
-},
-"Blomsterblandinger": {
+  "fi": "Lisää tiedostoja",
+  "en": "Upload files"
+ },
+ "Blomsterblandinger": {
   "no": "Blomsterblandinger",
   "sv": "Blomsterblandningar",
-  "fi": "Kukkaseokset"
-},
-"Udvalg af frøposer": {
+  "fi": "Kukkaseokset",
+  "en": "Flower mixtures"
+ },
+ "Udvalg af frøposer": {
   "no": "Utvalg av frøposer",
   "sv": "Urval av fröpåsar",
-  "fi": "Valikoima siemenpusseja"
-},
-"Filen er ikke en PDF. Gem eller eksportér den som PDF, og prøv igen.": {
+  "fi": "Valikoima siemenpusseja",
+  "en": "Selection of seed packets"
+ },
+ "Filen er ikke en PDF. Gem eller eksportér den som PDF, og prøv igen.": {
   "no": "Filen er ikke en PDF. Lagre eller eksporter den som PDF og prøv igjen.",
   "sv": "Filen är inte en PDF. Spara eller exportera den som PDF och försök igen.",
-  "fi": "Tiedosto ei ole PDF. Tallentakaa tai viekää se PDF-muotoon ja yrittäkää uudelleen."
-},
-"PDF'en er låst med en adgangskode eller rettigheder. Gem den uden beskyttelse, og prøv igen.": {
+  "fi": "Tiedosto ei ole PDF. Tallentakaa tai viekää se PDF-muotoon ja yrittäkää uudelleen.",
+  "en": "The file is not a PDF. Save or export it as a PDF and try again."
+ },
+ "PDF'en er låst med en adgangskode eller rettigheder. Gem den uden beskyttelse, og prøv igen.": {
   "no": "PDF-en er låst med passord eller rettigheter. Lagre den uten beskyttelse og prøv igjen.",
   "sv": "PDF:en är låst med lösenord eller behörigheter. Spara den utan skydd och försök igen.",
-  "fi": "PDF on suojattu salasanalla tai käyttöoikeuksilla. Tallentakaa se ilman suojausta ja yrittäkää uudelleen."
-},
-"PDF'en kan ikke læses. Eksportér den igen, og prøv en gang til.": {
+  "fi": "PDF on suojattu salasanalla tai käyttöoikeuksilla. Tallentakaa se ilman suojausta ja yrittäkää uudelleen.",
+  "en": "The PDF is locked with a password or permissions. Save it without protection and try again."
+ },
+ "PDF'en kan ikke læses. Eksportér den igen, og prøv en gang til.": {
   "no": "PDF-en kan ikke leses. Eksporter den på nytt og prøv igjen.",
   "sv": "PDF:en kan inte läsas. Exportera den på nytt och försök igen.",
-  "fi": "PDF-tiedostoa ei voi lukea. Viekää se uudelleen ja yrittäkää uudestaan."
-},
-"Størrelse": {
+  "fi": "PDF-tiedostoa ei voi lukea. Viekää se uudelleen ja yrittäkää uudestaan.",
+  "en": "The PDF cannot be read. Export it again and try once more."
+ },
+ "Størrelse": {
   "no": "Størrelse",
   "sv": "Storlek",
-  "fi": "Koko"
-},
-"Arket ligger ned. Vend det, så det er {0} mm bredt og {1} mm højt.": {
+  "fi": "Koko",
+  "en": "Size"
+ },
+ "Arket ligger ned. Vend det, så det er {0} mm bredt og {1} mm højt.": {
   "no": "Arket ligger på siden. Snu det så det er {0} mm bredt og {1} mm høyt.",
   "sv": "Arket ligger ner. Vänd det så att det är {0} mm brett och {1} mm högt.",
-  "fi": "Arkki on vaakasuunnassa. Kääntäkää se niin, että se on {0} mm leveä ja {1} mm korkea."
-},
-"Filen har kun én side af posen. Forside og bagside skal ligge på samme ark på {0} x {1} mm.": {
+  "fi": "Arkki on vaakasuunnassa. Kääntäkää se niin, että se on {0} mm leveä ja {1} mm korkea.",
+  "en": "The sheet is lying down. Turn it so that it is {0} mm wide and {1} mm high."
+ },
+ "Filen har kun én side af posen. Forside og bagside skal ligge på samme ark på {0} x {1} mm.": {
   "no": "Filen har bare én side av posen. Forside og bakside må ligge på samme ark på {0} x {1} mm.",
   "sv": "Filen har bara en sida av påsen. Framsida och baksida ska ligga på samma ark på {0} x {1} mm.",
-  "fi": "Tiedostossa on vain pussin toinen puoli. Etu- ja takapuolen on oltava samalla arkilla, jonka koko on {0} x {1} mm."
-},
-"Passer til frøposen på {0}.": {
+  "fi": "Tiedostossa on vain pussin toinen puoli. Etu- ja takapuolen on oltava samalla arkilla, jonka koko on {0} x {1} mm.",
+  "en": "The file contains only one side of the packet. Front and back must be on the same sheet of {0} x {1} mm."
+ },
+ "Passer til frøposen på {0}.": {
   "no": "Passer til frøposen på {0}.",
   "sv": "Passar fröpåsen på {0}.",
-  "fi": "Sopii siemenpussiin, jonka koko on {0}."
-},
-"Antal sider": {
+  "fi": "Sopii siemenpussiin, jonka koko on {0}.",
+  "en": "Fits the seed packet of {0}."
+ },
+ "Antal sider": {
   "no": "Antall sider",
   "sv": "Antal sidor",
-  "fi": "Sivumäärä"
-},
-"Filen har {0} sider. Forside og bagside skal ligge på én side. Her er kun side 1 testet.": {
+  "fi": "Sivumäärä",
+  "en": "Number of pages"
+ },
+ "Filen har {0} sider. Forside og bagside skal ligge på én side. Her er kun side 1 testet.": {
   "no": "Filen har {0} sider. Forside og bakside må ligge på én side. Her er bare side 1 testet.",
   "sv": "Filen har {0} sidor. Framsida och baksida ska ligga på en sida. Här är bara sida 1 testad.",
-  "fi": "Tiedostossa on {0} sivua. Etu- ja takapuolen on oltava yhdellä sivulla. Vain sivu 1 on testattu."
-},
-"Farver": {
+  "fi": "Tiedostossa on {0} sivua. Etu- ja takapuolen on oltava yhdellä sivulla. Vain sivu 1 on testattu.",
+  "en": "The file has {0} pages. Front and back must be on one page. Only page 1 has been tested here."
+ },
+ "Farver": {
   "no": "Farger",
   "sv": "Färger",
-  "fi": "Värit"
-},
-"Filen bruger {0}. Lav farverne om til CMYK eller PANTONE.": {
+  "fi": "Värit",
+  "en": "Colours"
+ },
+ "Filen bruger {0}. Lav farverne om til CMYK eller PANTONE.": {
   "no": "Filen bruker {0}. Gjør fargene om til CMYK eller PANTONE.",
   "sv": "Filen använder {0}. Gör om färgerna till CMYK eller PANTONE.",
-  "fi": "Tiedosto käyttää väritilaa {0}. Muuttakaa värit CMYK- tai PANTONE-muotoon."
-},
-"Filen har specialfarver, som ikke hedder PANTONE: {0}. Lav dem om til CMYK, eller vælg en PANTONE-farve.": {
+  "fi": "Tiedosto käyttää väritilaa {0}. Muuttakaa värit CMYK- tai PANTONE-muotoon.",
+  "en": "The file uses {0}. Convert the colours to CMYK or PANTONE."
+ },
+ "Filen har specialfarver, som ikke hedder PANTONE: {0}. Lav dem om til CMYK, eller vælg en PANTONE-farve.": {
   "no": "Filen har spesialfarger som ikke heter PANTONE: {0}. Gjør dem om til CMYK, eller velg en PANTONE-farge.",
   "sv": "Filen har dekorfärger som inte heter PANTONE: {0}. Gör om dem till CMYK eller välj en PANTONE-färg.",
-  "fi": "Tiedostossa on lisävärejä, jotka eivät ole PANTONE-värejä: {0}. Muuttakaa ne CMYK-muotoon tai valitkaa PANTONE-väri."
-},
-"Alle farver er i CMYK.": {
+  "fi": "Tiedostossa on lisävärejä, jotka eivät ole PANTONE-värejä: {0}. Muuttakaa ne CMYK-muotoon tai valitkaa PANTONE-väri.",
+  "en": "The file has spot colours that are not called PANTONE: {0}. Convert them to CMYK, or choose a PANTONE colour."
+ },
+ "Alle farver er i CMYK.": {
   "no": "Alle farger er i CMYK.",
   "sv": "Alla färger är i CMYK.",
-  "fi": "Kaikki värit ovat CMYK-muodossa."
-},
-"Ukendt farverum": {
+  "fi": "Kaikki värit ovat CMYK-muodossa.",
+  "en": "All colours are in CMYK."
+ },
+ "Ukendt farverum": {
   "no": "Ukjent fargerom",
   "sv": "Okänd färgrymd",
-  "fi": "Tuntematon väriavaruus"
-},
-"Mindst ét billede har et farverum, som testen ikke kan læse. Tjek selv, at det er CMYK.": {
+  "fi": "Tuntematon väriavaruus",
+  "en": "Unknown colour space"
+ },
+ "Mindst ét billede har et farverum, som testen ikke kan læse. Tjek selv, at det er CMYK.": {
   "no": "Minst ett bilde har et fargerom som testen ikke kan lese. Sjekk selv at det er CMYK.",
   "sv": "Minst en bild har en färgrymd som testet inte kan läsa. Kontrollera själv att den är CMYK.",
-  "fi": "Ainakin yhdessä kuvassa on väriavaruus, jota testi ei osaa lukea. Tarkistakaa itse, että se on CMYK."
-},
-"Billeder": {
+  "fi": "Ainakin yhdessä kuvassa on väriavaruus, jota testi ei osaa lukea. Tarkistakaa itse, että se on CMYK.",
+  "en": "At least one image has a colour space the test cannot read. Check yourself that it is CMYK."
+ },
+ "Billeder": {
   "no": "Bilder",
   "sv": "Bilder",
-  "fi": "Kuvat"
-},
-"Antal billeder med for lav opløsning: {0}. Det laveste er {1} DPI. Kravet er mindst {2} DPI. De er vist med rød ramme.": {
+  "fi": "Kuvat",
+  "en": "Images"
+ },
+ "Antal billeder med for lav opløsning: {0}. Det laveste er {1} DPI. Kravet er mindst {2} DPI. De er vist med rød ramme.": {
   "no": "Antall bilder med for lav oppløsning: {0}. Det laveste er {1} DPI. Kravet er minst {2} DPI. De er vist med rød ramme.",
   "sv": "Antal bilder med för låg upplösning: {0}. Den lägsta är {1} DPI. Kravet är minst {2} DPI. De visas med röd ram.",
-  "fi": "Kuvia, joiden resoluutio on liian pieni: {0}. Pienin on {1} DPI. Vaatimus on vähintään {2} DPI. Ne on merkitty punaisella kehyksellä."
-},
-"Antal billeder: {0}. Laveste opløsning er {1} DPI.": {
+  "fi": "Kuvia, joiden resoluutio on liian pieni: {0}. Pienin on {1} DPI. Vaatimus on vähintään {2} DPI. Ne on merkitty punaisella kehyksellä.",
+  "en": "Number of images with too low resolution: {0}. The lowest is {1} DPI. The requirement is at least {2} DPI. They are shown with a red frame."
+ },
+ "Antal billeder: {0}. Laveste opløsning er {1} DPI.": {
   "no": "Antall bilder: {0}. Laveste oppløsning er {1} DPI.",
   "sv": "Antal bilder: {0}. Lägsta upplösningen är {1} DPI.",
-  "fi": "Kuvien määrä: {0}. Pienin resoluutio on {1} DPI."
-},
-"Der er ingen billeder i filen, kun tekst og tegning.": {
+  "fi": "Kuvien määrä: {0}. Pienin resoluutio on {1} DPI.",
+  "en": "Number of images: {0}. The lowest resolution is {1} DPI."
+ },
+ "Der er ingen billeder i filen, kun tekst og tegning.": {
   "no": "Det er ingen bilder i filen, bare tekst og tegning.",
   "sv": "Det finns inga bilder i filen, bara text och teckning.",
-  "fi": "Tiedostossa ei ole kuvia, vain tekstiä ja piirroksia."
-},
-"Hjælpelinjer": {
+  "fi": "Tiedostossa ei ole kuvia, vain tekstiä ja piirroksia.",
+  "en": "There are no images in the file, only text and drawing."
+ },
+ "Hjælpelinjer": {
   "no": "Hjelpelinjer",
   "sv": "Hjälplinjer",
-  "fi": "Apuviivat"
-},
-"Laget \"{0}\" er stadig i filen. Slet det, før I eksporterer.": {
+  "fi": "Apuviivat",
+  "en": "Guide lines"
+ },
+ "Laget \"{0}\" er stadig i filen. Slet det, før I eksporterer.": {
   "no": "Laget \"{0}\" er fortsatt i filen. Slett det før dere eksporterer.",
   "sv": "Lagret \"{0}\" finns kvar i filen. Ta bort det innan ni exporterar.",
-  "fi": "Taso \"{0}\" on yhä tiedostossa. Poistakaa se ennen vientiä."
-},
-"Stansefarven \"{0}\" er stadig i filen. Slet hjælpelinjerne, før I eksporterer.": {
+  "fi": "Taso \"{0}\" on yhä tiedostossa. Poistakaa se ennen vientiä.",
+  "en": "The layer \"{0}\" is still in the file. Delete it before you export."
+ },
+ "Stansefarven \"{0}\" er stadig i filen. Slet hjælpelinjerne, før I eksporterer.": {
   "no": "Stansefargen \"{0}\" er fortsatt i filen. Slett hjelpelinjene før dere eksporterer.",
   "sv": "Stansfärgen \"{0}\" finns kvar i filen. Ta bort hjälplinjerna innan ni exporterar.",
-  "fi": "Stanssiväri \"{0}\" on yhä tiedostossa. Poistakaa apuviivat ennen vientiä."
-},
-"Skabelonens hjælpetekster er stadig i filen. Slet laget STANS, før I eksporterer.": {
+  "fi": "Stanssiväri \"{0}\" on yhä tiedostossa. Poistakaa apuviivat ennen vientiä.",
+  "en": "The die colour \"{0}\" is still in the file. Delete the guide lines before you export."
+ },
+ "Skabelonens hjælpetekster er stadig i filen. Slet laget STANS, før I eksporterer.": {
   "no": "Malens hjelpetekster er fortsatt i filen. Slett laget STANS før dere eksporterer.",
   "sv": "Mallens hjälptexter finns kvar i filen. Ta bort lagret STANS innan ni exporterar.",
-  "fi": "Painopohjan ohjetekstit ovat yhä tiedostossa. Poistakaa taso STANS ennen vientiä."
-},
-"Vi fandt ikke lag eller hjælpetekster fra skabelonen.": {
+  "fi": "Painopohjan ohjetekstit ovat yhä tiedostossa. Poistakaa taso STANS ennen vientiä.",
+  "en": "The help texts of the template are still in the file. Delete the STANS layer before you export."
+ },
+ "Vi fandt ikke lag eller hjælpetekster fra skabelonen.": {
   "no": "Vi fant ikke lag eller hjelpetekster fra malen.",
   "sv": "Vi hittade inga lager eller hjälptexter från mallen.",
-  "fi": "Painopohjan tasoja tai ohjetekstejä ei löytynyt."
-},
-"Hvid kant i siderne": {
+  "fi": "Painopohjan tasoja tai ohjetekstejä ei löytynyt.",
+  "en": "We found no layers or help texts from the template."
+ },
+ "Hvid kant i siderne": {
   "no": "Hvit kant på sidene",
   "sv": "Vit kant på sidorna",
-  "fi": "Valkoiset reunat sivuilla"
-},
-"Der er tryk i den hvide kant i begge sider.": {
+  "fi": "Valkoiset reunat sivuilla",
+  "en": "White edge at the sides"
+ },
+ "Der er tryk i den hvide kant i begge sider.": {
   "no": "Det er trykk i den hvite kanten på begge sider.",
   "sv": "Det finns tryck i den vita kanten på båda sidorna.",
-  "fi": "Valkoisella reunalla on painatusta molemmilla sivuilla."
-},
-"Der er tryk i den hvide kant i venstre side.": {
+  "fi": "Valkoisella reunalla on painatusta molemmilla sivuilla.",
+  "en": "There is print in the white edge on both sides."
+ },
+ "Der er tryk i den hvide kant i venstre side.": {
   "no": "Det er trykk i den hvite kanten på venstre side.",
   "sv": "Det finns tryck i den vita kanten på vänster sida.",
-  "fi": "Valkoisella reunalla on painatusta vasemmalla sivulla."
-},
-"Der er tryk i den hvide kant i højre side.": {
+  "fi": "Valkoisella reunalla on painatusta vasemmalla sivulla.",
+  "en": "There is print in the white edge on the left side."
+ },
+ "Der er tryk i den hvide kant i højre side.": {
   "no": "Det er trykk i den hvite kanten på høyre side.",
   "sv": "Det finns tryck i den vita kanten på höger sida.",
-  "fi": "Valkoisella reunalla on painatusta oikealla sivulla."
-},
-"De 4 mm i hver side er fri for tryk.": {
+  "fi": "Valkoisella reunalla on painatusta oikealla sivulla.",
+  "en": "There is print in the white edge on the right side."
+ },
+ "De 4 mm i hver side er fri for tryk.": {
   "no": "De 4 mm på hver side er fri for trykk.",
   "sv": "De 4 mm på varje sida är fria från tryck.",
-  "fi": "Kummankin sivun 4 mm reunat ovat tyhjät."
-},
-"Beskæring": {
+  "fi": "Kummankin sivun 4 mm reunat ovat tyhjät.",
+  "en": "The 4 mm on each side are free of print."
+ },
+ "Beskæring": {
   "no": "Beskjæring",
   "sv": "Utfall",
-  "fi": "Leikkuuvara"
-},
-"Baggrunden går ikke 3 mm ud over kanten foroven og forneden.": {
+  "fi": "Leikkuuvara",
+  "en": "Bleed"
+ },
+ "Baggrunden går ikke 3 mm ud over kanten foroven og forneden.": {
   "no": "Bakgrunnen går ikke 3 mm ut over kanten oppe og nede.",
   "sv": "Bakgrunden går inte 3 mm utanför kanten upptill och nedtill.",
-  "fi": "Tausta ei ulotu 3 mm reunan yli ylhäällä ja alhaalla."
-},
-"Baggrunden går ikke 3 mm ud over kanten foroven.": {
+  "fi": "Tausta ei ulotu 3 mm reunan yli ylhäällä ja alhaalla.",
+  "en": "The background does not extend 3 mm beyond the edge at the top and bottom."
+ },
+ "Baggrunden går ikke 3 mm ud over kanten foroven.": {
   "no": "Bakgrunnen går ikke 3 mm ut over kanten oppe.",
   "sv": "Bakgrunden går inte 3 mm utanför kanten upptill.",
-  "fi": "Tausta ei ulotu 3 mm reunan yli ylhäällä."
-},
-"Baggrunden går ikke 3 mm ud over kanten forneden.": {
+  "fi": "Tausta ei ulotu 3 mm reunan yli ylhäällä.",
+  "en": "The background does not extend 3 mm beyond the edge at the top."
+ },
+ "Baggrunden går ikke 3 mm ud over kanten forneden.": {
   "no": "Bakgrunnen går ikke 3 mm ut over kanten nede.",
   "sv": "Bakgrunden går inte 3 mm utanför kanten nedtill.",
-  "fi": "Tausta ei ulotu 3 mm reunan yli alhaalla."
-},
-"Baggrunden går 3 mm ud over kanten.": {
+  "fi": "Tausta ei ulotu 3 mm reunan yli alhaalla.",
+  "en": "The background does not extend 3 mm beyond the edge at the bottom."
+ },
+ "Baggrunden går 3 mm ud over kanten.": {
   "no": "Bakgrunnen går 3 mm ut over kanten.",
   "sv": "Bakgrunden går 3 mm utanför kanten.",
-  "fi": "Tausta ulottuu 3 mm reunan yli."
-},
-"Der er ingen baggrundsfarve, som går helt til kanten.": {
+  "fi": "Tausta ulottuu 3 mm reunan yli.",
+  "en": "The background extends 3 mm beyond the edge."
+ },
+ "Der er ingen baggrundsfarve, som går helt til kanten.": {
   "no": "Det er ingen bakgrunnsfarge som går helt til kanten.",
   "sv": "Det finns ingen bakgrundsfärg som går ända ut till kanten.",
-  "fi": "Mikään taustaväri ei ulotu reunaan asti."
-},
-"Sort markering": {
+  "fi": "Mikään taustaväri ei ulotu reunaan asti.",
+  "en": "There is no background colour that goes all the way to the edge."
+ },
+ "Sort markering": {
   "no": "Svart markering",
   "sv": "Svart markering",
-  "fi": "Musta merkki"
-},
-"Den sorte markering på 2 x 10 mm er på plads øverst til venstre.": {
+  "fi": "Musta merkki",
+  "en": "Black mark"
+ },
+ "Den sorte markering på 2 x 10 mm er på plads øverst til venstre.": {
   "no": "Den svarte markeringen på 2 x 10 mm er på plass øverst til venstre.",
   "sv": "Den svarta markeringen på 2 x 10 mm är på plats överst till vänster.",
-  "fi": "Musta 2 x 10 mm merkki on paikallaan ylhäällä vasemmalla."
-},
-"Den sorte markering på 2 x 10 mm mangler øverst til venstre på bagsiden. Den ligger i skabelonen.": {
+  "fi": "Musta 2 x 10 mm merkki on paikallaan ylhäällä vasemmalla.",
+  "en": "The black mark of 2 x 10 mm is in place at the top left."
+ },
+ "Den sorte markering på 2 x 10 mm mangler øverst til venstre på bagsiden. Den ligger i skabelonen.": {
   "no": "Den svarte markeringen på 2 x 10 mm mangler øverst til venstre på baksiden. Den ligger i malen.",
   "sv": "Den svarta markeringen på 2 x 10 mm saknas överst till vänster på baksidan. Den finns i mallen.",
-  "fi": "Musta 2 x 10 mm merkki puuttuu takapuolen vasemmasta yläkulmasta. Se on painopohjassa."
-},
-"Sort tekst": {
+  "fi": "Musta 2 x 10 mm merkki puuttuu takapuolen vasemmasta yläkulmasta. Se on painopohjassa.",
+  "en": "The black mark of 2 x 10 mm is missing at the top left of the back. It is in the template."
+ },
+ "Sort tekst": {
   "no": "Svart tekst",
   "sv": "Svart text",
-  "fi": "Musta teksti"
-},
-"Noget af den sorte tekst er blandet af flere farver. Brug ren 100% sort.": {
+  "fi": "Musta teksti",
+  "en": "Black text"
+ },
+ "Noget af den sorte tekst er blandet af flere farver. Brug ren 100% sort.": {
   "no": "Noe av den svarte teksten er blandet av flere farger. Bruk ren 100% svart.",
   "sv": "En del av den svarta texten är blandad av flera färger. Använd ren 100% svart.",
-  "fi": "Osa mustasta tekstistä on sekoitettu useasta väristä. Käyttäkää puhdasta 100% mustaa."
-},
-"Den sorte tekst er 100% sort, men ikke sat til overprint.": {
+  "fi": "Osa mustasta tekstistä on sekoitettu useasta väristä. Käyttäkää puhdasta 100% mustaa.",
+  "en": "Some of the black text is mixed from several colours. Use pure 100% black."
+ },
+ "Den sorte tekst er 100% sort, men ikke sat til overprint.": {
   "no": "Den svarte teksten er 100% svart, men ikke satt til overprint.",
   "sv": "Den svarta texten är 100% svart men inte satt till overprint (övertryck).",
-  "fi": "Musta teksti on 100% musta, mutta sitä ei ole asetettu päällepainatukseksi (overprint)."
-},
-"100% sort og sat til overprint.": {
+  "fi": "Musta teksti on 100% musta, mutta sitä ei ole asetettu päällepainatukseksi (overprint).",
+  "en": "The black text is 100% black but not set to overprint."
+ },
+ "100% sort og sat til overprint.": {
   "no": "100% svart og satt til overprint.",
   "sv": "100% svart och satt till overprint (övertryck).",
-  "fi": "100% musta ja asetettu päällepainatukseksi (overprint)."
-},
-"Vi fandt ingen sort tekst. Er teksten lavet om til kurver, så tjek selv, at den er 100% sort og sat til overprint.": {
+  "fi": "100% musta ja asetettu päällepainatukseksi (overprint).",
+  "en": "100% black and set to overprint."
+ },
+ "Vi fandt ingen sort tekst. Er teksten lavet om til kurver, så tjek selv, at den er 100% sort og sat til overprint.": {
   "no": "Vi fant ingen svart tekst. Er teksten gjort om til kurver, sjekk selv at den er 100% svart og satt til overprint.",
   "sv": "Vi hittade ingen svart text. Om texten är gjord till kurvor, kontrollera själv att den är 100% svart och satt till overprint (övertryck).",
-  "fi": "Mustaa tekstiä ei löytynyt. Jos teksti on muutettu käyriksi, tarkistakaa itse, että se on 100% musta ja asetettu päällepainatukseksi (overprint)."
-},
-"Skrifter": {
+  "fi": "Mustaa tekstiä ei löytynyt. Jos teksti on muutettu käyriksi, tarkistakaa itse, että se on 100% musta ja asetettu päällepainatukseksi (overprint).",
+  "en": "We found no black text. If the text has been converted to outlines, check yourself that it is 100% black and set to overprint."
+ },
+ "Skrifter": {
   "no": "Skrifter",
   "sv": "Teckensnitt",
-  "fi": "Fontit"
-},
-"Disse skrifter er ikke lagt ind i filen: {0}. Indlejr dem, eller lav teksten om til kurver.": {
+  "fi": "Fontit",
+  "en": "Fonts"
+ },
+ "Disse skrifter er ikke lagt ind i filen: {0}. Indlejr dem, eller lav teksten om til kurver.": {
   "no": "Disse skriftene er ikke lagt inn i filen: {0}. Bygg dem inn, eller gjør teksten om til kurver.",
   "sv": "Dessa teckensnitt är inte inbäddade i filen: {0}. Bädda in dem eller gör om texten till kurvor.",
-  "fi": "Näitä fontteja ei ole upotettu tiedostoon: {0}. Upottakaa ne tai muuttakaa teksti käyriksi."
-},
-"Alle skrifter er lagt ind i filen.": {
+  "fi": "Näitä fontteja ei ole upotettu tiedostoon: {0}. Upottakaa ne tai muuttakaa teksti käyriksi.",
+  "en": "These fonts are not embedded in the file: {0}. Embed them, or convert the text to outlines."
+ },
+ "Alle skrifter er lagt ind i filen.": {
   "no": "Alle skrifter er lagt inn i filen.",
   "sv": "Alla teckensnitt är inbäddade i filen.",
-  "fi": "Kaikki fontit on upotettu tiedostoon."
-},
-"Al tekst er lavet om til kurver.": {
+  "fi": "Kaikki fontit on upotettu tiedostoon.",
+  "en": "All fonts are embedded in the file."
+ },
+ "Al tekst er lavet om til kurver.": {
   "no": "All tekst er gjort om til kurver.",
   "sv": "All text är gjord till kurvor.",
-  "fi": "Kaikki teksti on muutettu käyriksi."
-},
-"Frøkodelinje": {
+  "fi": "Kaikki teksti on muutettu käyriksi.",
+  "en": "All text has been converted to outlines."
+ },
+ "Frøkodelinje": {
   "no": "Frøkodelinje",
   "sv": "Frökodsrad",
-  "fi": "Siemenkoodirivi"
-},
-"Ulæselig del": {
+  "fi": "Siemenkoodirivi",
+  "en": "Seed code line"
+ },
+ "Ulæselig del": {
   "no": "Uleselig del",
   "sv": "Oläslig del",
-  "fi": "Osa ei luettavissa"
-},
-"En del af filen kunne ikke læses, så testen er ikke fuldstændig.": {
+  "fi": "Osa ei luettavissa",
+  "en": "Unreadable part"
+ },
+ "En del af filen kunne ikke læses, så testen er ikke fuldstændig.": {
   "no": "En del av filen kunne ikke leses, så testen er ikke fullstendig.",
   "sv": "En del av filen kunde inte läsas, så testet är inte fullständigt.",
-  "fi": "Osaa tiedostosta ei voitu lukea, joten testi ei ole täydellinen."
-},
-"Det kan testen ikke se": {
+  "fi": "Osaa tiedostosta ei voitu lukea, joten testi ei ole täydellinen.",
+  "en": "Part of the file could not be read, so the test is not complete."
+ },
+ "Det kan testen ikke se": {
   "no": "Dette kan testen ikke se",
   "sv": "Detta kan testet inte se",
-  "fi": "Tätä testi ei näe"
-},
-"Læs selv teksten igennem, og husk plads på 51 x 10 mm til plantepas på bagsiden, hvis jeres frø kræver det.": {
+  "fi": "Tätä testi ei näe",
+  "en": "What the test cannot see"
+ },
+ "Læs selv teksten igennem, og husk plads på 51 x 10 mm til plantepas på bagsiden, hvis jeres frø kræver det.": {
   "no": "Les gjennom teksten selv, og husk plass på 51 x 10 mm til plantepass på baksiden hvis frøene deres krever det.",
   "sv": "Läs själv igenom texten och kom ihåg plats på 51 x 10 mm för växtpass på baksidan om era frön kräver det.",
-  "fi": "Lukekaa teksti itse läpi ja varatkaa takapuolelle 51 x 10 mm tila kasvipassille, jos siemenenne sitä vaativat."
-},
-"Skal rettes": {
+  "fi": "Lukekaa teksti itse läpi ja varatkaa takapuolelle 51 x 10 mm tila kasvipassille, jos siemenenne sitä vaativat.",
+  "en": "Read through the text yourself, and leave room for 51 x 10 mm for the plant passport on the back if your seeds require it."
+ },
+ "Skal rettes": {
   "no": "Må rettes",
   "sv": "Måste rättas",
-  "fi": "Korjattava"
-},
-"Tjek selv": {
+  "fi": "Korjattava",
+  "en": "Must be fixed"
+ },
+ "Tjek selv": {
   "no": "Sjekk selv",
   "sv": "Kontrollera själv",
-  "fi": "Tarkista itse"
-},
-"Tester {0} …": {
+  "fi": "Tarkista itse",
+  "en": "Check yourself"
+ },
+ "Tester {0} …": {
   "no": "Tester {0} …",
   "sv": "Testar {0} …",
-  "fi": "Testataan {0} …"
-},
-"Antal ting, der skal rettes: {0}": {
+  "fi": "Testataan {0} …",
+  "en": "Testing {0} …"
+ },
+ "Antal ting, der skal rettes: {0}": {
   "no": "Antall ting som må rettes: {0}",
   "sv": "Antal saker som måste rättas: {0}",
-  "fi": "Korjattavia kohtia: {0}"
-},
-"Filen overholder de krav, vi kan teste": {
+  "fi": "Korjattavia kohtia: {0}",
+  "en": "Number of things to fix: {0}"
+ },
+ "Filen overholder de krav, vi kan teste": {
   "no": "Filen oppfyller kravene vi kan teste",
   "sv": "Filen uppfyller de krav vi kan testa",
-  "fi": "Tiedosto täyttää vaatimukset, jotka voimme testata"
-},
-"{0} er testet.": {
+  "fi": "Tiedosto täyttää vaatimukset, jotka voimme testata",
+  "en": "The file meets the requirements we can test"
+ },
+ "{0} er testet.": {
   "no": "{0} er testet.",
   "sv": "{0} är testad.",
-  "fi": "{0} on testattu."
-},
-"Testen gik i stå. Prøv at eksportere PDF'en igen, eller skriv til os.": {
+  "fi": "{0} on testattu.",
+  "en": "{0} has been tested."
+ },
+ "Testen gik i stå. Prøv at eksportere PDF'en igen, eller skriv til os.": {
   "no": "Testen stoppet. Prøv å eksportere PDF-en på nytt, eller skriv til oss.",
   "sv": "Testet stannade. Försök exportera PDF:en igen eller skriv till oss.",
-  "fi": "Testi keskeytyi. Yrittäkää viedä PDF uudelleen tai kirjoittakaa meille."
-},
-"DK": "=",
-"SE": "=",
-"NO": "=",
-"FI": "=",
-"Målt efter klippemålet i PDF'en (TrimBox).": {
+  "fi": "Testi keskeytyi. Yrittäkää viedä PDF uudelleen tai kirjoittakaa meille.",
+  "en": "The test stopped. Try exporting the PDF again, or write to us."
+ },
+ "DK": "=",
+ "SE": "=",
+ "NO": "=",
+ "FI": "=",
+ "Målt efter klippemålet i PDF'en (TrimBox).": {
   "no": "Målt etter skjæremålet i PDF-en (TrimBox).",
   "sv": "Mätt efter skärmåttet i PDF:en (TrimBox).",
-  "fi": "Mitattu PDF:n leikkauskoon (TrimBox) mukaan."
-},
-"Målt mellem klippehjørnerne.": {
+  "fi": "Mitattu PDF:n leikkauskoon (TrimBox) mukaan.",
+  "en": "Measured by the trim size in the PDF (TrimBox)."
+ },
+ "Målt mellem klippehjørnerne.": {
   "no": "Målt mellom skjæremerkene.",
   "sv": "Mätt mellan skärmärkena.",
-  "fi": "Mitattu leikkuumerkkien väliltä."
-},
-"Målt på hele siden, fordi filen ikke har klippehjørner.": {
+  "fi": "Mitattu leikkuumerkkien väliltä.",
+  "en": "Measured between the crop marks."
+ },
+ "Målt på hele siden, fordi filen ikke har klippehjørner.": {
   "no": "Målt på hele siden, fordi filen ikke har skjæremerker.",
   "sv": "Mätt på hela sidan, eftersom filen saknar skärmärken.",
-  "fi": "Mitattu koko sivulta, koska tiedostossa ei ole leikkuumerkkejä."
-},
-"Målt ud fra pladsen i vores skabelon.": {
+  "fi": "Mitattu koko sivulta, koska tiedostossa ei ole leikkuumerkkejä.",
+  "en": "Measured on the whole page, because the file has no crop marks."
+ },
+ "Målt ud fra pladsen i vores skabelon.": {
   "no": "Målt ut fra plasseringen i malen vår.",
   "sv": "Mätt utifrån placeringen i vår mall.",
-  "fi": "Mitattu painopohjamme sijainnin mukaan."
-},
-"Målt fra midten af siden, fordi filen ikke har klippehjørner.": {
+  "fi": "Mitattu painopohjamme sijainnin mukaan.",
+  "en": "Measured from the position in our template."
+ },
+ "Målt fra midten af siden, fordi filen ikke har klippehjørner.": {
   "no": "Målt fra midten av siden, fordi filen ikke har skjæremerker.",
   "sv": "Mätt från sidans mitt, eftersom filen saknar skärmärken.",
-  "fi": "Mitattu sivun keskeltä, koska tiedostossa ei ole leikkuumerkkejä."
-},
-"Arket er {0}. Det skal have et af disse mål: {1}.": {
+  "fi": "Mitattu sivun keskeltä, koska tiedostossa ei ole leikkuumerkkejä.",
+  "en": "Measured from the centre of the page, because the file has no crop marks."
+ },
+ "Arket er {0}. Det skal have et af disse mål: {1}.": {
   "no": "Arket er {0}. Det må ha et av disse målene: {1}.",
   "sv": "Arket är {0}. Det ska ha ett av dessa mått: {1}.",
-  "fi": "Arkin koko on {0}. Sen on oltava jokin näistä: {1}."
-},
-"Der skal være 4 mm hvid kant i hver side. Ved oplag under 10.000 stk. kan vi nogle gange trykke helt ud til kanten. Spørg os først, om det kan godkendes: info@promoseeds.flowers.": {
+  "fi": "Arkin koko on {0}. Sen on oltava jokin näistä: {1}.",
+  "en": "The sheet is {0}. It must have one of these sizes: {1}."
+ },
+ "Der skal være 4 mm hvid kant i hver side. Ved oplag under 10.000 stk. kan vi nogle gange trykke helt ud til kanten. Spørg os først, om det kan godkendes: info@promoseeds.flowers.": {
   "no": "Det må være 4 mm hvit kant på hver side. Ved opplag under 10 000 stk. kan vi noen ganger trykke helt ut til kanten. Spør oss først om det kan godkjennes: info@promoseeds.flowers.",
   "sv": "Det ska vara 4 mm vit kant på varje sida. Vid upplagor under 10 000 st kan vi ibland trycka ända ut till kanten. Fråga oss först om det kan godkännas: info@promoseeds.flowers.",
-  "fi": "Kummallakin sivulla on oltava 4 mm valkoista reunaa. Alle 10 000 kappaleen painoksissa voimme joskus painaa reunaan asti. Kysykää meiltä ensin, voidaanko se hyväksyä: info@promoseeds.flowers."
-},
-"3 mm til beskæring foroven og forneden og 4 mm hvid kant i hver side. Ved oplag under 10.000 stk. kan vi nogle gange trykke helt ud til kanten. Spørg os først, om det kan godkendes.": {
+  "fi": "Kummallakin sivulla on oltava 4 mm valkoista reunaa. Alle 10 000 kappaleen painoksissa voimme joskus painaa reunaan asti. Kysykää meiltä ensin, voidaanko se hyväksyä: info@promoseeds.flowers.",
+  "en": "There must be a 4 mm white edge on each side. For quantities under 10.000 pcs. we can sometimes print all the way to the edge. Ask us first whether it can be approved: info@promoseeds.flowers."
+ },
+ "3 mm til beskæring foroven og forneden og 4 mm hvid kant i hver side. Ved oplag under 10.000 stk. kan vi nogle gange trykke helt ud til kanten. Spørg os først, om det kan godkendes.": {
   "no": "3 mm til beskjæring oppe og nede og 4 mm hvit kant på hver side. Ved opplag under 10.000 stk. kan vi noen ganger trykke helt ut til kanten. Spør oss først om det kan godkjennes.",
   "sv": "3 mm utfall upptill och nedtill och 4 mm vit kant på varje sida. Vid upplagor under 10.000 st kan vi ibland trycka ända ut till kanten. Fråga oss först om det kan godkännas.",
-  "fi": "3 mm leikkuuvaraa ylhäällä ja alhaalla ja 4 mm valkoista reunaa kummallakin sivulla. Alle 10.000 kappaleen painoksissa voimme joskus painaa reunaan asti. Kysykää meiltä ensin, voidaanko se hyväksyä."
-},
-"Linjen med NL-nummer og Lot nr. er med.": {
+  "fi": "3 mm leikkuuvaraa ylhäällä ja alhaalla ja 4 mm valkoista reunaa kummallakin sivulla. Alle 10.000 kappaleen painoksissa voimme joskus painaa reunaan asti. Kysykää meiltä ensin, voidaanko se hyväksyä.",
+  "en": "3 mm bleed at the top and bottom and a 4 mm white edge on each side. For quantities under 10.000 pcs. we can sometimes print all the way to the edge. Ask us first whether it can be approved."
+ },
+ "Linjen med NL-nummer og Lot nr. er med.": {
   "no": "Linjen med NL-nummer og Lot nr. er med.",
   "sv": "Raden med NL-nummer och Lot nr finns med.",
-  "fi": "NL-numeron ja Lot-numeron rivi on mukana."
-},
-"Vi fandt NL-nummeret, men ikke Lot nr.": {
+  "fi": "NL-numeron ja Lot-numeron rivi on mukana.",
+  "en": "The line with NL number and Lot no. is included."
+ },
+ "Vi fandt NL-nummeret, men ikke Lot nr.": {
   "no": "Vi fant NL-nummeret, men ikke Lot nr.",
   "sv": "Vi hittade NL-numret men inte Lot nr.",
-  "fi": "NL-numero löytyi, mutta Lot-numeroa ei."
-},
-"Vi fandt Lot nr., men ikke NL-nummeret.": {
+  "fi": "NL-numero löytyi, mutta Lot-numeroa ei.",
+  "en": "We found the NL number but not the Lot no."
+ },
+ "Vi fandt Lot nr., men ikke NL-nummeret.": {
   "no": "Vi fant Lot nr., men ikke NL-nummeret.",
   "sv": "Vi hittade Lot nr men inte NL-numret.",
-  "fi": "Lot-numero löytyi, mutta NL-numeroa ei."
-},
-"Vi fandt hverken NL-nummer eller Lot nr.": {
+  "fi": "Lot-numero löytyi, mutta NL-numeroa ei.",
+  "en": "We found the Lot no. but not the NL number."
+ },
+ "Vi fandt hverken NL-nummer eller Lot nr.": {
   "no": "Vi fant verken NL-nummer eller Lot nr.",
   "sv": "Vi hittade varken NL-nummer eller Lot nr.",
-  "fi": "NL-numeroa eikä Lot-numeroa löytynyt."
-},
-"Linjen er lovpligtig, men må stå hvor som helst på posen. Er teksten lavet om til kurver, kan testen ikke læse den, så tjek selv, at den er med.": {
+  "fi": "NL-numeroa eikä Lot-numeroa löytynyt.",
+  "en": "We found neither an NL number nor a Lot no."
+ },
+ "Linjen er lovpligtig, men må stå hvor som helst på posen. Er teksten lavet om til kurver, kan testen ikke læse den, så tjek selv, at den er med.": {
   "no": "Linjen er lovpålagt, men kan stå hvor som helst på posen. Er teksten gjort om til kurver, kan testen ikke lese den, så sjekk selv at den er med.",
   "sv": "Raden är ett lagkrav men får stå var som helst på påsen. Om texten är gjord till kurvor kan testet inte läsa den, så kontrollera själv att den finns med.",
-  "fi": "Rivi on lakisääteinen, mutta se voi olla missä tahansa pussissa. Jos teksti on muutettu käyriksi, testi ei pysty lukemaan sitä, joten tarkistakaa itse, että se on mukana."
-},
-"Ingen fejl, men tjek selv punkterne herunder": {
+  "fi": "Rivi on lakisääteinen, mutta se voi olla missä tahansa pussissa. Jos teksti on muutettu käyriksi, testi ei pysty lukemaan sitä, joten tarkistakaa itse, että se on mukana.",
+  "en": "The line is required by law but may be placed anywhere on the packet. If the text has been converted to outlines, the test cannot read it, so check yourself that it is included."
+ },
+ "Ingen fejl, men tjek selv punkterne herunder": {
   "no": "Ingen feil, men sjekk selv punktene nedenfor",
   "sv": "Inga fel, men kontrollera själv punkterna nedan",
-  "fi": "Ei virheitä, mutta tarkistakaa itse alla olevat kohdat"
-},
-"Du er logget ud, fordi der ikke har været aktivitet i 15 minutter.": {
+  "fi": "Ei virheitä, mutta tarkistakaa itse alla olevat kohdat",
+  "en": "No errors, but check the points below yourself"
+ },
+ "Du er logget ud, fordi der ikke har været aktivitet i 15 minutter.": {
   "no": "Du er logget ut fordi det ikke har vært aktivitet i 15 minutter.",
   "sv": "Du har loggats ut eftersom ingen aktivitet har skett på 15 minuter.",
-  "fi": "Sinut on kirjattu ulos, koska sivulla ei ole ollut toimintaa 15 minuuttiin."
-},
-"Hent prislisten som PDF": {
+  "fi": "Sinut on kirjattu ulos, koska sivulla ei ole ollut toimintaa 15 minuuttiin.",
+  "en": "You have been logged out because there was no activity for 15 minutes."
+ },
+ "Hent prislisten som PDF": {
   "no": "Last ned prislisten som PDF",
   "sv": "Ladda ner prislistan som PDF",
-  "fi": "Lataa hinnasto PDF-tiedostona"
-}
+  "fi": "Lataa hinnasto PDF-tiedostona",
+  "en": "Download the price list as PDF"
+ },
+ "EN": "=",
+ "Her lægger du priser og fotos ind bag login. Kun godkendte forhandlere kan se dem.": {
+  "no": "Her legger du ut priser og bilder bak innlogging. Bare godkjente forhandlere kan se dem.",
+  "sv": "Här lägger du upp priser och bilder bakom inloggningen. Endast godkända återförsäljare kan se dem.",
+  "fi": "Lisää tästä hinnat ja kuvat kirjautumisen taakse. Vain hyväksytyt jälleenmyyjät näkevät ne.",
+  "en": "Upload prices and photos behind the login here. Only approved resellers can see them."
+ },
+ "Vælg filer": {
+  "no": "Velg filer",
+  "sv": "Välj filer",
+  "fi": "Valitse tiedostot",
+  "en": "Choose files"
+ },
+ "Fotos skal være JPG, PNG eller WebP. Prisfilen er en JSON-fil, og en PDF bliver til prislisten, som forhandlerne kan hente på prissiden. Du kan også vælge en ZIP-fil med det hele i. Et foto med samme filnavn erstatter det gamle.": {
+  "no": "Bilder må være JPG, PNG eller WebP. Prisfilen er en JSON-fil, og en PDF blir prislisten som forhandlerne kan laste ned på prissiden. Du kan også velge en ZIP-fil med alt i. Et bilde med samme filnavn erstatter det gamle.",
+  "sv": "Bilder ska vara JPG, PNG eller WebP. Prisfilen är en JSON-fil, och en PDF blir prislistan som återförsäljarna kan ladda ner på prissidan. Du kan också välja en ZIP-fil med allt i. En bild med samma filnamn ersätter den gamla.",
+  "fi": "Kuvien on oltava JPG-, PNG- tai WebP-muodossa. Hintatiedosto on JSON-tiedosto, ja PDF-tiedostosta tulee hinnasto, jonka jälleenmyyjät voivat ladata hintasivulta. Voit valita myös ZIP-tiedoston, joka sisältää kaiken. Samanniminen kuva korvaa vanhan.",
+  "en": "Photos must be JPG, PNG or WebP. The price file is a JSON file, and a PDF becomes the price list that resellers can download on the price page. You can also choose a ZIP file containing everything. A photo with the same file name replaces the old one."
+ },
+ "Gruppe til fotos": {
+  "no": "Gruppe for bilder",
+  "sv": "Grupp för bilder",
+  "fi": "Kuvien ryhmä",
+  "en": "Group for photos"
+ },
+ "Fotos i arkivet": {
+  "no": "Bilder i arkivet",
+  "sv": "Bilder i arkivet",
+  "fi": "Arkiston kuvat",
+  "en": "Photos in the archive"
+ },
+ "Slet": {
+  "no": "Slett",
+  "sv": "Ta bort",
+  "fi": "Poista",
+  "en": "Delete"
+ },
+ "Ja, slet fotoet": {
+  "no": "Ja, slett bildet",
+  "sv": "Ja, ta bort bilden",
+  "fi": "Kyllä, poista kuva",
+  "en": "Yes, delete the photo"
+ },
+ "Ingen endnu.": {
+  "no": "Ingen ennå.",
+  "sv": "Inga än.",
+  "fi": "Ei vielä yhtään.",
+  "en": "None yet."
+ },
+ "Læg priserne op": {
+  "no": "Legg ut prisene",
+  "sv": "Lägg upp priserna",
+  "fi": "Lisää hinnat",
+  "en": "Upload the prices"
+ },
+ "Læg fotos op": {
+  "no": "Legg ut bilder",
+  "sv": "Lägg upp bilder",
+  "fi": "Lisää kuvia",
+  "en": "Upload photos"
+ },
+ "Nye forhandlere opretter sig på": {
+  "no": "Nye forhandlere registrerer seg på",
+  "sv": "Nya återförsäljare registrerar sig på",
+  "fi": "Uudet jälleenmyyjät rekisteröityvät",
+  "en": "New resellers sign up on"
+ },
+ "siden Bliv forhandler": {
+  "no": "siden Bli forhandler",
+  "sv": "sidan Bli återförsäljare",
+  "fi": "Ryhdy jälleenmyyjäksi -sivulla",
+  "en": "the Become a reseller page"
+ },
+ ". De ser først priserne, når du har godkendt dem.": {
+  "no": ". De ser ikke prisene før du har godkjent dem.",
+  "sv": ". De ser inte priserna förrän du har godkänt dem.",
+  "fi": ". He näkevät hinnat vasta, kun olet hyväksynyt heidät.",
+  "en": ". They will not see the prices until you have approved them."
+ },
+ "Venter på godkendelse": {
+  "no": "Venter på godkjenning",
+  "sv": "Väntar på godkännande",
+  "fi": "Odottaa hyväksyntää",
+  "en": "Awaiting approval"
+ },
+ "Ingen venter lige nu.": {
+  "no": "Ingen venter akkurat nå.",
+  "sv": "Ingen väntar just nu.",
+  "fi": "Kukaan ei odota juuri nyt.",
+  "en": "No one is waiting right now."
+ },
+ "Godkendte": {
+  "no": "Godkjente",
+  "sv": "Godkända",
+  "fi": "Hyväksytyt",
+  "en": "Approved"
+ },
+ "Godkend": {
+  "no": "Godkjenn",
+  "sv": "Godkänn",
+  "fi": "Hyväksy",
+  "en": "Approve"
+ },
+ "Afvis": {
+  "no": "Avvis",
+  "sv": "Avvisa",
+  "fi": "Hylkää",
+  "en": "Reject"
+ },
+ "Slet bruger": {
+  "no": "Slett bruker",
+  "sv": "Ta bort användare",
+  "fi": "Poista käyttäjä",
+  "en": "Delete user"
+ },
+ "Ja, slet brugeren": {
+  "no": "Ja, slett brukeren",
+  "sv": "Ja, ta bort användaren",
+  "fi": "Kyllä, poista käyttäjä",
+  "en": "Yes, delete the user"
+ },
+ "Oprettet # #:#": {
+  "no": "Registrert # #:#",
+  "sv": "Registrerad # #:#",
+  "fi": "Rekisteröity # #:#",
+  "en": "Signed up # #:#"
+ },
+ "Nyhedsbrev:": {
+  "no": "Nyhetsbrev:",
+  "sv": "Nyhetsbrev:",
+  "fi": "Uutiskirje:",
+  "en": "Newsletter:"
+ },
+ "stod allerede på listen": {
+  "no": "stod allerede på listen",
+  "sv": "fanns redan på listan",
+  "fi": "oli jo listalla",
+  "en": "was already on the list"
+ },
+ "tilmeldt": {
+  "no": "påmeldt",
+  "sv": "anmäld",
+  "fi": "tilattu",
+  "en": "subscribed"
+ },
+ "afventer bekræftelse fra forhandleren": {
+  "no": "venter på bekreftelse fra forhandleren",
+  "sv": "väntar på bekräftelse från återförsäljaren",
+  "fi": "odottaa jälleenmyyjän vahvistusta",
+  "en": "awaiting confirmation from the reseller"
+ },
+ "tilmelding mislykkedes": {
+  "no": "påmelding mislyktes",
+  "sv": "anmälan misslyckades",
+  "fi": "tilaus epäonnistui",
+  "en": "subscription failed"
+ },
+ "Forhandleren er godkendt og har fået en mail om det.": {
+  "no": "Forhandleren er godkjent og har fått en e-post om det.",
+  "sv": "Återförsäljaren är godkänd och har fått ett mejl om det.",
+  "fi": "Jälleenmyyjä on hyväksytty ja on saanut siitä sähköpostin.",
+  "en": "The reseller has been approved and has received an email about it."
+ },
+ "Forhandleren er godkendt, men mailen til forhandleren kunne ikke sendes. Skriv selv til dem, at de kan logge ind.": {
+  "no": "Forhandleren er godkjent, men e-posten til forhandleren kunne ikke sendes. Skriv selv til dem at de kan logge inn.",
+  "sv": "Återförsäljaren är godkänd, men mejlet till återförsäljaren kunde inte skickas. Skriv själv till dem att de kan logga in.",
+  "fi": "Jälleenmyyjä on hyväksytty, mutta sähköpostia ei voitu lähettää. Kerro heille itse, että he voivat kirjautua sisään.",
+  "en": "The reseller has been approved, but the email to them could not be sent. Write to them yourself that they can log in."
+ },
+ "Brugeren er slettet.": {
+  "no": "Brukeren er slettet.",
+  "sv": "Användaren är borttagen.",
+  "fi": "Käyttäjä on poistettu.",
+  "en": "The user has been deleted."
+ },
+ "ZIP-filen kan ikke læses": {
+  "no": "ZIP-filen kan ikke leses",
+  "sv": "ZIP-filen kan inte läsas",
+  "fi": "ZIP-tiedostoa ei voi lukea",
+  "en": "the ZIP file cannot be read"
+ },
+ "billedet kan ikke læses": {
+  "no": "bildet kan ikke leses",
+  "sv": "bilden kan inte läsas",
+  "fi": "kuvaa ei voi lukea",
+  "en": "the image cannot be read"
+ },
+ "Serveren svarede {0}": {
+  "no": "serveren svarte {0}",
+  "sv": "servern svarade {0}",
+  "fi": "palvelin vastasi {0}",
+  "en": "the server answered {0}"
+ },
+ "fotos.json kan ikke læses": {
+  "no": "fotos.json kan ikke leses",
+  "sv": "fotos.json kan inte läsas",
+  "fi": "tiedostoa fotos.json ei voi lukea",
+  "en": "fotos.json cannot be read"
+ },
+ "{0}: lægges op …": {
+  "no": "{0}: lastes opp …",
+  "sv": "{0}: laddas upp …",
+  "fi": "{0}: lähetetään …",
+  "en": "{0}: uploading …"
+ },
+ "{0}: lagt op": {
+  "no": "{0}: lastet opp",
+  "sv": "{0}: uppladdad",
+  "fi": "{0}: lähetetty",
+  "en": "{0}: uploaded"
+ },
+ "{0}: ikke lagt op, {1}": {
+  "no": "{0}: ikke lastet opp, {1}",
+  "sv": "{0}: inte uppladdad, {1}",
+  "fi": "{0}: ei lähetetty, {1}",
+  "en": "{0}: not uploaded, {1}"
+ },
+ "filtypen kan ikke bruges": {
+  "no": "filtypen kan ikke brukes",
+  "sv": "filtypen kan inte användas",
+  "fi": "tiedostotyyppiä ei voi käyttää",
+  "en": "the file type cannot be used"
+ },
+ "Færdig. {0} lagt op, {1} fejlede.": {
+  "no": "Ferdig. {0} lastet opp, {1} feilet.",
+  "sv": "Klart. {0} uppladdade, {1} misslyckades.",
+  "fi": "Valmis. {0} lähetetty, {1} epäonnistui.",
+  "en": "Done. {0} uploaded, {1} failed."
+ },
+ "Færdig. {0} filer er lagt op.": {
+  "no": "Ferdig. {0} filer er lastet opp.",
+  "sv": "Klart. {0} filer är uppladdade.",
+  "fi": "Valmis. {0} tiedostoa lähetetty.",
+  "en": "Done. {0} files uploaded."
+ },
+ "Filen er tom": {
+  "no": "Filen er tom",
+  "sv": "Filen är tom",
+  "fi": "Tiedosto on tyhjä",
+  "en": "The file is empty"
+ },
+ "Filen er større end 95 MB": {
+  "no": "Filen er større enn 95 MB",
+  "sv": "Filen är större än 95 MB",
+  "fi": "Tiedosto on suurempi kuin 95 MB",
+  "en": "The file is larger than 95 MB"
+ },
+ "Prisfilen er for stor": {
+  "no": "Prisfilen er for stor",
+  "sv": "Prisfilen är för stor",
+  "fi": "Hintatiedosto on liian suuri",
+  "en": "The price file is too large"
+ },
+ "Prisfilen har ikke det rigtige indhold": {
+  "no": "Prisfilen har ikke riktig innhold",
+  "sv": "Prisfilen har inte rätt innehåll",
+  "fi": "Hintatiedoston sisältö ei ole oikea",
+  "en": "The price file does not have the right content"
+ },
+ "Prisfilen kan ikke læses": {
+  "no": "Prisfilen kan ikke leses",
+  "sv": "Prisfilen kan inte läsas",
+  "fi": "Hintatiedostoa ei voi lukea",
+  "en": "The price file cannot be read"
+ },
+ "Filnavnet kan ikke bruges": {
+  "no": "Filnavnet kan ikke brukes",
+  "sv": "Filnamnet kan inte användas",
+  "fi": "Tiedostonimeä ei voi käyttää",
+  "en": "The file name cannot be used"
+ },
+ "Noget gik galt": {
+  "no": "Noe gikk galt",
+  "sv": "Något gick fel",
+  "fi": "Jokin meni pieleen",
+  "en": "Something went wrong"
+ },
+ "# MB": "="
 }

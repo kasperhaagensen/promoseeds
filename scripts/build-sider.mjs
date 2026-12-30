@@ -1,7 +1,7 @@
 // Bygger undersiderne i public/: frøtyperne ud fra froetyper.json frøposer ud fra froeposer.json og priser ud fra priser.json.
 // Top og bund hentes fra public/index.html, så de kun skal rettes ét sted.
 // Kør: npm run build:sider
-// Skriver også siderne på norsk, svensk og finsk ud fra oversaettelser.json og melder, hvad der mangler at blive oversat.
+// Skriver også siderne på norsk, svensk, finsk og engelsk ud fra oversaettelser.json og melder, hvad der mangler at blive oversat.
 import fs from "node:fs";
 import { LANGS, currency, prefix, switcher, translateHtml } from "../src/oversaet.js";
 
@@ -63,8 +63,10 @@ ${footer}
 `;
 }
 
-// { "dansk tekst": { no, sv, fi } }. "=" betyder, at teksten er ens på alle sprog. # står for et tal.
-const table = JSON.parse(read("scripts/oversaettelser.json"));
+// { "dansk tekst": { no, sv, fi, en } }. "=" betyder, at teksten er ens på alle sprog. # står for et tal.
+// Teksterne i forhandlernes prisliste ligger for sig. Selve prislisten ligger kun i R2.
+const priceTexts = JSON.parse(read("scripts/oversaettelser-prisliste.json"));
+const table = { ...priceTexts, ...JSON.parse(read("scripts/oversaettelser.json")) };
 const ordbog = Object.fromEntries(Object.keys(LANGS).filter((l) => l !== "da").map((l) => [l, Object.fromEntries(
   Object.entries(table).map(([da, v]) => [da, v === "=" ? "=" : v[l]]).filter(([, v]) => v))]));
 const report = Object.fromEntries(Object.keys(ordbog).map((l) => [l, { missing: new Set(), used: new Set() }]));
@@ -557,22 +559,28 @@ fs.writeFileSync(new URL("src/sider.js", root), `// Bygget af scripts/build-side
 export const ramme = ${JSON.stringify(shell)};
 `);
 
-const graphics = [...new Set([...read("public/js/grafiktest.js").matchAll(/\bT\(("(?:[^"\\]|\\.)+")/g)].map((m) => JSON.parse(m[1])))];
+const strings = (file, re) => [...read(file).matchAll(re)].map((m) => JSON.parse(m[1]));
+const inT = /\bT\(("(?:[^"\\]|\\.)+")/g;
+const scripts = {
+  grafiktest: [...new Set(strings("public/js/grafiktest.js", inT))],
+  // Serverens fejl ved upload vises også af filer.js
+  filer: [...new Set([...strings("public/js/filer.js", inT), ...strings("src/forhandler.js", /\b(?:answer\(\d+, |error: )("[^"]+")/g)])],
+};
 // Workeren bruger den samme ordbog til siderne bag login og til mails
 fs.writeFileSync(new URL("src/ordbog.js", root), `// Bygget af scripts/build-sider.mjs ud fra scripts/oversaettelser.json.
 export const ordbog = ${JSON.stringify(ordbog)};
-export const GRAPHICS = ${JSON.stringify(graphics)};
+export const SCRIPTS = ${JSON.stringify(scripts)};
 `);
 const { previews } = await import("../src/forhandler.js");
 for (const [lang, r] of Object.entries(report)) {
   for (const html of previews()) translateHtml(html, lang, ordbog[lang], r);
-  for (const key of graphics) (Object.hasOwn(ordbog[lang], key) ? r.used : r.missing).add(key);
+  for (const key of Object.values(scripts).flat()) (Object.hasOwn(ordbog[lang], key) ? r.used : r.missing).add(key);
 }
 let gaps = 0;
 for (const [lang, { missing }] of Object.entries(report)) {
   gaps += missing.size;
   if (missing.size) console.warn(`\nMangler på ${LANGS[lang][0].toLowerCase()} (vises på dansk):\n${[...missing].map((s) => `  ${s}`).join("\n")}`);
 }
-const unused = Object.keys(table).filter((k) => !Object.values(report).some((r) => r.used.has(k)));
+const unused = Object.keys(table).filter((k) => !Object.hasOwn(priceTexts, k) && !Object.values(report).some((r) => r.used.has(k)));
 if (unused.length) console.warn(`\nBruges ikke længere og kan slettes i oversaettelser.json:\n${unused.map((s) => `  ${s}`).join("\n")}`);
 console.log(gaps ? `\n${gaps} oversættelser mangler.` : "\nAlle tekster er oversat.");

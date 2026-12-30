@@ -49,3 +49,9 @@
   X-Frame-Options: DENY
   X-Robots-Tag: noindex
   Referrer-Policy: same-origin
+/en/*
+  Cache-Control: no-store
+/en/forhandler/*
+  X-Frame-Options: DENY
+  X-Robots-Tag: noindex
+  Referrer-Policy: same-origin

@@ -185,12 +185,12 @@ a{color:#14251B}a:hover{color:#2F5A3E}
   var form = document.getElementById('nl-form');
   var status = document.getElementById('nl-status');
   var MESSAGES = {
-    bekraeft: 'Tak! Tjek din indbakke, og bekræft tilmeldingen. Får du ingen mail, er adressen måske allerede tilmeldt eller tidligere afmeldt. Så skriv til info@promoseeds.dk.',
+    bekraeft: 'Tak! Tjek din indbakke, og bekræft tilmeldingen. Får du ingen mail, er adressen måske allerede tilmeldt eller tidligere afmeldt. Så skriv til info@promoseeds.flowers.',
     tilmeldt: 'Tak! Du er nu tilmeldt nyhedsbrevet.',
     afmeldt: 'Adressen får ikke længere nyhedsbrevet.',
     ugyldig: 'Skriv en gyldig e-mailadresse.',
     vent: 'Du har prøvet for mange gange. Vent et minut, og prøv igen.',
-    fejl: 'Noget gik galt. Prøv igen senere, eller skriv til info@promoseeds.dk.'
+    fejl: 'Noget gik galt. Prøv igen senere, eller skriv til info@promoseeds.flowers.'
   };
   function show(code) {
     status.textContent = Object.prototype.hasOwnProperty.call(MESSAGES, code) ? MESSAGES[code] : MESSAGES.fejl;

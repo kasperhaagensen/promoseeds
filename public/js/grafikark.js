@@ -1,7 +1,8 @@
 // Gør filen klar: samler forside og bagside, placerer klippehjørner, sætter frøkodelinjen ind og laver PDF'en.
 // Alt sker i browseren. Mål er i mm fra arkets øverste venstre hjørne, medmindre andet står der.
 import { $, MM, SHEETS, T, cropMarks, findSheet, hasLot, hasSeed, inspect, load, mul, nf, start } from "./grafiktest.js";
-import { oneColour, screenColour, toCmykFile } from "./rgb-cmyk.js";
+import { ask, filled, finish, hole } from "./forlaeng.js";
+import { oneColour, pixelsToCmyk, screenColour, toCmykFile } from "./rgb-cmyk.js";
 
 const BLEED = 3, WHITE = 4, MARGIN = 12;
 const SIDES = ["front", "back"], ALIGN = ["left", "middle", "right"];
@@ -84,6 +85,43 @@ async function toCmyk(L, rgb) {
   return v;
 }
 
+// Tabel fra skærmfarver til den CMYK, som ser ens ud i forhåndsvisningen. Så passer AI-billedet til en grafik i CMYK.
+let screen;
+async function screenTable(L) {
+  if (screen) return screen;
+  const N = 33, G = 9, K = 9, steps = (n) => Array.from({ length: n }, (_, i) => i / (n - 1)), list = [];
+  for (const k of steps(K)) for (const c of steps(G)) for (const m of steps(G)) for (const y of steps(G)) list.push({ v: [c, m, y, k] });
+  const seen = await look(L, list);
+  // Skærmfarven for en blanding, regnet mellem punkterne
+  const model = (v) => {
+    const p = [v[3] * (K - 1), v[0] * (G - 1), v[1] * (G - 1), v[2] * (G - 1)], b = p.map((x, i) => Math.min((i ? G : K) - 2, Math.floor(x))), out = [0, 0, 0];
+    for (let q = 0; q < 16; q++) {
+      let f = 1, at = 0;
+      for (let i = 0; i < 4; i++) { const up = (q >> i) & 1; f *= up ? p[i] - b[i] : 1 - p[i] + b[i]; at = at * (i ? G : 1) + b[i] + up; }
+      if (f) for (let j = 0; j < 3; j++) out[j] += f * seen[at][j];
+    }
+    return out;
+  };
+  const table = new Float32Array(N ** 3 * 4);
+  let at = 0;
+  for (let r = 0; r < N; r++) for (let g = 0; g < N; g++) {
+    let last = null;
+    for (let b = 0; b < N; b++, at += 4) {
+      const goal = [r, g, b].map((x) => (x / (N - 1)) * 255), k = 0.95 * (1 - Math.max(...goal) / 255) ** 1.6;
+      const v = last ? [last[0], last[1], last[2], k] : [1 - goal[0] / 255, 1 - goal[1] / 255, 1 - goal[2] / 255, k];
+      // Hver af de tre farver styrer mest sin egen modfarve, så de rettes på skift
+      for (let turn = 0; turn < 14; turn++) for (let i = 0; i < 3; i++) {
+        const now = model(v)[i], h = v[i] > 0.5 ? -0.05 : 0.05, slope = (model(v.map((x, j) => (j === i ? x + h : x)))[i] - now) / h;
+        if (slope < -5) v[i] = Math.min(1, Math.max(0, v[i] + Math.min(0.3, Math.max(-0.3, (goal[i] - now) / slope))));
+      }
+      last = v;
+      table.set(v.map((x) => x * 255), at);
+    }
+    if (g % 8 === 0) await new Promise((done) => setTimeout(done));
+  }
+  return (screen = table);
+}
+
 // Hvilken størrelse passer grafikken bedst til, og er det et helt ark eller én side?
 function guess(src) {
   let best = { cost: Infinity };
@@ -115,6 +153,7 @@ const placeAll = () => { SIDES.forEach(place); reset(); };
 function reset(which = ["frame", "front", "back", "line"]) { for (const k of which) st.off[k] = { x: 0, y: 0 }; }
 
 function put(side, src, whole = false) {
+  st.ext[side] = null;
   st[side] = src && { src, raw: src, whole, turn: side === "back" && !st.joined && !whole ? 180 : 0 };
 }
 
@@ -143,7 +182,14 @@ async function convert() {
     for (const a of list) { a.src = a.raw; a.raw.cmyk = null; }
     $("cmyk").checked = false;
     say(T("Farverne kunne ikke omregnes. Eksportér filen i CMYK fra jeres tegneprogram i stedet."));
-  } finally { if (st === now) { $("lav").disabled = false; show(); } }
+  } finally {
+    if (st === now) {
+      // Farverne på grafikken er ændret, så kanten af AI-billedet rettes ind igen
+      for (const side of SIDES) if (st.ext[side]) finish(st[side].src, st.ext[side]);
+      $("lav").disabled = false;
+      show();
+    }
+  }
 }
 
 // Fra mm på grafikken til mm på arket
@@ -205,7 +251,17 @@ function show() {
   c.width = Math.round(view.w * k); c.height = Math.round(view.h * k);
   g.fillStyle = "#E3E9DF"; g.fillRect(0, 0, c.width, c.height);
   const base = () => g.setTransform(k, 0, 0, k, -view.x * k, -view.y * k);
-  const art = (side) => { g.transform(...matrix(side)); g.drawImage(st[side].src.canvas, 0, 0, st[side].src.W, st[side].src.H); };
+  const art = (side) => {
+    g.transform(...matrix(side));
+    const e = st.ext[side];
+    if (e) {
+      const i = hole(e);
+      g.save(); g.beginPath(); g.rect(e.r.x, e.r.y, e.r.w, e.r.h); g.rect(i.x, i.y, i.w, i.h); g.clip("evenodd");
+      g.drawImage(e.canvas, e.r.x, e.r.y, e.r.w, e.r.h);
+      g.restore();
+    }
+    g.drawImage(st[side].src.canvas, 0, 0, st[side].src.W, st[side].src.H);
+  };
   base();
   if (framed()) { g.save(); g.globalAlpha = 0.45; art("front"); g.restore(); }
   g.fillStyle = "#FFFFFF"; g.fillRect(0, -BLEED, s.w, s.h + 2 * BLEED);
@@ -265,6 +321,10 @@ function controls(l) {
     [..."cmyk"].forEach((k, i) => { const f = $(`${k}-${side}`); if (document.activeElement !== f) f.value = v?.length ? Math.round(v[i] * 100) : ""; });
     $(`farvenote-${side}`).textContent = st.pick === side ? T("Klik på farven i grafikken.") : st.said[side];
   }
+  if ($("ai")) {
+    for (const side of SIDES) $(`ai-${side}`).disabled = !st[side] || busy;
+    $("ai-fjern").hidden = !st.ext.front && !st.ext.back;
+  }
   $("cmykfelt").hidden = !SIDES.some((k) => st[k]?.raw.rgb);
   $("ark").style.cursor = st.pick ? "crosshair" : "";
   $("byt").hidden = st.joined;
@@ -321,6 +381,26 @@ async function pick([x, y]) {
     st.bg[side] = bg;
     say(note);
   } catch (e) { console.error(e); if (st === now) say(T("Farven kunne ikke læses. Skriv CMYK-tallene i felterne.")); }
+}
+// AI-prøven (kun admin). Området findes på grafikken, så billedet følger med, når siden flyttes eller drejes.
+let busy = false;
+async function extendSide(side) {
+  const now = st, a = st[side], say = (t) => { $("ainote").textContent = t; };
+  const inner = filled(a.src), m = matrix(side), [ax, ay, aw, ah] = area(side), s = m[0];
+  const box = { x: (s > 0 ? ax - m[4] : m[4] - ax - aw), y: (s > 0 ? ay - m[5] : m[5] - ay - ah), w: aw, h: ah };
+  const cut = inner && { x: Math.max(inner.x, box.x), y: Math.max(inner.y, box.y) };
+  if (cut) { cut.w = Math.min(inner.x + inner.w, box.x + box.w) - cut.x; cut.h = Math.min(inner.y + inner.h, box.y + box.h) - cut.y; }
+  if (!cut || cut.w < 10 || cut.h < 10) return say(T("Der er for lidt grafik på siden til at forlænge den."));
+  if (cut.w > box.w - 0.1 && cut.h > box.h - 0.1) return say(T("Grafikken når allerede helt ud til trykkanten."));
+  busy = true;
+  say(T("AI tegner kanten. Det tager normalt under et minut …"));
+  show();
+  try {
+    const e = await ask(a.src, box, cut);
+    if (st !== now || st[side] !== a) return;
+    st.ext[side] = finish(a.src, e);
+    say(T("Kanten er tegnet. Se den igennem, før filen sendes til tryk. Gratis billeder tilbage i dag: {0}.", e.left));
+  } catch (e) { console.error(e); say(e.known ? e.message : T("AI kunne ikke lave billedet lige nu. Prøv igen om lidt.")); } finally { busy = false; if (st) show(); }
 }
 // CMYK skrevet direkte i felterne
 let typed = 0;
@@ -380,6 +460,13 @@ async function build(font, text) {
     }
     // Baggrunden ligger bag grafikken og går med ud i beskæringen
     if (st.bg[side]) body += `q ${ink(L, ctx, st.bg[side], res.ColorSpace, seen)} ${rect(area(side))} f Q\n`;
+    const e = st.ext[side];
+    if (e) {
+      const d = await pixelsToCmyk(e.canvas, src.rgb ? null : await screenTable(L)), key = `E${side}`, box = (b) => `${n(b.x)} ${n(b.y)} ${n(b.w)} ${n(b.h)} re`;
+      res.XObject[key] = ctx.register(PDFRawStream.of(ctx.obj({ Type: "XObject", Subtype: "Image", Width: e.w, Height: e.h, ColorSpace: "DeviceCMYK", BitsPerComponent: 8, Filter: "FlateDecode", DecodeParms: { Predictor: 2, Colors: 4, BitsPerComponent: 8, Columns: e.w }, Length: d.length }), d));
+      // Området uden om originalen klippes ud, så der ikke ligger noget bag gennemsigtige steder i den
+      body += `q ${rect(area(side))} W n ${chain(matrix(side), P).map(n).join(" ")} cm ${box(e.r)} ${box(hole(e))} W* n ${n(e.r.w)} 0 0 ${n(-e.r.h)} ${n(e.r.x)} ${n(e.r.y + e.r.h)} cm /${key} Do Q\n`;
+    }
     body += `q ${rect(area(side))} W n ${chain(src.m, matrix(side), P).map(n).join(" ")} cm /${forms.get(src)} Do Q\n`;
   }
   if ($("plet").checked) body += `q 0 0 0 1 k ${rect([WHITE, -BLEED, 2, 10])} f Q\n`;
@@ -499,7 +586,7 @@ function listen() {
     $(id).addEventListener("blur", show);
   }
   $("nulstil").addEventListener("click", () => { reset([st.sel]); show(); });
-  $("maal").addEventListener("change", () => { st.size = Number($("maal").value); placeAll(); show(); });
+  $("maal").addEventListener("change", () => { st.size = Number($("maal").value); st.ext = { front: null, back: null }; placeAll(); show(); });
   for (const side of SIDES) {
     $(`drej-${side}`).addEventListener("click", () => { 
       st[side].turn = (st[side].turn + 180) % 360;
@@ -513,11 +600,12 @@ function listen() {
     $(`fil-${side}`).addEventListener("change", (e) => { replace(side, e.target.files[0]); e.target.value = ""; });
   }
   $("byt").addEventListener("click", () => {
-    const { front, back } = st;
+    const { front, back, ext } = st;
     put("front", back?.raw, back?.whole); put("back", front?.raw, front?.whole);
     convert();
     st.bg = { front: st.bg.back, back: st.bg.front };
     st.said = { front: st.said.back, back: st.said.front };
+    st.ext = { front: ext.back, back: ext.front };
     placeAll(); show();
   });
   for (const k of ALIGN) $(`stil-${k}`).addEventListener("click", () => { st.align = k; st.off.line.x = 0; if (line().text) st.sel = "line"; show(); });
@@ -526,12 +614,16 @@ function listen() {
   $("punkt").addEventListener("change", () => { $("punkt").value = pt(); show(); });
   $("cmyk").addEventListener("change", convert);
   for (const id of ["hvid", "plet", "farve"]) $(id).addEventListener("change", show);
+  if ($("ai")) {
+    for (const side of SIDES) $(`ai-${side}`).addEventListener("click", () => extendSide(side));
+    $("ai-fjern").addEventListener("click", () => { st.ext = { front: null, back: null }; show(); });
+  }
   $("lav").addEventListener("click", make);
 }
 
 // files: én fil, eller forside og bagside. tested: resultatet af testen, når der er én fil.
 export async function open(files, tested) {
-  const next = { size: 0, joined: false, front: null, back: null, off: {}, sel: "frame", lineTurn: 180, align: "right", bg: { front: null, back: null }, said: { front: "", back: "" }, pick: null, spotted: Boolean(tested?.spotted) };
+  const next = { size: 0, joined: false, front: null, back: null, off: {}, sel: "frame", lineTurn: 180, align: "right", bg: { front: null, back: null }, said: { front: "", back: "" }, pick: null, ext: { front: null, back: null }, spotted: Boolean(tested?.spotted) };
   let why, a, b;
   if (files.length > 1) {
     const back = (f) => /bag|back|bak|tausta|rück|achter/i.test(f.name), order = back(files[0]) && !back(files[1]) ? [files[1], files[0]] : files;

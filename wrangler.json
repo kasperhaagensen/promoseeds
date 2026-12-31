@@ -27,6 +27,7 @@
   "r2_buckets": [
     { "binding": "ARKIV", "bucket_name": "promoseeds-fotoarkiv" }
   ],
+  "ai": { "binding": "AI" },
   "ratelimits": [
     {
       "name": "NEWSLETTER_LIMIT",

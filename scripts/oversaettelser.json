@@ -4059,5 +4059,95 @@
   "sv": "Filen använder RGB. Under Färger kan ni få den omräknad till CMYK.",
   "fi": "Tiedosto käyttää RGB-värejä. Kohdassa Värit voitte muuntaa sen CMYK-muotoon.",
   "en": "The file uses RGB. Under Colours you can have it converted to CMYK."
+ },
+ "Lad AI trække grafikken med ud til trykkanten": {
+  "no": "La AI trekke grafikken ut til trykkanten",
+  "sv": "Låt AI dra ut grafiken till tryckkanten",
+  "fi": "Anna tekoälyn jatkaa grafiikka painoreunaan asti",
+  "en": "Let AI extend the artwork to the print edge"
+ },
+ "Prøve": {
+  "no": "Prøve",
+  "sv": "Test",
+  "fi": "Kokeilu",
+  "en": "Trial"
+ },
+ "Kun du som administrator kan se den. Et billede af siden sendes til Cloudflare. Den originale grafik bliver ikke ændret.": {
+  "no": "Bare du som administrator kan se den. Et bilde av siden sendes til Cloudflare. Den originale grafikken blir ikke endret.",
+  "sv": "Bara du som administratör kan se den. En bild av sidan skickas till Cloudflare. Den ursprungliga grafiken ändras inte.",
+  "fi": "Vain sinä ylläpitäjänä näet tämän. Kuva sivusta lähetetään Cloudflarelle. Alkuperäistä grafiikkaa ei muuteta.",
+  "en": "Only you as administrator can see it. A picture of the side is sent to Cloudflare. The original artwork is not changed."
+ },
+ "Forlæng forsiden": {
+  "no": "Forleng forsiden",
+  "sv": "Förläng framsidan",
+  "fi": "Jatka etupuolta",
+  "en": "Extend the front"
+ },
+ "Forlæng bagsiden": {
+  "no": "Forleng baksiden",
+  "sv": "Förläng baksidan",
+  "fi": "Jatka takapuolta",
+  "en": "Extend the back"
+ },
+ "Fjern forlængelsen": {
+  "no": "Fjern forlengelsen",
+  "sv": "Ta bort förlängningen",
+  "fi": "Poista jatke",
+  "en": "Remove the extension"
+ },
+ "Der kan laves 5 billeder om dagen gratis.": {
+  "no": "Det kan lages 5 bilder om dagen gratis.",
+  "sv": "Det går att skapa 5 bilder om dagen gratis.",
+  "fi": "Voit luoda 5 kuvaa päivässä maksutta.",
+  "en": "5 pictures a day can be made free of charge."
+ },
+ "Der er for lidt grafik på siden til at forlænge den.": {
+  "no": "Det er for lite grafikk på siden til å forlenge den.",
+  "sv": "Det finns för lite grafik på sidan för att förlänga den.",
+  "fi": "Sivulla on liian vähän grafiikkaa jatkamiseen.",
+  "en": "There is too little artwork on the side to extend it."
+ },
+ "Grafikken når allerede helt ud til trykkanten.": {
+  "no": "Grafikken når allerede helt ut til trykkanten.",
+  "sv": "Grafiken når redan ända ut till tryckkanten.",
+  "fi": "Grafiikka ulottuu jo painoreunaan asti.",
+  "en": "The artwork already reaches the print edge."
+ },
+ "AI tegner kanten. Det tager normalt under et minut …": {
+  "no": "AI tegner kanten. Det tar normalt under et minutt …",
+  "sv": "AI ritar kanten. Det tar normalt under en minut …",
+  "fi": "Tekoäly piirtää reunaa. Tämä kestää yleensä alle minuutin …",
+  "en": "AI is drawing the edge. This normally takes less than a minute …"
+ },
+ "Kanten er tegnet. Se den igennem, før filen sendes til tryk. Gratis billeder tilbage i dag: {0}.": {
+  "no": "Kanten er tegnet. Se gjennom den før filen sendes til trykk. Gratis bilder igjen i dag: {0}.",
+  "sv": "Kanten är ritad. Titta igenom den innan filen skickas till tryck. Gratis bilder kvar i dag: {0}.",
+  "fi": "Reuna on piirretty. Tarkista se ennen kuin tiedosto lähetetään painoon. Maksuttomia kuvia jäljellä tänään: {0}.",
+  "en": "The edge has been drawn. Look through it before the file is sent to print. Free pictures left today: {0}."
+ },
+ "AI kunne ikke lave billedet lige nu. Prøv igen om lidt.": {
+  "no": "AI kunne ikke lage bildet akkurat nå. Prøv igjen om litt.",
+  "sv": "AI kunde inte skapa bilden just nu. Försök igen om en stund.",
+  "fi": "Tekoäly ei voinut luoda kuvaa juuri nyt. Yritä hetken kuluttua uudelleen.",
+  "en": "AI could not make the picture right now. Try again in a moment."
+ },
+ "Billedet kan ikke bruges": {
+  "no": "Bildet kan ikke brukes",
+  "sv": "Bilden kan inte användas",
+  "fi": "Kuvaa ei voi käyttää",
+  "en": "The picture cannot be used"
+ },
+ "AI er ikke slået til": {
+  "no": "AI er ikke slått på",
+  "sv": "AI är inte påslaget",
+  "fi": "Tekoäly ei ole käytössä",
+  "en": "AI is not turned on"
+ },
+ "Dagens gratis billeder er brugt. Prøv igen i morgen.": {
+  "no": "Dagens gratis bilder er brukt opp. Prøv igjen i morgen.",
+  "sv": "Dagens gratis bilder är slut. Försök igen i morgon.",
+  "fi": "Päivän maksuttomat kuvat on käytetty. Yritä huomenna uudelleen.",
+  "en": "Today's free pictures have been used. Try again tomorrow."
  }
 }

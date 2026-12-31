@@ -38,3 +38,5 @@ create table if not exists site_password_links (
   created_at timestamptz not null default now(),
   expires_at timestamptz not null
 );
+-- Antal AI-billeder pr. dag (src/forlaeng.js)
+create table if not exists site_ai_usage (day date primary key, used int not null);

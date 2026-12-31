@@ -3999,5 +3999,23 @@
   "sv": "K i procent, baksidan",
   "fi": "K prosentteina, takapuoli",
   "en": "K in percent, back"
+ },
+ "4 mm fra venstre kant": {
+  "no": "4 mm fra venstre kant",
+  "sv": "4 mm från vänster kant",
+  "fi": "4 mm vasemmasta reunasta",
+  "en": "4 mm from the left edge"
+ },
+ "I midten": {
+  "no": "I midten",
+  "sv": "I mitten",
+  "fi": "Keskelle",
+  "en": "Centred"
+ },
+ "4 mm fra højre kant": {
+  "no": "4 mm fra høyre kant",
+  "sv": "4 mm från höger kant",
+  "fi": "4 mm oikeasta reunasta",
+  "en": "4 mm from the right edge"
  }
 }

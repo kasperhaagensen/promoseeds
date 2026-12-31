@@ -3,7 +3,7 @@
 import { $, MM, SHEETS, T, cropMarks, findSheet, hasLot, hasSeed, inspect, load, mul, nf, start } from "./grafiktest.js";
 
 const BLEED = 3, WHITE = 4, MARGIN = 12;
-const SIDES = ["front", "back"];
+const SIDES = ["front", "back"], ALIGN = ["left", "middle", "right"];
 let st = null, ready = false;
 
 const turnBy = (deg) => { const c = Math.round(Math.cos((deg * Math.PI) / 180)), s = Math.round(Math.sin((deg * Math.PI) / 180)); return [c, s, -s, c, 0, 0]; };
@@ -148,7 +148,10 @@ function lineBox(text) {
   pen.font = "100px Verdana, 'DejaVu Sans', sans-serif";
   const w = ((pen.measureText(text).width / 100) * pt()) / MM, s = size(), o = st.off.line;
   const h = (0.73 * pt()) / MM;
-  return { w, h, x: s.w - WHITE - 1.5 - w / 2 + o.x, y: 1.5 + h / 2 + o.y };
+  const x = { left: WHITE + w / 2, middle: s.w / 2, right: s.w - WHITE - w / 2 }[st.align];
+  // Den sorte markering ligger øverst til venstre, så dér skal linjen ned under den
+  const top = x - w / 2 < WHITE + 3 ? 8.5 : 1.5;
+  return { w, h, x: x + o.x, y: top + h / 2 + o.y };
 }
 
 // Klippehjørner uden for beskæringen, og streger ud for folden
@@ -237,6 +240,7 @@ function controls(l) {
   $("traek").textContent = framed() ? T("Træk klippehjørnerne på plads på grafikken med mus eller finger, eller brug piletasterne.") : T("Træk grafikken på plads mellem klippehjørnerne med mus eller finger, eller brug piletasterne.");
   const o = st.off[st.sel];
   for (const [id, v] of [["dx", o.x], ["dy", o.y]]) if (document.activeElement !== $(id)) $(id).value = Number(v.toFixed(2));
+  for (const k of ALIGN) $(`stil-${k}`).setAttribute("aria-pressed", st.align === k && !st.off.line.x);
   $("linjefelter").hidden = !l.need.nl && !l.need.lot;
   $("felt-nl").hidden = !l.need.nl; $("felt-lot").hidden = !l.need.lot;
   $("linjenote").textContent = !l.need.nl && !l.need.lot ? T("NL-nummer og Lot nr. står allerede i filen.") : T("Vi fandt ikke hele linjen i filen. Den sættes ind med Verdana. Er teksten lavet om til kurver, kan vi ikke læse den, så tjek selv, om den er der.");
@@ -479,6 +483,7 @@ function listen() {
     st.said = { front: st.said.back, back: st.said.front };
     placeAll(); show();
   });
+  for (const k of ALIGN) $(`stil-${k}`).addEventListener("click", () => { st.align = k; st.off.line.x = 0; if (line().text) st.sel = "line"; show(); });
   $("drej-line").addEventListener("click", () => { st.lineTurn = (st.lineTurn + 180) % 360; show(); });
   for (const id of ["nl", "lot", "punkt"]) $(id).addEventListener("input", show);
   $("punkt").addEventListener("change", () => { $("punkt").value = pt(); show(); });
@@ -488,7 +493,7 @@ function listen() {
 
 // files: én fil, eller forside og bagside. tested: resultatet af testen, når der er én fil.
 export async function open(files, tested) {
-  const next = { size: 0, joined: false, front: null, back: null, off: {}, sel: "frame", lineTurn: 180, bg: { front: null, back: null }, said: { front: "", back: "" }, pick: null, spotted: Boolean(tested?.spotted) };
+  const next = { size: 0, joined: false, front: null, back: null, off: {}, sel: "frame", lineTurn: 180, align: "right", bg: { front: null, back: null }, said: { front: "", back: "" }, pick: null, spotted: Boolean(tested?.spotted) };
   let why, a, b;
   if (files.length > 1) {
     const back = (f) => /bag|back|bak|tausta|rück|achter/i.test(f.name), order = back(files[0]) && !back(files[1]) ? [files[1], files[0]] : files;

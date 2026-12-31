@@ -1,0 +1,414 @@
+// Gør filen klar: samler forside og bagside, placerer klippehjørner, sætter frøkodelinjen ind og laver PDF'en.
+// Alt sker i browseren. Mål er i mm fra arkets øverste venstre hjørne, medmindre andet står der.
+import { $, MM, SHEETS, T, cropMarks, findSheet, hasLot, hasSeed, inspect, load, mul, nf, start } from "./grafiktest.js";
+
+const BLEED = 3, WHITE = 4, MARGIN = 12, PT = 2;
+const SIDES = ["front", "back"];
+let st = null, ready = false;
+
+const turnBy = (deg) => { const c = Math.round(Math.cos((deg * Math.PI) / 180)), s = Math.round(Math.sin((deg * Math.PI) / 180)); return [c, s, -s, c, 0, 0]; };
+const move = (x, y) => [1, 0, 0, 1, x, y];
+const chain = (...m) => m.reduce(mul);
+const size = () => SHEETS[st.size];
+const near = (a, b, tol = 0.8) => Math.abs(a - b) <= tol;
+
+// Åbner en side og finder det område på den, som er selve grafikken
+async function source(file, n = 0, opened) {
+  const { doc, open, pdflib } = opened || (await load(file));
+  const page = doc.getPage(n), pdf = await open(), p = await pdf.getPage(n + 1);
+  const flat = p.getViewport({ scale: 1 }), turn = flat.width > flat.height ? 90 : 0;
+  // m: fra PDF'ens punkter til mm på den oprejste side
+  const vp = p.getViewport({ scale: 1 / MM, rotation: (p.rotate + turn) % 360 });
+  const m = vp.transform, W = vp.width, H = vp.height;
+  const found = await inspect(pdflib, doc, page), hit = findSheet(page, found.lines), trim = page.getTrimBox(), media = page.getMediaBox();
+  const marks = cropMarks(found.lines);
+  let b = null;
+  if (hit.x !== undefined) b = hit;
+  else if (trim.width < media.width - MM || trim.height < media.height - MM) b = { x: trim.x, y: trim.y, w: trim.width, h: trim.height };
+  else if (marks) b = marks;
+  let box = { x: 0, y: 0, w: W, h: H };
+  if (b) {
+    const at = ([x, y]) => [x * m[0] + y * m[2] + m[4], x * m[1] + y * m[3] + m[5]];
+    const [a, c] = [at([b.x, b.y]), at([b.x + b.w, b.y + b.h])];
+    box = { x: Math.min(a[0], c[0]), y: Math.min(a[1], c[1]), w: Math.abs(a[0] - c[0]), h: Math.abs(a[1] - c[1]) };
+  }
+  const px = Math.min(6, 3000 / Math.max(W, H)), canvas = document.createElement("canvas");
+  canvas.width = Math.ceil(W * px); canvas.height = Math.ceil(H * px);
+  await p.render({ canvas, viewport: p.getViewport({ scale: px / MM, rotation: (p.rotate + turn) % 360 }), background: "#ffffff" }).promise;
+  const text = (await p.getTextContent()).items.map((i) => i.str).join("");
+  pdf.loadingTask.destroy();
+  return { name: file.name, doc, page, pdflib, m, W, H, box, own: Boolean(b), view: p.view, canvas, text };
+}
+
+// Hvilken størrelse passer grafikken bedst til, og er det et helt ark eller én side?
+function guess(src) {
+  let best = { cost: Infinity };
+  SHEETS.forEach((s, i) => {
+    for (const whole of [true, false]) {
+      const h = whole ? s.h : s.h / 2;
+      // En side må gerne være større end arket, men helst ikke mindre
+      const off = (v, list) => Math.min(...list.map((x) => (v < x ? 3 * (x - v) : v - x)));
+      const cost = off(src.box.w, [s.w, s.print, s.w + 6, s.print + 6]) + off(src.box.h, [h, h + 3, h + 6]);
+      if (cost < best.cost - 0.01) best = { size: i, whole, cost };
+    }
+  });
+  return best;
+}
+
+// Finder det punkt på grafikken, som skal ligge midt på sidens halvdel af arket
+function place(side) {
+  const a = st[side];
+  if (!a) return;
+  const s = size(), b = a.src.box, down = side === "front" ? 1 : -1, half = s.h / 2;
+  a.x = b.x + b.w / 2;
+  a.y = b.y + b.h / 2;
+  // Ligger begge sider i filen, bruges den halvdel, som hører til siden
+  if (st.joined || a.whole) a.y += (down * half) / 2;
+  // Er der kun luft til beskæring ét sted, er det i bunden af siden. Toppen ligger ved folden.
+  else if (!a.src.own && near(b.h - half, BLEED, 1)) a.y = b.y + half / 2;
+}
+const placeAll = () => { SIDES.forEach(place); reset(); };
+function reset(which = ["frame", "front", "back", "line"]) { for (const k of which) st.off[k] = { x: 0, y: 0 }; }
+
+function put(side, src, whole = false) {
+  st[side] = src && { src, whole, turn: side === "back" && !st.joined && !whole ? 180 : 0 };
+}
+
+// Fra mm på grafikken til mm på arket
+function matrix(side) {
+  const a = st[side], s = size(), o = st.joined ? { x: 0, y: 0 } : st.off[side], f = st.joined ? st.off.frame : { x: 0, y: 0 };
+  return chain(move(-a.x - f.x, -a.y - f.y), turnBy(a.turn), move(s.w / 2 + o.x, (side === "front" ? 0.75 : 0.25) * s.h + o.y));
+}
+const area = (side) => {
+  const s = size(), x = $("hvid").checked ? WHITE : 0;
+  return side === "front" ? [x, s.h / 2, s.w - 2 * x, s.h / 2 + BLEED] : [x, -BLEED, s.w - 2 * x, s.h / 2 + BLEED];
+};
+// Så længe hele filen ligger som ét ark, flytter man klippehjørnerne hen over grafikken. Ellers flytter man grafikken.
+const framed = () => st.joined && !st.front.turn && !st.back.turn;
+
+const texts = () => SIDES.map((k) => st[k]?.src.text || "").join(" ");
+function line() {
+  const nl = $("nl").value.trim().replace(/^NL[\s-–—]*/i, ""), lot = $("lot").value.trim();
+  const has = { nl: hasSeed(texts()), lot: hasLot(texts()) };
+  const need = { nl: !has.nl, lot: !has.lot };
+  const wrong = (need.nl && nl && !/^\d{5,12}$/.test(nl)) || (need.lot && lot && !/^[A-Za-z0-9][A-Za-z0-9 ./-]*$/.test(lot));
+  const full = (!need.nl || nl) && (!need.lot || lot) && (need.nl || need.lot);
+  const text = full && !wrong ? [need.nl && `NL-${nl} - Promoseeds`, need.lot && `Lot nr. ${lot}`].filter(Boolean).join(" - ") : "";
+  return { need, wrong, text };
+}
+let pen;
+function lineBox(text) {
+  pen ||= document.createElement("canvas").getContext("2d");
+  pen.font = "100px Verdana, 'DejaVu Sans', sans-serif";
+  const w = ((pen.measureText(text).width / 100) * PT) / MM, s = size(), o = st.off.line;
+  return { w, h: (0.73 * PT) / MM, x: s.w - WHITE - 1.5 - w / 2 + o.x, y: 1.8 + o.y };
+}
+
+// Klippehjørner uden for beskæringen, og streger ud for folden
+function marks() {
+  const s = size(), a = BLEED + 0.5, b = a + 5, out = [];
+  for (const x of [0, s.w]) out.push([x, -a, x, -b], [x, s.h + a, x, s.h + b]);
+  for (const y of [0, s.h / 2, s.h]) out.push([-a, y, -b, y], [s.w + a, y, s.w + b, y]);
+  return out;
+}
+
+let view = null;
+function show() {
+  const s = size(), c = $("ark"), g = c.getContext("2d");
+  if (framed()) {
+    // Udsnittet følger grafikken, så det står stille, mens klippehjørnerne flyttes
+    const m = matrix("front"), src = st.front.src, f = st.off.frame, x = Math.min(m[4], -f.x), y = Math.min(m[5], -f.y);
+    view = { x: x - MARGIN, y: y - MARGIN, w: Math.max(m[4] + src.W, s.w - f.x) - x + 2 * MARGIN, h: Math.max(m[5] + src.H, s.h - f.y) - y + 2 * MARGIN };
+  } else view = { x: -MARGIN, y: -MARGIN, w: s.w + 2 * MARGIN, h: s.h + 2 * MARGIN };
+  const k = Math.min(6, 1600 / view.h);
+  view.k = k;
+  c.width = Math.round(view.w * k); c.height = Math.round(view.h * k);
+  g.fillStyle = "#E3E9DF"; g.fillRect(0, 0, c.width, c.height);
+  const base = () => g.setTransform(k, 0, 0, k, -view.x * k, -view.y * k);
+  const art = (side) => { g.transform(...matrix(side)); g.drawImage(st[side].src.canvas, 0, 0, st[side].src.W, st[side].src.H); };
+  base();
+  if (framed()) { g.save(); g.globalAlpha = 0.45; art("front"); g.restore(); }
+  g.fillStyle = "#FFFFFF"; g.fillRect(0, -BLEED, s.w, s.h + 2 * BLEED);
+  for (const side of SIDES) {
+    if (st[side]) { g.save(); g.beginPath(); g.rect(...area(side)); g.clip(); art(side); g.restore(); continue; }
+    g.fillStyle = "#B3401A"; g.font = "600 6px sans-serif"; g.textAlign = "center";
+    g.fillText(side === "front" ? T("Vælg forsiden") : T("Vælg bagsiden"), s.w / 2, (side === "front" ? 0.75 : 0.25) * s.h, s.w - 10);
+  }
+  if ($("plet").checked) { g.fillStyle = "#000000"; g.fillRect(WHITE, -BLEED, 2, 10); }
+  // Frøkodelinjen skal kunne læses på baggrunden
+  const l = line();
+  let warn = "";
+  if (l.text) {
+    const b = lineBox(l.text), X = Math.round((b.x - b.w / 2 - view.x) * k), Y = Math.round((b.y - b.h - view.y) * k);
+    const d = g.getImageData(X, Y, Math.max(1, Math.round(b.w * k)), Math.max(1, Math.round(2 * b.h * k))).data;
+    let light = 0;
+    for (let i = 0; i < d.length; i += 4) light += d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11;
+    if (light / (d.length / 4) < 120) warn = T("Baggrunden er mørk her, så den sorte linje kan ikke læses. Flyt den til et lyst sted.");
+    else if (b.x - b.w / 2 < 0.5 || b.x + b.w / 2 > s.w - 0.5 || b.y < 0.8 || b.y > s.h - 0.8) warn = T("Linjen ligger ved kanten og kan blive skåret af. Flyt den længere ind.");
+    g.save(); g.translate(b.x, b.y); g.rotate((st.lineTurn * Math.PI) / 180);
+    g.fillStyle = "#000000"; g.textAlign = "center"; g.font = `${PT / MM}px Verdana, 'DejaVu Sans', sans-serif`; g.fillText(l.text, 0, b.h / 2);
+    g.strokeStyle = "#1565C0"; g.lineWidth = 0.3; g.strokeRect(-b.w / 2 - 0.8, -b.h / 2 - 0.8, b.w + 1.6, b.h + 1.6);
+    g.restore();
+  }
+  $("linjeadvarsel").textContent = l.wrong ? T("Skriv NL-nummeret med tal, og brug kun bogstaver, tal, punktum, skråstreg og bindestreg i Lot nr.") : warn || (l.text ? T("Linjen bliver: {0}", l.text) : T("Udfyld felterne, så kommer linjen med i filen."));
+  const stroke = (colour, dash, w = 0.4) => { g.strokeStyle = colour; g.setLineDash(dash); g.lineWidth = w; };
+  stroke("#1565C0", []); g.strokeRect(0, 0, s.w, s.h);
+  stroke("#1565C0", [2, 1.5]); g.beginPath(); g.moveTo(0, s.h / 2); g.lineTo(s.w, s.h / 2); g.stroke();
+  stroke("#E07A1F", [2, 1.5]); g.strokeRect(WHITE, -BLEED, s.w - 2 * WHITE, s.h + 2 * BLEED);
+  stroke("#14251B", [], 0.5); g.beginPath();
+  for (const [x, y, X, Y] of marks()) { g.moveTo(x, y); g.lineTo(X, Y); }
+  g.stroke();
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  controls(l);
+}
+
+function controls(l) {
+  $("maal").value = st.size;
+  const moves = { frame: st.joined, front: !st.joined && st.front, back: !st.joined && st.back, line: Boolean(l.text) };
+  if (!moves[st.sel]) st.sel = Object.keys(moves).find((k) => moves[k]) || "front";
+  for (const k in moves) { $(`flyt-${k}`).hidden = !moves[k]; $(`flyt-${k}`).setAttribute("aria-pressed", k === st.sel); }
+  for (const side of SIDES) {
+    const src = st[side]?.src, box = src?.box, s = size(), h = st.joined || st[side]?.whole ? s.h : s.h / 2;
+    const fits = src && (near(box.w, s.w, 7) || near(box.w, s.print, 7)) && near(box.h, h, 7);
+    $(`navn-${side}`).textContent = src ? `${src.name}: ${nf(box.w, 1)} x ${nf(box.h, 1)} mm. ${fits ? "" : T("Målet passer ikke til den valgte størrelse, så tjek placeringen.")}` : T("Mangler. Vælg filen her.");
+    $(`drej-${side}`).disabled = !st[side];
+    $(`drej-${side}`).setAttribute("aria-pressed", st[side]?.turn === 180);
+  }
+  $("byt").hidden = st.joined;
+  $("traek").textContent = framed() ? T("Træk klippehjørnerne på plads på grafikken med mus eller finger, eller brug piletasterne.") : T("Træk grafikken på plads mellem klippehjørnerne med mus eller finger, eller brug piletasterne.");
+  const o = st.off[st.sel];
+  for (const [id, v] of [["dx", o.x], ["dy", o.y]]) if (document.activeElement !== $(id)) $(id).value = Number(v.toFixed(2));
+  $("linjefelter").hidden = !l.need.nl && !l.need.lot;
+  $("felt-nl").hidden = !l.need.nl; $("felt-lot").hidden = !l.need.lot;
+  $("linjenote").textContent = !l.need.nl && !l.need.lot ? T("NL-nummer og Lot nr. står allerede i filen.") : T("Vi fandt ikke hele linjen i filen. Den sættes ind i 2 pt Verdana, 100% sort. Er teksten lavet om til kurver, kan vi ikke læse den, så tjek selv, om den er der.");
+}
+
+// Flytter det valgte. Når hele arket er drejet på den ene side, følger grafikken stadig musen.
+function shift(dx, dy) {
+  const o = st.off[st.sel], sign = st.sel === "frame" && !framed() ? -1 : 1;
+  o.x += sign * dx; o.y += sign * dy;
+  show();
+}
+
+const FONT = "/js/pdf/DejaVuSans-latin.ttf";
+// Verdana må ikke ligge på hjemmesiden. Chrome og Edge kan hente den fra brugerens egen computer.
+async function verdana() {
+  try {
+    const [f] = await window.queryLocalFonts({ postscriptNames: ["Verdana"] });
+    if (f) return { bytes: await (await f.blob()).arrayBuffer(), real: true };
+  } catch (e) { console.info("Verdana:", e?.name); }
+  return { bytes: await (await fetch(FONT)).arrayBuffer(), real: false };
+}
+
+async function build(font, text) {
+  const { pdflib: L } = st.front.src, { PDFDocument, PDFName, PDFArray, PDFDict, PDFRawStream, PDFStream, PDFObjectCopier, decodePDFRawStream } = L;
+  const out = await PDFDocument.create(), ctx = out.context, s = size(), n = (v) => Number(v.toFixed(5));
+  const W = s.w + 2 * MARGIN, H = s.h + 2 * MARGIN, page = out.addPage([W * MM, H * MM]);
+  // Fra mm på arket til punkter i PDF'en
+  const P = [MM, 0, 0, -MM, MARGIN * MM, (MARGIN + s.h) * MM];
+  const forms = new Map(), copiers = new Map(), layers = [], res = { XObject: {}, ExtGState: { O: { Type: "ExtGState", OP: true, op: true, OPM: 1 } } };
+  let body = "";
+  const rect = ([x, y, w, h]) => `${n(P[4] + x * MM)} ${n(P[5] - (y + h) * MM)} ${n(w * MM)} ${n(h * MM)} re`;
+  for (const side of SIDES) {
+    const { src } = st[side];
+    if (!forms.has(src)) {
+      if (!copiers.has(src.doc)) {
+        const copier = PDFObjectCopier.for(src.doc.context, ctx), root = src.doc.catalog;
+        copiers.set(src.doc, copier);
+        // Slukkede lag skal blive ved med at være slukkede
+        const oc = root.lookup(PDFName.of("OCProperties"));
+        if (oc instanceof PDFDict) layers.push(copier.copy(oc));
+        const intent = root.lookup(PDFName.of("OutputIntents"));
+        if (intent && !out.catalog.has(PDFName.of("OutputIntents"))) out.catalog.set(PDFName.of("OutputIntents"), copier.copy(intent));
+      }
+      const copier = copiers.get(src.doc), node = src.page.node, contents = node.Contents(), look = (o) => src.doc.context.lookup(o);
+      const parts = (contents instanceof PDFArray ? contents.asArray().map(look) : [contents]).filter((x) => x instanceof PDFStream).map((x) => (x instanceof PDFRawStream ? decodePDFRawStream(x).decode() : x.getUnencodedContents()));
+      const all = new Uint8Array(parts.reduce((sum, x) => sum + x.length + 1, 0));
+      let at = 0;
+      for (const x of parts) { all.set(x, at); at += x.length; all[at++] = 10; }
+      const [x0, y0, x1, y1] = src.view, group = node.lookup(PDFName.of("Group"));
+      if (group && !page.node.has(PDFName.of("Group"))) page.node.set(PDFName.of("Group"), copier.copy(group));
+      const own = node.Resources();
+      const form = ctx.flateStream(all, { Type: "XObject", Subtype: "Form", BBox: [x0, y0, x1, y1], Resources: own ? copier.copy(own) : {} });
+      const key = `S${forms.size + 1}`;
+      forms.set(src, key);
+      res.XObject[key] = ctx.register(form);
+    }
+    body += `q ${rect(area(side))} W n ${chain(src.m, matrix(side), P).map(n).join(" ")} cm /${forms.get(src)} Do Q\n`;
+  }
+  if ($("plet").checked) body += `q 0 0 0 1 k ${rect([WHITE, -BLEED, 2, 10])} f Q\n`;
+  if (text) {
+    const { default: fontkit } = await import("/js/pdf/fontkit.min.mjs");
+    out.registerFontkit(fontkit);
+    const f = await out.embedFont(font.bytes, { subset: true }), b = lineBox(text), hex = f.encodeText(text);
+    const w = f.widthOfTextAtSize(text, PT) / MM, m = chain([1 / MM, 0, 0, -1 / MM, -w / 2, b.h / 2], turnBy(st.lineTurn), move(b.x, b.y), P);
+    res.Font = { F1: f.ref };
+    body += `q /O gs 0 0 0 1 k BT /F1 ${PT} Tf ${m.map(n).join(" ")} Tm ${hex} Tj ET Q\n`;
+  }
+  // Klippehjørnerne trykkes på alle plader
+  res.ColorSpace = { R: ctx.obj(["Separation", "All", "DeviceCMYK", { FunctionType: 2, Domain: [0, 1], C0: [0, 0, 0, 0], C1: [1, 1, 1, 1], N: 1 }]) };
+  body += `q /R CS 1 SCN 0.25 w\n${marks().map(([x, y, X, Y]) => `${n(P[4] + x * MM)} ${n(P[5] - y * MM)} m ${n(P[4] + X * MM)} ${n(P[5] - Y * MM)} l S`).join("\n")}\nQ\n`;
+  page.node.set(PDFName.of("Resources"), ctx.obj(res));
+  page.node.set(PDFName.of("Contents"), ctx.register(ctx.flateStream(body)));
+  const y = MARGIN * MM;
+  page.setTrimBox(y, y, s.w * MM, s.h * MM);
+  page.setBleedBox(y - BLEED * MM, y - BLEED * MM, (s.w + 2 * BLEED) * MM, (s.h + 2 * BLEED) * MM);
+  if (layers.length) out.catalog.set(PDFName.of("OCProperties"), mergeLayers(L, ctx, layers));
+  out.setProducer("Promo Seeds"); out.setCreator("Promo Seeds");
+  return out.save();
+}
+
+function mergeLayers({ PDFName, PDFArray, PDFDict }, ctx, list) {
+  if (list.length === 1) return list[0];
+  const all = ctx.obj([]), off = ctx.obj([]), order = ctx.obj([]);
+  const add = (to, from) => { if (from instanceof PDFArray) from.asArray().forEach((x) => to.push(x)); };
+  for (const o of list) {
+    const d = o.lookup(PDFName.of("D")), groups = o.lookup(PDFName.of("OCGs"));
+    add(all, groups);
+    if (!(d instanceof PDFDict)) continue;
+    add(order, d.lookup(PDFName.of("Order")));
+    // Er alt slukket som udgangspunkt, er det kun lagene i ON, der er tændt
+    if (String(d.lookup(PDFName.of("BaseState"))) === "/OFF") {
+      const on = d.lookup(PDFName.of("ON")), lit = on instanceof PDFArray ? on.asArray().map(String) : [];
+      groups.asArray().filter((x) => !lit.includes(String(x))).forEach((x) => off.push(x));
+    } else add(off, d.lookup(PDFName.of("OFF")));
+  }
+  return ctx.obj({ OCGs: all, D: { Order: order, OFF: off } });
+}
+
+let link = "";
+async function make() {
+  const say = (t) => { $("lavstatus").textContent = t; };
+  if (!st.front || !st.back) return say(st.front ? T("Vælg også bagsiden.") : T("Vælg også forsiden."));
+  const l = line();
+  if (l.wrong) return say(T("Ret NL-nummer eller Lot nr. først."));
+  $("lav").disabled = true;
+  try {
+    // Browseren spørger om lov til at bruge skrifter, så det skal ske lige efter klikket
+    const font = l.text ? await verdana() : null;
+    say(T("Laver trykfilen …"));
+    const bytes = await build(font, l.text), name = `${st.front.src.name.replace(/\.[^.]+$/, "")}-${size().w}x${size().h / 2}.pdf`;
+    const file = new File([bytes], name, { type: "application/pdf" });
+    URL.revokeObjectURL(link);
+    link = URL.createObjectURL(file);
+    $("hent").href = link; $("hent").download = name;
+    await start(file, true);
+    say([T("Trykfilen er klar. Hent den øverst på siden."), font && (font.real ? T("Linjen er sat med Verdana fra jeres computer.") : T("Browseren gav ikke adgang til Verdana, så linjen er sat med DejaVu Sans, som ligner. Brug Chrome eller Edge på en computer, og sig ja til skrifter, hvis det skal være Verdana."))].filter(Boolean).join(" "));
+    $("status").scrollIntoView({ block: "start", behavior: "smooth" });
+  } catch (e) {
+    console.error(e);
+    say(e.known ? e.message : T("Filen kunne ikke laves. Prøv igen, eller skriv til os."));
+  } finally { $("lav").disabled = false; }
+}
+
+async function replace(side, file) {
+  if (!file) return;
+  $("lavstatus").textContent = T("Åbner {0} …", file.name);
+  try {
+    const src = await source(file), g = guess(src);
+    if (st.joined) {
+      // Den anden side bliver ved med at bruge sin halvdel af den første fil
+      const other = side === "front" ? "back" : "front";
+      st.joined = false;
+      st[other].whole = true;
+    }
+    if (!st.front && !st.back) st.size = g.size;
+    put(side, src, g.whole && g.cost < 3);
+    placeAll();
+    st.sel = side;
+    $("lavstatus").textContent = "";
+    show();
+  } catch (e) { console.error(e); $("lavstatus").textContent = e.known ? e.message : T("PDF'en kan ikke læses. Eksportér den igen, og prøv en gang til."); }
+}
+
+function listen() {
+  ready = true;
+  const c = $("ark"), at = (e) => { const r = c.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * view.w + view.x, ((e.clientY - r.top) / r.height) * view.h + view.y]; };
+  let drag = null;
+  c.addEventListener("pointerdown", (e) => {
+    const [x, y] = at(e), l = line(), b = l.text && lineBox(l.text);
+    if (b && Math.abs(x - b.x) < b.w / 2 + 2 && Math.abs(y - b.y) < 3) st.sel = "line";
+    else st.sel = st.joined ? "frame" : y > size().h / 2 ? "front" : "back";
+    drag = [e.clientX, e.clientY];
+    c.setPointerCapture(e.pointerId);
+    show();
+  });
+  c.addEventListener("pointermove", (e) => {
+    if (!drag || !st) return;
+    const mm = view.w / c.getBoundingClientRect().width, [x, y] = drag;
+    drag = [e.clientX, e.clientY];
+    if (st[st.sel] !== null) shift((e.clientX - x) * mm, (e.clientY - y) * mm);
+  });
+  for (const t of ["pointerup", "pointercancel"]) c.addEventListener(t, () => { drag = null; });
+  c.addEventListener("keydown", (e) => {
+    const step = e.shiftKey ? 5 : 0.5, d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (d) { e.preventDefault(); shift(...d); }
+  });
+  for (const k of ["frame", "front", "back", "line"]) $(`flyt-${k}`).addEventListener("click", () => { st.sel = k; show(); });
+  for (const [id, k] of [["dx", "x"], ["dy", "y"]]) {
+    $(id).addEventListener("input", () => { const v = $(id).valueAsNumber; if (Number.isFinite(v)) { st.off[st.sel][k] = Math.max(-400, Math.min(400, v)); show(); } });
+    $(id).addEventListener("blur", show);
+  }
+  $("nulstil").addEventListener("click", () => { reset([st.sel]); show(); });
+  $("maal").addEventListener("change", () => { st.size = Number($("maal").value); placeAll(); show(); });
+  for (const side of SIDES) {
+    $(`drej-${side}`).addEventListener("click", () => { 
+      st[side].turn = (st[side].turn + 180) % 360;
+      // Filens egen sorte markering flytter med, når bagsiden drejes, så der skal en ny på pladsen
+      if (side === "back" && st.joined) $("plet").checked = st.back.turn === 180 || !st.spotted;
+      show();
+    });
+    $(`fil-${side}`).addEventListener("change", (e) => { replace(side, e.target.files[0]); e.target.value = ""; });
+  }
+  $("byt").addEventListener("click", () => {
+    const { front, back } = st;
+    put("front", back?.src, back?.whole); put("back", front?.src, front?.whole);
+    placeAll(); show();
+  });
+  $("drej-line").addEventListener("click", () => { st.lineTurn = (st.lineTurn + 180) % 360; show(); });
+  for (const id of ["nl", "lot"]) $(id).addEventListener("input", show);
+  for (const id of ["hvid", "plet"]) $(id).addEventListener("change", show);
+  $("lav").addEventListener("click", make);
+}
+
+// files: én fil, eller forside og bagside. tested: resultatet af testen, når der er én fil.
+export async function open(files, tested) {
+  const next = { size: 0, joined: false, front: null, back: null, off: {}, sel: "frame", lineTurn: 180, spotted: Boolean(tested?.spotted) };
+  let why, a, b;
+  if (files.length > 1) {
+    const back = (f) => /bag|back|bak|tausta|rück|achter/i.test(f.name), order = back(files[0]) && !back(files[1]) ? [files[1], files[0]] : files;
+    [a, b] = [await source(order[0]), await source(order[1])];
+    why = T("Her er forside og bagside sat sammen på ét ark. Tjek, at de ligger rigtigt. I kan dreje dem 180 grader hver for sig.");
+  } else {
+    const opened = await load(files[0]);
+    a = await source(files[0], 0, opened);
+    if (opened.doc.getPageCount() > 1) {
+      b = await source(files[0], 1, opened);
+      why = T("Filen har flere sider. Side 1 er sat ind som forside og side 2 som bagside på ét ark.");
+    }
+  }
+  const g = guess(a);
+  st = next;
+  st.size = g.size;
+  reset();
+  if (b) { put("front", a, g.whole && g.cost < 3); const h = guess(b); put("back", b, h.whole && h.cost < 3); }
+  else if (g.whole || !(g.cost < 3)) {
+    st.joined = true;
+    put("front", a); put("back", a);
+    why = tested?.marked ? (tested.seed ? T("Her kan I flytte klippehjørnerne, dreje siderne og lave filen igen.") : T("Vi fandt ikke NL-nummer og Lot nr. i filen. Dem kan I sætte ind her."))
+      : T("Filen har ingen klippehjørner. Sæt dem på her: Vælg størrelsen, og træk dem på plads på grafikken.");
+  } else {
+    const back = /bag|back|bak|tausta|rück|achter/i.test(a.name);
+    put(back ? "back" : "front", a);
+    why = T("Filen har kun den ene side af posen. Vælg også filen med den anden side, så sætter vi dem sammen på ét ark.");
+  }
+  SIDES.forEach(place);
+  $("hvid").checked = !tested?.marked;
+  $("plet").checked = !tested?.spotted;
+  $("lot").value = "";
+  $("hvorfor").textContent = why;
+  $("lavstatus").textContent = "";
+  if (!ready) listen();
+  $("klar").hidden = false;
+  show();
+}

@@ -2457,12 +2457,6 @@
   "fi": "Siemenpussien ja siemenlahjojen jälleenmyyjähinnat.",
   "en": "Reseller prices for seed packets and seed gifts."
  },
- "Se, om jeres trykfil overholder vores krav, før I sender den.": {
-  "no": "Se om trykkfilen deres oppfyller kravene våre før dere sender den.",
-  "sv": "Se om er tryckfil uppfyller våra krav innan ni skickar den.",
-  "fi": "Tarkistakaa, täyttääkö painotiedostonne vaatimuksemme, ennen kuin lähetätte sen.",
-  "en": "See whether your print file meets our requirements before you send it."
- },
  "Hent fotos i høj opløsning til jeres egen markedsføring.": {
   "no": "Last ned bilder i høy oppløsning til egen markedsføring.",
   "sv": "Ladda ner högupplösta bilder för er egen marknadsföring.",
@@ -3482,5 +3476,366 @@
   "sv": "Nyhetsbrev",
   "fi": "Uutiskirje",
   "en": "Newsletter"
+ },
+ "Se, om jeres trykfil overholder vores krav, sæt klippehjørner på, og saml forside og bagside. Betaudgave.": {
+  "no": "Se om trykkfilen deres oppfyller kravene våre, sett på skjæremerker, og sett sammen forside og bakside. Betaversjon.",
+  "sv": "Se om er tryckfil uppfyller våra krav, sätt på skärmärken och sätt ihop framsida och baksida. Betaversion.",
+  "fi": "Tarkistakaa, täyttääkö painotiedostonne vaatimuksemme, lisätkää leikkuumerkit ja yhdistäkää etu- ja takapuoli. Beetaversio.",
+  "en": "See whether your print file meets our requirements, add crop marks, and combine front and back. Beta version."
+ },
+ "Beta": "=",
+ "Design check er i betaudgave. Brug den som en hjælp, og tjek altid selv filen, før I sender den til os.": {
+  "no": "Design check er en betaversjon. Bruk den som en hjelp, og sjekk alltid filen selv før dere sender den til oss.",
+  "sv": "Design check är en betaversion. Använd den som en hjälp, och kontrollera alltid filen själva innan ni skickar den till oss.",
+  "fi": "Design check on beetaversio. Käyttäkää sitä apuna ja tarkistakaa tiedosto aina itse, ennen kuin lähetätte sen meille.",
+  "en": "Design check is a beta version. Use it as a help, and always check the file yourself before you send it to us."
+ },
+ "Har I forside og bagside i hver sin fil, så vælg begge på én gang. Så sætter vi dem sammen.": {
+  "no": "Har dere forside og bakside i hver sin fil, velg begge på én gang. Så setter vi dem sammen.",
+  "sv": "Har ni framsida och baksida i var sin fil, välj båda på en gång. Då sätter vi ihop dem.",
+  "fi": "Jos etu- ja takapuoli ovat eri tiedostoissa, valitkaa molemmat kerralla. Yhdistämme ne.",
+  "en": "If front and back are in separate files, choose both at once. Then we combine them."
+ },
+ "Hent den færdige PDF": {
+  "no": "Last ned den ferdige PDF-en",
+  "sv": "Ladda ner den färdiga PDF:en",
+  "fi": "Lataa valmis PDF",
+  "en": "Download the finished PDF"
+ },
+ "Tilret filen": {
+  "no": "Tilpass filen",
+  "sv": "Justera filen",
+  "fi": "Muokkaa tiedostoa",
+  "en": "Adjust the file"
+ },
+ "Gør filen klar": {
+  "no": "Gjør filen klar",
+  "sv": "Gör filen klar",
+  "fi": "Valmistele tiedosto",
+  "en": "Get the file ready"
+ },
+ "Arket med klippehjørner. Flyt med mus, finger eller piletaster.": {
+  "no": "Arket med skjæremerker. Flytt med mus, finger eller piltaster.",
+  "sv": "Arket med skärmärken. Flytta med mus, finger eller piltangenter.",
+  "fi": "Arkki ja leikkuumerkit. Siirrä hiirellä, sormella tai nuolinäppäimillä.",
+  "en": "The sheet with crop marks. Move with mouse, finger or arrow keys."
+ },
+ "Frøposens størrelse": {
+  "no": "Frøposens størrelse",
+  "sv": "Fröpåsens storlek",
+  "fi": "Siemenpussin koko",
+  "en": "Size of the seed packet"
+ },
+ "Forsiden": {
+  "no": "Forsiden",
+  "sv": "Framsidan",
+  "fi": "Etupuoli",
+  "en": "Front"
+ },
+ "Bagsiden": {
+  "no": "Baksiden",
+  "sv": "Baksidan",
+  "fi": "Takapuoli",
+  "en": "Back"
+ },
+ "Drej forsiden 180 grader": {
+  "no": "Roter forsiden 180 grader",
+  "sv": "Vrid framsidan 180 grader",
+  "fi": "Käännä etupuolta 180 astetta",
+  "en": "Rotate the front 180 degrees"
+ },
+ "Drej bagsiden 180 grader": {
+  "no": "Roter baksiden 180 grader",
+  "sv": "Vrid baksidan 180 grader",
+  "fi": "Käännä takapuolta 180 astetta",
+  "en": "Rotate the back 180 degrees"
+ },
+ "Vælg fil": {
+  "no": "Velg fil",
+  "sv": "Välj fil",
+  "fi": "Valitse tiedosto",
+  "en": "Choose file"
+ },
+ "Vælg fil til forsiden": {
+  "no": "Velg fil til forsiden",
+  "sv": "Välj fil till framsidan",
+  "fi": "Valitse etupuolen tiedosto",
+  "en": "Choose file for the front"
+ },
+ "Vælg fil til bagsiden": {
+  "no": "Velg fil til baksiden",
+  "sv": "Välj fil till baksidan",
+  "fi": "Valitse takapuolen tiedosto",
+  "en": "Choose file for the back"
+ },
+ "Bagsiden skal stå på hovedet på arket. Så vender den rigtigt, når posen er foldet.": {
+  "no": "Baksiden skal stå på hodet på arket. Da vender den riktig når posen er brettet.",
+  "sv": "Baksidan ska stå upp och ner på arket. Då hamnar den rätt när påsen är vikt.",
+  "fi": "Takapuolen on oltava arkilla ylösalaisin. Näin se on oikein päin, kun pussi on taitettu.",
+  "en": "The back must be upside down on the sheet. Then it faces the right way when the packet is folded."
+ },
+ "Byt om på forside og bagside": {
+  "no": "Bytt om på forside og bakside",
+  "sv": "Byt plats på framsida och baksida",
+  "fi": "Vaihda etu- ja takapuoli keskenään",
+  "en": "Swap front and back"
+ },
+ "Placering": {
+  "no": "Plassering",
+  "sv": "Placering",
+  "fi": "Sijoittelu",
+  "en": "Position"
+ },
+ "Klippehjørner": {
+  "no": "Skjæremerker",
+  "sv": "Skärmärken",
+  "fi": "Leikkuumerkit",
+  "en": "Crop marks"
+ },
+ "Til højre i mm": {
+  "no": "Til høyre i mm",
+  "sv": "Åt höger i mm",
+  "fi": "Oikealle, mm",
+  "en": "To the right in mm"
+ },
+ "Nedad i mm": {
+  "no": "Nedover i mm",
+  "sv": "Nedåt i mm",
+  "fi": "Alaspäin, mm",
+  "en": "Down in mm"
+ },
+ "Sæt tilbage": {
+  "no": "Tilbakestill",
+  "sv": "Återställ",
+  "fi": "Palauta",
+  "en": "Reset"
+ },
+ "NL-nummer": {
+  "no": "NL-nummer",
+  "sv": "NL-nummer",
+  "fi": "NL-numero",
+  "en": "NL number"
+ },
+ "Lot nr.": {
+  "no": "Lot nr.",
+  "sv": "Lot nr",
+  "fi": "Lot-numero",
+  "en": "Lot no."
+ },
+ "Drej linjen 180 grader": {
+  "no": "Roter linjen 180 grader",
+  "sv": "Vrid raden 180 grader",
+  "fi": "Käännä riviä 180 astetta",
+  "en": "Rotate the line 180 degrees"
+ },
+ "Kanter og markering": {
+  "no": "Kanter og markering",
+  "sv": "Kanter och markering",
+  "fi": "Reunat ja merkki",
+  "en": "Edges and mark"
+ },
+ "Hold 4 mm hvid kant i hver side. Grafikken skæres af ved den orange streg.": {
+  "no": "Hold 4 mm hvit kant på hver side. Grafikken kuttes ved den oransje streken.",
+  "sv": "Håll 4 mm vit kant på varje sida. Grafiken skärs av vid den orange linjen.",
+  "fi": "Pidä 4 mm valkoinen reuna kummallakin sivulla. Grafiikka rajataan oranssin viivan kohdalta.",
+  "en": "Keep a 4 mm white edge at each side. The artwork is cut off at the orange line."
+ },
+ "Sæt den sorte markering på 2 x 10 mm ind øverst til venstre.": {
+  "no": "Sett inn den svarte markeringen på 2 x 10 mm øverst til venstre.",
+  "sv": "Sätt in den svarta markeringen på 2 x 10 mm överst till vänster.",
+  "fi": "Lisää musta 2 x 10 mm merkki ylös vasemmalle.",
+  "en": "Insert the black mark of 2 x 10 mm at the top left."
+ },
+ "Lav trykfilen": {
+  "no": "Lag trykkfilen",
+  "sv": "Skapa tryckfilen",
+  "fi": "Luo painotiedosto",
+  "en": "Create the print file"
+ },
+ "Vælg højst to filer: forsiden og bagsiden.": {
+  "no": "Velg høyst to filer: forsiden og baksiden.",
+  "sv": "Välj högst två filer: framsidan och baksidan.",
+  "fi": "Valitkaa enintään kaksi tiedostoa: etupuoli ja takapuoli.",
+  "en": "Choose no more than two files: the front and the back."
+ },
+ "Åbner filerne …": {
+  "no": "Åpner filene …",
+  "sv": "Öppnar filerna …",
+  "fi": "Avataan tiedostoja …",
+  "en": "Opening the files …"
+ },
+ "Åbner {0} …": {
+  "no": "Åpner {0} …",
+  "sv": "Öppnar {0} …",
+  "fi": "Avataan {0} …",
+  "en": "Opening {0} …"
+ },
+ "Filerne er sat sammen. Tjek placeringen herunder, og lav trykfilen.": {
+  "no": "Filene er satt sammen. Sjekk plasseringen nedenfor, og lag trykkfilen.",
+  "sv": "Filerna är ihopsatta. Kontrollera placeringen nedan och skapa tryckfilen.",
+  "fi": "Tiedostot on yhdistetty. Tarkistakaa sijoittelu alta ja luokaa painotiedosto.",
+  "en": "The files have been combined. Check the position below, and create the print file."
+ },
+ "Vælg forsiden": {
+  "no": "Velg forsiden",
+  "sv": "Välj framsidan",
+  "fi": "Valitse etupuoli",
+  "en": "Choose the front"
+ },
+ "Vælg bagsiden": {
+  "no": "Velg baksiden",
+  "sv": "Välj baksidan",
+  "fi": "Valitse takapuoli",
+  "en": "Choose the back"
+ },
+ "Baggrunden er mørk her, så den sorte linje kan ikke læses. Flyt den til et lyst sted.": {
+  "no": "Bakgrunnen er mørk her, så den svarte linjen kan ikke leses. Flytt den til et lyst sted.",
+  "sv": "Bakgrunden är mörk här, så den svarta raden går inte att läsa. Flytta den till ett ljust ställe.",
+  "fi": "Tausta on tässä tumma, joten mustaa riviä ei voi lukea. Siirtäkää se vaaleaan kohtaan.",
+  "en": "The background is dark here, so the black line cannot be read. Move it to a light area."
+ },
+ "Linjen ligger ved kanten og kan blive skåret af. Flyt den længere ind.": {
+  "no": "Linjen ligger ved kanten og kan bli skåret av. Flytt den lenger inn.",
+  "sv": "Raden ligger vid kanten och kan skäras av. Flytta den längre in.",
+  "fi": "Rivi on reunassa ja voi leikkautua pois. Siirtäkää sitä sisemmäs.",
+  "en": "The line is at the edge and may be cut off. Move it further in."
+ },
+ "Skriv NL-nummeret med tal, og brug kun bogstaver, tal, punktum, skråstreg og bindestreg i Lot nr.": {
+  "no": "Skriv NL-nummeret med tall, og bruk bare bokstaver, tall, punktum, skråstrek og bindestrek i Lot nr.",
+  "sv": "Skriv NL-numret med siffror, och använd bara bokstäver, siffror, punkt, snedstreck och bindestreck i Lot nr.",
+  "fi": "Kirjoittakaa NL-numero numeroin ja käyttäkää Lot-numerossa vain kirjaimia, numeroita, pisteitä, kauttaviivoja ja yhdysmerkkejä.",
+  "en": "Write the NL number in digits, and use only letters, digits, full stops, slashes and hyphens in the Lot no."
+ },
+ "Linjen bliver: {0}": {
+  "no": "Linjen blir: {0}",
+  "sv": "Raden blir: {0}",
+  "fi": "Rivistä tulee: {0}",
+  "en": "The line will be: {0}"
+ },
+ "Udfyld felterne, så kommer linjen med i filen.": {
+  "no": "Fyll ut feltene, så kommer linjen med i filen.",
+  "sv": "Fyll i fälten så kommer raden med i filen.",
+  "fi": "Täyttäkää kentät, niin rivi lisätään tiedostoon.",
+  "en": "Fill in the fields, and the line will be added to the file."
+ },
+ "Mangler. Vælg filen her.": {
+  "no": "Mangler. Velg filen her.",
+  "sv": "Saknas. Välj filen här.",
+  "fi": "Puuttuu. Valitkaa tiedosto tästä.",
+  "en": "Missing. Choose the file here."
+ },
+ "Målet passer ikke til den valgte størrelse, så tjek placeringen.": {
+  "no": "Målet passer ikke til den valgte størrelsen, så sjekk plasseringen.",
+  "sv": "Måttet passar inte till den valda storleken, så kontrollera placeringen.",
+  "fi": "Mitta ei vastaa valittua kokoa, joten tarkistakaa sijoittelu.",
+  "en": "The dimensions do not match the chosen size, so check the position."
+ },
+ "Træk klippehjørnerne på plads på grafikken med mus eller finger, eller brug piletasterne.": {
+  "no": "Dra skjæremerkene på plass på grafikken med mus eller finger, eller bruk piltastene.",
+  "sv": "Dra skärmärkena på plats på grafiken med mus eller finger, eller använd piltangenterna.",
+  "fi": "Vetäkää leikkuumerkit paikalleen grafiikan päälle hiirellä tai sormella, tai käyttäkää nuolinäppäimiä.",
+  "en": "Drag the crop marks into place on the artwork with mouse or finger, or use the arrow keys."
+ },
+ "Træk grafikken på plads mellem klippehjørnerne med mus eller finger, eller brug piletasterne.": {
+  "no": "Dra grafikken på plass mellom skjæremerkene med mus eller finger, eller bruk piltastene.",
+  "sv": "Dra grafiken på plats mellan skärmärkena med mus eller finger, eller använd piltangenterna.",
+  "fi": "Vetäkää grafiikka paikalleen leikkuumerkkien väliin hiirellä tai sormella, tai käyttäkää nuolinäppäimiä.",
+  "en": "Drag the artwork into place between the crop marks with mouse or finger, or use the arrow keys."
+ },
+ "NL-nummer og Lot nr. står allerede i filen.": {
+  "no": "NL-nummer og Lot nr. står allerede i filen.",
+  "sv": "NL-nummer och Lot nr finns redan i filen.",
+  "fi": "NL-numero ja Lot-numero ovat jo tiedostossa.",
+  "en": "The NL number and Lot no. are already in the file."
+ },
+ "Vi fandt ikke hele linjen i filen. Den sættes ind i 2 pt Verdana, 100% sort. Er teksten lavet om til kurver, kan vi ikke læse den, så tjek selv, om den er der.": {
+  "no": "Vi fant ikke hele linjen i filen. Den settes inn i 2 pt Verdana, 100% svart. Er teksten gjort om til kurver, kan vi ikke lese den, så sjekk selv om den er der.",
+  "sv": "Vi hittade inte hela raden i filen. Den sätts in i 2 pt Verdana, 100% svart. Om texten är gjord till kurvor kan vi inte läsa den, så kontrollera själva om den finns där.",
+  "fi": "Emme löytäneet koko riviä tiedostosta. Se lisätään 2 pt:n Verdanalla, 100% musta. Jos teksti on muutettu käyriksi, emme voi lukea sitä, joten tarkistakaa itse, onko se siellä.",
+  "en": "We did not find the whole line in the file. It is inserted in 2 pt Verdana, 100% black. If the text has been converted to outlines, we cannot read it, so check yourself whether it is there."
+ },
+ "Vælg også bagsiden.": {
+  "no": "Velg også baksiden.",
+  "sv": "Välj även baksidan.",
+  "fi": "Valitkaa myös takapuoli.",
+  "en": "Choose the back as well."
+ },
+ "Vælg også forsiden.": {
+  "no": "Velg også forsiden.",
+  "sv": "Välj även framsidan.",
+  "fi": "Valitkaa myös etupuoli.",
+  "en": "Choose the front as well."
+ },
+ "Ret NL-nummer eller Lot nr. først.": {
+  "no": "Rett NL-nummer eller Lot nr. først.",
+  "sv": "Rätta NL-nummer eller Lot nr först.",
+  "fi": "Korjatkaa ensin NL-numero tai Lot-numero.",
+  "en": "Correct the NL number or Lot no. first."
+ },
+ "Laver trykfilen …": {
+  "no": "Lager trykkfilen …",
+  "sv": "Skapar tryckfilen …",
+  "fi": "Luodaan painotiedostoa …",
+  "en": "Creating the print file …"
+ },
+ "Trykfilen er klar. Hent den øverst på siden.": {
+  "no": "Trykkfilen er klar. Last den ned øverst på siden.",
+  "sv": "Tryckfilen är klar. Ladda ner den överst på sidan.",
+  "fi": "Painotiedosto on valmis. Ladatkaa se sivun yläosasta.",
+  "en": "The print file is ready. Download it at the top of the page."
+ },
+ "Linjen er sat med Verdana fra jeres computer.": {
+  "no": "Linjen er satt med Verdana fra datamaskinen deres.",
+  "sv": "Raden är satt med Verdana från er dator.",
+  "fi": "Rivi on ladottu tietokoneenne Verdana-fontilla.",
+  "en": "The line is set in Verdana from your computer."
+ },
+ "Browseren gav ikke adgang til Verdana, så linjen er sat med DejaVu Sans, som ligner. Brug Chrome eller Edge på en computer, og sig ja til skrifter, hvis det skal være Verdana.": {
+  "no": "Nettleseren ga ikke tilgang til Verdana, så linjen er satt med DejaVu Sans, som ligner. Bruk Chrome eller Edge på en datamaskin, og si ja til skrifter, hvis det skal være Verdana.",
+  "sv": "Webbläsaren gav inte tillgång till Verdana, så raden är satt med DejaVu Sans, som är snarlikt. Använd Chrome eller Edge på en dator och tillåt teckensnitt om det ska vara Verdana.",
+  "fi": "Selain ei antanut käyttää Verdanaa, joten rivi on ladottu samankaltaisella DejaVu Sans -fontilla. Jos fontin on oltava Verdana, käyttäkää tietokoneella Chromea tai Edgeä ja sallikaa fonttien käyttö.",
+  "en": "The browser did not give access to Verdana, so the line is set in DejaVu Sans, which looks similar. Use Chrome or Edge on a computer and allow fonts if it has to be Verdana."
+ },
+ "Filen kunne ikke laves. Prøv igen, eller skriv til os.": {
+  "no": "Filen kunne ikke lages. Prøv igjen, eller skriv til oss.",
+  "sv": "Filen kunde inte skapas. Försök igen eller skriv till oss.",
+  "fi": "Tiedostoa ei voitu luoda. Yrittäkää uudelleen tai kirjoittakaa meille.",
+  "en": "The file could not be created. Try again, or write to us."
+ },
+ "Her er forside og bagside sat sammen på ét ark. Tjek, at de ligger rigtigt. I kan dreje dem 180 grader hver for sig.": {
+  "no": "Her er forside og bakside satt sammen på ett ark. Sjekk at de ligger riktig. Dere kan rotere dem 180 grader hver for seg.",
+  "sv": "Här är framsida och baksida ihopsatta på ett ark. Kontrollera att de ligger rätt. Ni kan vrida dem 180 grader var för sig.",
+  "fi": "Etu- ja takapuoli on yhdistetty yhdelle arkille. Tarkistakaa, että ne ovat oikein. Voitte kääntää kumpaakin erikseen 180 astetta.",
+  "en": "Here front and back are combined on one sheet. Check that they are placed correctly. You can rotate each of them 180 degrees."
+ },
+ "Filen har flere sider. Side 1 er sat ind som forside og side 2 som bagside på ét ark.": {
+  "no": "Filen har flere sider. Side 1 er satt inn som forside og side 2 som bakside på ett ark.",
+  "sv": "Filen har flera sidor. Sida 1 är insatt som framsida och sida 2 som baksida på ett ark.",
+  "fi": "Tiedostossa on useita sivuja. Sivu 1 on asetettu etupuoleksi ja sivu 2 takapuoleksi yhdelle arkille.",
+  "en": "The file has several pages. Page 1 is placed as the front and page 2 as the back on one sheet."
+ },
+ "Her kan I flytte klippehjørnerne, dreje siderne og lave filen igen.": {
+  "no": "Her kan dere flytte skjæremerkene, rotere sidene og lage filen på nytt.",
+  "sv": "Här kan ni flytta skärmärkena, vrida sidorna och skapa filen igen.",
+  "fi": "Tässä voitte siirtää leikkuumerkkejä, kääntää puolia ja luoda tiedoston uudelleen.",
+  "en": "Here you can move the crop marks, rotate the sides and create the file again."
+ },
+ "Vi fandt ikke NL-nummer og Lot nr. i filen. Dem kan I sætte ind her.": {
+  "no": "Vi fant ikke NL-nummer og Lot nr. i filen. Dem kan dere sette inn her.",
+  "sv": "Vi hittade inte NL-nummer och Lot nr i filen. Dem kan ni sätta in här.",
+  "fi": "Emme löytäneet tiedostosta NL-numeroa ja Lot-numeroa. Voitte lisätä ne tässä.",
+  "en": "We did not find both the NL number and the Lot no. in the file. You can insert them here."
+ },
+ "Filen har ingen klippehjørner. Sæt dem på her: Vælg størrelsen, og træk dem på plads på grafikken.": {
+  "no": "Filen har ingen skjæremerker. Sett dem på her: Velg størrelsen, og dra dem på plass på grafikken.",
+  "sv": "Filen har inga skärmärken. Sätt på dem här: Välj storlek och dra dem på plats på grafiken.",
+  "fi": "Tiedostossa ei ole leikkuumerkkejä. Lisätkää ne tässä: valitkaa koko ja vetäkää merkit paikalleen grafiikan päälle.",
+  "en": "The file has no crop marks. Add them here: Choose the size, and drag them into place on the artwork."
+ },
+ "Filen har kun den ene side af posen. Vælg også filen med den anden side, så sætter vi dem sammen på ét ark.": {
+  "no": "Filen har bare den ene siden av posen. Velg også filen med den andre siden, så setter vi dem sammen på ett ark.",
+  "sv": "Filen har bara den ena sidan av påsen. Välj även filen med den andra sidan, så sätter vi ihop dem på ett ark.",
+  "fi": "Tiedostossa on vain pussin toinen puoli. Valitkaa myös toisen puolen tiedosto, niin yhdistämme ne yhdelle arkille.",
+  "en": "The file has only one side of the packet. Choose the file with the other side as well, and we combine them on one sheet."
  }
 }

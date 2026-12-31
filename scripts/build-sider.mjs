@@ -605,7 +605,7 @@ export const ramme = ${JSON.stringify(shell)};
 const strings = (file, re) => [...read(file).matchAll(re)].map((m) => JSON.parse(m[1]));
 const inT = /\bT\(("(?:[^"\\]|\\.)+")/g;
 const scripts = {
-  grafiktest: [...new Set(strings("public/js/grafiktest.js", inT))],
+  grafiktest: [...new Set([...strings("public/js/grafiktest.js", inT), ...strings("public/js/grafikark.js", inT)])],
   // Serverens fejl ved upload vises også af filer.js
   filer: [...new Set([...strings("public/js/filer.js", inT), ...strings("src/forhandler.js", /\b(?:answer\(\d+, |error: )("[^"]+")/g)])],
 };

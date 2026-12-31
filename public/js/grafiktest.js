@@ -1,25 +1,28 @@
 // Test din grafik: kontrollerer en trykfil i browseren. Filen sendes ikke til serveren.
-const MM = 72 / 25.4;
+// grafikark.js samler forside og bagside, sætter klippehjørner på og laver den færdige PDF.
+import { open } from "./grafikark.js";
+
+export const MM = 72 / 25.4;
 const MIN_DPI = 210;
 // Ark: bredde, højde, trykbredde, og skabelonens side (bredde, højde, arkets venstre og øverste kant)
-const SHEETS = [
+export const SHEETS = [
   { name: "62,09 x 79 mm", w: 62.09, h: 158, print: 54.09, page: [200, 220, 63.02, 23.96] },
   { name: "87,09 x 127 mm", w: 87.09, h: 254, print: 79.09, page: [210, 297, 63.63, 16.75] },
   { name: "101,6 x 152,5 mm", w: 101.6, h: 305, print: 93.6, page: [250, 360, 79.08, 22.8] },
 ];
 const DIE = /stans|cut ?contour|\bdie\b|dieline|kiss ?cut|^template$|werktekening/i;
 const GUIDES = /mm white trim|maximum width|max\.?\s*width|mm bleed|Delete layer STANS/i;
-const $ = (id) => document.getElementById(id);
+export const $ = (id) => document.getElementById(id);
 const english = document.documentElement.lang === "en";
 // Tal i teksterne er skrevet på dansk. På engelsk bliver 10.000 til 10,000 og 62,09 til 62.09
-const num = (s) => (english ? s.replace(/\d[\d.,]*\d/g, (n) => n.replace(/\.(?=\d{3}(?!\d))/g, "_").replace(/,/g, ".").replace(/_/g, ",")) : s);
-const nf = (n, d = 2) => Number(n.toFixed(d)).toLocaleString(english ? "en-GB" : "da-DK");
+export const num = (s) => (english ? s.replace(/\d[\d.,]*\d/g, (n) => n.replace(/\.(?=\d{3}(?!\d))/g, "_").replace(/,/g, ".").replace(/_/g, ",")) : s);
+export const nf = (n, d = 2) => Number(n.toFixed(d)).toLocaleString(english ? "en-GB" : "da-DK");
 // Tekster står på dansk i T(…). På de andre sprog kommer oversættelserne med i siden.
 const words = JSON.parse($("ordbog")?.textContent || "{}");
-const T = (text, ...values) => num(words[text] || text).replace(/\{(\d)\}/g, (_, i) => values[i]);
+export const T = (text, ...values) => num(words[text] || text).replace(/\{(\d)\}/g, (_, i) => values[i]);
 const SIZES = num("62,09 x 158 mm, 87,09 x 254 mm, 101,6 x 305 mm");
 
-const mul = (m, n) => [m[0] * n[0] + m[1] * n[2], m[0] * n[1] + m[1] * n[3], m[2] * n[0] + m[3] * n[2], m[2] * n[1] + m[3] * n[3], m[4] * n[0] + m[5] * n[2] + n[4], m[4] * n[1] + m[5] * n[3] + n[5]];
+export const mul = (m, n) => [m[0] * n[0] + m[1] * n[2], m[0] * n[1] + m[1] * n[3], m[2] * n[0] + m[3] * n[2], m[2] * n[1] + m[3] * n[3], m[4] * n[0] + m[5] * n[2] + n[4], m[4] * n[1] + m[5] * n[3] + n[5]];
 
 // Deler en PDF-indholdsstrøm op i operander og operatorer
 function* tokens(b) {
@@ -55,7 +58,7 @@ function* tokens(b) {
   }
 }
 
-async function inspect(L, doc, page) {
+export async function inspect(L, doc, page) {
   const { PDFName, PDFDict, PDFArray, PDFNumber, PDFRawStream, PDFStream, PDFString, PDFHexString, decodePDFRawStream } = L;
   const ctx = doc.context;
   const look = (o) => ctx.lookup(o);
@@ -235,7 +238,7 @@ async function inspect(L, doc, page) {
 }
 
 // Klippehjørnerne er korte streger uden for arket. Lodrette streger giver arkets sider, vandrette giver top og bund.
-function cropMarks(lines) {
+export function cropMarks(lines) {
   const short = (v) => v > 1 * MM && v < 20 * MM, V = [], H = [];
   for (const [x, y, X, Y] of lines) {
     if (Math.abs(x - X) < 0.2 && short(Math.abs(y - Y))) V.push({ at: (x + X) / 2, from: Math.min(y, Y), to: Math.max(y, Y) });
@@ -260,7 +263,7 @@ function cropMarks(lines) {
 
 // Finder arket på siden: først PDF'ens TrimBox, så de tegnede klippehjørner og til sidst selve siden.
 // Returnerer mål i punkter fra sidens nederste venstre hjørne.
-function findSheet(page, lines) {
+export function findSheet(page, lines) {
   const box = (b) => ({ x: b.x, y: b.y, w: b.width, h: b.height });
   const media = box(page.getMediaBox()), near = (a, b, tol = 0.7) => Math.abs(a / MM - b) <= tol;
   const trim = box(page.getTrimBox()), marks = cropMarks(lines);
@@ -306,11 +309,9 @@ function sampler(canvas, sheet, scale, view) {
   return { px, py, ink: (...a) => area(...a, ink), dark: (...a) => area(...a, dark) };
 }
 
-const known = (text) => Object.assign(new Error(text), { known: true });
+export const known = (text) => Object.assign(new Error(text), { known: true });
 let pdfjs, pdflib;
-async function test(file) {
-  const out = [];
-  const add = (state, title, text) => out.push({ state, title, text });
+export async function load(file) {
   const bytes = new Uint8Array(await file.arrayBuffer());
   if (!String.fromCharCode(...bytes.subarray(0, 1024)).includes("%PDF")) throw known(T("Filen er ikke en PDF. Gem eller eksportér den som PDF, og prøv igen."));
   [pdfjs, pdflib] = await Promise.all([pdfjs || import("/js/pdf/pdf.min.mjs"), pdflib || import("/js/pdf/pdf-lib.esm.min.js")]);
@@ -321,6 +322,16 @@ async function test(file) {
   } catch (e) {
     throw known(/encrypt/i.test(e.message) ? T("PDF'en er låst med en adgangskode eller rettigheder. Gem den uden beskyttelse, og prøv igen.") : T("PDF'en kan ikke læses. Eksportér den igen, og prøv en gang til."));
   }
+  const open = () => pdfjs.getDocument({ data: bytes.slice(), wasmUrl: "/js/pdf/wasm/", iccUrl: "/js/pdf/iccs/", isEvalSupported: false }).promise;
+  return { doc, open, pdflib };
+}
+
+export const hasSeed = (text) => /NL[-–—]?\d{5,}/i.test(text.replace(/\s+/g, ""));
+export const hasLot = (text) => /lot[.:]*(nr|no|n°|num)/i.test(text.replace(/\s+/g, ""));
+async function test(file) {
+  const out = [];
+  const add = (state, title, text) => out.push({ state, title, text });
+  const { doc, open: openPdf } = await load(file);
   const page = doc.getPage(0), found = await inspect(pdflib, doc, page), sheet = findSheet(page, found.lines);
 
   // Størrelse
@@ -346,7 +357,7 @@ async function test(file) {
   else add("ok", T("Billeder"), T("Der er ingen billeder i filen, kun tekst og tegning."));
 
   // Tegn siden, så kanterne kan måles
-  const pdf = await pdfjs.getDocument({ data: bytes.slice(), wasmUrl: "/js/pdf/wasm/", iccUrl: "/js/pdf/iccs/", isEvalSupported: false }).promise;
+  const pdf = await openPdf();
   const p = await pdf.getPage(1);
   const content = (await p.getTextContent()).items.map((i) => i.str);
   const b = p.view, view = { x: b[0], y: b[1], w: b[2] - b[0], h: b[3] - b[1] };
@@ -360,6 +371,7 @@ async function test(file) {
   if (layer || spot || GUIDES.test(content.join(" "))) add("fejl", T("Hjælpelinjer"), layer ? T("Laget \"{0}\" er stadig i filen. Slet det, før I eksporterer.", layer) : spot ? T("Stansefarven \"{0}\" er stadig i filen. Slet hjælpelinjerne, før I eksporterer.", spot) : T("Skabelonens hjælpetekster er stadig i filen. Slet laget STANS, før I eksporterer."));
   else add("ok", T("Hjælpelinjer"), T("Vi fandt ikke lag eller hjælpetekster fra skabelonen."));
 
+  let spotted = false;
   if (sheet.x !== undefined) {
     const s = sheet.s, m = sampler(canvas, sheet, scale, view), W = sheet.w / MM, H = sheet.h / MM;
     const left = m.ink(0.4, 0.5, 3.7, H - 0.5), right = m.ink(W - 3.7, 0.5, W - 0.4, H - 0.5);
@@ -378,7 +390,8 @@ async function test(file) {
     else if (any) add("ok", T("Beskæring"), T("Baggrunden går 3 mm ud over kanten."));
     else add("ok", T("Beskæring"), T("Der er ingen baggrundsfarve, som går helt til kanten."));
 
-    if (m.dark(4.4, 0.3, 5.6, 6.6) > 0.85) add("ok", T("Sort markering"), T("Den sorte markering på 2 x 10 mm er på plads øverst til venstre."));
+    spotted = m.dark(4.4, 0.3, 5.6, 6.6) > 0.85;
+    if (spotted) add("ok", T("Sort markering"), T("Den sorte markering på 2 x 10 mm er på plads øverst til venstre."));
     else add("fejl", T("Sort markering"), T("Den sorte markering på 2 x 10 mm mangler øverst til venstre på bagsiden. Den ligger i skabelonen."));
   }
 
@@ -395,12 +408,15 @@ async function test(file) {
 
   // Frøkodelinje
   // Linjen må stå hvor som helst og vende alle veje. Mellemrum fjernes, fordi teksten kan være delt op i stumper.
-  const packed = content.join("").replace(/\s+/g, ""), seed = /NL[-–—]?\d{5,}/i.test(packed), lot = /lot[.:]*(nr|no|n°|num)/i.test(packed);
+  const text = content.join(""), seed = hasSeed(text), lot = hasLot(text);
   if (seed && lot) add("ok", T("Frøkodelinje"), T("Linjen med NL-nummer og Lot nr. er med."));
   else add("tjek", T("Frøkodelinje"), `${seed ? T("Vi fandt NL-nummeret, men ikke Lot nr.") : lot ? T("Vi fandt Lot nr., men ikke NL-nummeret.") : T("Vi fandt hverken NL-nummer eller Lot nr.")} ${T("Linjen er lovpligtig, men må stå hvor som helst på posen. Er teksten lavet om til kurver, kan testen ikke læse den, så tjek selv, at den er med.")}`);
   if (found.unread) add("tjek", T("Ulæselig del"), T("En del af filen kunne ikke læses, så testen er ikke fuldstændig."));
   add("tjek", T("Det kan testen ikke se"), T("Læs selv teksten igennem, og husk plads på 51 x 10 mm til plantepas på bagsiden, hvis jeres frø kræver det."));
-  return { out, canvas, sheet, view, scale, low };
+  // Har arket klippemål? Så skal det ikke placeres igen.
+  const trim = page.getTrimBox(), media = page.getMediaBox();
+  const marked = sheet.x !== undefined && (trim.width < media.width - MM || trim.height < media.height - MM || Boolean(cropMarks(found.lines)));
+  return { out, canvas, sheet, view, scale, low, pages: doc.getPageCount(), marked, spotted, seed: seed && lot };
 }
 
 function draw({ canvas, sheet, view, scale, low }) {
@@ -424,10 +440,14 @@ function draw({ canvas, sheet, view, scale, low }) {
 
 const LABEL = { ok: "OK", fejl: T("Skal rettes"), tjek: T("Tjek selv") }, ORDER = { fejl: 0, tjek: 1, ok: 2 };
 let turn = 0;
-async function start(file) {
+const problem = (e) => { console.error(e); $("status").textContent = e.known ? e.message : T("Testen gik i stå. Prøv at eksportere PDF'en igen, eller skriv til os."); };
+// made: filen er lavet her på siden og kan hentes
+export async function start(file, made = false) {
   if (!file) return;
   const mine = ++turn;
   $("resultat").hidden = true;
+  $("hentet").hidden = !made;
+  if (!made) $("klar").hidden = $("tilret").hidden = true;
   $("status").textContent = T("Tester {0} …", file.name);
   try {
     const r = await test(file);
@@ -443,14 +463,25 @@ async function start(file) {
     $("resultat").hidden = false;
     draw(r);
     $("status").textContent = T("{0} er testet.", file.name);
+    if (made) return;
+    if (r.pages > 1 || !r.marked || !r.seed) await open([file], r);
+    else { $("tilret").hidden = false; $("tilret").onclick = () => { $("tilret").hidden = true; open([file], r).catch(problem); }; }
   } catch (e) {
-    if (mine !== turn) return;
-    console.error(e);
-    $("status").textContent = e.known ? e.message : T("Testen gik i stå. Prøv at eksportere PDF'en igen, eller skriv til os.");
+    if (mine === turn) problem(e);
   }
 }
+// Én fil testes. To filer er forside og bagside, som først skal samles.
+async function choose(list) {
+  const files = [...list];
+  if (files.length < 2) return start(files[0]);
+  if (files.length > 2) { $("status").textContent = T("Vælg højst to filer: forsiden og bagsiden."); return; }
+  turn++;
+  $("resultat").hidden = $("klar").hidden = $("tilret").hidden = true;
+  $("status").textContent = T("Åbner filerne …");
+  try { await open(files); $("status").textContent = T("Filerne er sat sammen. Tjek placeringen herunder, og lav trykfilen."); } catch (e) { problem(e); }
+}
 const zone = $("zone");
-$("fil").addEventListener("change", (e) => { start(e.target.files[0]); e.target.value = ""; });
+$("fil").addEventListener("change", (e) => { choose(e.target.files); e.target.value = ""; });
 zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("over"); });
 zone.addEventListener("dragleave", () => zone.classList.remove("over"));
-zone.addEventListener("drop", (e) => { e.preventDefault(); zone.classList.remove("over"); start(e.dataTransfer.files[0]); });
+zone.addEventListener("drop", (e) => { e.preventDefault(); zone.classList.remove("over"); choose(e.dataTransfer.files); });

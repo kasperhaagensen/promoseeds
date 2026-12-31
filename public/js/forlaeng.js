@@ -3,18 +3,39 @@ import { T } from "./grafiktest.js";
 
 const EDGE = 0.2; // mm, som billedet går ind under grafikken, så der ikke kommer en lys streg
 
-// Det område på siden, hvor der er noget. Mål i mm på grafikken.
-export function filled(src) {
-  const { canvas: c, px } = src, d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data, W = c.width, H = c.height;
-  const row = (y) => { for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 200) return true; return false; };
-  let top = 0, bottom = H - 1;
-  while (top < H && !row(top)) top++;
-  while (bottom > top && !row(bottom)) bottom--;
-  const col = (x) => { for (let y = top; y <= bottom; y++) if (d[(y * W + x) * 4 + 3] > 200) return true; return false; };
-  let left = 0, right = W - 1;
-  while (left < W && !col(left)) left++;
-  while (right > left && !col(right)) right--;
-  return top >= H ? null : { x: left / px, y: top / px, w: (right - left + 1) / px, h: (bottom - top + 1) / px };
+// Det område inden for box, hvor der er grafik. Mål i mm på grafikken. trim: en hvid kant i selve filen er trukket fra.
+// skip: den sorte markering, som ikke er en del af motivet
+export function filled(src, box, skip) {
+  const { canvas: c, px } = src, x0 = Math.max(0, Math.round(box.x * px)), y0 = Math.max(0, Math.round(box.y * px));
+  const W = Math.min(c.width, Math.round((box.x + box.w) * px)) - x0, H = Math.min(c.height, Math.round((box.y + box.h) * px)) - y0;
+  if (W < 1 || H < 1) return null;
+  const d = c.getContext("2d").getImageData(x0, y0, W, H).data;
+  let e = { l: 0, r: W - 1, t: 0, b: H - 1 };
+  const [sx0, sy0, sx1, sy1] = skip ? [skip.x * px - x0, skip.y * px - y0, (skip.x + skip.w) * px - x0, (skip.y + skip.h) * px - y0] : [];
+  const solid = (i) => d[i + 3] > 200, ink = (i) => solid(i) && (d[i] < 250 || d[i + 1] < 250 || d[i + 2] < 250);
+  // Hvor stor en del af en række eller kolonne er der noget i?
+  const share = (side, at, is) => {
+    let n = 0;
+    const flat = side === "t" || side === "b", from = flat ? e.l : e.t, to = flat ? e.r : e.b;
+    for (let i = from; i <= to; i++) {
+      const x = flat ? i : at, y = flat ? at : i;
+      if (skip && x >= sx0 && x <= sx1 && y >= sy0 && y <= sy1) continue;
+      if (is((y * W + x) * 4)) n++;
+    }
+    return n / (to - from + 1);
+  };
+  const all = [["t", 1], ["b", -1], ["l", 1], ["r", -1]];
+  const inside = () => e.l < e.r && e.t < e.b;
+  for (const [k, step] of all) while (inside() && !share(k, e[k], solid)) e[k] += step;
+  if (!inside()) return null;
+  // En helt hvid stribe på højst 8 mm, hvor grafikken begynder med det samme bagefter, er en hvid kant og ikke en del af motivet
+  let trim = false;
+  for (const [k, step] of all) {
+    let at = e[k], n = 0;
+    while (n <= 8 * px && share(k, at, ink) < 0.002) { at += step; n++; }
+    if (n && n <= 8 * px && share(k, at + 2 * step, ink) > 0.5) { e = { ...e, [k]: at + step }; trim = true; }
+  }
+  return { x: (x0 + e.l) / px, y: (y0 + e.t) / px, w: (e.r - e.l + 1) / px, h: (e.b - e.t + 1) / px, trim };
 }
 
 const sheet = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
@@ -36,10 +57,19 @@ function scene(src, r, inner, w, h) {
   return { c, g, x, y, iw, ih };
 }
 
+// En kopi, hvor den sorte markering er dækket af det, der ligger ved siden af, så AI ikke tegner den videre
+export function without(src, skip, step) {
+  if (!skip) return src;
+  const { px } = src, c = sheet(src.canvas.width, src.canvas.height), g = c.getContext("2d", { willReadFrequently: true });
+  g.drawImage(src.canvas, 0, 0);
+  g.drawImage(src.canvas, (skip.x + step) * px, skip.y * px, skip.w * px, skip.h * px, skip.x * px, skip.y * px, skip.w * px, skip.h * px);
+  return { px, canvas: c };
+}
+
 // r: området, der skal fyldes, i mm på grafikken. Returnerer det rå billede fra AI
 export async function ask(src, r, inner) {
   const ratio = r.w / r.h, round = (v) => Math.max(256, Math.floor(v / 16) * 16);
-  const w = round(Math.sqrt(1048576 * ratio)), h = round(Math.min(1920, 1048576 / w));
+  const w = round(Math.sqrt(1250000 * ratio)), h = round(Math.min(1920, 1250000 / w));
   // Modellen tager billeder under 512 x 512
   const k = 508 / Math.max(r.w, r.h), small = scene(src, r, inner, Math.round(r.w * k), Math.round(r.h * k)).c;
   const png = await new Promise((done) => small.toBlob(done, "image/png"));

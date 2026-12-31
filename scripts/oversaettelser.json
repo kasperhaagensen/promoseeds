@@ -4090,12 +4090,6 @@
   "fi": "Jatka takapuolta",
   "en": "Extend the back"
  },
- "Fjern forlængelsen": {
-  "no": "Fjern forlengelsen",
-  "sv": "Ta bort förlängningen",
-  "fi": "Poista jatke",
-  "en": "Remove the extension"
- },
  "Der kan laves 5 billeder om dagen gratis.": {
   "no": "Det kan lages 5 bilder om dagen gratis.",
   "sv": "Det går att skapa 5 bilder om dagen gratis.",
@@ -4149,5 +4143,29 @@
   "sv": "Dagens gratis bilder är slut. Försök igen i morgon.",
   "fi": "Päivän maksuttomat kuvat on käytetty. Yritä huomenna uudelleen.",
   "en": "Today's free pictures have been used. Try again tomorrow."
+ },
+ "Fortryd": {
+  "no": "Angre",
+  "sv": "Ångra",
+  "fi": "Kumoa",
+  "en": "Undo"
+ },
+ "Træk også grafikken ud over de hvide kanter på 4 mm i siderne.": {
+  "no": "Trekk også grafikken ut over de hvite kantene på 4 mm på sidene.",
+  "sv": "Dra även ut grafiken över de vita kanterna på 4 mm på sidorna.",
+  "fi": "Jatka grafiikka myös sivujen 4 mm valkoisten reunojen yli.",
+  "en": "Also extend the artwork over the 4 mm white edges at the sides."
+ },
+ "Fortrudt. Forsiden er, som den var før.": {
+  "no": "Angret. Forsiden er som den var før.",
+  "sv": "Ångrat. Framsidan är som den var förut.",
+  "fi": "Kumottu. Etupuoli on kuten ennen.",
+  "en": "Undone. The front is as it was before."
+ },
+ "Fortrudt. Bagsiden er, som den var før.": {
+  "no": "Angret. Baksiden er som den var før.",
+  "sv": "Ångrat. Baksidan är som den var förut.",
+  "fi": "Kumottu. Takapuoli on kuten ennen.",
+  "en": "Undone. The back is as it was before."
  }
 }

@@ -1,5 +1,5 @@
 // Prøveudgave: AI forlænger grafikken ud til trykkanten. Kun for admin.
-// Ét billede på højst 1 megapixel koster ca. 1.410 neurons (ca. 0,0155 USD). Workers AI har 10.000 gratis om dagen,
+// Ét billede på 1,2 megapixel (over 210 DPI på den største pose) koster ca. 1.590 neurons (ca. 0,0175 USD). Workers AI har 10.000 gratis om dagen,
 // så loftet på 5 om dagen holder sig inden for det gratis. Sæt det ikke op uden at regne efter.
 import { withDb } from "./auth.js";
 
@@ -12,7 +12,7 @@ export async function extend(request, env, url, headers) {
   const answer = (status, error, left) => Response.json({ ok: false, error, left }, { status, headers });
   const w = Number(url.searchParams.get("b")), h = Number(url.searchParams.get("h")), size = Number(request.headers.get("Content-Length"));
   const side = (v) => Number.isInteger(v) && v >= 256 && v <= 1920 && v % 16 === 0;
-  if (!side(w) || !side(h) || w * h > 1048576 || !size || size > 1500000 || request.headers.get("Content-Type") !== "image/png") return answer(400, "Billedet kan ikke bruges");
+  if (!side(w) || !side(h) || w * h > 1250000 || !size || size > 1500000 || request.headers.get("Content-Type") !== "image/png") return answer(400, "Billedet kan ikke bruges");
   if (!env.AI) return answer(503, "AI er ikke slået til");
   const picture = await request.arrayBuffer();
   // Tæl først, så to hurtige klik ikke kommer over loftet. Dagen følger UTC, ligesom Cloudflares gratis kvote.

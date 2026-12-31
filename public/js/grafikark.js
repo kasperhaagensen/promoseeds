@@ -1,7 +1,7 @@
 // Gør filen klar: samler forside og bagside, placerer klippehjørner, sætter frøkodelinjen ind og laver PDF'en.
 // Alt sker i browseren. Mål er i mm fra arkets øverste venstre hjørne, medmindre andet står der.
 import { $, MM, SHEETS, T, cropMarks, findSheet, hasLot, hasSeed, inspect, load, mul, nf, start } from "./grafiktest.js";
-import { ask, filled, finish, hole } from "./forlaeng.js";
+import { ask, filled, finish, hole, without } from "./forlaeng.js";
 import { oneColour, pixelsToCmyk, screenColour, toCmykFile } from "./rgb-cmyk.js";
 
 const BLEED = 3, WHITE = 4, MARGIN = 12;
@@ -154,6 +154,7 @@ function reset(which = ["frame", "front", "back", "line"]) { for (const k of whi
 
 function put(side, src, whole = false) {
   st.ext[side] = null;
+  st.past = st.past.filter((p) => p.side !== side);
   st[side] = src && { src, raw: src, whole, turn: side === "back" && !st.joined && !whole ? 180 : 0 };
 }
 
@@ -185,7 +186,7 @@ async function convert() {
   } finally {
     if (st === now) {
       // Farverne på grafikken er ændret, så kanten af AI-billedet rettes ind igen
-      for (const side of SIDES) if (st.ext[side]) finish(st[side].src, st.ext[side]);
+      for (const side of SIDES) if (st.ext[side]) repair(side, st.ext[side]);
       $("lav").disabled = false;
       show();
     }
@@ -197,8 +198,9 @@ function matrix(side) {
   const a = st[side], s = size(), o = st.joined ? { x: 0, y: 0 } : st.off[side], f = st.joined ? st.off.frame : { x: 0, y: 0 };
   return chain(move(-a.x - f.x, -a.y - f.y), turnBy(a.turn), move(s.w / 2 + o.x, (side === "front" ? 0.75 : 0.25) * s.h + o.y));
 }
-const area = (side) => {
-  const s = size(), x = $("hvid").checked ? WHITE : 0;
+const area = (side, wide) => {
+  // Er siden trukket ud over den hvide kant med AI, må kanten ikke dække den igen
+  const s = size(), x = (wide ?? st.ext[side]?.wide) || !$("hvid").checked ? 0 : WHITE;
   return side === "front" ? [x, s.h / 2, s.w - 2 * x, s.h / 2 + BLEED] : [x, -BLEED, s.w - 2 * x, s.h / 2 + BLEED];
 };
 // Så længe hele filen ligger som ét ark, flytter man klippehjørnerne hen over grafikken. Ellers flytter man grafikken.
@@ -259,6 +261,8 @@ function show() {
       g.save(); g.beginPath(); g.rect(e.r.x, e.r.y, e.r.w, e.r.h); g.rect(i.x, i.y, i.w, i.h); g.clip("evenodd");
       g.drawImage(e.canvas, e.r.x, e.r.y, e.r.w, e.r.h);
       g.restore();
+      // Den hvide kant i filen skal ikke dække det nye
+      if (e.inner.trim) { g.beginPath(); g.rect(e.inner.x, e.inner.y, e.inner.w, e.inner.h); g.clip(); }
     }
     g.drawImage(st[side].src.canvas, 0, 0, st[side].src.W, st[side].src.H);
   };
@@ -323,7 +327,7 @@ function controls(l) {
   }
   if ($("ai")) {
     for (const side of SIDES) $(`ai-${side}`).disabled = !st[side] || busy;
-    $("ai-fjern").hidden = !st.ext.front && !st.ext.back;
+    $("ai-fortryd").hidden = !st.past.length || busy;
   }
   $("cmykfelt").hidden = !SIDES.some((k) => st[k]?.raw.rgb);
   $("ark").style.cursor = st.pick ? "crosshair" : "";
@@ -382,13 +386,16 @@ async function pick([x, y]) {
     say(note);
   } catch (e) { console.error(e); if (st === now) say(T("Farven kunne ikke læses. Skriv CMYK-tallene i felterne.")); }
 }
+const repair = (side, e) => finish(without(st[side].src, e.mark, e.step), e);
 // AI-prøven (kun admin). Området findes på grafikken, så billedet følger med, når siden flyttes eller drejes.
 let busy = false;
 async function extendSide(side) {
   const now = st, a = st[side], say = (t) => { $("ainote").textContent = t; };
-  const inner = filled(a.src), m = matrix(side), [ax, ay, aw, ah] = area(side), s = m[0];
+  const wide = $("ai-bred").checked, m = matrix(side), [ax, ay, aw, ah] = area(side, wide), s = m[0];
   const box = { x: (s > 0 ? ax - m[4] : m[4] - ax - aw), y: (s > 0 ? ay - m[5] : m[5] - ay - ah), w: aw, h: ah };
-  const cut = inner && { x: Math.max(inner.x, box.x), y: Math.max(inner.y, box.y) };
+  // Den sorte markering ligger øverst til venstre på arket, altså på bagsiden
+  const mark = side === "back" ? { x: s > 0 ? 3.8 - m[4] : m[4] - 6.2, y: s > 0 ? -BLEED - 0.4 - m[5] : m[5] - 7.2, w: 2.4, h: BLEED + 7.6 } : null, step = s * 2.6;
+  const inner = filled(a.src, box, mark), cut = inner && { trim: inner.trim, x: Math.max(inner.x, box.x), y: Math.max(inner.y, box.y) };
   if (cut) { cut.w = Math.min(inner.x + inner.w, box.x + box.w) - cut.x; cut.h = Math.min(inner.y + inner.h, box.y + box.h) - cut.y; }
   if (!cut || cut.w < 10 || cut.h < 10) return say(T("Der er for lidt grafik på siden til at forlænge den."));
   if (cut.w > box.w - 0.1 && cut.h > box.h - 0.1) return say(T("Grafikken når allerede helt ud til trykkanten."));
@@ -396,10 +403,12 @@ async function extendSide(side) {
   say(T("AI tegner kanten. Det tager normalt under et minut …"));
   show();
   try {
-    const e = await ask(a.src, box, cut);
+    const e = await ask(without(a.src, mark, step), box, cut);
     if (st !== now || st[side] !== a) return;
-    st.ext[side] = finish(a.src, e);
-    say(T("Kanten er tegnet. Se den igennem, før filen sendes til tryk. Gratis billeder tilbage i dag: {0}.", e.left));
+    st.past.push({ side, ext: st.ext[side], plet: mark && !$("plet").checked });
+    st.ext[side] = repair(side, Object.assign(e, { wide, mark, step }));
+    if (mark) $("plet").checked = true;
+    say(T("Kanten er tegnet. Se den igennem, før filen sendes til tryk. Gratis billeder tilbage i dag: {0}.", e.left) + (wide ? ` ${T("Der skal være 4 mm hvid kant i hver side. Ved oplag under 10.000 stk. kan vi nogle gange trykke helt ud til kanten. Spørg os først, om det kan godkendes: info@promoseeds.flowers.")}` : ""));
   } catch (e) { console.error(e); say(e.known ? e.message : T("AI kunne ikke lave billedet lige nu. Prøv igen om lidt.")); } finally { busy = false; if (st) show(); }
 }
 // CMYK skrevet direkte i felterne
@@ -467,7 +476,9 @@ async function build(font, text) {
       // Området uden om originalen klippes ud, så der ikke ligger noget bag gennemsigtige steder i den
       body += `q ${rect(area(side))} W n ${chain(matrix(side), P).map(n).join(" ")} cm ${box(e.r)} ${box(hole(e))} W* n ${n(e.r.w)} 0 0 ${n(-e.r.h)} ${n(e.r.x)} ${n(e.r.y + e.r.h)} cm /${key} Do Q\n`;
     }
-    body += `q ${rect(area(side))} W n ${chain(src.m, matrix(side), P).map(n).join(" ")} cm /${forms.get(src)} Do Q\n`;
+    // Har filen selv en hvid kant, vises kun grafikken inden for den
+    const on = matrix(side), own = e?.inner.trim ? `${chain(on, P).map(n).join(" ")} cm ${n(e.inner.x)} ${n(e.inner.y)} ${n(e.inner.w)} ${n(e.inner.h)} re W n ${src.m.map(n).join(" ")}` : chain(src.m, on, P).map(n).join(" ");
+    body += `q ${rect(area(side))} W n ${own} cm /${forms.get(src)} Do Q\n`;
   }
   if ($("plet").checked) body += `q 0 0 0 1 k ${rect([WHITE, -BLEED, 2, 10])} f Q\n`;
   if (text) {
@@ -586,7 +597,7 @@ function listen() {
     $(id).addEventListener("blur", show);
   }
   $("nulstil").addEventListener("click", () => { reset([st.sel]); show(); });
-  $("maal").addEventListener("change", () => { st.size = Number($("maal").value); st.ext = { front: null, back: null }; placeAll(); show(); });
+  $("maal").addEventListener("change", () => { st.size = Number($("maal").value); st.ext = { front: null, back: null }; st.past = []; placeAll(); show(); });
   for (const side of SIDES) {
     $(`drej-${side}`).addEventListener("click", () => { 
       st[side].turn = (st[side].turn + 180) % 360;
@@ -600,12 +611,13 @@ function listen() {
     $(`fil-${side}`).addEventListener("change", (e) => { replace(side, e.target.files[0]); e.target.value = ""; });
   }
   $("byt").addEventListener("click", () => {
-    const { front, back, ext } = st;
+    const { front, back, ext, past } = st;
     put("front", back?.raw, back?.whole); put("back", front?.raw, front?.whole);
     convert();
     st.bg = { front: st.bg.back, back: st.bg.front };
     st.said = { front: st.said.back, back: st.said.front };
     st.ext = { front: ext.back, back: ext.front };
+    st.past = past.map((p) => ({ side: p.side === "front" ? "back" : "front", ext: p.ext, plet: p.plet }));
     placeAll(); show();
   });
   for (const k of ALIGN) $(`stil-${k}`).addEventListener("click", () => { st.align = k; st.off.line.x = 0; if (line().text) st.sel = "line"; show(); });
@@ -616,14 +628,20 @@ function listen() {
   for (const id of ["hvid", "plet", "farve"]) $(id).addEventListener("change", show);
   if ($("ai")) {
     for (const side of SIDES) $(`ai-${side}`).addEventListener("click", () => extendSide(side));
-    $("ai-fjern").addEventListener("click", () => { st.ext = { front: null, back: null }; show(); });
+    $("ai-fortryd").addEventListener("click", () => {
+      const { side, ext, plet } = st.past.pop();
+      st.ext[side] = ext && repair(side, ext);
+      if (plet) $("plet").checked = false;
+      $("ainote").textContent = side === "front" ? T("Fortrudt. Forsiden er, som den var før.") : T("Fortrudt. Bagsiden er, som den var før.");
+      show();
+    });
   }
   $("lav").addEventListener("click", make);
 }
 
 // files: én fil, eller forside og bagside. tested: resultatet af testen, når der er én fil.
 export async function open(files, tested) {
-  const next = { size: 0, joined: false, front: null, back: null, off: {}, sel: "frame", lineTurn: 180, align: "right", bg: { front: null, back: null }, said: { front: "", back: "" }, pick: null, ext: { front: null, back: null }, spotted: Boolean(tested?.spotted) };
+  const next = { size: 0, joined: false, front: null, back: null, off: {}, sel: "frame", lineTurn: 180, align: "right", bg: { front: null, back: null }, said: { front: "", back: "" }, pick: null, ext: { front: null, back: null }, past: [], spotted: Boolean(tested?.spotted) };
   let why, a, b;
   if (files.length > 1) {
     const back = (f) => /bag|back|bak|tausta|rück|achter/i.test(f.name), order = back(files[0]) && !back(files[1]) ? [files[1], files[0]] : files;

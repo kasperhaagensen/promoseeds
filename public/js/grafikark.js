@@ -143,10 +143,11 @@ const white = () => $("farve").value === "hvid";
 // Linjens størrelse i punkt
 const pt = () => Math.min(12, Math.max(2, $("punkt").valueAsNumber || 3));
 let pen;
-function lineBox(text) {
+// width: linjens rigtige bredde, når den er sat med skriften i PDF'en
+function lineBox(text, width) {
   pen ||= document.createElement("canvas").getContext("2d");
   pen.font = "100px Verdana, 'DejaVu Sans', sans-serif";
-  const w = ((pen.measureText(text).width / 100) * pt()) / MM, s = size(), o = st.off.line;
+  const w = width ?? ((pen.measureText(text).width / 100) * pt()) / MM, s = size(), o = st.off.line;
   const h = (0.73 * pt()) / MM;
   const x = { left: WHITE + w / 2, middle: s.w / 2, right: s.w - WHITE - w / 2 }[st.align];
   // Den sorte markering ligger øverst til venstre, så dér skal linjen ned under den
@@ -351,8 +352,8 @@ async function build(font, text) {
   if (text) {
     const { default: fontkit } = await import("/js/pdf/fontkit.min.mjs");
     out.registerFontkit(fontkit);
-    const f = await out.embedFont(font.bytes, { subset: true }), b = lineBox(text), hex = f.encodeText(text);
-    const w = f.widthOfTextAtSize(text, pt()) / MM, m = chain([1 / MM, 0, 0, -1 / MM, -w / 2, b.h / 2], turnBy(st.lineTurn), move(b.x, b.y), P);
+    const f = await out.embedFont(font.bytes, { subset: true }), w = f.widthOfTextAtSize(text, pt()) / MM, b = lineBox(text, w), hex = f.encodeText(text);
+    const m = chain([1 / MM, 0, 0, -1 / MM, -w / 2, b.h / 2], turnBy(st.lineTurn), move(b.x, b.y), P);
     res.Font = { F1: f.ref };
     // Sort trykkes oven på baggrunden. Hvid skal slå hul i den, for med overprint forsvinder den i tryk.
     body += `q ${white() ? "/K gs 0 0 0 0 k" : "/O gs 0 0 0 1 k"} BT /F1 ${pt()} Tf ${m.map(n).join(" ")} Tm ${hex} Tj ET Q\n`;

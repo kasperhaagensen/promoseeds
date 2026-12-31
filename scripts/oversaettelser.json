@@ -3688,12 +3688,6 @@
   "fi": "Valitse takapuoli",
   "en": "Choose the back"
  },
- "Baggrunden er mørk her, så den sorte linje kan ikke læses. Flyt den til et lyst sted.": {
-  "no": "Bakgrunnen er mørk her, så den svarte linjen kan ikke leses. Flytt den til et lyst sted.",
-  "sv": "Bakgrunden är mörk här, så den svarta raden går inte att läsa. Flytta den till ett ljust ställe.",
-  "fi": "Tausta on tässä tumma, joten mustaa riviä ei voi lukea. Siirtäkää se vaaleaan kohtaan.",
-  "en": "The background is dark here, so the black line cannot be read. Move it to a light area."
- },
  "Linjen ligger ved kanten og kan blive skåret af. Flyt den længere ind.": {
   "no": "Linjen ligger ved kanten og kan bli skåret av. Flytt den lenger inn.",
   "sv": "Raden ligger vid kanten och kan skäras av. Flytta den längre in.",
@@ -3747,12 +3741,6 @@
   "sv": "NL-nummer och Lot nr finns redan i filen.",
   "fi": "NL-numero ja Lot-numero ovat jo tiedostossa.",
   "en": "The NL number and Lot no. are already in the file."
- },
- "Vi fandt ikke hele linjen i filen. Den sættes ind i 2 pt Verdana, 100% sort. Er teksten lavet om til kurver, kan vi ikke læse den, så tjek selv, om den er der.": {
-  "no": "Vi fant ikke hele linjen i filen. Den settes inn i 2 pt Verdana, 100% svart. Er teksten gjort om til kurver, kan vi ikke lese den, så sjekk selv om den er der.",
-  "sv": "Vi hittade inte hela raden i filen. Den sätts in i 2 pt Verdana, 100% svart. Om texten är gjord till kurvor kan vi inte läsa den, så kontrollera själva om den finns där.",
-  "fi": "Emme löytäneet koko riviä tiedostosta. Se lisätään 2 pt:n Verdanalla, 100% musta. Jos teksti on muutettu käyriksi, emme voi lukea sitä, joten tarkistakaa itse, onko se siellä.",
-  "en": "We did not find the whole line in the file. It is inserted in 2 pt Verdana, 100% black. If the text has been converted to outlines, we cannot read it, so check yourself whether it is there."
  },
  "Vælg også bagsiden.": {
   "no": "Velg også baksiden.",
@@ -3837,5 +3825,41 @@
   "sv": "Filen har bara den ena sidan av påsen. Välj även filen med den andra sidan, så sätter vi ihop dem på ett ark.",
   "fi": "Tiedostossa on vain pussin toinen puoli. Valitkaa myös toisen puolen tiedosto, niin yhdistämme ne yhdelle arkille.",
   "en": "The file has only one side of the packet. Choose the file with the other side as well, and we combine them on one sheet."
+ },
+ "Baggrunden er mørk her, så den sorte linje kan ikke læses. Vælg hvid, eller flyt den til et lyst sted.": {
+  "no": "Bakgrunnen er mørk her, så den svarte linjen kan ikke leses. Velg hvit, eller flytt den til et lyst sted.",
+  "sv": "Bakgrunden är mörk här, så den svarta raden går inte att läsa. Välj vit eller flytta den till ett ljust ställe.",
+  "fi": "Tausta on tässä tumma, joten mustaa riviä ei voi lukea. Valitkaa valkoinen tai siirtäkää rivi vaaleaan kohtaan.",
+  "en": "The background is dark here, so the black line cannot be read. Choose white, or move it to a light area."
+ },
+ "Baggrunden er lys her, så den hvide linje kan ikke læses. Vælg sort, eller flyt den til et mørkt sted.": {
+  "no": "Bakgrunnen er lys her, så den hvite linjen kan ikke leses. Velg svart, eller flytt den til et mørkt sted.",
+  "sv": "Bakgrunden är ljus här, så den vita raden går inte att läsa. Välj svart eller flytta den till ett mörkt ställe.",
+  "fi": "Tausta on tässä vaalea, joten valkoista riviä ei voi lukea. Valitkaa musta tai siirtäkää rivi tummaan kohtaan.",
+  "en": "The background is light here, so the white line cannot be read. Choose black, or move it to a dark area."
+ },
+ "Vi fandt ikke hele linjen i filen. Den sættes ind i 2 pt Verdana. Er teksten lavet om til kurver, kan vi ikke læse den, så tjek selv, om den er der.": {
+  "no": "Vi fant ikke hele linjen i filen. Den settes inn i 2 pt Verdana. Er teksten gjort om til kurver, kan vi ikke lese den, så sjekk selv om den er der.",
+  "sv": "Vi hittade inte hela raden i filen. Den sätts in i 2 pt Verdana. Om texten är gjord till kurvor kan vi inte läsa den, så kontrollera själva om den finns där.",
+  "fi": "Emme löytäneet koko riviä tiedostosta. Se lisätään 2 pt:n Verdanalla. Jos teksti on muutettu käyriksi, emme voi lukea sitä, joten tarkistakaa itse, onko se siellä.",
+  "en": "We did not find the whole line in the file. It is inserted in 2 pt Verdana. If the text has been converted to outlines, we cannot read it, so check yourself whether it is there."
+ },
+ "Farve": {
+  "no": "Farge",
+  "sv": "Färg",
+  "fi": "Väri",
+  "en": "Colour"
+ },
+ "Sort": {
+  "no": "Svart",
+  "sv": "Svart",
+  "fi": "Musta",
+  "en": "Black"
+ },
+ "Hvid": {
+  "no": "Hvit",
+  "sv": "Vit",
+  "fi": "Valkoinen",
+  "en": "White"
  }
 }

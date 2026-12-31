@@ -96,6 +96,7 @@ function line() {
   const text = full && !wrong ? [need.nl && `NL-${nl} - Promoseeds`, need.lot && `Lot nr. ${lot}`].filter(Boolean).join(" - ") : "";
   return { need, wrong, text };
 }
+const white = () => $("farve").value === "hvid";
 let pen;
 function lineBox(text) {
   pen ||= document.createElement("canvas").getContext("2d");
@@ -143,10 +144,11 @@ function show() {
     const d = g.getImageData(X, Y, Math.max(1, Math.round(b.w * k)), Math.max(1, Math.round(2 * b.h * k))).data;
     let light = 0;
     for (let i = 0; i < d.length; i += 4) light += d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11;
-    if (light / (d.length / 4) < 120) warn = T("Baggrunden er mørk her, så den sorte linje kan ikke læses. Flyt den til et lyst sted.");
+    if (light / (d.length / 4) < 120 && !white()) warn = T("Baggrunden er mørk her, så den sorte linje kan ikke læses. Vælg hvid, eller flyt den til et lyst sted.");
+    else if (light / (d.length / 4) > 170 && white()) warn = T("Baggrunden er lys her, så den hvide linje kan ikke læses. Vælg sort, eller flyt den til et mørkt sted.");
     else if (b.x - b.w / 2 < 0.5 || b.x + b.w / 2 > s.w - 0.5 || b.y < 0.8 || b.y > s.h - 0.8) warn = T("Linjen ligger ved kanten og kan blive skåret af. Flyt den længere ind.");
     g.save(); g.translate(b.x, b.y); g.rotate((st.lineTurn * Math.PI) / 180);
-    g.fillStyle = "#000000"; g.textAlign = "center"; g.font = `${PT / MM}px Verdana, 'DejaVu Sans', sans-serif`; g.fillText(l.text, 0, b.h / 2);
+    g.fillStyle = white() ? "#FFFFFF" : "#000000"; g.textAlign = "center"; g.font = `${PT / MM}px Verdana, 'DejaVu Sans', sans-serif`; g.fillText(l.text, 0, b.h / 2);
     g.strokeStyle = "#1565C0"; g.lineWidth = 0.3; g.strokeRect(-b.w / 2 - 0.8, -b.h / 2 - 0.8, b.w + 1.6, b.h + 1.6);
     g.restore();
   }
@@ -180,7 +182,7 @@ function controls(l) {
   for (const [id, v] of [["dx", o.x], ["dy", o.y]]) if (document.activeElement !== $(id)) $(id).value = Number(v.toFixed(2));
   $("linjefelter").hidden = !l.need.nl && !l.need.lot;
   $("felt-nl").hidden = !l.need.nl; $("felt-lot").hidden = !l.need.lot;
-  $("linjenote").textContent = !l.need.nl && !l.need.lot ? T("NL-nummer og Lot nr. står allerede i filen.") : T("Vi fandt ikke hele linjen i filen. Den sættes ind i 2 pt Verdana, 100% sort. Er teksten lavet om til kurver, kan vi ikke læse den, så tjek selv, om den er der.");
+  $("linjenote").textContent = !l.need.nl && !l.need.lot ? T("NL-nummer og Lot nr. står allerede i filen.") : T("Vi fandt ikke hele linjen i filen. Den sættes ind i 2 pt Verdana. Er teksten lavet om til kurver, kan vi ikke læse den, så tjek selv, om den er der.");
 }
 
 // Flytter det valgte. Når hele arket er drejet på den ene side, følger grafikken stadig musen.
@@ -206,7 +208,7 @@ async function build(font, text) {
   const W = s.w + 2 * MARGIN, H = s.h + 2 * MARGIN, page = out.addPage([W * MM, H * MM]);
   // Fra mm på arket til punkter i PDF'en
   const P = [MM, 0, 0, -MM, MARGIN * MM, (MARGIN + s.h) * MM];
-  const forms = new Map(), copiers = new Map(), layers = [], res = { XObject: {}, ExtGState: { O: { Type: "ExtGState", OP: true, op: true, OPM: 1 } } };
+  const forms = new Map(), copiers = new Map(), layers = [], res = { XObject: {}, ExtGState: { O: { Type: "ExtGState", OP: true, op: true, OPM: 1 }, K: { Type: "ExtGState", OP: false, op: false, OPM: 0 } } };
   let body = "";
   const rect = ([x, y, w, h]) => `${n(P[4] + x * MM)} ${n(P[5] - (y + h) * MM)} ${n(w * MM)} ${n(h * MM)} re`;
   for (const side of SIDES) {
@@ -243,7 +245,8 @@ async function build(font, text) {
     const f = await out.embedFont(font.bytes, { subset: true }), b = lineBox(text), hex = f.encodeText(text);
     const w = f.widthOfTextAtSize(text, PT) / MM, m = chain([1 / MM, 0, 0, -1 / MM, -w / 2, b.h / 2], turnBy(st.lineTurn), move(b.x, b.y), P);
     res.Font = { F1: f.ref };
-    body += `q /O gs 0 0 0 1 k BT /F1 ${PT} Tf ${m.map(n).join(" ")} Tm ${hex} Tj ET Q\n`;
+    // Sort trykkes oven på baggrunden. Hvid skal slå hul i den, for med overprint forsvinder den i tryk.
+    body += `q ${white() ? "/K gs 0 0 0 0 k" : "/O gs 0 0 0 1 k"} BT /F1 ${PT} Tf ${m.map(n).join(" ")} Tm ${hex} Tj ET Q\n`;
   }
   // Klippehjørnerne trykkes på alle plader
   res.ColorSpace = { R: ctx.obj(["Separation", "All", "DeviceCMYK", { FunctionType: 2, Domain: [0, 1], C0: [0, 0, 0, 0], C1: [1, 1, 1, 1], N: 1 }]) };
@@ -367,7 +370,7 @@ function listen() {
   });
   $("drej-line").addEventListener("click", () => { st.lineTurn = (st.lineTurn + 180) % 360; show(); });
   for (const id of ["nl", "lot"]) $(id).addEventListener("input", show);
-  for (const id of ["hvid", "plet"]) $(id).addEventListener("change", show);
+  for (const id of ["hvid", "plet", "farve"]) $(id).addEventListener("change", show);
   $("lav").addEventListener("click", make);
 }
 
@@ -406,6 +409,7 @@ export async function open(files, tested) {
   $("hvid").checked = !tested?.marked;
   $("plet").checked = !tested?.spotted;
   $("lot").value = "";
+  $("farve").value = "sort";
   $("hvorfor").textContent = why;
   $("lavstatus").textContent = "";
   if (!ready) listen();

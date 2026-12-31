@@ -25,30 +25,30 @@ const SIZES = num("62,09 x 158 mm, 87,09 x 254 mm, 101,6 x 305 mm");
 export const mul = (m, n) => [m[0] * n[0] + m[1] * n[2], m[0] * n[1] + m[1] * n[3], m[2] * n[0] + m[3] * n[2], m[2] * n[1] + m[3] * n[3], m[4] * n[0] + m[5] * n[2] + n[4], m[4] * n[1] + m[5] * n[3] + n[5]];
 
 // Deler en PDF-indholdsstrøm op i operander og operatorer
-function* tokens(b) {
+export function* tokens(b) {
   const ws = (c) => c === 32 || c === 10 || c === 13 || c === 9 || c === 12 || c === 0;
   const delim = (c) => c === 40 || c === 41 || c === 60 || c === 62 || c === 91 || c === 93 || c === 123 || c === 125 || c === 47 || c === 37;
   let i = 0;
   while (i < b.length) {
-    const c = b[i];
+    const c = b[i], at = i;
     if (ws(c)) { i++; continue; }
     if (c === 37) { while (i < b.length && b[i] !== 10 && b[i] !== 13) i++; continue; }
     if (c === 40) {
       let depth = 1; const start = i++;
       while (i < b.length && depth) { if (b[i] === 92) i++; else if (b[i] === 40) depth++; else if (b[i] === 41) depth--; i++; }
-      yield { t: "str", v: i - start - 2 }; continue;
+      yield { t: "str", v: i - start - 2, s: at, e: i }; continue;
     }
-    if (c === 60 && b[i + 1] !== 60) { const s = i; while (i < b.length && b[i] !== 62) i++; i++; yield { t: "str", v: i - s - 2 }; continue; }
-    if (c === 60 || c === 62) { i += 2; yield { t: "p" }; continue; }
-    if (c === 91 || c === 93 || c === 123 || c === 125 || c === 41) { i++; yield { t: "p" }; continue; }
+    if (c === 60 && b[i + 1] !== 60) { const s = i; while (i < b.length && b[i] !== 62) i++; i++; yield { t: "str", v: i - s - 2, s: at, e: i }; continue; }
+    if (c === 60 || c === 62) { i += 2; yield { t: "p", s: at, e: i }; continue; }
+    if (c === 91 || c === 93 || c === 123 || c === 125 || c === 41) { i++; yield { t: "p", s: at, e: i }; continue; }
     let j = i + 1;
     while (j < b.length && !ws(b[j]) && !delim(b[j])) j++;
     const s = String.fromCharCode.apply(null, b.subarray(i, j));
     i = j;
-    if (c === 47) yield { t: "name", v: s.slice(1).replace(/#([0-9a-f]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))) };
-    else if (/^[+-]?(\d+\.?\d*|\.\d+)/.test(s)) yield { t: "num", v: parseFloat(s) };
+    if (c === 47) yield { t: "name", v: s.slice(1).replace(/#([0-9a-f]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))), s: at, e: i };
+    else if (/^[+-]?(\d+\.?\d*|\.\d+)/.test(s)) yield { t: "num", v: parseFloat(s), s: at, e: i };
     else {
-      yield { t: "op", v: s };
+      yield { t: "op", v: s, s: at, e: i };
       if (s === "ID") {
         // Billeddata direkte i strømmen: spring frem til EI
         i++;
@@ -146,7 +146,7 @@ export async function inspect(L, doc, page) {
     // Rene farver gemmes med deres eget farverum, så pipetten kan genbruge dem uden omregning
     const fill = () => {
       const { kind, raw, names } = g.fill;
-      if (/^(cmyk|gray|spot)$/.test(kind) && found.fills.size < 400 && g.fv.length) found.fills.set(`${kind} ${raw || ""} ${g.fv}`, { kind, cs: raw, v: g.fv, name: names?.join(" + ") });
+      if (/^(cmyk|gray|spot|rgb)$/.test(kind) && found.fills.size < 400 && g.fv.length) found.fills.set(`${kind} ${raw || ""} ${g.fv}`, { kind, cs: raw, v: g.fv, name: names?.join(" + ") });
       pattern(g.fill);
     };
     const stroke = () => pattern(g.stroke);
@@ -422,7 +422,7 @@ async function test(file) {
   // Har arket klippemål? Så skal det ikke placeres igen.
   const trim = page.getTrimBox(), media = page.getMediaBox();
   const marked = sheet.x !== undefined && (trim.width < media.width - MM || trim.height < media.height - MM || Boolean(cropMarks(found.lines)));
-  return { out, canvas, sheet, view, scale, low, pages: doc.getPageCount(), marked, spotted, seed: seed && lot };
+  return { out, canvas, sheet, view, scale, low, pages: doc.getPageCount(), marked, spotted, seed: seed && lot, rgb: wrong.length > 0 };
 }
 
 function draw({ canvas, sheet, view, scale, low }) {
@@ -470,7 +470,7 @@ export async function start(file, made = false) {
     draw(r);
     $("status").textContent = T("{0} er testet.", file.name);
     if (made) return;
-    if (r.pages > 1 || !r.marked || !r.seed) await open([file], r);
+    if (r.pages > 1 || !r.marked || !r.seed || r.rgb) await open([file], r);
     else { $("tilret").hidden = false; $("tilret").onclick = () => { $("tilret").hidden = true; open([file], r).catch(problem); }; }
   } catch (e) {
     if (mine === turn) problem(e);

@@ -1,6 +1,7 @@
 // Gør filen klar: samler forside og bagside, placerer klippehjørner, sætter frøkodelinjen ind og laver PDF'en.
 // Alt sker i browseren. Mål er i mm fra arkets øverste venstre hjørne, medmindre andet står der.
 import { $, MM, SHEETS, T, cropMarks, findSheet, hasLot, hasSeed, inspect, load, mul, nf, start } from "./grafiktest.js";
+import { oneColour, screenColour, toCmykFile } from "./rgb-cmyk.js";
 
 const BLEED = 3, WHITE = 4, MARGIN = 12;
 const SIDES = ["front", "back"], ALIGN = ["left", "middle", "right"];
@@ -39,7 +40,7 @@ async function source(file, n = 0, opened) {
   await p.render({ canvas, canvasContext, viewport: p.getViewport({ scale: px / MM, rotation: (p.rotate + turn) % 360 }), background: "rgba(0,0,0,0)" }).promise;
   const text = (await p.getTextContent()).items.map((i) => i.str).join("");
   pdf.loadingTask.destroy();
-  return { name: file.name, doc, page, pdflib, m, W, H, box, own: Boolean(b), view: p.view, canvas, px, text, fills: [...found.fills.values()].map((f) => ({ ...f, doc })) };
+  return { name: file.name, doc, page, pdflib, m, W, H, box, own: Boolean(b), view: p.view, canvas, px, file, n, rgb: found.colours.has("rgb") || found.colours.has("lab"), text, fills: [...found.fills.values()].map((f) => ({ ...f, doc })) };
 }
 
 // Tegner farverne med samme program som forhåndsvisningen og læser, hvordan de ser ud på skærmen
@@ -59,7 +60,7 @@ async function look(L, list) {
 // Farven som PDF-ordre. Har den sit eget farverum i filen, følger det med, f.eks. en PANTONE-farve.
 function ink(L, ctx, c, spaces, seen) {
   const v = c.v.map((x) => Number(x.toFixed(4))).join(" ");
-  if (!c.cs) return c.kind === "gray" ? `0 0 0 ${Number((1 - c.v[0]).toFixed(4))} k` : `${v} k`;
+  if (!c.cs) return c.kind === "gray" ? `0 0 0 ${Number((1 - c.v[0]).toFixed(4))} k` : c.kind === "rgb" ? `${v} rg` : `${v} k`;
   if (!seen.has(c.cs)) { const key = `F${seen.size + 1}`; seen.set(c.cs, key); spaces[key] = L.PDFObjectCopier.for(c.doc.context, ctx).copy(c.cs); }
   return `/${seen.get(c.cs)} cs ${v} scn`;
 }
@@ -114,7 +115,35 @@ const placeAll = () => { SIDES.forEach(place); reset(); };
 function reset(which = ["frame", "front", "back", "line"]) { for (const k of which) st.off[k] = { x: 0, y: 0 }; }
 
 function put(side, src, whole = false) {
-  st[side] = src && { src, whole, turn: side === "back" && !st.joined && !whole ? 180 : 0 };
+  st[side] = src && { src, raw: src, whole, turn: side === "back" && !st.joined && !whole ? 180 : 0 };
+}
+
+// Skifter mellem filen, som den er, og en udgave i CMYK. Placeringen bliver den samme.
+async function convert() {
+  const now = st, on = $("cmyk").checked, say = (t) => { $("cmyknote").textContent = t; };
+  const list = SIDES.map((k) => st[k]).filter(Boolean);
+  if (on && list.some((a) => a.raw.rgb && !a.raw.cmyk?.ok)) say(T("Omregner farverne til CMYK …"));
+  $("lav").disabled = true;
+  try {
+    let left = 0;
+    for (const a of list) {
+      const { raw } = a;
+      if (on && raw.rgb) {
+        raw.cmyk ||= toCmykFile(raw.file).then(async (r) => ({ src: await source(r.file, raw.n), left: r.left }));
+        const done = await raw.cmyk;
+        raw.cmyk.ok = true;
+        left += done.left || (done.src.rgb ? 1 : 0);
+        if (st !== now || $("cmyk").checked !== on) return;
+        a.src = done.src;
+      } else a.src = raw;
+    }
+    say(!on ? "" : left ? T("Noget i filen kunne ikke omregnes. Eksportér filen i CMYK fra jeres tegneprogram i stedet.") : list.some((a) => a.raw.rgb) ? T("Farverne er omregnet. De kan se lidt anderledes ud, fordi CMYK har færre klare farver end RGB. Se filen igennem.") : "");
+  } catch (e) {
+    console.error(e);
+    for (const a of list) { a.src = a.raw; a.raw.cmyk = null; }
+    $("cmyk").checked = false;
+    say(T("Farverne kunne ikke omregnes. Eksportér filen i CMYK fra jeres tegneprogram i stedet."));
+  } finally { if (st === now) { $("lav").disabled = false; show(); } }
 }
 
 // Fra mm på grafikken til mm på arket
@@ -236,6 +265,7 @@ function controls(l) {
     [..."cmyk"].forEach((k, i) => { const f = $(`${k}-${side}`); if (document.activeElement !== f) f.value = v?.length ? Math.round(v[i] * 100) : ""; });
     $(`farvenote-${side}`).textContent = st.pick === side ? T("Klik på farven i grafikken.") : st.said[side];
   }
+  $("cmykfelt").hidden = !SIDES.some((k) => st[k]?.raw.rgb);
   $("ark").style.cursor = st.pick ? "crosshair" : "";
   $("byt").hidden = st.joined;
   $("traek").textContent = framed() ? T("Træk klippehjørnerne på plads på grafikken med mus eller finger, eller brug piletasterne.") : T("Træk grafikken på plads mellem klippehjørnerne med mus eller finger, eller brug piletasterne.");
@@ -273,13 +303,17 @@ async function pick([x, y]) {
     let bg, note;
     if (hit >= 0) {
       bg = { ...src.fills[hit], rgb: src.seen[hit] };
-      note = bg.kind === "spot" ? T("Farven er {0} fra jeres fil.", bg.name) : T("Farven er hentet direkte fra jeres fil.");
+      if (bg.kind === "rgb") {
+        const v = await oneColour(L, bg);
+        bg = { v, rgb: (await look(L, [{ v }]))[0] };
+      }
+      note = src.fills[hit].kind === "rgb" ? T("Farven er RGB i jeres fil og er omregnet til CMYK. Ret tallene, hvis I kender de rigtige.") : bg.kind === "spot" ? T("Farven er {0} fra jeres fil.", bg.name) : T("Farven er hentet direkte fra jeres fil.");
     } else {
       // Et lille udsnit, så støj i et billede ikke bestemmer farven
       const d = g.getImageData(px - 2, py - 2, 5, 5).data, sum = [0, 0, 0];
       let n = 0;
       for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 250) { n++; for (const j of [0, 1, 2]) sum[j] += d[i + j]; }
-      const v = await toCmyk(L, sum.map((s) => s / n));
+      const v = src.rgb ? await screenColour(sum.map((s) => s / n)) : await toCmyk(L, sum.map((s) => s / n));
       bg = { v, rgb: (await look(L, [{ v }]))[0] };
       note = T("Farven er omregnet til CMYK, fordi den ligger i et billede, et forløb eller er RGB. Ret tallene, hvis I kender de rigtige.");
     }
@@ -431,6 +465,7 @@ async function replace(side, file) {
     st.sel = side;
     $("lavstatus").textContent = "";
     show();
+    await convert();
   } catch (e) { console.error(e); $("lavstatus").textContent = e.known ? e.message : T("PDF'en kan ikke læses. Eksportér den igen, og prøv en gang til."); }
 }
 
@@ -479,7 +514,8 @@ function listen() {
   }
   $("byt").addEventListener("click", () => {
     const { front, back } = st;
-    put("front", back?.src, back?.whole); put("back", front?.src, front?.whole);
+    put("front", back?.raw, back?.whole); put("back", front?.raw, front?.whole);
+    convert();
     st.bg = { front: st.bg.back, back: st.bg.front };
     st.said = { front: st.said.back, back: st.said.front };
     placeAll(); show();
@@ -488,6 +524,7 @@ function listen() {
   $("drej-line").addEventListener("click", () => { st.lineTurn = (st.lineTurn + 180) % 360; show(); });
   for (const id of ["nl", "lot", "punkt"]) $(id).addEventListener("input", show);
   $("punkt").addEventListener("change", () => { $("punkt").value = pt(); show(); });
+  $("cmyk").addEventListener("change", convert);
   for (const id of ["hvid", "plet", "farve"]) $(id).addEventListener("change", show);
   $("lav").addEventListener("click", make);
 }
@@ -516,7 +553,7 @@ export async function open(files, tested) {
   else if (g.whole || !(g.cost < 3)) {
     st.joined = true;
     put("front", a); put("back", a);
-    why = tested?.marked ? (tested.seed ? T("Her kan I flytte klippehjørnerne, dreje siderne og lave filen igen.") : T("Vi fandt ikke NL-nummer og Lot nr. i filen. Dem kan I sætte ind her."))
+    why = tested?.marked ? (tested.rgb && tested.seed ? T("Filen bruger RGB. Under Farver kan I få den omregnet til CMYK.") : tested.seed ? T("Her kan I flytte klippehjørnerne, dreje siderne og lave filen igen.") : T("Vi fandt ikke NL-nummer og Lot nr. i filen. Dem kan I sætte ind her."))
       : T("Filen har ingen klippehjørner. Sæt dem på her: Vælg størrelsen, og træk dem på plads på grafikken.");
   } else {
     const back = /bag|back|bak|tausta|rück|achter/i.test(a.name);
@@ -528,6 +565,9 @@ export async function open(files, tested) {
   $("plet").checked = !tested?.spotted;
   $("lot").value = "";
   $("farve").value = "sort";
+  $("cmyk").checked = false;
+  $("cmyknote").textContent = "";
+  $("lav").disabled = false;
   $("punkt").value = 3;
   $("hvorfor").textContent = why;
   $("lavstatus").textContent = "";

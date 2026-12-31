@@ -4017,5 +4017,47 @@
   "sv": "4 mm från höger kant",
   "fi": "4 mm oikeasta reunasta",
   "en": "4 mm from the right edge"
+ },
+ "Omregn RGB til CMYK. Vi bruger profilen FOGRA39 til bestrøget papir. Sort og grå tekst bliver ren sort.": {
+  "no": "Regn om RGB til CMYK. Vi bruker profilen FOGRA39 for bestrøket papir. Svart og grå tekst blir ren svart.",
+  "sv": "Räkna om RGB till CMYK. Vi använder profilen FOGRA39 för bestruket papper. Svart och grå text blir ren svart.",
+  "fi": "Muunna RGB CMYK-muotoon. Käytämme päällystetyn paperin FOGRA39-profiilia. Musta ja harmaa teksti muuttuvat puhtaaksi mustaksi.",
+  "en": "Convert RGB to CMYK. We use the FOGRA39 profile for coated paper. Black and grey text becomes pure black."
+ },
+ "Omregner farverne til CMYK …": {
+  "no": "Regner om fargene til CMYK …",
+  "sv": "Räknar om färgerna till CMYK …",
+  "fi": "Muunnetaan värejä CMYK-muotoon …",
+  "en": "Converting the colours to CMYK …"
+ },
+ "Noget i filen kunne ikke omregnes. Eksportér filen i CMYK fra jeres tegneprogram i stedet.": {
+  "no": "Noe i filen kunne ikke regnes om. Eksporter filen i CMYK fra tegneprogrammet deres i stedet.",
+  "sv": "Något i filen kunde inte räknas om. Exportera i stället filen i CMYK från ert ritprogram.",
+  "fi": "Osaa tiedostosta ei voitu muuntaa. Viekää tiedosto CMYK-muodossa piirto-ohjelmastanne.",
+  "en": "Something in the file could not be converted. Export the file in CMYK from your design program instead."
+ },
+ "Farverne er omregnet. De kan se lidt anderledes ud, fordi CMYK har færre klare farver end RGB. Se filen igennem.": {
+  "no": "Fargene er regnet om. De kan se litt annerledes ut, fordi CMYK har færre klare farger enn RGB. Se gjennom filen.",
+  "sv": "Färgerna är omräknade. De kan se lite annorlunda ut, eftersom CMYK har färre klara färger än RGB. Titta igenom filen.",
+  "fi": "Värit on muunnettu. Ne voivat näyttää hieman erilaisilta, koska CMYK:ssa on vähemmän kirkkaita värejä kuin RGB:ssä. Tarkistakaa tiedosto.",
+  "en": "The colours have been converted. They may look slightly different, because CMYK has fewer bright colours than RGB. Look through the file."
+ },
+ "Farverne kunne ikke omregnes. Eksportér filen i CMYK fra jeres tegneprogram i stedet.": {
+  "no": "Fargene kunne ikke regnes om. Eksporter filen i CMYK fra tegneprogrammet deres i stedet.",
+  "sv": "Färgerna kunde inte räknas om. Exportera i stället filen i CMYK från ert ritprogram.",
+  "fi": "Värejä ei voitu muuntaa. Viekää tiedosto CMYK-muodossa piirto-ohjelmastanne.",
+  "en": "The colours could not be converted. Export the file in CMYK from your design program instead."
+ },
+ "Farven er RGB i jeres fil og er omregnet til CMYK. Ret tallene, hvis I kender de rigtige.": {
+  "no": "Fargen er RGB i filen deres og er regnet om til CMYK. Rett tallene hvis dere kjenner de riktige.",
+  "sv": "Färgen är RGB i er fil och är omräknad till CMYK. Ändra siffrorna om ni vet de rätta.",
+  "fi": "Väri on tiedostossanne RGB-muodossa ja se on muunnettu CMYK-muotoon. Korjatkaa luvut, jos tiedätte oikeat.",
+  "en": "The colour is RGB in your file and has been converted to CMYK. Correct the numbers if you know the right ones."
+ },
+ "Filen bruger RGB. Under Farver kan I få den omregnet til CMYK.": {
+  "no": "Filen bruker RGB. Under Farger kan dere få den regnet om til CMYK.",
+  "sv": "Filen använder RGB. Under Färger kan ni få den omräknad till CMYK.",
+  "fi": "Tiedosto käyttää RGB-värejä. Kohdassa Värit voitte muuntaa sen CMYK-muotoon.",
+  "en": "The file uses RGB. Under Colours you can have it converted to CMYK."
  }
 }

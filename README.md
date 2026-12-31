@@ -69,6 +69,7 @@ Det kræver i Cloudflare under Compute → Email Service:
 - Prislisten som PDF ligger som `data/katalog.pdf` i samme bøtte og hentes på `/forhandler/priser/katalog.pdf`.
 - `public/js/grafiktest.js` kontrollerer trykfiler i browseren med pdf.js og pdf-lib (`public/js/pdf/`).
 - `public/js/grafikark.js` ("Gør filen klar") samler forside og bagside, placerer klippehjørner, sætter NL-nummer og Lot nr. ind (3 pt, kan ændres) og laver PDF'en i browseren. Verdana må ikke ligge på siden, så den hentes fra brugerens computer (Chrome og Edge). Ellers bruges DejaVu Sans.
+- `public/js/rgb-cmyk.js` omregner RGB til CMYK i browseren med tabellen `public/js/pdf/rgb-fogra39.bin`, som laves af `scripts/lav-farvetabel.py`. Skift profilen dér, hvis trykkeriet kræver en anden.
 - Mails til forhandlere (godkendelse og glemt adgangskode) kræver Workers Paid. På Workers Free sendes der kun til bekræftede adresser.
 
 ## Udrulning

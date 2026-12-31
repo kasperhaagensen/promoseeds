@@ -3838,12 +3838,6 @@
   "fi": "Tausta on tässä vaalea, joten valkoista riviä ei voi lukea. Valitkaa musta tai siirtäkää rivi tummaan kohtaan.",
   "en": "The background is light here, so the white line cannot be read. Choose black, or move it to a dark area."
  },
- "Vi fandt ikke hele linjen i filen. Den sættes ind i 2 pt Verdana. Er teksten lavet om til kurver, kan vi ikke læse den, så tjek selv, om den er der.": {
-  "no": "Vi fant ikke hele linjen i filen. Den settes inn i 2 pt Verdana. Er teksten gjort om til kurver, kan vi ikke lese den, så sjekk selv om den er der.",
-  "sv": "Vi hittade inte hela raden i filen. Den sätts in i 2 pt Verdana. Om texten är gjord till kurvor kan vi inte läsa den, så kontrollera själva om den finns där.",
-  "fi": "Emme löytäneet koko riviä tiedostosta. Se lisätään 2 pt:n Verdanalla. Jos teksti on muutettu käyriksi, emme voi lukea sitä, joten tarkistakaa itse, onko se siellä.",
-  "en": "We did not find the whole line in the file. It is inserted in 2 pt Verdana. If the text has been converted to outlines, we cannot read it, so check yourself whether it is there."
- },
  "Farve": {
   "no": "Farge",
   "sv": "Färg",
@@ -3861,5 +3855,17 @@
   "sv": "Vit",
   "fi": "Valkoinen",
   "en": "White"
+ },
+ "Vi fandt ikke hele linjen i filen. Den sættes ind med Verdana. Er teksten lavet om til kurver, kan vi ikke læse den, så tjek selv, om den er der.": {
+  "no": "Vi fant ikke hele linjen i filen. Den settes inn med Verdana. Er teksten gjort om til kurver, kan vi ikke lese den, så sjekk selv om den er der.",
+  "sv": "Vi hittade inte hela raden i filen. Den sätts in med Verdana. Om texten är gjord till kurvor kan vi inte läsa den, så kontrollera själva om den finns där.",
+  "fi": "Emme löytäneet koko riviä tiedostosta. Se lisätään Verdana-fontilla. Jos teksti on muutettu käyriksi, emme voi lukea sitä, joten tarkistakaa itse, onko se siellä.",
+  "en": "We did not find the whole line in the file. It is inserted in Verdana. If the text has been converted to outlines, we cannot read it, so check yourself whether it is there."
+ },
+ "Størrelse i pt": {
+  "no": "Størrelse i pt",
+  "sv": "Storlek i pt",
+  "fi": "Koko, pt",
+  "en": "Size in pt"
  }
 }

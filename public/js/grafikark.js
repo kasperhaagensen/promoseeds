@@ -2,7 +2,7 @@
 // Alt sker i browseren. Mål er i mm fra arkets øverste venstre hjørne, medmindre andet står der.
 import { $, MM, SHEETS, T, cropMarks, findSheet, hasLot, hasSeed, inspect, load, mul, nf, start } from "./grafiktest.js";
 
-const BLEED = 3, WHITE = 4, MARGIN = 12, PT = 2;
+const BLEED = 3, WHITE = 4, MARGIN = 12;
 const SIDES = ["front", "back"];
 let st = null, ready = false;
 
@@ -97,12 +97,15 @@ function line() {
   return { need, wrong, text };
 }
 const white = () => $("farve").value === "hvid";
+// Linjens størrelse i punkt
+const pt = () => Math.min(12, Math.max(2, $("punkt").valueAsNumber || 3));
 let pen;
 function lineBox(text) {
   pen ||= document.createElement("canvas").getContext("2d");
   pen.font = "100px Verdana, 'DejaVu Sans', sans-serif";
-  const w = ((pen.measureText(text).width / 100) * PT) / MM, s = size(), o = st.off.line;
-  return { w, h: (0.73 * PT) / MM, x: s.w - WHITE - 1.5 - w / 2 + o.x, y: 1.8 + o.y };
+  const w = ((pen.measureText(text).width / 100) * pt()) / MM, s = size(), o = st.off.line;
+  const h = (0.73 * pt()) / MM;
+  return { w, h, x: s.w - WHITE - 1.5 - w / 2 + o.x, y: 1.5 + h / 2 + o.y };
 }
 
 // Klippehjørner uden for beskæringen, og streger ud for folden
@@ -146,9 +149,9 @@ function show() {
     for (let i = 0; i < d.length; i += 4) light += d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11;
     if (light / (d.length / 4) < 120 && !white()) warn = T("Baggrunden er mørk her, så den sorte linje kan ikke læses. Vælg hvid, eller flyt den til et lyst sted.");
     else if (light / (d.length / 4) > 170 && white()) warn = T("Baggrunden er lys her, så den hvide linje kan ikke læses. Vælg sort, eller flyt den til et mørkt sted.");
-    else if (b.x - b.w / 2 < 0.5 || b.x + b.w / 2 > s.w - 0.5 || b.y < 0.8 || b.y > s.h - 0.8) warn = T("Linjen ligger ved kanten og kan blive skåret af. Flyt den længere ind.");
+    else if (b.x - b.w / 2 < 0.5 || b.x + b.w / 2 > s.w - 0.5 || b.y - b.h / 2 < 0.5 || b.y + b.h / 2 > s.h - 0.5) warn = T("Linjen ligger ved kanten og kan blive skåret af. Flyt den længere ind.");
     g.save(); g.translate(b.x, b.y); g.rotate((st.lineTurn * Math.PI) / 180);
-    g.fillStyle = white() ? "#FFFFFF" : "#000000"; g.textAlign = "center"; g.font = `${PT / MM}px Verdana, 'DejaVu Sans', sans-serif`; g.fillText(l.text, 0, b.h / 2);
+    g.fillStyle = white() ? "#FFFFFF" : "#000000"; g.textAlign = "center"; g.font = `${pt() / MM}px Verdana, 'DejaVu Sans', sans-serif`; g.fillText(l.text, 0, b.h / 2);
     g.strokeStyle = "#1565C0"; g.lineWidth = 0.3; g.strokeRect(-b.w / 2 - 0.8, -b.h / 2 - 0.8, b.w + 1.6, b.h + 1.6);
     g.restore();
   }
@@ -182,7 +185,7 @@ function controls(l) {
   for (const [id, v] of [["dx", o.x], ["dy", o.y]]) if (document.activeElement !== $(id)) $(id).value = Number(v.toFixed(2));
   $("linjefelter").hidden = !l.need.nl && !l.need.lot;
   $("felt-nl").hidden = !l.need.nl; $("felt-lot").hidden = !l.need.lot;
-  $("linjenote").textContent = !l.need.nl && !l.need.lot ? T("NL-nummer og Lot nr. står allerede i filen.") : T("Vi fandt ikke hele linjen i filen. Den sættes ind i 2 pt Verdana. Er teksten lavet om til kurver, kan vi ikke læse den, så tjek selv, om den er der.");
+  $("linjenote").textContent = !l.need.nl && !l.need.lot ? T("NL-nummer og Lot nr. står allerede i filen.") : T("Vi fandt ikke hele linjen i filen. Den sættes ind med Verdana. Er teksten lavet om til kurver, kan vi ikke læse den, så tjek selv, om den er der.");
 }
 
 // Flytter det valgte. Når hele arket er drejet på den ene side, følger grafikken stadig musen.
@@ -243,10 +246,10 @@ async function build(font, text) {
     const { default: fontkit } = await import("/js/pdf/fontkit.min.mjs");
     out.registerFontkit(fontkit);
     const f = await out.embedFont(font.bytes, { subset: true }), b = lineBox(text), hex = f.encodeText(text);
-    const w = f.widthOfTextAtSize(text, PT) / MM, m = chain([1 / MM, 0, 0, -1 / MM, -w / 2, b.h / 2], turnBy(st.lineTurn), move(b.x, b.y), P);
+    const w = f.widthOfTextAtSize(text, pt()) / MM, m = chain([1 / MM, 0, 0, -1 / MM, -w / 2, b.h / 2], turnBy(st.lineTurn), move(b.x, b.y), P);
     res.Font = { F1: f.ref };
     // Sort trykkes oven på baggrunden. Hvid skal slå hul i den, for med overprint forsvinder den i tryk.
-    body += `q ${white() ? "/K gs 0 0 0 0 k" : "/O gs 0 0 0 1 k"} BT /F1 ${PT} Tf ${m.map(n).join(" ")} Tm ${hex} Tj ET Q\n`;
+    body += `q ${white() ? "/K gs 0 0 0 0 k" : "/O gs 0 0 0 1 k"} BT /F1 ${pt()} Tf ${m.map(n).join(" ")} Tm ${hex} Tj ET Q\n`;
   }
   // Klippehjørnerne trykkes på alle plader
   res.ColorSpace = { R: ctx.obj(["Separation", "All", "DeviceCMYK", { FunctionType: 2, Domain: [0, 1], C0: [0, 0, 0, 0], C1: [1, 1, 1, 1], N: 1 }]) };
@@ -330,7 +333,7 @@ function listen() {
   let drag = null;
   c.addEventListener("pointerdown", (e) => {
     const [x, y] = at(e), l = line(), b = l.text && lineBox(l.text);
-    if (b && Math.abs(x - b.x) < b.w / 2 + 2 && Math.abs(y - b.y) < 3) st.sel = "line";
+    if (b && Math.abs(x - b.x) < b.w / 2 + 2 && Math.abs(y - b.y) < b.h / 2 + 2.5) st.sel = "line";
     else st.sel = st.joined ? "frame" : y > size().h / 2 ? "front" : "back";
     drag = [e.clientX, e.clientY];
     c.setPointerCapture(e.pointerId);
@@ -369,7 +372,8 @@ function listen() {
     placeAll(); show();
   });
   $("drej-line").addEventListener("click", () => { st.lineTurn = (st.lineTurn + 180) % 360; show(); });
-  for (const id of ["nl", "lot"]) $(id).addEventListener("input", show);
+  for (const id of ["nl", "lot", "punkt"]) $(id).addEventListener("input", show);
+  $("punkt").addEventListener("change", () => { $("punkt").value = pt(); show(); });
   for (const id of ["hvid", "plet", "farve"]) $(id).addEventListener("change", show);
   $("lav").addEventListener("click", make);
 }
@@ -410,6 +414,7 @@ export async function open(files, tested) {
   $("plet").checked = !tested?.spotted;
   $("lot").value = "";
   $("farve").value = "sort";
+  $("punkt").value = 3;
   $("hvorfor").textContent = why;
   $("lavstatus").textContent = "";
   if (!ready) listen();

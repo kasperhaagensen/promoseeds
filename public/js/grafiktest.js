@@ -65,7 +65,7 @@ export async function inspect(L, doc, page) {
   const get = (d, k) => (d instanceof PDFDict ? look(d.get(PDFName.of(k))) : undefined);
   const name = (o) => (o instanceof PDFName ? o.decodeText() : undefined);
   const num = (o) => (o instanceof PDFNumber ? o.asNumber() : undefined);
-  const found = { images: [], lines: [], colours: new Map(), spots: new Set(), fonts: new Map(), rich: 0, noOverprint: 0, blackText: 0, unread: 0 };
+  const found = { images: [], lines: [], colours: new Map(), spots: new Set(), fonts: new Map(), fills: new Map(), rich: 0, noOverprint: 0, blackText: 0, unread: 0 };
   const uses = (kind) => found.colours.set(kind, (found.colours.get(kind) || 0) + 1);
 
   // Farverum som { kind: "cmyk" | "gray" | "rgb" | "lab" | "spot" | "pattern" | "ukendt", names }
@@ -143,7 +143,13 @@ export async function inspect(L, doc, page) {
       if (num(get(d, "PatternType")) === 2) shading(d.get(PDFName.of("Shading")), res);
       else if (depth < 12) run(bytesOf(p), get(d, "Resources") || res, start, depth + 1);
     };
-    const fill = () => pattern(g.fill), stroke = () => pattern(g.stroke);
+    // Rene farver gemmes med deres eget farverum, så pipetten kan genbruge dem uden omregning
+    const fill = () => {
+      const { kind, raw, names } = g.fill;
+      if (/^(cmyk|gray|spot)$/.test(kind) && found.fills.size < 400 && g.fv.length) found.fills.set(`${kind} ${raw || ""} ${g.fv}`, { kind, cs: raw, v: g.fv, name: names?.join(" + ") });
+      pattern(g.fill);
+    };
+    const stroke = () => pattern(g.stroke);
     const show = () => {
       if (g.tr === 3 || g.tr === 7) return;
       if (g.tr !== 1) fill();
@@ -168,7 +174,7 @@ export async function inspect(L, doc, page) {
         case "RG": g.stroke = { kind: "rgb" }; break;
         case "k": g.fill = { kind: "cmyk" }; g.fv = n; break;
         case "K": g.stroke = { kind: "cmyk" }; break;
-        case "cs": g.fill = space(PDFName.of(last() || ""), res); g.fv = g.fill.kind === "cmyk" ? [0, 0, 0, 1] : [0]; break;
+        case "cs": g.fill = space(PDFName.of(last() || ""), res); g.fill.raw = get(res, "ColorSpace")?.get(PDFName.of(last() || "")); g.fv = g.fill.kind === "cmyk" ? [0, 0, 0, 1] : g.fill.kind === "spot" ? g.fill.names.map(() => 1) : [0]; break;
         case "CS": g.stroke = space(PDFName.of(last() || ""), res); break;
         case "sc": case "scn": g.fv = n; if (last()) g.fill = { ...g.fill, kind: "pattern", pat: last() }; break;
         case "SCN": if (last()) g.stroke = { ...g.stroke, kind: "pattern", pat: last() }; break;

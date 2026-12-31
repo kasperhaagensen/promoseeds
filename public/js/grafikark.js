@@ -34,10 +34,53 @@ async function source(file, n = 0, opened) {
   }
   const px = Math.min(6, 3000 / Math.max(W, H)), canvas = document.createElement("canvas");
   canvas.width = Math.ceil(W * px); canvas.height = Math.ceil(H * px);
-  await p.render({ canvas, viewport: p.getViewport({ scale: px / MM, rotation: (p.rotate + turn) % 360 }), background: "#ffffff" }).promise;
+  // Gennemsigtig, så en baggrundsfarve kan ses, hvor grafikken ikke dækker
+  const canvasContext = canvas.getContext("2d", { willReadFrequently: true });
+  await p.render({ canvas, canvasContext, viewport: p.getViewport({ scale: px / MM, rotation: (p.rotate + turn) % 360 }), background: "rgba(0,0,0,0)" }).promise;
   const text = (await p.getTextContent()).items.map((i) => i.str).join("");
   pdf.loadingTask.destroy();
-  return { name: file.name, doc, page, pdflib, m, W, H, box, own: Boolean(b), view: p.view, canvas, text };
+  return { name: file.name, doc, page, pdflib, m, W, H, box, own: Boolean(b), view: p.view, canvas, px, text, fills: [...found.fills.values()].map((f) => ({ ...f, doc })) };
+}
+
+// Tegner farverne med samme program som forhåndsvisningen og læser, hvordan de ser ud på skærmen
+async function look(L, list) {
+  const out = await L.PDFDocument.create(), ctx = out.context, n = Math.ceil(Math.sqrt(list.length)), page = out.addPage([n * 4, n * 4]), spaces = {}, seen = new Map();
+  let body = "";
+  list.forEach((c, i) => { body += `${ink(L, ctx, c, spaces, seen)} ${(i % n) * 4} ${(n - 1 - Math.floor(i / n)) * 4} 4 4 re f\n`; });
+  page.node.set(L.PDFName.of("Resources"), ctx.obj({ ColorSpace: spaces }));
+  page.node.set(L.PDFName.of("Contents"), ctx.register(ctx.flateStream(body)));
+  const pdf = await (await load(new File([await out.save()], "farver.pdf"))).open(), p = await pdf.getPage(1), canvas = document.createElement("canvas");
+  canvas.width = canvas.height = n * 4;
+  await p.render({ canvas, viewport: p.getViewport({ scale: 1 }), background: "#ffffff" }).promise;
+  pdf.loadingTask.destroy();
+  const d = canvas.getContext("2d").getImageData(0, 0, n * 4, n * 4).data;
+  return list.map((_, i) => { const at = ((Math.floor(i / n) * 4 + 2) * n * 4 + (i % n) * 4 + 2) * 4; return [d[at], d[at + 1], d[at + 2]]; });
+}
+// Farven som PDF-ordre. Har den sit eget farverum i filen, følger det med, f.eks. en PANTONE-farve.
+function ink(L, ctx, c, spaces, seen) {
+  const v = c.v.map((x) => Number(x.toFixed(4))).join(" ");
+  if (!c.cs) return c.kind === "gray" ? `0 0 0 ${Number((1 - c.v[0]).toFixed(4))} k` : `${v} k`;
+  if (!seen.has(c.cs)) { const key = `F${seen.size + 1}`; seen.set(c.cs, key); spaces[key] = L.PDFObjectCopier.for(c.doc.context, ctx).copy(c.cs); }
+  return `/${seen.get(c.cs)} cs ${v} scn`;
+}
+// Finder den CMYK-blanding, som ligner farven på skærmen mest. Bruges til billeder, forløb og RGB.
+let grid;
+async function toCmyk(L, rgb) {
+  const best = async (list) => {
+    const seen = list.known || (await look(L, list));
+    let top = 0, low = Infinity;
+    seen.forEach((s, i) => { const cost = s.reduce((sum, x, j) => sum + (x - rgb[j]) ** 2, 0) + 2 * list[i].v.reduce((a, b) => a + b); if (cost < low) { low = cost; top = i; } });
+    return list[top].v;
+  };
+  const cross = (lists) => lists.reduce((all, l) => all.flatMap((a) => l.map((x) => [...a, x])), [[]]).map((v) => ({ v }));
+  if (!grid) {
+    const tens = Array.from({ length: 11 }, (_, i) => i / 10);
+    grid = cross([tens, tens, tens, [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9]]);
+    grid.known = await look(L, grid);
+  }
+  let v = await best(grid);
+  for (const step of [0.05, 0.02, 0.01]) v = await best(cross(v.map((x) => [...new Set([x - step, x, x + step].map((y) => Number(Math.min(1, Math.max(0, y)).toFixed(2))))])));
+  return v;
 }
 
 // Hvilken størrelse passer grafikken bedst til, og er det et helt ark eller én side?
@@ -134,6 +177,7 @@ function show() {
   if (framed()) { g.save(); g.globalAlpha = 0.45; art("front"); g.restore(); }
   g.fillStyle = "#FFFFFF"; g.fillRect(0, -BLEED, s.w, s.h + 2 * BLEED);
   for (const side of SIDES) {
+    if (st.bg[side]) { g.fillStyle = `rgb(${st.bg[side].rgb})`; g.fillRect(...area(side)); }
     if (st[side]) { g.save(); g.beginPath(); g.rect(...area(side)); g.clip(); art(side); g.restore(); continue; }
     g.fillStyle = "#B3401A"; g.font = "600 6px sans-serif"; g.textAlign = "center";
     g.fillText(side === "front" ? T("Vælg forsiden") : T("Vælg bagsiden"), s.w / 2, (side === "front" ? 0.75 : 0.25) * s.h, s.w - 10);
@@ -179,6 +223,16 @@ function controls(l) {
     $(`drej-${side}`).disabled = !st[side];
     $(`drej-${side}`).setAttribute("aria-pressed", st[side]?.turn === 180);
   }
+  for (const side of SIDES) {
+    const b = st.bg[side];
+    $(`pipette-${side}`).setAttribute("aria-pressed", st.pick === side);
+    $(`proeve-${side}`).style.background = b ? `rgb(${b.rgb})` : "";
+    $(`proeve-${side}`).hidden = $(`ingen-${side}`).hidden = !b;
+    const v = b && (b.kind === "gray" ? [0, 0, 0, 1 - b.v[0]] : b.kind === "spot" ? [] : b.v);
+    [..."cmyk"].forEach((k, i) => { const f = $(`${k}-${side}`); if (document.activeElement !== f) f.value = v?.length ? Math.round(v[i] * 100) : ""; });
+    $(`farvenote-${side}`).textContent = st.pick === side ? T("Klik på farven i grafikken.") : st.said[side];
+  }
+  $("ark").style.cursor = st.pick ? "crosshair" : "";
   $("byt").hidden = st.joined;
   $("traek").textContent = framed() ? T("Træk klippehjørnerne på plads på grafikken med mus eller finger, eller brug piletasterne.") : T("Træk grafikken på plads mellem klippehjørnerne med mus eller finger, eller brug piletasterne.");
   const o = st.off[st.sel];
@@ -192,6 +246,52 @@ function controls(l) {
 function shift(dx, dy) {
   const o = st.off[st.sel], sign = st.sel === "frame" && !framed() ? -1 : 1;
   o.x += sign * dx; o.y += sign * dy;
+  show();
+}
+
+// Pipetten: farven under klikket bliver baggrund på den valgte side
+async function pick([x, y]) {
+  const side = st.pick, now = st, from = y > size().h / 2 ? "front" : "back", src = st[from]?.src;
+  const say = (t) => { st.said[side] = t; show(); };
+  if (!src) return;
+  const m = matrix(from), det = m[0] * m[3] - m[1] * m[2], X = x - m[4], Y = y - m[5];
+  const px = Math.floor(((X * m[3] - Y * m[2]) / det) * src.px), py = Math.floor(((Y * m[0] - X * m[1]) / det) * src.px);
+  const g = src.canvas.getContext("2d"), at = g.getImageData(px, py, 1, 1).data;
+  if (at[3] < 250) { $(`farvenote-${side}`).textContent = T("Der er ingen farve her. Klik et andet sted på grafikken."); return; }
+  st.pick = null;
+  say(T("Finder farven …"));
+  const { pdflib: L } = src, rgb = [...at.slice(0, 3)];
+  try {
+    src.seen ||= src.fills.length ? await look(L, src.fills) : [];
+    let hit = -1, low = 4;
+    src.seen.forEach((s, i) => { const d = Math.max(...s.map((v, j) => Math.abs(v - rgb[j]))); if (d < low) { low = d; hit = i; } });
+    let bg, note;
+    if (hit >= 0) {
+      bg = { ...src.fills[hit], rgb: src.seen[hit] };
+      note = bg.kind === "spot" ? T("Farven er {0} fra jeres fil.", bg.name) : T("Farven er hentet direkte fra jeres fil.");
+    } else {
+      // Et lille udsnit, så støj i et billede ikke bestemmer farven
+      const d = g.getImageData(px - 2, py - 2, 5, 5).data, sum = [0, 0, 0];
+      let n = 0;
+      for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 250) { n++; for (const j of [0, 1, 2]) sum[j] += d[i + j]; }
+      const v = await toCmyk(L, sum.map((s) => s / n));
+      bg = { v, rgb: (await look(L, [{ v }]))[0] };
+      note = T("Farven er omregnet til CMYK, fordi den ligger i et billede, et forløb eller er RGB. Ret tallene, hvis I kender de rigtige.");
+    }
+    if (st !== now) return;
+    st.bg[side] = bg;
+    say(note);
+  } catch (e) { console.error(e); if (st === now) say(T("Farven kunne ikke læses. Skriv CMYK-tallene i felterne.")); }
+}
+// CMYK skrevet direkte i felterne
+let typed = 0;
+async function write(side) {
+  const mine = ++typed, now = st, L = (st.front || st.back).src.pdflib;
+  const v = [..."cmyk"].map((k) => Math.min(100, Math.max(0, $(`${k}-${side}`).valueAsNumber || 0)) / 100);
+  const [rgb] = await look(L, [{ v }]);
+  if (mine !== typed || st !== now) return;
+  st.bg[side] = { v, rgb };
+  st.said[side] = "";
   show();
 }
 
@@ -211,7 +311,7 @@ async function build(font, text) {
   const W = s.w + 2 * MARGIN, H = s.h + 2 * MARGIN, page = out.addPage([W * MM, H * MM]);
   // Fra mm på arket til punkter i PDF'en
   const P = [MM, 0, 0, -MM, MARGIN * MM, (MARGIN + s.h) * MM];
-  const forms = new Map(), copiers = new Map(), layers = [], res = { XObject: {}, ExtGState: { O: { Type: "ExtGState", OP: true, op: true, OPM: 1 }, K: { Type: "ExtGState", OP: false, op: false, OPM: 0 } } };
+  const forms = new Map(), copiers = new Map(), layers = [], seen = new Map(), res = { XObject: {}, ColorSpace: {}, ExtGState: { O: { Type: "ExtGState", OP: true, op: true, OPM: 1 }, K: { Type: "ExtGState", OP: false, op: false, OPM: 0 } } };
   let body = "";
   const rect = ([x, y, w, h]) => `${n(P[4] + x * MM)} ${n(P[5] - (y + h) * MM)} ${n(w * MM)} ${n(h * MM)} re`;
   for (const side of SIDES) {
@@ -239,6 +339,8 @@ async function build(font, text) {
       forms.set(src, key);
       res.XObject[key] = ctx.register(form);
     }
+    // Baggrunden ligger bag grafikken og går med ud i beskæringen
+    if (st.bg[side]) body += `q ${ink(L, ctx, st.bg[side], res.ColorSpace, seen)} ${rect(area(side))} f Q\n`;
     body += `q ${rect(area(side))} W n ${chain(src.m, matrix(side), P).map(n).join(" ")} cm /${forms.get(src)} Do Q\n`;
   }
   if ($("plet").checked) body += `q 0 0 0 1 k ${rect([WHITE, -BLEED, 2, 10])} f Q\n`;
@@ -252,7 +354,7 @@ async function build(font, text) {
     body += `q ${white() ? "/K gs 0 0 0 0 k" : "/O gs 0 0 0 1 k"} BT /F1 ${pt()} Tf ${m.map(n).join(" ")} Tm ${hex} Tj ET Q\n`;
   }
   // Klippehjørnerne trykkes på alle plader
-  res.ColorSpace = { R: ctx.obj(["Separation", "All", "DeviceCMYK", { FunctionType: 2, Domain: [0, 1], C0: [0, 0, 0, 0], C1: [1, 1, 1, 1], N: 1 }]) };
+  res.ColorSpace.R = ctx.obj(["Separation", "All", "DeviceCMYK", { FunctionType: 2, Domain: [0, 1], C0: [0, 0, 0, 0], C1: [1, 1, 1, 1], N: 1 }]);
   body += `q /R CS 1 SCN 0.25 w\n${marks().map(([x, y, X, Y]) => `${n(P[4] + x * MM)} ${n(P[5] - y * MM)} m ${n(P[4] + X * MM)} ${n(P[5] - Y * MM)} l S`).join("\n")}\nQ\n`;
   page.node.set(PDFName.of("Resources"), ctx.obj(res));
   page.node.set(PDFName.of("Contents"), ctx.register(ctx.flateStream(body)));
@@ -332,6 +434,7 @@ function listen() {
   const c = $("ark"), at = (e) => { const r = c.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * view.w + view.x, ((e.clientY - r.top) / r.height) * view.h + view.y]; };
   let drag = null;
   c.addEventListener("pointerdown", (e) => {
+    if (st.pick) { pick(at(e)); return; }
     const [x, y] = at(e), l = line(), b = l.text && lineBox(l.text);
     if (b && Math.abs(x - b.x) < b.w / 2 + 2 && Math.abs(y - b.y) < b.h / 2 + 2.5) st.sel = "line";
     else st.sel = st.joined ? "frame" : y > size().h / 2 ? "front" : "back";
@@ -364,11 +467,16 @@ function listen() {
       if (side === "back" && st.joined) $("plet").checked = st.back.turn === 180 || !st.spotted;
       show();
     });
+    $(`pipette-${side}`).addEventListener("click", () => { st.pick = st.pick === side ? null : side; show(); if (st.pick) $("ark").scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+    $(`ingen-${side}`).addEventListener("click", () => { typed++; st.bg[side] = null; st.said[side] = ""; show(); });
+    for (const k of "cmyk") $(`${k}-${side}`).addEventListener("input", () => write(side));
     $(`fil-${side}`).addEventListener("change", (e) => { replace(side, e.target.files[0]); e.target.value = ""; });
   }
   $("byt").addEventListener("click", () => {
     const { front, back } = st;
     put("front", back?.src, back?.whole); put("back", front?.src, front?.whole);
+    st.bg = { front: st.bg.back, back: st.bg.front };
+    st.said = { front: st.said.back, back: st.said.front };
     placeAll(); show();
   });
   $("drej-line").addEventListener("click", () => { st.lineTurn = (st.lineTurn + 180) % 360; show(); });
@@ -380,7 +488,7 @@ function listen() {
 
 // files: én fil, eller forside og bagside. tested: resultatet af testen, når der er én fil.
 export async function open(files, tested) {
-  const next = { size: 0, joined: false, front: null, back: null, off: {}, sel: "frame", lineTurn: 180, spotted: Boolean(tested?.spotted) };
+  const next = { size: 0, joined: false, front: null, back: null, off: {}, sel: "frame", lineTurn: 180, bg: { front: null, back: null }, said: { front: "", back: "" }, pick: null, spotted: Boolean(tested?.spotted) };
   let why, a, b;
   if (files.length > 1) {
     const back = (f) => /bag|back|bak|tausta|rück|achter/i.test(f.name), order = back(files[0]) && !back(files[1]) ? [files[1], files[0]] : files;

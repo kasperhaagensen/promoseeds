@@ -3867,5 +3867,137 @@
   "sv": "Storlek i pt",
   "fi": "Koko, pt",
   "en": "Size in pt"
+ },
+ "Baggrundsfarve": {
+  "no": "Bakgrunnsfarge",
+  "sv": "Bakgrundsfärg",
+  "fi": "Taustaväri",
+  "en": "Background colour"
+ },
+ "Vælg farve fra trykfilen": {
+  "no": "Velg farge fra trykkfilen",
+  "sv": "Välj färg från tryckfilen",
+  "fi": "Valitse väri painotiedostosta",
+  "en": "Choose colour from the print file"
+ },
+ "Vælg baggrundsfarve til forsiden fra trykfilen": {
+  "no": "Velg bakgrunnsfarge til forsiden fra trykkfilen",
+  "sv": "Välj bakgrundsfärg till framsidan från tryckfilen",
+  "fi": "Valitse etupuolen taustaväri painotiedostosta",
+  "en": "Choose background colour for the front from the print file"
+ },
+ "Vælg baggrundsfarve til bagsiden fra trykfilen": {
+  "no": "Velg bakgrunnsfarge til baksiden fra trykkfilen",
+  "sv": "Välj bakgrundsfärg till baksidan från tryckfilen",
+  "fi": "Valitse takapuolen taustaväri painotiedostosta",
+  "en": "Choose background colour for the back from the print file"
+ },
+ "Fjern": {
+  "no": "Fjern",
+  "sv": "Ta bort",
+  "fi": "Poista",
+  "en": "Remove"
+ },
+ "Fjern baggrundsfarven fra forsiden": {
+  "no": "Fjern bakgrunnsfargen fra forsiden",
+  "sv": "Ta bort bakgrundsfärgen från framsidan",
+  "fi": "Poista etupuolen taustaväri",
+  "en": "Remove the background colour from the front"
+ },
+ "Fjern baggrundsfarven fra bagsiden": {
+  "no": "Fjern bakgrunnsfargen fra baksiden",
+  "sv": "Ta bort bakgrundsfärgen från baksidan",
+  "fi": "Poista takapuolen taustaväri",
+  "en": "Remove the background colour from the back"
+ },
+ "Klik på farven i grafikken.": {
+  "no": "Klikk på fargen i grafikken.",
+  "sv": "Klicka på färgen i grafiken.",
+  "fi": "Napsauttakaa väriä grafiikassa.",
+  "en": "Click the colour in the artwork."
+ },
+ "Der er ingen farve her. Klik et andet sted på grafikken.": {
+  "no": "Det er ingen farge her. Klikk et annet sted på grafikken.",
+  "sv": "Det finns ingen färg här. Klicka på ett annat ställe i grafiken.",
+  "fi": "Tässä ei ole väriä. Napsauttakaa toista kohtaa grafiikassa.",
+  "en": "There is no colour here. Click somewhere else on the artwork."
+ },
+ "Finder farven …": {
+  "no": "Finner fargen …",
+  "sv": "Hittar färgen …",
+  "fi": "Haetaan väriä …",
+  "en": "Finding the colour …"
+ },
+ "Farven er {0} fra jeres fil.": {
+  "no": "Fargen er {0} fra filen deres.",
+  "sv": "Färgen är {0} från er fil.",
+  "fi": "Väri on {0} tiedostostanne.",
+  "en": "The colour is {0} from your file."
+ },
+ "Farven er hentet direkte fra jeres fil.": {
+  "no": "Fargen er hentet direkte fra filen deres.",
+  "sv": "Färgen är hämtad direkt från er fil.",
+  "fi": "Väri on otettu suoraan tiedostostanne.",
+  "en": "The colour is taken directly from your file."
+ },
+ "Farven er omregnet til CMYK, fordi den ligger i et billede, et forløb eller er RGB. Ret tallene, hvis I kender de rigtige.": {
+  "no": "Fargen er regnet om til CMYK fordi den ligger i et bilde, en fargeovergang eller er RGB. Rett tallene hvis dere kjenner de riktige.",
+  "sv": "Färgen är omräknad till CMYK eftersom den ligger i en bild, en toning eller är RGB. Ändra siffrorna om ni vet de rätta.",
+  "fi": "Väri on muunnettu CMYK-muotoon, koska se on kuvassa, liukuvärissä tai RGB-muodossa. Korjatkaa luvut, jos tiedätte oikeat.",
+  "en": "The colour has been converted to CMYK because it is in an image, a gradient or is RGB. Correct the numbers if you know the right ones."
+ },
+ "Farven kunne ikke læses. Skriv CMYK-tallene i felterne.": {
+  "no": "Fargen kunne ikke leses. Skriv CMYK-tallene i feltene.",
+  "sv": "Färgen kunde inte läsas. Skriv CMYK-siffrorna i fälten.",
+  "fi": "Väriä ei voitu lukea. Kirjoittakaa CMYK-luvut kenttiin.",
+  "en": "The colour could not be read. Enter the CMYK numbers in the fields."
+ },
+ "C i procent, forsiden": {
+  "no": "C i prosent, forsiden",
+  "sv": "C i procent, framsidan",
+  "fi": "C prosentteina, etupuoli",
+  "en": "C in percent, front"
+ },
+ "C i procent, bagsiden": {
+  "no": "C i prosent, baksiden",
+  "sv": "C i procent, baksidan",
+  "fi": "C prosentteina, takapuoli",
+  "en": "C in percent, back"
+ },
+ "M i procent, forsiden": {
+  "no": "M i prosent, forsiden",
+  "sv": "M i procent, framsidan",
+  "fi": "M prosentteina, etupuoli",
+  "en": "M in percent, front"
+ },
+ "M i procent, bagsiden": {
+  "no": "M i prosent, baksiden",
+  "sv": "M i procent, baksidan",
+  "fi": "M prosentteina, takapuoli",
+  "en": "M in percent, back"
+ },
+ "Y i procent, forsiden": {
+  "no": "Y i prosent, forsiden",
+  "sv": "Y i procent, framsidan",
+  "fi": "Y prosentteina, etupuoli",
+  "en": "Y in percent, front"
+ },
+ "Y i procent, bagsiden": {
+  "no": "Y i prosent, baksiden",
+  "sv": "Y i procent, baksidan",
+  "fi": "Y prosentteina, takapuoli",
+  "en": "Y in percent, back"
+ },
+ "K i procent, forsiden": {
+  "no": "K i prosent, forsiden",
+  "sv": "K i procent, framsidan",
+  "fi": "K prosentteina, etupuoli",
+  "en": "K in percent, front"
+ },
+ "K i procent, bagsiden": {
+  "no": "K i prosent, baksiden",
+  "sv": "K i procent, baksidan",
+  "fi": "K prosentteina, takapuoli",
+  "en": "K in percent, back"
  }
 }

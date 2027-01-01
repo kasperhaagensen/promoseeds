@@ -164,7 +164,7 @@ const isAdmin = async (request, env) => hasSession(request) && (await currentUse
 // Frøene til designværktøjet. hires: fotos i høj opløsning efter produkt, kun til admin.
 export async function seedList(env) {
   const [{ all }, files] = await Promise.all([load(env), photos(env)]), c = catalogue(all), hires = {};
-  for (const p of files) { const v = c.of(p); if (v) (hires[v.id] ||= []).push({ id: p.id, navn: p.name }); }
+  for (const p of files) { const v = c.of(p); if (v) (hires[v.id] ||= []).push({ id: p.id, navn: p.name, b: p.w }); }
   return { hires, list: c.list.filter((v) => v.gruppe === "froeposer").map((v) => { const x = view(v, all[v.id], "da"); return { id: v.id, nr: number(v), navn: x.navn, sort: x.sort, kat: katName(c.kat(v.kat), all, "da"), foto: x.foto }; }) };
 }
 export async function publicPage(request, env, url) {

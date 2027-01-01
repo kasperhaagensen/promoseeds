@@ -367,8 +367,19 @@ async function insert(file, name) {
     note(`${name} er lagt ind.`);
   } catch (e) { console.error(e); note("Billedet kunne ikke lægges op. Prøv igen."); } finally { window.optaget = false; }
 }
-function photos() {
-  const s = seed(), list = s ? [...(s.foto ? [{ url: s.foto, small: s.foto, name: s.navn }] : []), ...(boot.hires[s.id] || []).map((p) => ({ url: `/forhandler/foto/${p.id}`, small: `/forhandler/foto/lille/${p.id}`, name: p.navn }))] : [];
+// Fotoets bredde i punkter. Kendes den ikke i forvejen, måles den på selve fotoet.
+const widths = new Map();
+function widthOf(p) {
+  if (p.w) return p.w;
+  if (!widths.has(p.url)) { const i = new Image(); i.src = p.url; widths.set(p.url, i.decode().then(() => i.naturalWidth, () => { widths.delete(p.url); return 0; })); }
+  return widths.get(p.url);
+}
+// Kun fotos, der holder mindst 210 DPI, når de fylder trykbredden på den valgte pose
+let looking = 0;
+async function photos() {
+  const mine = ++looking, s = seed(), all = s ? [...(s.foto ? [{ url: s.foto, small: s.foto, name: s.navn }] : []), ...(boot.hires[s.id] || []).map((p) => ({ url: `/forhandler/foto/${p.id}`, small: `/forhandler/foto/lille/${p.id}`, name: p.navn, w: p.b }))] : [];
+  const need = ((panel(data).w - 2 * WHITE) / 25.4) * MIN_DPI, wide = await Promise.all(all.map(widthOf)), list = all.filter((_, i) => wide[i] >= need);
+  if (mine !== looking) return;
   $("fotos").replaceChildren(...list.map((p) => {
     const b = document.createElement("button"), i = document.createElement("img");
     b.type = "button"; b.title = b.ariaLabel = `Læg fotoet ${p.name} ind`; i.src = p.small; i.alt = ""; b.append(i);
@@ -378,7 +389,7 @@ function photos() {
     });
     return b;
   }));
-  if (!list.length) $("fotos").textContent = "Der er ikke noget foto af dette frø endnu.";
+  if (!list.length) $("fotos").textContent = `${all.length ? "Vi har ikke et foto af dette frø, der er stort nok til denne pose." : "Der er ikke noget foto af dette frø endnu."}${boot.admin ? ` Læg et foto på mindst ${Math.ceil(need)} punkter i bredden op i fotoarkivet, så kommer det frem her.` : ""}`;
 }
 
 // ---- Trykarket ----
@@ -446,7 +457,7 @@ $("p-size").addEventListener("change", () => {
   const a = panel(data); data.size = Number($("p-size").value);
   const b = panel(data), f = Math.min(b.w / a.w, b.h / a.h);
   for (const s of ["front", "back"]) for (const o of data[s]) { o.x *= b.w / a.w; o.y *= b.h / a.h; if (o.t === "text") o.p = clamp(o.p * f, 3, 300); else { o.w *= f; o.h *= f; } }
-  commit(); everything();
+  commit(); everything(); photos();
 });
 $("email").value = boot.email;
 $("gemform").addEventListener("submit", async (e) => {

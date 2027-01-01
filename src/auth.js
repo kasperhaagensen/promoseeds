@@ -9,7 +9,9 @@ import { subscribe } from "./ubivox.js";
 const COOKIE = "__Host-session";
 const SESSION_HOURS = 12; // længste tid, man kan være logget ind
 const IDLE_MINUTES = 15; // log ud efter så lang tid uden aktivitet (samme tal i public/js/aktiv.js)
-const MIN_LENGTH = 12;
+const MIN_LENGTH = 8; // det samme tal står i felterne i scripts/build-sider.mjs
+const ADMIN_LENGTH = 12;
+const badPassword = (s) => s.length < MIN_LENGTH || s.length > 200 || !/\p{Lu}/u.test(s) || !/\d/.test(s);
 const COST = { N: 16384, r: 8, p: 5 };
 let schemaReady = false;
 
@@ -42,6 +44,15 @@ export async function withDb(env, run) {
         failed_logins int not null default 0,
         locked_until timestamptz,
         created_at timestamptz not null default now())`;
+      await sql`create table if not exists site_customers (
+        id bigserial primary key,
+        name text not null,
+        vat text,
+        phone text,
+        address text,
+        note text,
+        sees_prices boolean not null default false,
+        created_at timestamptz not null default now())`;
       await sql`create table if not exists site_sessions (
         token_hash text primary key,
         user_id bigint not null references site_users(id) on delete cascade,
@@ -52,7 +63,7 @@ export async function withDb(env, run) {
         created_at timestamptz not null default now(),
         expires_at timestamptz not null)`;
       await sql`alter table site_sessions add column if not exists created_at timestamptz not null default now()`;
-      for (const col of ["company text", "name text", "phone text", "approved_at timestamptz", "newsletter text", "language text not null default 'da'"]) {
+      for (const col of ["company text", "name text", "phone text", "approved_at timestamptz", "newsletter text", "language text not null default 'da'", "last_login_at timestamptz", "customer_id bigint references site_customers(id) on delete cascade"]) {
         await sql.unsafe(`alter table site_users add column if not exists ${col}`);
       }
       if (env.ADMIN_EMAIL) {
@@ -83,7 +94,9 @@ export async function currentUser(request, env) {
       where token_hash = ${sha256(token)} and expires_at > now() and expires_at < now() + ${IDLE_MINUTES - 1} * interval '1 minute'
       and created_at > now() - ${SESSION_HOURS} * interval '1 hour'`;
     return (await sql`
-    select u.id, u.email, u.role, u.name, u.company, (u.role = 'admin' or u.approved_at is not null) as approved from site_sessions s join site_users u on u.id = s.user_id
+    select u.id, u.email, u.role, u.name, u.company, (u.role = 'admin' or u.approved_at is not null) as approved,
+      (u.role = 'admin' or u.customer_id is null or c.sees_prices) as sees_prices
+    from site_sessions s join site_users u on u.id = s.user_id left join site_customers c on c.id = u.customer_id
     where s.token_hash = ${sha256(token)} and s.expires_at > now()
       and s.created_at > now() - ${SESSION_HOURS} * interval '1 hour'`)[0] || null;
   });
@@ -110,7 +123,7 @@ async function login(request, env, data) {
       return go(request, "/forhandler/login/?svar=forkert");
     }
     const token = randomBytes(32).toString("base64url");
-    await sql`update site_users set failed_logins = 0, locked_until = null where id = ${user.id}`;
+    await sql`update site_users set failed_logins = 0, locked_until = null, last_login_at = now() where id = ${user.id}`;
     await sql`delete from site_sessions where expires_at < now()`;
     await sql`insert into site_sessions (token_hash, user_id, expires_at)
       values (${sha256(token)}, ${user.id}, now() + ${IDLE_MINUTES} * interval '1 minute')`;
@@ -124,6 +137,16 @@ async function logout(request, env) {
   return go(request, "/forhandler/login/?svar=ud", { "Set-Cookie": cookie("", 0) });
 }
 
+// Et link til at vælge adgangskode. Brugerens ældre links holder op med at virke.
+export async function createLink(sql, userId, hours) {
+  const token = randomBytes(32).toString("base64url");
+  await sql.begin(async (tx) => {
+    await tx`delete from site_password_links where user_id = ${userId}`;
+    await tx`insert into site_password_links (token_hash, user_id, expires_at) values (${sha256(token)}, ${userId}, now() + ${hours} * interval '1 hour')`;
+  });
+  return token;
+}
+
 async function sendLink(origin, env, email, lang) {
   await withDb(env, async (sql) => {
     const token = randomBytes(32).toString("base64url");
@@ -135,7 +158,6 @@ async function sendLink(origin, env, email, lang) {
         select 1 from site_password_links l where l.user_id = u.id and l.created_at > now() - interval '2 minutes')
       returning user_id`;
     if (!user) return;
-    await sql`delete from site_password_links where user_id = ${user.user_id} and token_hash <> ${sha256(token)}`;
     try {
       await env.EMAIL.send({
         from: { email: env.CONTACT_FROM, name: "Promo Seeds" },
@@ -147,19 +169,25 @@ async function sendLink(origin, env, email, lang) {
       await sql`delete from site_password_links where token_hash = ${sha256(token)}`;
       throw err;
     }
+    // Først når mailen er sendt, så en invitation ikke går i stykker, hvis den fejler
+    await sql`delete from site_password_links where user_id = ${user.user_id} and token_hash <> ${sha256(token)}`;
   });
 }
 
 async function setPassword(request, env, data) {
   const password = String(data.password || "");
   const token = String(data.token || "");
-  if (password.length < MIN_LENGTH || password.length > 200) return go(request, `/forhandler/adgangskode/?svar=kort#${encodeURIComponent(token)}`);
+  if (badPassword(password)) return go(request, `/forhandler/adgangskode/?svar=kort#${encodeURIComponent(token)}`);
   if (password !== data.gentag) return go(request, `/forhandler/adgangskode/?svar=forskellig#${encodeURIComponent(token)}`);
   const hash = await hashPassword(password);
   return withDb(env, (sql) => sql.begin(async (tx) => {
+    const [boss] = await tx`select 1 from site_password_links l join site_users u on u.id = l.user_id
+      where l.token_hash = ${sha256(token)} and u.role = 'admin' and now() is not null`;
+    if (boss && password.length < ADMIN_LENGTH) return go(request, `/forhandler/adgangskode/?svar=admin#${encodeURIComponent(token)}`);
     const [link] = await tx`delete from site_password_links where token_hash = ${sha256(token)} and expires_at > now() returning user_id`;
     if (!link) return go(request, "/forhandler/login/?svar=udloebet");
     await tx`update site_users set password_hash = ${hash}, failed_logins = 0, locked_until = null where id = ${link.user_id}`;
+    await tx`delete from site_password_links where user_id = ${link.user_id}`;
     await tx`delete from site_sessions where user_id = ${link.user_id}`;
     return go(request, "/forhandler/login/?svar=gemt");
   }));
@@ -179,7 +207,7 @@ async function signup(request, env, ctx, data, recordSubscribe) {
   const password = String(data.password || "");
   if (!company || !name || !email) return back("mangler");
   if (!EMAIL_RE.test(email) || email.length > 254) return back("ugyldig");
-  if (password.length < MIN_LENGTH || password.length > 200) return back("kort");
+  if (badPassword(password)) return back("kort");
   const lang = langOf(request);
   const hash = await hashPassword(password);
   const [user] = await withDb(env, (sql) => sql`

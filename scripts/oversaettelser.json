@@ -429,23 +429,11 @@
   "fi": "Valikko",
   "en": "Menu"
  },
- "Om Promo Seeds": {
-  "no": "Om Promo Seeds",
-  "sv": "Om Promo Seeds",
-  "fi": "Tietoa Promo Seedsistä",
-  "en": "About Promo Seeds"
- },
  "Kontakt": {
   "no": "Kontakt",
   "sv": "Kontakt",
   "fi": "Yhteystiedot",
   "en": "Contact"
- },
- "Cookies": {
-  "no": "Informasjonskapsler",
-  "sv": "Cookies",
-  "fi": "Evästeet",
-  "en": "Cookies"
  },
  "Grøntsager og bær, som modtageren selv kan så. Vælg den sort, der passer til jeres budskab.": {
   "no": "Grønnsaker og bær som mottakeren kan så selv. Velg sorten som passer til budskapet deres.",
@@ -2307,12 +2295,6 @@
   "fi": "Valitse salasana jälleenmyyjän kirjautumiseen.",
   "en": "Choose a password for the reseller login."
  },
- "Brug mindst 12 tegn, og brug ikke en adgangskode, I har andre steder.": {
-  "no": "Bruk minst 12 tegn, og ikke bruk et passord dere har andre steder.",
-  "sv": "Använd minst 12 tecken och inte ett lösenord som ni har på andra ställen.",
-  "fi": "Käytä vähintään 12 merkkiä äläkä käytä muualla käytössä olevaa salasanaa.",
-  "en": "Use at least 12 characters, and do not use a password you have elsewhere."
- },
  "Ny adgangskode": {
   "no": "Nytt passord",
   "sv": "Nytt lösenord",
@@ -2330,12 +2312,6 @@
   "sv": "Spara lösenord",
   "fi": "Tallenna salasana",
   "en": "Save password"
- },
- "Adgangskoden skal være på mindst 12 tegn.": {
-  "no": "Passordet må ha minst 12 tegn.",
-  "sv": "Lösenordet måste ha minst 12 tecken.",
-  "fi": "Salasanassa on oltava vähintään 12 merkkiä.",
-  "en": "The password must be at least 12 characters."
  },
  "De to adgangskoder er ikke ens.": {
   "no": "De to passordene er ikke like.",
@@ -2366,12 +2342,6 @@
   "sv": "Telefon (valfritt)",
   "fi": "Puhelin (valinnainen)",
   "en": "Phone (optional)"
- },
- "Vælg adgangskode (mindst 12 tegn)": {
-  "no": "Velg passord (minst 12 tegn)",
-  "sv": "Välj lösenord (minst 12 tecken)",
-  "fi": "Valitse salasana (vähintään 12 merkkiä)",
-  "en": "Choose password (at least 12 characters)"
  },
  "Når I opretter jer, bliver e-mailen også tilmeldt Promo Seeds' nyhedsbrev. I får en mail, hvor I bekræfter tilmeldingen, og I kan altid afmelde jer igen.": {
   "no": "Når dere registrerer dere, blir e-posten også påmeldt nyhetsbrevet fra Promo Seeds. Dere får en e-post der dere bekrefter påmeldingen, og dere kan alltid melde dere av igjen.",
@@ -2606,12 +2576,6 @@
   "sv": "Gå till startsidan för återförsäljare",
   "fi": "Siirry jälleenmyyjien etusivulle",
   "en": "Go to the reseller front page"
- },
- "Forhandlere": {
-  "no": "Forhandlere",
-  "sv": "Återförsäljare",
-  "fi": "Jälleenmyyjät",
-  "en": "Resellers"
  },
  "Læg filer op": {
   "no": "Last opp filer",
@@ -3175,12 +3139,6 @@
   "sv": "Ingen väntar just nu.",
   "fi": "Kukaan ei odota juuri nyt.",
   "en": "No one is waiting right now."
- },
- "Godkendte": {
-  "no": "Godkjente",
-  "sv": "Godkända",
-  "fi": "Hyväksytyt",
-  "en": "Approved"
  },
  "Godkend": {
   "no": "Godkjenn",
@@ -4167,5 +4125,310 @@
   "sv": "Ångrat. Baksidan är som den var förut.",
   "fi": "Kumottu. Takapuoli on kuten ennen.",
   "en": "Undone. The back is as it was before."
+ },
+ "Brug mindst 8 tegn med både bogstaver og tal og mindst ét stort bogstav. Brug ikke en adgangskode, I har andre steder.": {
+  "no": "Bruk minst 8 tegn med både bokstaver og tall og minst én stor bokstav. Ikke bruk et passord dere har andre steder.",
+  "sv": "Använd minst 8 tecken med både bokstäver och siffror och minst en stor bokstav. Använd inte ett lösenord som ni har på andra ställen.",
+  "fi": "Käytä vähintään 8 merkkiä, joissa on sekä kirjaimia että numeroita ja vähintään yksi iso kirjain. Älä käytä muualla käytössä olevaa salasanaa.",
+  "en": "Use at least 8 characters with both letters and numbers and at least one capital letter. Do not use a password you have elsewhere."
+ },
+ "Mindst 8 tegn med både bogstaver og tal og mindst ét stort bogstav": {
+  "no": "Minst 8 tegn med både bokstaver og tall og minst én stor bokstav",
+  "sv": "Minst 8 tecken med både bokstäver och siffror och minst en stor bokstav",
+  "fi": "Vähintään 8 merkkiä, sekä kirjaimia että numeroita ja vähintään yksi iso kirjain",
+  "en": "At least 8 characters with both letters and numbers and at least one capital letter"
+ },
+ "Adgangskoden skal være på mindst 8 tegn og have både bogstaver og tal og mindst ét stort bogstav.": {
+  "no": "Passordet må ha minst 8 tegn med både bokstaver og tall og minst én stor bokstav.",
+  "sv": "Lösenordet måste ha minst 8 tecken med både bokstäver och siffror och minst en stor bokstav.",
+  "fi": "Salasanassa on oltava vähintään 8 merkkiä, sekä kirjaimia että numeroita ja vähintään yksi iso kirjain.",
+  "en": "The password must be at least 8 characters with both letters and numbers and at least one capital letter."
+ },
+ "Administratorens adgangskode skal være på mindst 12 tegn.": {
+  "no": "Administratorens passord må ha minst 12 tegn.",
+  "sv": "Administratörens lösenord måste ha minst 12 tecken.",
+  "fi": "Ylläpitäjän salasanassa on oltava vähintään 12 merkkiä.",
+  "en": "The administrator's password must be at least 12 characters."
+ },
+ "Vælg adgangskode (mindst 8 tegn med bogstaver, tal og et stort bogstav)": {
+  "no": "Velg passord (minst 8 tegn med bokstaver, tall og én stor bokstav)",
+  "sv": "Välj lösenord (minst 8 tecken med bokstäver, siffror och en stor bokstav)",
+  "fi": "Valitse salasana (vähintään 8 merkkiä: kirjaimia, numeroita ja yksi iso kirjain)",
+  "en": "Choose password (at least 8 characters with letters, numbers and a capital letter)"
+ },
+ "Kundeliste": {
+  "no": "Kundeliste",
+  "sv": "Kundlista",
+  "fi": "Asiakasluettelo",
+  "en": "Customer list"
+ },
+ "Nye forhandlere": {
+  "no": "Nye forhandlere",
+  "sv": "Nya återförsäljare",
+  "fi": "Uudet jälleenmyyjät",
+  "en": "New resellers"
+ },
+ "Kun du som administrator kan se listen. Vælg en kunde for at rette oplysninger og styre brugerne.": {
+  "no": "Bare du som administrator kan se listen. Velg en kunde for å endre opplysninger og styre brukerne.",
+  "sv": "Bara du som administratör kan se listan. Välj en kund för att ändra uppgifter och hantera användarna.",
+  "fi": "Vain sinä ylläpitäjänä näet luettelon. Valitse asiakas, kun haluat muokata tietoja ja hallita käyttäjiä.",
+  "en": "Only you as administrator can see the list. Choose a customer to edit details and manage the users."
+ },
+ "Opret ny kunde": {
+  "no": "Opprett ny kunde",
+  "sv": "Skapa ny kund",
+  "fi": "Luo uusi asiakas",
+  "en": "Create new customer"
+ },
+ "CVR-nummer": {
+  "no": "Organisasjonsnummer",
+  "sv": "Organisationsnummer",
+  "fi": "Y-tunnus",
+  "en": "Company registration number"
+ },
+ "Telefon": {
+  "no": "Telefon",
+  "sv": "Telefon",
+  "fi": "Puhelin",
+  "en": "Phone"
+ },
+ "Adresse": {
+  "no": "Adresse",
+  "sv": "Adress",
+  "fi": "Osoite",
+  "en": "Address"
+ },
+ "Note, som kun du kan se": {
+  "no": "Notat som bare du kan se",
+  "sv": "Anteckning som bara du kan se",
+  "fi": "Muistiinpano, jonka vain sinä näet",
+  "en": "Note that only you can see"
+ },
+ "Kundens brugere må se forhandlerpriserne.": {
+  "no": "Kundens brukere kan se forhandlerprisene.",
+  "sv": "Kundens användare får se återförsäljarpriserna.",
+  "fi": "Asiakkaan käyttäjät saavat nähdä jälleenmyyjähinnat.",
+  "en": "The customer's users may see the reseller prices."
+ },
+ "Opret kunde": {
+  "no": "Opprett kunde",
+  "sv": "Skapa kund",
+  "fi": "Luo asiakas",
+  "en": "Create customer"
+ },
+ "Ingen kunder endnu.": {
+  "no": "Ingen kunder ennå.",
+  "sv": "Inga kunder ännu.",
+  "fi": "Ei vielä asiakkaita.",
+  "en": "No customers yet."
+ },
+ "Ingen kunder passer til søgningen.": {
+  "no": "Ingen kunder passer til søket.",
+  "sv": "Inga kunder matchar sökningen.",
+  "fi": "Haku ei löytänyt asiakkaita.",
+  "en": "No customers match the search."
+ },
+ "Søg efter kunde, bruger eller e-mail": {
+  "no": "Søk etter kunde, bruker eller e-post",
+  "sv": "Sök efter kund, användare eller e-post",
+  "fi": "Hae asiakasta, käyttäjää tai sähköpostia",
+  "en": "Search for customer, user or email"
+ },
+ "# bruger": {
+  "no": "# bruker",
+  "sv": "# användare",
+  "fi": "# käyttäjä",
+  "en": "# user"
+ },
+ "# brugere": {
+  "no": "# brukere",
+  "sv": "# användare",
+  "fi": "# käyttäjää",
+  "en": "# users"
+ },
+ "Ser ikke forhandlerpriser": {
+  "no": "Ser ikke forhandlerpriser",
+  "sv": "Ser inte återförsäljarpriser",
+  "fi": "Ei näe jälleenmyyjähintoja",
+  "en": "Cannot see reseller prices"
+ },
+ "Ser forhandlerpriser": {
+  "no": "Ser forhandlerpriser",
+  "sv": "Ser återförsäljarpriser",
+  "fi": "Näkee jälleenmyyjähinnat",
+  "en": "Can see reseller prices"
+ },
+ "Tilbage til kundelisten": {
+  "no": "Tilbake til kundelisten",
+  "sv": "Tillbaka till kundlistan",
+  "fi": "Takaisin asiakasluetteloon",
+  "en": "Back to the customer list"
+ },
+ "Kunden er oprettet. Nu kan du tilføje brugere.": {
+  "no": "Kunden er opprettet. Nå kan du legge til brukere.",
+  "sv": "Kunden är skapad. Nu kan du lägga till användare.",
+  "fi": "Asiakas on luotu. Nyt voit lisätä käyttäjiä.",
+  "en": "The customer has been created. You can now add users."
+ },
+ "Brugere": {
+  "no": "Brukere",
+  "sv": "Användare",
+  "fi": "Käyttäjät",
+  "en": "Users"
+ },
+ "Kunden har ingen brugere endnu.": {
+  "no": "Kunden har ingen brukere ennå.",
+  "sv": "Kunden har inga användare ännu.",
+  "fi": "Asiakkaalla ei ole vielä käyttäjiä.",
+  "en": "The customer has no users yet."
+ },
+ "Tilføj bruger": {
+  "no": "Legg til bruker",
+  "sv": "Lägg till användare",
+  "fi": "Lisää käyttäjä",
+  "en": "Add user"
+ },
+ "Brugeren får et link og vælger selv sin adgangskode første gang.": {
+  "no": "Brukeren får en lenke og velger selv passordet sitt første gang.",
+  "sv": "Användaren får en länk och väljer själv sitt lösenord första gången.",
+  "fi": "Käyttäjä saa linkin ja valitsee itse salasanansa ensimmäisellä kerralla.",
+  "en": "The user gets a link and chooses their own password the first time."
+ },
+ "Sprog": {
+  "no": "Språk",
+  "sv": "Språk",
+  "fi": "Kieli",
+  "en": "Language"
+ },
+ "Dansk": "=",
+ "Svenska": "=",
+ "Norsk": "=",
+ "Suomi": "=",
+ "English": "=",
+ "Oplysninger": {
+  "no": "Opplysninger",
+  "sv": "Uppgifter",
+  "fi": "Tiedot",
+  "en": "Details"
+ },
+ "Gem": {
+  "no": "Lagre",
+  "sv": "Spara",
+  "fi": "Tallenna",
+  "en": "Save"
+ },
+ "Slet kunde": {
+  "no": "Slett kunde",
+  "sv": "Ta bort kund",
+  "fi": "Poista asiakas",
+  "en": "Delete customer"
+ },
+ "Kunden og alle kundens brugere bliver slettet. Det kan ikke fortrydes.": {
+  "no": "Kunden og alle kundens brukere blir slettet. Det kan ikke angres.",
+  "sv": "Kunden och alla kundens användare tas bort. Det går inte att ångra.",
+  "fi": "Asiakas ja kaikki asiakkaan käyttäjät poistetaan. Tätä ei voi kumota.",
+  "en": "The customer and all of the customer's users will be deleted. This cannot be undone."
+ },
+ "Ja, slet kunden": {
+  "no": "Ja, slett kunden",
+  "sv": "Ja, ta bort kunden",
+  "fi": "Kyllä, poista asiakas",
+  "en": "Yes, delete the customer"
+ },
+ "Kunden er gemt.": {
+  "no": "Kunden er lagret.",
+  "sv": "Kunden är sparad.",
+  "fi": "Asiakas on tallennettu.",
+  "en": "The customer has been saved."
+ },
+ "Kunden og kundens brugere er slettet.": {
+  "no": "Kunden og kundens brukere er slettet.",
+  "sv": "Kunden och kundens användare är borttagna.",
+  "fi": "Asiakas ja asiakkaan käyttäjät on poistettu.",
+  "en": "The customer and the customer's users have been deleted."
+ },
+ "Skriv kundens navn.": {
+  "no": "Skriv kundens navn.",
+  "sv": "Skriv kundens namn.",
+  "fi": "Kirjoita asiakkaan nimi.",
+  "en": "Enter the customer's name."
+ },
+ "Skriv brugerens navn og en rigtig e-mailadresse.": {
+  "no": "Skriv brukerens navn og en riktig e-postadresse.",
+  "sv": "Skriv användarens namn och en riktig e-postadress.",
+  "fi": "Kirjoita käyttäjän nimi ja oikea sähköpostiosoite.",
+  "en": "Enter the user's name and a valid email address."
+ },
+ "Der findes allerede en bruger med den e-mail.": {
+  "no": "Det finnes allerede en bruker med den e-posten.",
+  "sv": "Det finns redan en användare med den e-postadressen.",
+  "fi": "Tällä sähköpostilla on jo käyttäjä.",
+  "en": "There is already a user with that email."
+ },
+ "Brugeren har fået en mail med et link, hvor de selv vælger adgangskode.": {
+  "no": "Brukeren har fått en e-post med en lenke der de selv velger passord.",
+  "sv": "Användaren har fått ett mejl med en länk där de själva väljer lösenord.",
+  "fi": "Käyttäjä on saanut sähköpostin, jossa on linkki oman salasanan valitsemiseen.",
+  "en": "The user has received an email with a link to choose their own password."
+ },
+ "Link til at vælge adgangskode": {
+  "no": "Lenke for å velge passord",
+  "sv": "Länk för att välja lösenord",
+  "fi": "Linkki salasanan valitsemiseen",
+  "en": "Link to choose a password"
+ },
+ "Linket virker i # dage og kan bruges én gang. Det bliver kun vist her nu.": {
+  "no": "Lenken virker i # dager og kan brukes én gang. Den vises bare her nå.",
+  "sv": "Länken gäller i # dagar och kan användas en gång. Den visas bara här nu.",
+  "fi": "Linkki on voimassa # päivää ja sitä voi käyttää yhden kerran. Se näytetään vain nyt tässä.",
+  "en": "The link works for # days and can be used once. It is only shown here now."
+ },
+ "Har valgt adgangskode": {
+  "no": "Har valgt passord",
+  "sv": "Har valt lösenord",
+  "fi": "On valinnut salasanan",
+  "en": "Has chosen a password"
+ },
+ "Har ikke valgt adgangskode endnu": {
+  "no": "Har ikke valgt passord ennå",
+  "sv": "Har inte valt lösenord ännu",
+  "fi": "Ei ole vielä valinnut salasanaa",
+  "en": "Has not chosen a password yet"
+ },
+ "Sidst logget ind": {
+  "no": "Sist logget inn",
+  "sv": "Senast inloggad",
+  "fi": "Kirjautunut viimeksi",
+  "en": "Last logged in"
+ },
+ "Lav nyt link til adgangskode": {
+  "no": "Lag ny lenke til passord",
+  "sv": "Skapa ny länk för lösenord",
+  "fi": "Luo uusi salasanalinkki",
+  "en": "Create new password link"
+ },
+ "Mailen kunne ikke sendes. Kopiér linket, og send det selv til brugeren.": {
+  "no": "E-posten kunne ikke sendes. Kopier lenken og send den selv til brukeren.",
+  "sv": "Mejlet kunde inte skickas. Kopiera länken och skicka den själv till användaren.",
+  "fi": "Sähköpostia ei voitu lähettää. Kopioi linkki ja lähetä se itse käyttäjälle.",
+  "en": "The email could not be sent. Copy the link and send it to the user yourself."
+ },
+ "Godkendte forhandlere står i kundelisten": {
+  "no": "Godkjente forhandlere står i kundelisten",
+  "sv": "Godkända återförsäljare finns i kundlistan",
+  "fi": "Hyväksytyt jälleenmyyjät ovat asiakasluettelossa",
+  "en": "Approved resellers are in the customer list"
+ },
+ "Kunde": {
+  "no": "Kunde",
+  "sv": "Kund",
+  "fi": "Asiakas",
+  "en": "Customer"
+ },
+ "Opret som ny kunde": {
+  "no": "Opprett som ny kunde",
+  "sv": "Skapa som ny kund",
+  "fi": "Luo uutena asiakkaana",
+  "en": "Create as new customer"
  }
 }

@@ -90,7 +90,7 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <label>Namn<input name="navn" required maxlength="120" autocomplete="name"></label>
 <label>E-post<input name="email" type="email" required maxlength="254" autocomplete="username"></label>
 <label>Telefon (valfritt)<input name="telefon" type="tel" maxlength="40" autocomplete="tel"></label>
-<label>Välj lösenord (minst 12 tecken)<input name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></label>
+<label>Välj lösenord (minst 8 tecken med bokstäver, siffror och en stor bokstav)<input name="password" type="password" required minlength="8" maxlength="200" pattern="(?=.*\d)(?=.*\p{Lu}).*" title="Minst 8 tecken med både bokstäver och siffror och minst en stor bokstav" autocomplete="new-password"></label>
 <div style="position: absolute; left: -9999px" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Lämna fältet tomt"></div>
 <p style="margin: 0; font-size: 15px; color: #3A4D40">När ni registrerar er anmäls e-postadressen även till Promo Seeds nyhetsbrev. Ni får ett mejl där ni bekräftar anmälan, och ni kan alltid avsluta den igen.</p>
 <button class="knap" type="submit">Registrera oss som återförsäljare</button>
@@ -98,7 +98,7 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 </div>
 <p style="margin: 24px 0 0">Har ni redan ett konto? <a href="/sv/forhandler/login/" style="font-weight: 600">Logga in</a>.</p>
 <script>(function () {
-  var ok = {}, fejl = {"mangler":"Fyll i företag, namn och e-post.","ugyldig":"E-postadressen ser inte rätt ut. Försök igen.","kort":"Lösenordet måste ha minst 12 tecken.","vent":"Du har försökt för många gånger. Vänta en minut och försök igen.","fejl":"Något gick fel. Försök igen senare."};
+  var ok = {}, fejl = {"mangler":"Fyll i företag, namn och e-post.","ugyldig":"E-postadressen ser inte rätt ut. Försök igen.","kort":"Lösenordet måste ha minst 8 tecken med både bokstäver och siffror och minst en stor bokstav.","vent":"Du har försökt för många gånger. Vänta en minut och försök igen.","fejl":"Något gick fel. Försök igen senare."};
   var kode = new URLSearchParams(location.search).get('svar');
   var felt = document.getElementById('svar');
   if (Object.prototype.hasOwnProperty.call(ok, kode)) felt.textContent = ok[kode];
@@ -126,7 +126,7 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 </div>
 <div>
 <div style="color: #FFFFFF; font-weight: 600; margin-bottom: 10px">Meny</div>
-<div style="display: flex; flex-direction: column; gap: 4px"><a href="#" style="color: #DCE6D6">Om Promo Seeds</a><a href="/sv/kontakt/" style="color: #DCE6D6">Kontakt</a><a href="#" style="color: #DCE6D6">Cookies</a></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><a href="/sv/kontakt/" style="color: #DCE6D6">Kontakt</a></div>
 </div>
 </div>
 <div style="max-width: 1240px; margin: 0 auto; padding: 20px 24px 32px; border-top: 1px solid #2F4A38; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px">

@@ -90,7 +90,7 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <label>Name<input name="navn" required maxlength="120" autocomplete="name"></label>
 <label>Email<input name="email" type="email" required maxlength="254" autocomplete="username"></label>
 <label>Phone (optional)<input name="telefon" type="tel" maxlength="40" autocomplete="tel"></label>
-<label>Choose password (at least 12 characters)<input name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></label>
+<label>Choose password (at least 8 characters with letters, numbers and a capital letter)<input name="password" type="password" required minlength="8" maxlength="200" pattern="(?=.*\d)(?=.*\p{Lu}).*" title="At least 8 characters with both letters and numbers and at least one capital letter" autocomplete="new-password"></label>
 <div style="position: absolute; left: -9999px" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Leave the field empty"></div>
 <p style="margin: 0; font-size: 15px; color: #3A4D40">When you sign up, the email is also subscribed to the Promo Seeds newsletter. You will receive an email to confirm the subscription, and you can always unsubscribe again.</p>
 <button class="knap" type="submit">Sign up as a reseller</button>
@@ -98,7 +98,7 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 </div>
 <p style="margin: 24px 0 0">Already have a user? <a href="/en/forhandler/login/" style="font-weight: 600">Log in</a>.</p>
 <script>(function () {
-  var ok = {}, fejl = {"mangler":"Fill in company, name and email.","ugyldig":"The email address does not look right. Try again.","kort":"The password must be at least 12 characters.","vent":"You have tried too many times. Wait a minute and try again.","fejl":"Something went wrong. Try again later."};
+  var ok = {}, fejl = {"mangler":"Fill in company, name and email.","ugyldig":"The email address does not look right. Try again.","kort":"The password must be at least 8 characters with both letters and numbers and at least one capital letter.","vent":"You have tried too many times. Wait a minute and try again.","fejl":"Something went wrong. Try again later."};
   var kode = new URLSearchParams(location.search).get('svar');
   var felt = document.getElementById('svar');
   if (Object.prototype.hasOwnProperty.call(ok, kode)) felt.textContent = ok[kode];
@@ -126,7 +126,7 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 </div>
 <div>
 <div style="color: #FFFFFF; font-weight: 600; margin-bottom: 10px">Menu</div>
-<div style="display: flex; flex-direction: column; gap: 4px"><a href="#" style="color: #DCE6D6">About Promo Seeds</a><a href="/en/kontakt/" style="color: #DCE6D6">Contact</a><a href="#" style="color: #DCE6D6">Cookies</a></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><a href="/en/kontakt/" style="color: #DCE6D6">Contact</a></div>
 </div>
 </div>
 <div style="max-width: 1240px; margin: 0 auto; padding: 20px 24px 32px; border-top: 1px solid #2F4A38; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px">

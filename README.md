@@ -71,7 +71,8 @@ Det kræver i Cloudflare under Compute → Email Service:
 - `public/js/grafikark.js` ("Gør filen klar") samler forside og bagside, placerer klippehjørner, sætter NL-nummer og Lot nr. ind (3 pt, kan ændres) og laver PDF'en i browseren. Verdana må ikke ligge på siden, så den hentes fra brugerens computer (Chrome og Edge). Ellers bruges DejaVu Sans.
 - `public/js/rgb-cmyk.js` omregner RGB til CMYK i browseren med tabellen `public/js/pdf/rgb-fogra39.bin`, som laves af `scripts/lav-farvetabel.py`. Skift profilen dér, hvis trykkeriet kræver en anden.
 - `src/forlaeng.js` og `public/js/forlaeng.js`: prøve for admin, hvor AI (Workers AI, FLUX.2 klein 9B) forlænger grafikken ud til trykkanten. Højst 5 billeder om dagen, så det holder sig inden for den gratis kvote.
-- Mails til forhandlere (godkendelse og glemt adgangskode) kræver Workers Paid. På Workers Free sendes der kun til bekræftede adresser.
+- Kundelisten ligger på `/forhandler/kunder/` og kan kun ses af admin. En kunde kan have flere brugere. Nye brugere får et engangslink (14 dage) og vælger selv adgangskode: mindst 8 tegn med bogstaver, tal og et stort bogstav, og mindst 12 tegn for admin (`src/auth.js`).
+- Mails til forhandlere (invitation, godkendelse og glemt adgangskode) kræver Workers Paid. På Workers Free sendes der kun til bekræftede adresser.
 
 ## Udrulning
 

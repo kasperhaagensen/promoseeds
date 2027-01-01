@@ -11,6 +11,16 @@ create table if not exists newsletter_subscribers (
 );
 
 -- Forhandlerlogin. Oprettes automatisk ved første besøg (src/auth.js).
+create table if not exists site_customers ( -- kundelisten, kun for admin (src/kunder.js)
+  id bigserial primary key,
+  name text not null,
+  vat text,
+  phone text,
+  address text,
+  note text,
+  sees_prices boolean not null default false,
+  created_at timestamptz not null default now()
+);
 create table if not exists site_users (
   id bigserial primary key,
   email text not null unique,
@@ -24,7 +34,9 @@ create table if not exists site_users (
   phone text,
   approved_at timestamptz, -- tom, indtil admin har godkendt
   newsletter text,
-  language text not null default 'da'
+  language text not null default 'da',
+  last_login_at timestamptz,
+  customer_id bigint references site_customers(id) on delete cascade
 );
 create table if not exists site_sessions (
   token_hash text primary key,

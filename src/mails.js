@@ -52,6 +52,58 @@ If you did not ask for this, you can ignore this email.
 Promo Seeds
 `],
   },
+  invitation: {
+    da: ["Din adgang til Promo Seeds", `Hej {navn}
+
+Du har fået en bruger hos Promo Seeds. Åbn linket, og vælg din egen adgangskode:
+{link}
+
+Linket virker i {dage} dage og kan bruges én gang. Derefter logger du ind med din e-mail og adgangskode.
+
+Venlig hilsen
+Promo Seeds
+`],
+    no: ["Din tilgang til Promo Seeds", `Hei {navn}
+
+Du har fått en bruker hos Promo Seeds. Åpne lenken og velg ditt eget passord:
+{link}
+
+Lenken virker i {dage} dager og kan brukes én gang. Deretter logger du inn med e-post og passord.
+
+Vennlig hilsen
+Promo Seeds
+`],
+    sv: ["Din åtkomst till Promo Seeds", `Hej {navn}
+
+Du har fått en användare hos Promo Seeds. Öppna länken och välj ditt eget lösenord:
+{link}
+
+Länken gäller i {dage} dagar och kan användas en gång. Därefter loggar du in med din e-post och ditt lösenord.
+
+Vänliga hälsningar
+Promo Seeds
+`],
+    fi: ["Käyttäjätunnuksesi Promo Seedsiin", `Hei {navn}
+
+Sinulle on luotu käyttäjä Promo Seedsiin. Avaa linkki ja valitse oma salasanasi:
+{link}
+
+Linkki on voimassa {dage} päivää, ja sitä voi käyttää yhden kerran. Sen jälkeen kirjaudut sisään sähköpostilla ja salasanalla.
+
+Ystävällisin terveisin
+Promo Seeds
+`],
+    en: ["Your access to Promo Seeds", `Hello {navn}
+
+A user has been created for you at Promo Seeds. Open the link and choose your own password:
+{link}
+
+The link works for {dage} days and can be used once. After that, log in with your email and password.
+
+Kind regards
+Promo Seeds
+`],
+  },
   godkendt: {
     da: ["I er godkendt som forhandler hos Promo Seeds", `Hej {navn}
 

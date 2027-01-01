@@ -131,7 +131,7 @@ export default {
     if (/^\/api\/(login|logud|aktiv|adgangskode(\/link)?|forhandler\/opret)$/.test(url.pathname)) {
       return auth(request, env, ctx, recordSubscribe);
     }
-    if (/^\/((no|sv|fi|en)\/)?forhandler(\/|$)|^\/(api\/(arkiv|brugere|ai)(\/|$))/.test(url.pathname)) return dealer(request, env);
+    if (/^\/((no|sv|fi|en)\/)?forhandler(\/|$)|^\/(api\/(arkiv|brugere|kunder|ai)(\/|$))/.test(url.pathname)) return dealer(request, env);
     if (url.pathname === "/api/kontakt") {
       if (request.method !== "POST") {
         return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });

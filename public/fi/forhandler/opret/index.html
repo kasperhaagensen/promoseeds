@@ -90,7 +90,7 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <label>Nimi<input name="navn" required maxlength="120" autocomplete="name"></label>
 <label>Sähköposti<input name="email" type="email" required maxlength="254" autocomplete="username"></label>
 <label>Puhelin (valinnainen)<input name="telefon" type="tel" maxlength="40" autocomplete="tel"></label>
-<label>Valitse salasana (vähintään 12 merkkiä)<input name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></label>
+<label>Valitse salasana (vähintään 8 merkkiä: kirjaimia, numeroita ja yksi iso kirjain)<input name="password" type="password" required minlength="8" maxlength="200" pattern="(?=.*\d)(?=.*\p{Lu}).*" title="Vähintään 8 merkkiä, sekä kirjaimia että numeroita ja vähintään yksi iso kirjain" autocomplete="new-password"></label>
 <div style="position: absolute; left: -9999px" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Jätä kenttä tyhjäksi"></div>
 <p style="margin: 0; font-size: 15px; color: #3A4D40">Kun rekisteröidytte, sähköpostiosoite lisätään myös Promo Seedsin uutiskirjeen tilaajaksi. Saatte viestin, jossa vahvistatte tilauksen, ja voitte aina perua sen.</p>
 <button class="knap" type="submit">Rekisteröi meidät jälleenmyyjäksi</button>
@@ -98,7 +98,7 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 </div>
 <p style="margin: 24px 0 0">Onko teillä jo tunnus? <a href="/fi/forhandler/login/" style="font-weight: 600">Kirjaudu sisään</a>.</p>
 <script>(function () {
-  var ok = {}, fejl = {"mangler":"Täytä yritys, nimi ja sähköposti.","ugyldig":"Sähköpostiosoite ei näytä oikealta. Yritä uudelleen.","kort":"Salasanassa on oltava vähintään 12 merkkiä.","vent":"Olet yrittänyt liian monta kertaa. Odota minuutti ja yritä uudelleen.","fejl":"Jokin meni pieleen. Yritä myöhemmin uudelleen."};
+  var ok = {}, fejl = {"mangler":"Täytä yritys, nimi ja sähköposti.","ugyldig":"Sähköpostiosoite ei näytä oikealta. Yritä uudelleen.","kort":"Salasanassa on oltava vähintään 8 merkkiä, sekä kirjaimia että numeroita ja vähintään yksi iso kirjain.","vent":"Olet yrittänyt liian monta kertaa. Odota minuutti ja yritä uudelleen.","fejl":"Jokin meni pieleen. Yritä myöhemmin uudelleen."};
   var kode = new URLSearchParams(location.search).get('svar');
   var felt = document.getElementById('svar');
   if (Object.prototype.hasOwnProperty.call(ok, kode)) felt.textContent = ok[kode];
@@ -126,7 +126,7 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 </div>
 <div>
 <div style="color: #FFFFFF; font-weight: 600; margin-bottom: 10px">Valikko</div>
-<div style="display: flex; flex-direction: column; gap: 4px"><a href="#" style="color: #DCE6D6">Tietoa Promo Seedsistä</a><a href="/fi/kontakt/" style="color: #DCE6D6">Yhteystiedot</a><a href="#" style="color: #DCE6D6">Evästeet</a></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><a href="/fi/kontakt/" style="color: #DCE6D6">Yhteystiedot</a></div>
 </div>
 </div>
 <div style="max-width: 1240px; margin: 0 auto; padding: 20px 24px 32px; border-top: 1px solid #2F4A38; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px">

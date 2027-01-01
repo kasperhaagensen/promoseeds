@@ -541,18 +541,18 @@ writePage({
   title: "Vælg adgangskode – Promo Seeds",
   description: "Vælg adgangskode til forhandlerlogin.",
   css: formCss,
-  main: wrap(`${head("Vælg adgangskode", "Brug mindst 12 tegn, og brug ikke en adgangskode, I har andre steder.")}
+  main: wrap(`${head("Vælg adgangskode", "Brug mindst 8 tegn med både bogstaver og tal og mindst ét stort bogstav. Brug ikke en adgangskode, I har andre steder.")}
 <p id="svar" role="status"></p>
 <div class="boks">
 <form action="/api/adgangskode" method="post">
-<label>Ny adgangskode<input name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></label>
-<label>Gentag adgangskoden<input name="gentag" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></label>
+<label>Ny adgangskode<input name="password" type="password" required minlength="8" maxlength="200" pattern="(?=.*\\d)(?=.*\\p{Lu}).*" title="Mindst 8 tegn med både bogstaver og tal og mindst ét stort bogstav" autocomplete="new-password"></label>
+<label>Gentag adgangskoden<input name="gentag" type="password" required minlength="8" maxlength="200" pattern="(?=.*\\d)(?=.*\\p{Lu}).*" title="Mindst 8 tegn med både bogstaver og tal og mindst ét stort bogstav" autocomplete="new-password"></label>
 <input type="hidden" name="token">
 <button class="knap" type="submit">Gem adgangskode</button>
 </form>
 </div>
 <script>document.querySelector('[name=token]').value = decodeURIComponent(location.hash.slice(1));
-${answers({}, { kort: "Adgangskoden skal være på mindst 12 tegn.", forskellig: "De to adgangskoder er ikke ens." })}</script>`),
+${answers({}, { kort: "Adgangskoden skal være på mindst 8 tegn og have både bogstaver og tal og mindst ét stort bogstav.", admin: "Administratorens adgangskode skal være på mindst 12 tegn.", forskellig: "De to adgangskoder er ikke ens." })}</script>`),
 });
 writePage({
   slug: "forhandler/opret",
@@ -567,7 +567,7 @@ writePage({
 <label>Navn<input name="navn" required maxlength="120" autocomplete="name"></label>
 <label>E-mail<input name="email" type="email" required maxlength="254" autocomplete="username"></label>
 <label>Telefon (valgfrit)<input name="telefon" type="tel" maxlength="40" autocomplete="tel"></label>
-<label>Vælg adgangskode (mindst 12 tegn)<input name="password" type="password" required minlength="12" maxlength="200" autocomplete="new-password"></label>
+<label>Vælg adgangskode (mindst 8 tegn med bogstaver, tal og et stort bogstav)<input name="password" type="password" required minlength="8" maxlength="200" pattern="(?=.*\\d)(?=.*\\p{Lu}).*" title="Mindst 8 tegn med både bogstaver og tal og mindst ét stort bogstav" autocomplete="new-password"></label>
 <div style="position: absolute; left: -9999px" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Lad feltet være tomt"></div>
 <p style="margin: 0; font-size: 15px; color: #3A4D40">Når I opretter jer, bliver e-mailen også tilmeldt Promo Seeds' nyhedsbrev. I får en mail, hvor I bekræfter tilmeldingen, og I kan altid afmelde jer igen.</p>
 <button class="knap" type="submit">Opret os som forhandler</button>
@@ -577,7 +577,7 @@ writePage({
 <script>${answers({}, {
     mangler: "Udfyld virksomhed, navn og e-mail.",
     ugyldig: "E-mailadressen ser ikke rigtig ud. Prøv igen.",
-    kort: "Adgangskoden skal være på mindst 12 tegn.",
+    kort: "Adgangskoden skal være på mindst 8 tegn og have både bogstaver og tal og mindst ét stort bogstav.",
     vent: "Du har prøvet for mange gange. Vent et minut, og prøv igen.",
     fejl: "Noget gik galt. Prøv igen senere.",
   })}</script>`),

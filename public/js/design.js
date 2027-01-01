@@ -1,7 +1,7 @@
 // Design din frøpose: flyt, skalér og drej billeder og tekst på forsiden og bagsiden. Gemmer selv, og laver trykfilen.
 import { load, nf } from "./grafiktest.js";
 import { picker, readyColours, rgbOf } from "./design-farve.js";
-import { BLEED, FONTS, FORMS, TO_EDGE, boxShape, boxSize, WHITE, LINE_PT, area, backMark, ground, layout, lineAt, lineText, panel } from "./design-side.js";
+import { BLEED, FONTS, FORMS, TO_EDGE, boxShape, boxSize, cut, whole, WHITE, LINE_PT, area, backMark, ground, layout, lineAt, lineText, panel } from "./design-side.js";
 import { readTiff } from "./tiff.js";
 import { build, showPdf } from "./design-pdf.js";
 
@@ -15,14 +15,17 @@ const number = (v, a, b, or) => (Number.isFinite(v) ? clamp(v, a, b) : or);
 const cmyk = (v) => (Array.isArray(v) && v.length === 4 ? v.map((x) => number(x, 0, 1, 0)) : null);
 // Feltet bag en tekst: farve, dækning (o), form, formens størrelse (s) og luft i siderne og foroven (x og y)
 const frame = (b) => ({ c: cmyk(b.c) || [0, 0, 0, 0], o: number(b.o, 0, 1, 1), f: Object.hasOwn(FORMS, b.f) ? b.f : "rund", s: number(b.s, 0, 1, 0), x: number(b.x, 0, 5, 0.6), y: number(b.y, 0, 3, 0.3) });
+const part = (v) => (Array.isArray(v) && v.length === 4 && v.every((x) => x >= 0 && x <= 1) && v[2] - v[0] > 0.001 && v[3] - v[1] > 0.001 ? v.map(Number) : null);
 function thing(o) {
   const at = { x: number(o?.x, -500, 500, 30), y: number(o?.y, -500, 500, 30), r: number(o?.r, -360, 360, 0) };
-  if (o?.t === "img" && ASSET.test(o.a)) return { t: "img", a: o.a, n: String(o.n || "Billede").slice(0, 80), ...at, w: number(o.w, 1, 2000, 30), h: number(o.h, 1, 2000, 30), k: Boolean(o.k), ...(o.px > 0 ? { px: number(o.px, 1, MAX_PX, 1) } : {}) };
+  if (o?.t === "img" && ASSET.test(o.a)) return { t: "img", a: o.a, n: String(o.n || "Billede").slice(0, 80), ...at, w: number(o.w, 1, 2000, 30), h: number(o.h, 1, 2000, 30), k: Boolean(o.k), ...(part(o.cr) ? { cr: part(o.cr) } : {}), ...(o.px > 0 ? { px: number(o.px, 1, MAX_PX, 1) } : {}) };
   if (o?.t === "text") return { t: "text", s: String(o.s ?? "").slice(0, 600), f: Object.hasOwn(FONTS, o.f) ? o.f : "instrument", b: Boolean(o.b), p: number(o.p, 3, 300, 14), c: cmyk(o.c) || [0, 0, 0, 1], al: AL.includes(o.al) ? o.al : "center", ...at, ...(o.box ? { box: frame(o.box) } : {}) };
   return null;
 }
 const clean = (d) => ({ v: 1, size: d.size, seed: d.seed, qty: d.qty, inset: d.inset === true, edge: d.edge === true, same: d.same !== false, bg: { front: cmyk(d.bg?.front), back: cmyk(d.bg?.back) }, front: d.front.map(thing).filter(Boolean), back: d.back.map(thing).filter(Boolean) });
 
+// crop: er vi ved at beskære det valgte billede?
+let crop = false;
 let data = clean(boot.data), side = "front", sel = null, tab = "front", version = boot.version;
 const images = new Map(), broken = new Set(), chosen = () => data[side][sel] || null, seed = () => boot.seeds.find((s) => s.id === data.seed);
 
@@ -98,7 +101,7 @@ async function paint(c, s, ghost) {
         if (o.box?.o > 0) { c.save(); c.globalAlpha *= o.box.o; c.fillStyle = rgbOf(o.box.c); c.fill(boxShape(o.box, b.w, b.h).path); c.restore(); }
         c.fillStyle = rgbOf(o.c); c.fill(sh.path);
       } }
-      else if (images.get(o.a)) { c.imageSmoothingQuality = "high"; c.drawImage(images.get(o.a), -o.w / 2, -o.h / 2, o.w, o.h); }
+      else if (images.get(o.a)) { c.imageSmoothingQuality = "high"; const i = images.get(o.a), [l, t, r, b] = cut(o); c.drawImage(i, l * i.width, t * i.height, (r - l) * i.width, (b - t) * i.height, -o.w / 2, -o.h / 2, o.w, o.h); }
       else { c.fillStyle = "#DCE6D6"; c.fillRect(-o.w / 2, -o.h / 2, o.w, o.h); }
       c.restore();
     });
@@ -144,6 +147,7 @@ function handles(o) {
   const b = boxOf(o), corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => ({ x, y, at: inside(world(o, (x * b.w) / 2, (y * b.h) / 2)) }));
   return { corners, turn: inside(world(o, 0, -b.h / 2 - 22 / k)) };
 }
+const cutHandles = (o) => [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, -1], [1, 0], [0, 1], [-1, 0]].map(([x, y]) => ({ x, y, at: inside(world(o, (x * o.w) / 2, (y * o.h) / 2)) }));
 async function draw() {
   const mine = ++drawing, now = side, put = await paint(g, now, true), seedLine = await lineAt(data, boot.id);
   if (mine !== drawing) return;
@@ -170,7 +174,16 @@ async function draw() {
   if (guide.y) { g.moveTo(-EDGE, h / 2); g.lineTo(w + EDGE, h / 2); }
   g.stroke();
   const o = chosen();
-  if (o) {
+  if (o && crop) {
+    const all = whole(o), img = images.get(o.a);
+    g.save(); g.translate(o.x, o.y); g.rotate((o.r * Math.PI) / 180);
+    // Det, der skæres væk, ses svagt
+    if (img) { g.save(); g.beginPath(); g.rect(all.x, all.y, all.w, all.h); g.rect(-o.w / 2, -o.h / 2, o.w, o.h); g.clip("evenodd"); g.globalAlpha = 0.45; g.drawImage(img, all.x, all.y, all.w, all.h); g.restore(); }
+    line("#FFFFFF", [], 4); g.strokeRect(-o.w / 2, -o.h / 2, o.w, o.h);
+    line("#D9622B", [], 2); g.strokeRect(-o.w / 2, -o.h / 2, o.w, o.h);
+    g.restore(); line("#D9622B", [], 2); g.fillStyle = "#FFFFFF";
+    for (const c of cutHandles(o)) { g.beginPath(); g.arc(...c.at, 7 / k, 0, 7); g.fill(); g.stroke(); }
+  } else if (o) {
     const b = boxOf(o), hs = handles(o), top = world(o, 0, -b.h / 2);
     line("#14251B", [], 1.5); g.save(); g.translate(o.x, o.y); g.rotate((o.r * Math.PI) / 180); g.strokeRect(-b.w / 2, -b.h / 2, b.w, b.h); g.restore();
     g.beginPath(); g.moveTo(...inside(top)); g.lineTo(...hs.turn); g.stroke();
@@ -184,7 +197,7 @@ async function draw() {
 
 // ---- Advarsler ----
 // px: bredden på det store foto, når kunden kun har den lille udgave
-const dpiOf = (o) => { const i = images.get(o.a); return i ? (boot.admin ? i.width : o.px || i.width) / (o.w / 25.4) : 0; };
+const dpiOf = (o) => { const i = images.get(o.a); return i ? (boot.admin ? i.width : o.px || i.width) * (cut(o)[2] - cut(o)[0]) / (o.w / 25.4) : 0; };
 async function warnings(s) {
   const out = [], { w, h } = panel(data);
   for (const o of data[s]) {
@@ -231,6 +244,7 @@ function buttons() {
 }
 function fields() {
   const o = chosen();
+  if (o?.t !== "img") crop = false;
   $("valgt").hidden = !o;
   for (const s of ["front", "back", "ark"]) $(`fane-${s}`).setAttribute("aria-selected", String(tab === s));
   $("arbejde").hidden = tab === "ark"; $("arket").hidden = tab !== "ark"; $("bagnote").hidden = side !== "back";
@@ -261,15 +275,18 @@ function fields() {
       $("f-sfelt").hidden = !FORMS[b.f].size; $("f-snavn").textContent = FORMS[b.f].size;
       for (const [key, [k, flip]] of Object.entries(SLIDES)) { const v = Math.round((flip ? 1 - b[key] : b[key]) * k); $(`f-${key}`).value = v; setField(`f-${key}tal`, v); }
     }
-  } else $("b-sort").checked = Boolean(o.k);
+  } else {
+    $("b-sort").checked = Boolean(o.k);
+    $("b-skaer").textContent = crop ? "Færdig" : "Beskær"; $("b-skaer").setAttribute("aria-pressed", String(crop)); $("b-hel").hidden = !o.cr; $("b-note").hidden = !crop;
+  }
   $("drej").value = o.r; setField("drejtal", Math.round(o.r * 10) / 10);
   $("frem").disabled = sel === list.length - 1; $("bag").disabled = sel === 0;
 }
 const everything = () => { fields(); draw().catch(console.error); };
 const edit = (run) => { const o = chosen(); if (o) { run(o); everything(); } };
 const done = (run) => { edit(run); commit(); };
-function select(i) { sel = i; everything(); }
-function add(o) { data[side].push(o); sel = data[side].length - 1; commit(); everything(); canvas.focus({ preventScroll: true }); }
+function select(i) { sel = i; crop = false; everything(); }
+function add(o) { crop = false; data[side].push(o); sel = data[side].length - 1; commit(); everything(); canvas.focus({ preventScroll: true }); }
 
 // ---- Mus, finger og taster ----
 const point = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / k - EDGE, (e.clientY - r.top) / k - EDGE]; };
@@ -278,6 +295,10 @@ const hit = ([x, y]) => data[side].findLastIndex((o) => { const b = boxOf(o), [a
 function grab(p, reach) {
   const o = chosen();
   if (!o) return null;
+  if (crop) {
+    const c = cutHandles(o).find((h) => close(p, h.at, reach)), [x, y] = local(o, ...p);
+    return c ? { kind: "cut", c } : Math.abs(x) <= o.w / 2 && Math.abs(y) <= o.h / 2 ? { kind: "pan" } : null;
+  }
   const hs = handles(o);
   if (close(p, hs.turn, reach)) return { kind: "turn" };
   const c = hs.corners.find((h) => close(p, h.at, reach));
@@ -300,7 +321,7 @@ canvas.addEventListener("pointerdown", (e) => {
 });
 canvas.addEventListener("pointermove", (e) => {
   const p = point(e);
-  if (!drag) { const way = grab(p, 12); canvas.style.cursor = way ? (way.kind === "turn" ? "grab" : "nwse-resize") : hit(p) >= 0 ? "move" : ""; return; }
+  if (!drag) { const way = grab(p, 12); canvas.style.cursor = way ? (way.kind === "turn" || way.kind === "pan" ? "grab" : way.kind === "cut" ? "crosshair" : "nwse-resize") : hit(p) >= 0 ? "move" : ""; return; }
   if (e.pointerId !== drag.id) return;
   const o = chosen(), { from, b } = drag, { w, h } = panel(data);
   if (drag.kind === "move") {
@@ -308,6 +329,17 @@ canvas.addEventListener("pointermove", (e) => {
     guide = { x: Math.abs(o.x - w / 2) * k < 6 && !e.altKey, y: Math.abs(o.y - h / 2) * k < 6 && !e.altKey };
     if (guide.x) o.x = w / 2;
     if (guide.y) o.y = h / 2;
+  } else if (drag.kind === "pan") {
+    // Rammen står stille, og billedet flyttes bag den
+    const all = whole(from), [l, t, r, d] = cut(from), a = local({ ...from, x: 0, y: 0 }, p[0] - drag.p[0], p[1] - drag.p[1]), x = clamp(-a[0] / all.w, -l, 1 - r), y = clamp(-a[1] / all.h, -t, 1 - d);
+    o.cr = [l + x, t + y, r + x, d + y];
+  } else if (drag.kind === "cut") {
+    const all = whole(from), a = local({ ...from, x: 0, y: 0 }, p[0] - drag.p[0], p[1] - drag.p[1]), { x: sx, y: sy } = drag.c, least = 3;
+    let [x0, x1, y0, y1] = [-from.w / 2, from.w / 2, -from.h / 2, from.h / 2];
+    if (sx < 0) x0 = clamp(x0 + a[0], all.x, x1 - least); if (sx > 0) x1 = clamp(x1 + a[0], x0 + least, all.x + all.w);
+    if (sy < 0) y0 = clamp(y0 + a[1], all.y, y1 - least); if (sy > 0) y1 = clamp(y1 + a[1], y0 + least, all.y + all.h);
+    [o.x, o.y] = world(from, (x0 + x1) / 2, (y0 + y1) / 2); o.w = x1 - x0; o.h = y1 - y0;
+    o.cr = [(x0 - all.x) / all.w, (y0 - all.y) / all.h, (x1 - all.x) / all.w, (y1 - all.y) / all.h].map((v) => clamp(v, 0, 1));
   } else if (drag.kind === "turn") {
     const a = (q) => (Math.atan2(q[1] - from.y, q[0] - from.x) * 180) / Math.PI;
     let r = level(from.r + a(p) - a(drag.p));
@@ -324,13 +356,14 @@ canvas.addEventListener("pointermove", (e) => {
   everything();
 });
 for (const t of ["pointerup", "pointercancel"]) canvas.addEventListener(t, (e) => { if (drag?.id === e.pointerId) { drag = null; guide = {}; commit(); everything(); } });
-canvas.addEventListener("dblclick", () => { if (chosen()?.t === "text") { $("t-tekst").focus(); $("t-tekst").select(); } });
+canvas.addEventListener("dblclick", () => { if (chosen()?.t === "text") { $("t-tekst").focus(); $("t-tekst").select(); } else if (chosen()) { crop = true; everything(); } });
 canvas.addEventListener("keydown", (e) => {
   const far = e.shiftKey ? 5 : 0.5, d = { ArrowLeft: [-far, 0], ArrowRight: [far, 0], ArrowUp: [0, -far], ArrowDown: [0, far] }[e.key];
   if ((e.ctrlKey || e.metaKey) && /^[zy]$/i.test(e.key)) { e.preventDefault(); return /y/i.test(e.key) || e.shiftKey ? step(redo, undo) : step(undo, redo); }
   if (!chosen()) return;
   if (d) { e.preventDefault(); edit((o) => { o.x = clamp(o.x + d[0], -500, 500); o.y = clamp(o.y + d[1], -500, 500); }); }
   if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); remove(); }
+  if (crop && (e.key === "Escape" || e.key === "Enter")) { e.preventDefault(); crop = false; everything(); return; }
   if (e.key === "Escape") select(null);
 });
 canvas.addEventListener("keyup", commit);
@@ -428,7 +461,7 @@ async function photos() {
 // ---- Trykarket ----
 let link = "", sheet = 0;
 async function show(t) {
-  commit(); tab = t; sel = null;
+  commit(); tab = t; sel = null; crop = false;
   if (t !== "ark") { side = t; everything(); return; }
   fields();
   const mine = ++sheet, status = (x) => { $("arkstatus").textContent = x; };
@@ -482,6 +515,8 @@ document.querySelectorAll("[data-al]").forEach((b) => b.addEventListener("click"
 for (const id of ["drej", "drejtal"]) $(id).addEventListener("input", () => { const v = $(id).valueAsNumber; if (Number.isFinite(v)) edit((o) => { o.r = level(v); }); });
 for (const id of ["t-tekst", "t-pt", "drej", "drejtal"]) $(id).addEventListener("change", () => { commit(); $(id).blur(); fields(); });
 $("b-sort").addEventListener("change", () => done((o) => { o.k = $("b-sort").checked; }));
+$("b-skaer").addEventListener("click", () => { crop = !crop; everything(); if (crop) { canvas.focus({ preventScroll: true }); canvas.scrollIntoView({ block: "nearest" }); } });
+$("b-hel").addEventListener("click", () => done((o) => { const all = whole(o); [o.x, o.y] = world(o, all.x + all.w / 2, all.y + all.h / 2); o.w = all.w; o.h = all.h; delete o.cr; }));
 $("b-fyld").addEventListener("click", () => done((o) => { const [x, y, w, h] = area(data), f = Math.max(w / o.w, h / o.h); Object.assign(o, { r: 0, w: o.w * f, h: o.h * f, x: x + w / 2, y: y + h / 2 }); data[side].splice(sel, 1); data[side].unshift(o); sel = 0; }));
 $("midt").addEventListener("click", () => done((o) => { const { w, h } = panel(data); o.x = w / 2; o.y = h / 2; }));
 const swap = (d) => () => { const l = data[side], to = sel + d; if (!l[to]) return; [l[sel], l[to]] = [l[to], l[sel]]; sel = to; commit(); everything(); };

@@ -78,6 +78,11 @@ async function shape(o) {
   return { w, h, ops, path, missing: [...missing] };
 }
 
+// Beskæring: hvilken del af billedet der ses, i andele fra venstre, top, højre og bund. o.w og o.h er den synlige del.
+export const cut = (o) => o.cr || [0, 0, 1, 1];
+// Hele billedets plads i forhold til midten af det, der ses
+export const whole = (o) => { const [l, t, r, b] = cut(o), w = o.w / (r - l), h = o.h / (b - t); return { x: -o.w / 2 - l * w, y: -o.h / 2 - t * h, w, h }; };
+
 // ---- Baggrund bag tekst ----
 // size: hvad skyderen ændrer på formen. Tom, når der ikke er noget at ændre.
 export const FORMS = {

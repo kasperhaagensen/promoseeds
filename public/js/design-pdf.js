@@ -1,7 +1,7 @@
 // Laver trykfilen til et design: hele arket i CMYK med klippehjørner. Mål er i mm fra arkets øverste venstre hjørne.
 import { MM, SHEETS, load, mul } from "./grafiktest.js";
 import { pixelsToCmyk } from "./rgb-cmyk.js";
-import { BLEED, TO_EDGE, WHITE, LINE_PT, area, backMark, boxShape, boxSize, ground, layout, lineAt, lineText } from "./design-side.js";
+import { BLEED, TO_EDGE, WHITE, LINE_PT, area, backMark, boxShape, boxSize, cut, ground, layout, lineAt, lineText } from "./design-side.js";
 
 const MARGIN = 12, chain = (...m) => m.reduce(mul), n = (v) => Number(v.toFixed(5));
 const spin = (deg) => { const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); return [c, s, -s, c, 0, 0]; };
@@ -25,10 +25,10 @@ export async function build({ id, data, images, dark }) {
   const cm = (m) => `${m.map(n).join(" ")} cm`, box = ([x, y, w, h]) => `${n(x)} ${n(y)} ${n(w)} ${n(h)} re`, ink = (v) => `${v.map(n).join(" ")} k`;
   let body = "";
   const picture = async (o) => {
-    const img = images.get(o.a), most = (o.w / 25.4) * 450, k = Math.min(1, most / img.width), key = `${o.a} ${k.toFixed(3)} ${Boolean(o.k)}`;
+    const img = images.get(o.a), [l, t, r, b] = cut(o), sw = (r - l) * img.width, sh = (b - t) * img.height, k = Math.min(1, ((o.w / 25.4) * 450) / sw), key = `${o.a} ${k.toFixed(3)} ${Boolean(o.k)} ${cut(o)}`;
     if (made.has(key)) return made.get(key);
-    const c = new OffscreenCanvas(Math.max(1, Math.round(img.width * k)), Math.max(1, Math.round(img.height * k))), g = c.getContext("2d", { willReadFrequently: true });
-    g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, c.width, c.height);
+    const c = new OffscreenCanvas(Math.max(1, Math.round(sw * k)), Math.max(1, Math.round(sh * k))), g = c.getContext("2d", { willReadFrequently: true });
+    g.imageSmoothingQuality = "high"; g.drawImage(img, l * img.width, t * img.height, sw, sh, 0, 0, c.width, c.height);
     const px = g.getImageData(0, 0, c.width, c.height).data, alpha = new Uint8Array(c.width * c.height);
     let clear = false;
     for (let i = 0; i < alpha.length; i++) { alpha[i] = px[i * 4 + 3]; clear ||= alpha[i] < 255; }

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#EEF2EA}h1,h2{overflow-wrap:break-word;hyphens:auto}@media(max-width:480px){html:not([lang=da]) h1{font-size:8.6vw!important}}
+body{margin:0;background:#EEF2EA}h1,h2{overflow-wrap:break-word}@media(max-width:480px){html:not([lang=da]) h1{font-size:8.6vw!important}}
 a{color:#14251B}a:hover{color:#2F5A3E}
 .boks{max-width:460px;background:#FFFFFF;border-radius:28px;padding:clamp(22px,4vw,36px);box-sizing:border-box}
 .boks form{display:flex;flex-direction:column;gap:18px}
@@ -82,17 +82,17 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <main style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px">
 <nav aria-label="Brödsmulor" style="font-size: 15px; color: #4A5D50"><a href="/sv/">Start</a> / Återförsäljare</nav>
 <h1 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(40px, 6vw, 68px); line-height: 1.0; letter-spacing: -0.035em; margin: 20px 0 16px">Återförsäljare</h1>
-<p style="font-size: 20px; max-width: 680px; margin: 0 0 36px; color: #3A4D40">Logga in med er e-post och ert lösenord.</p>
+<p style="font-size: 20px; max-width: 680px; margin: 0 0 36px; color: #3A4D40">Logga in med er e⁠-⁠post och ert lösenord.</p>
 <p id="svar" role="status"></p>
 <div class="boks">
 <form action="/api/login?sprog=sv" method="post">
-<label>E-post<input name="email" type="email" required maxlength="254" autocomplete="username"></label>
+<label>E⁠-⁠post<input name="email" type="email" required maxlength="254" autocomplete="username"></label>
 <label>Lösenord<input name="password" type="password" required maxlength="200" autocomplete="current-password"></label>
 <button class="knap" type="submit">Logga in</button>
 </form>
 <details><summary>Glömt lösenordet, eller första gången?</summary>
 <form action="/api/adgangskode/link?sprog=sv" method="post">
-<label>E-post<input name="email" type="email" required maxlength="254" autocomplete="username"></label>
+<label>E⁠-⁠post<input name="email" type="email" required maxlength="254" autocomplete="username"></label>
 <button class="knap" type="submit">Skicka en länk</button>
 </form>
 </details>
@@ -134,6 +134,7 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <span>© 2026 Promo Seeds Scandinavia ApS</span>
 <div style="display: flex; gap: 18px"><a href="https://www.facebook.com/promoseeds.flowers" style="color: #DCE6D6">Facebook</a><a href="https://www.instagram.com/promoseedsflowers" style="color: #DCE6D6">Instagram</a></div>
 </div>
+<script type="module" src="/js/ord.js"></script>
 </footer>
 
 </div>

@@ -8,7 +8,9 @@ import { LANGS, addresses, currency, prefix, switcher, translateHtml } from "../
 
 const root = new URL("../", import.meta.url);
 const read = (p) => fs.readFileSync(new URL(p, root), "utf8");
-const home = read("public/index.html");
+const home = read("public/index.html").replace(/\u2060/g, "");
+// Bindestregen i e-mail og e-post må ikke give linjeskift. \u2060 er et usynligt tegn, der holder ordet samlet.
+const keep = (html) => html.replace(/<(script|style)\b[\s\S]*?<\/\1>|(?<=>)[^<]+/g, (part, tag) => (tag ? part : part.replace(/\b(e)-(?=mail|post)/gi, "$1\u2060-\u2060")));
 const types = JSON.parse(read("scripts/froetyper.json"));
 // "skjult": true tager en sort af siden uden at slette den
 for (const g of types.flatMap((t) => t.grupper)) g.sorter = g.sorter.filter((s) => !s.skjult);
@@ -33,7 +35,7 @@ function pageHtml({ title, description, css, main }) {
 <meta name="description" content="${esc(description)}">
 ${fonts}
 <style>
-body{margin:0;background:#EEF2EA}h1,h2{overflow-wrap:break-word;hyphens:auto}@media(max-width:480px){html:not([lang=da]) h1{font-size:8.6vw!important}}
+body{margin:0;background:#EEF2EA}h1,h2{overflow-wrap:break-word}@media(max-width:480px){html:not([lang=da]) h1{font-size:8.6vw!important}}
 a{color:#14251B}a:hover{color:#2F5A3E}
 ${css}
 </style>
@@ -68,7 +70,7 @@ function save(slug, html) {
     fs.mkdirSync(dir, { recursive: true });
     // Loginsiderne skal ikke findes i søgemaskiner
     const page = switcher(slug.startsWith("forhandler/") ? html : addresses(html, path, lang), path, lang);
-    fs.writeFileSync(new URL("index.html", dir), lang === "da" ? currency(page, "da") : translateHtml(page, lang, ordbog[lang], report[lang]));
+    fs.writeFileSync(new URL("index.html", dir), keep(lang === "da" ? currency(page, "da") : translateHtml(page, lang, ordbog[lang], report[lang])));
   }
   console.log(slug || "forside");
 }
@@ -94,11 +96,11 @@ const typeCss = `.tabs a{padding:11px 20px;border-radius:999px;border:1.5px soli
 .card p{margin:0 8px;color:#4A5D50;font-size:15px}
 .card .nr{margin-top:8px;font-size:14px}
 .maerker{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px!important}.maerker span{background:#DCE6D6;color:#2F5A3E;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
-.card h3,.card p{overflow-wrap:break-word;hyphens:auto}
+.card h3,.card p{overflow-wrap:break-word}
 .foto{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#DCE6D6;display:flex;align-items:center;justify-content:center}
 .foto:has(span){flex-direction:column;gap:10px;color:#2F5A3E;font-size:15px;font-weight:500}
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media(max-width:540px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:10px 10px 16px;border-radius:20px}.card h3{font-size:18px;margin:12px 4px 4px;overflow-wrap:break-word;hyphens:auto}.card p{margin-left:4px;margin-right:4px}}`;
+@media(max-width:540px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:10px 10px 16px;border-radius:20px}.card h3{font-size:18px;margin:12px 4px 4px;overflow-wrap:break-word}.card p{margin-left:4px;margin-right:4px}}@media(max-width:350px){.grid{grid-template-columns:minmax(0,1fr)}}`;
 
 // t: { slug, titel, intro, foto, grupper }. Bruges også som skabelon til kategorier, der er oprettet i fotoarkivet.
 // <!--nye:…--> er de steder, hvor Workeren sætter nye produkter og kategorier ind (src/produkter.js).
@@ -368,7 +370,7 @@ writePage({
 .billede{height:230px;display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:22px}
 .billede img{min-width:0;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .billede img+img{max-width:46%}.billede:has(img+img) img{max-width:46%}
-.gave h2{${display};font-weight:800;font-size:26px;letter-spacing:-0.02em;line-height:1.15;margin:0 0 8px;hyphens:auto}
+.gave h2{${display};font-weight:800;font-size:26px;letter-spacing:-0.02em;line-height:1.15;margin:0 0 8px}
 .gave p{margin:0;color:#3A4D40}
 .gave .bund{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:baseline}
 .gave .bund a{font-weight:600}.billede span{color:#2F5A3E;font-size:15px;font-weight:500}.gave strong{color:#14251B}`,

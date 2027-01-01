@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#EEF2EA}h1,h2{overflow-wrap:break-word;hyphens:auto}@media(max-width:480px){html:not([lang=da]) h1{font-size:8.6vw!important}}
+body{margin:0;background:#EEF2EA}h1,h2{overflow-wrap:break-word}@media(max-width:480px){html:not([lang=da]) h1{font-size:8.6vw!important}}
 a{color:#14251B}a:hover{color:#2F5A3E}
 </style>
 </head>
@@ -282,11 +282,11 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 </div>
 <div style="flex: 1 1 420px; min-width: 0">
 <form id="nl-form" action="/api/newsletter?sprog=no" method="post" style="display: flex; flex-wrap: wrap; gap: 10px">
-<label for="nl-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">E-post</label>
+<label for="nl-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">E⁠-⁠post</label>
 <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="Din e-post" style="flex: 1 1 240px; min-width: 0; height: 52px; border-radius: 999px; border: none; padding: 0 22px; font-size: 16px; font-family: inherit">
 <div aria-hidden="true" style="position: absolute; left: -9999px"><label for="nl-website">La dette feltet stå tomt</label><input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <button type="submit" style="height: 52px; padding: 0 26px; border-radius: 999px; border: none; background: #D9622B; color: #FFFFFF; font-weight: 600; font-size: 16px; font-family: inherit; cursor: pointer">Meld på</button>
-<div style="flex: 1 1 100%; color: #DCE6D6; font-size: 15px">Vil du ikke ha nyhetsbrevet lenger? Skriv e-posten din i feltet og <button type="submit" name="intent" value="afmeld" style="padding: 0; border: none; background: none; color: #FFFFFF; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer">meld deg av her</button>.</div>
+<div style="flex: 1 1 100%; color: #DCE6D6; font-size: 15px">Vil du ikke ha nyhetsbrevet lenger? Skriv e⁠-⁠posten din i feltet og <button type="submit" name="intent" value="afmeld" style="padding: 0; border: none; background: none; color: #FFFFFF; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer">meld deg av her</button>.</div>
 </form>
 <p id="nl-status" role="status" style="margin: 12px 0 0; min-height: 1.5em; color: #FFFFFF; font-weight: 500"></p>
 </div>
@@ -353,6 +353,7 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <span>© 2026 Promo Seeds Scandinavia ApS</span>
 <div style="display: flex; gap: 18px"><a href="https://www.facebook.com/promoseeds.flowers" style="color: #DCE6D6">Facebook</a><a href="https://www.instagram.com/promoseedsflowers" style="color: #DCE6D6">Instagram</a></div>
 </div>
+<script type="module" src="/js/ord.js"></script>
 </footer>
 
 </div>

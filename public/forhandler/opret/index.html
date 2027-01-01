@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#EEF2EA}h1,h2{overflow-wrap:break-word;hyphens:auto}@media(max-width:480px){html:not([lang=da]) h1{font-size:8.6vw!important}}
+body{margin:0;background:#EEF2EA}h1,h2{overflow-wrap:break-word}@media(max-width:480px){html:not([lang=da]) h1{font-size:8.6vw!important}}
 a{color:#14251B}a:hover{color:#2F5A3E}
 .boks{max-width:460px;background:#FFFFFF;border-radius:28px;padding:clamp(22px,4vw,36px);box-sizing:border-box}
 .boks form{display:flex;flex-direction:column;gap:18px}
@@ -88,11 +88,11 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <form action="/api/forhandler/opret" method="post">
 <label>Virksomhed<input name="firma" required maxlength="160" autocomplete="organization"></label>
 <label>Navn<input name="navn" required maxlength="120" autocomplete="name"></label>
-<label>E-mail<input name="email" type="email" required maxlength="254" autocomplete="username"></label>
+<label>E⁠-⁠mail<input name="email" type="email" required maxlength="254" autocomplete="username"></label>
 <label>Telefon (valgfrit)<input name="telefon" type="tel" maxlength="40" autocomplete="tel"></label>
 <label>Vælg adgangskode (mindst 8 tegn med bogstaver, tal og et stort bogstav)<input name="password" type="password" required minlength="8" maxlength="200" pattern="(?=.*\d)(?=.*\p{Lu}).*" title="Mindst 8 tegn med både bogstaver og tal og mindst ét stort bogstav" autocomplete="new-password"></label>
 <div style="position: absolute; left: -9999px" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Lad feltet være tomt"></div>
-<p style="margin: 0; font-size: 15px; color: #3A4D40">Når I opretter jer, bliver e-mailen også tilmeldt Promo Seeds' nyhedsbrev. I får en mail, hvor I bekræfter tilmeldingen, og I kan altid afmelde jer igen.</p>
+<p style="margin: 0; font-size: 15px; color: #3A4D40">Når I opretter jer, bliver e⁠-⁠mailen også tilmeldt Promo Seeds' nyhedsbrev. I får en mail, hvor I bekræfter tilmeldingen, og I kan altid afmelde jer igen.</p>
 <button class="knap" type="submit">Opret os som forhandler</button>
 </form>
 </div>
@@ -133,6 +133,7 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <span>© 2026 Promo Seeds Scandinavia ApS</span>
 <div style="display: flex; gap: 18px"><a href="https://www.facebook.com/promoseeds.flowers" style="color: #DCE6D6">Facebook</a><a href="https://www.instagram.com/promoseedsflowers" style="color: #DCE6D6">Instagram</a></div>
 </div>
+<script type="module" src="/js/ord.js"></script>
 </footer>
 
 </div>

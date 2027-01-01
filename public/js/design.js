@@ -6,7 +6,7 @@ import { build, showPdf } from "./design-pdf.js";
 
 const $ = (id) => document.getElementById(id);
 const boot = JSON.parse($("start").textContent), API = `/api/design/${boot.id}`;
-const COLOUR_UP_TO = TO_EDGE, ASSET = /^[0-9a-f]{24}\.(png|jpg)$/, MIN_DPI = 210, MAX_PX = 3000, EDGE = 12;
+const COLOUR_UP_TO = TO_EDGE, ASSET = /^[0-9a-f]{24}(\.ark)?\.(png|jpg|webp)$/, MIN_DPI = 210, MAX_PX = 3000, EDGE = 12;
 const AL = ["left", "center", "right"], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 // Kun det, værktøjet selv kender, kommer med fra det gemte design
@@ -14,7 +14,7 @@ const number = (v, a, b, or) => (Number.isFinite(v) ? clamp(v, a, b) : or);
 const cmyk = (v) => (Array.isArray(v) && v.length === 4 ? v.map((x) => number(x, 0, 1, 0)) : null);
 function thing(o) {
   const at = { x: number(o?.x, -500, 500, 30), y: number(o?.y, -500, 500, 30), r: number(o?.r, -360, 360, 0) };
-  if (o?.t === "img" && ASSET.test(o.a)) return { t: "img", a: o.a, n: String(o.n || "Billede").slice(0, 80), ...at, w: number(o.w, 1, 2000, 30), h: number(o.h, 1, 2000, 30), k: Boolean(o.k) };
+  if (o?.t === "img" && ASSET.test(o.a)) return { t: "img", a: o.a, n: String(o.n || "Billede").slice(0, 80), ...at, w: number(o.w, 1, 2000, 30), h: number(o.h, 1, 2000, 30), k: Boolean(o.k), ...(o.px > 0 ? { px: number(o.px, 1, MAX_PX, 1) } : {}) };
   if (o?.t === "text") return { t: "text", s: String(o.s ?? "").slice(0, 600), f: Object.hasOwn(FONTS, o.f) ? o.f : "instrument", b: Boolean(o.b), p: number(o.p, 3, 300, 14), c: cmyk(o.c) || [0, 0, 0, 1], al: AL.includes(o.al) ? o.al : "center", ...at };
   return null;
 }
@@ -79,7 +79,9 @@ async function image(a) {
   try {
     const r = await fetch(`${API}/fil/${a}`);
     if (!r.ok) throw new Error(String(r.status));
-    images.set(a, await createImageBitmap(await r.blob()));
+    const b = await createImageBitmap(await r.blob());
+    // Store fotos fra arkivet skaleres ned til det, der kan bruges i tryk
+    images.set(a, Math.max(b.width, b.height) > MAX_PX ? await createImageBitmap(onCanvas(b, b.width, b.height)) : b);
   } catch (e) { console.error(a, e); broken.add(a); }
 }
 async function paint(c, s, ghost) {
@@ -173,7 +175,8 @@ async function draw() {
 }
 
 // ---- Advarsler ----
-const dpiOf = (o) => { const i = images.get(o.a); return i ? i.width / (o.w / 25.4) : 0; };
+// px: bredden på det store foto, når kunden kun har den lille udgave
+const dpiOf = (o) => { const i = images.get(o.a); return i ? (boot.admin ? i.width : o.px || i.width) / (o.w / 25.4) : 0; };
 async function warnings(s) {
   const out = [], { w, h } = panel(data);
   for (const o of data[s]) {
@@ -367,6 +370,19 @@ async function insert(file, name) {
     note(`${name} er lagt ind.`);
   } catch (e) { console.error(e); note("Billedet kunne ikke lægges op. Prøv igen."); } finally { window.optaget = false; }
 }
+async function insertArchive(p) {
+  const note = (t) => { $("egennote").textContent = t; }, where = side;
+  note(`Lægger ${p.name} ind …`);
+  const r = await fetch(`${API}/arkiv`, { method: "POST", body: JSON.stringify({ id: p.id }) }), j = await r.json().catch(() => ({}));
+  if (!r.ok) return note(j.error || "Fotoet kunne ikke hentes. Prøv igen.");
+  await image(j.id);
+  const i = images.get(j.id);
+  if (!i) return note("Fotoet kunne ikke hentes. Prøv igen.");
+  const { w, h } = panel(data), f = Math.min((w - 2 * WHITE - 4) / i.width, (h * 0.6) / i.height), px = p.w ? Math.round(p.w * Math.min(1, MAX_PX / Math.max(p.w, p.h))) : i.width;
+  const o = { t: "img", a: j.id, n: p.name.slice(0, 80), x: w / 2, y: h / 2, r: 0, w: i.width * f, h: i.height * f, k: false, px };
+  if (where !== side) { data[where].push(o); commit(); everything(); } else add(o);
+  note(`${p.name} er lagt ind.`);
+}
 // Fotoets bredde i punkter. Kendes den ikke i forvejen, måles den på selve fotoet.
 const widths = new Map();
 function widthOf(p) {
@@ -377,7 +393,7 @@ function widthOf(p) {
 // Kun fotos, der holder mindst 210 DPI, når de fylder trykbredden på den valgte pose
 let looking = 0;
 async function photos() {
-  const mine = ++looking, s = seed(), all = s ? [...(s.foto ? [{ url: s.foto, small: s.foto, name: s.navn }] : []), ...(boot.hires[s.id] || []).map((p) => ({ url: `/forhandler/foto/${p.id}`, small: `/forhandler/foto/lille/${p.id}`, name: p.navn, w: p.b }))] : [];
+  const mine = ++looking, s = seed(), all = s ? [...(s.foto ? [{ url: s.foto, small: s.foto, name: s.navn }] : []), ...(boot.hires[s.id] || []).map((p) => ({ id: p.id, url: `${API}/arkiv/${p.id}`, small: `${API}/arkiv/${p.id}`, name: p.navn, w: p.b, h: p.h }))] : [];
   const need = ((panel(data).w - 2 * WHITE) / 25.4) * MIN_DPI, wide = await Promise.all(all.map(widthOf)), list = all.filter((_, i) => wide[i] >= need);
   if (mine !== looking) return;
   $("fotos").replaceChildren(...list.map((p) => {
@@ -385,7 +401,7 @@ async function photos() {
     b.type = "button"; b.title = b.ariaLabel = `Læg fotoet ${p.name} ind`; i.src = p.small; i.alt = ""; b.append(i);
     b.addEventListener("click", async () => {
       b.disabled = true;
-      try { const r = await fetch(p.url); if (!r.ok) throw new Error(String(r.status)); await insert(await r.blob(), p.name); } catch (e) { console.error(e); $("egennote").textContent = "Fotoet kunne ikke hentes. Prøv igen."; } finally { b.disabled = false; }
+      try { if (p.id) return await insertArchive(p); const r = await fetch(p.url); if (!r.ok) throw new Error(String(r.status)); await insert(await r.blob(), p.name); } catch (e) { console.error(e); $("egennote").textContent = "Fotoet kunne ikke hentes. Prøv igen."; } finally { b.disabled = false; }
     });
     return b;
   }));
@@ -416,9 +432,12 @@ async function show(t) {
     await showPdf(file, $("arkbillede"));
     if (mine !== sheet || tab !== "ark") return;
     URL.revokeObjectURL(link); link = URL.createObjectURL(file);
-    $("hentpdf").href = link; $("hentpdf").download = file.name; $("hentpdf").hidden = $("arkbillede").hidden = false;
+    $("hentpdf").href = link; $("hentpdf").download = file.name; $("arkbillede").hidden = false;
+    // Kunden ser arket med den lille udgave af arkivets fotos, så den fil er ikke til tryk
+    const ours = !boot.admin && used.some((o) => o.a.includes(".ark."));
+    $("hentpdf").hidden = ours;
     $("arkadv").replaceChildren(...list.map((x) => { const li = document.createElement("li"); li.textContent = x; return li; }));
-    status(list.length ? "Trykfilen er lavet. Se punkterne igennem først." : "Trykfilen er klar.");
+    status(ours ? "Sådan kommer arket til at se ud. Vi laver selv trykfilen, fordi designet bruger fotos fra vores arkiv i høj opløsning." : list.length ? "Trykfilen er lavet. Se punkterne igennem først." : "Trykfilen er klar.");
   } catch (e) { console.error(e); if (mine === sheet) status("Trykfilen kunne ikke laves. Prøv igen."); }
 }
 

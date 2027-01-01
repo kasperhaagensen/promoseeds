@@ -111,6 +111,7 @@ Menupunktet og `/forhandler/design/` ses kun af admin (`src/design.js`, markøre
 
 - `public/js/design.js`: redigering med mus, finger og taster, gem og advarsler.
 - `public/js/design-side.js`: mål, skrifter, frølinje og sort markering. Teksten tegnes som de samme kurver på skærmen og i trykfilen.
+- Frøfotos fra arkivet kopieres til designet som `<id>.ark.<type>` sammen med en lille udgave på 700 punkter. Kun admin får den store, så kunden kan ikke hente den, og kundens trykfil skjules.
 - `public/js/design-pdf.js`: trykfilen i CMYK med klippehjørner.
 - `public/js/design-farve.js`: farveskemaet. `cmyk-skaerm.bin` er lavet ved at tegne et gitter af 9 x 9 x 9 x 9 CMYK-farver med pdf.js.
 - `public/js/skrifter/`: skrifterne med deres licenser (OFL).

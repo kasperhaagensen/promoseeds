@@ -161,10 +161,10 @@ export const menu = async (html, env, lang, admin) => {
 };
 // Databasen spørges kun, når der er en login-cookie
 const isAdmin = async (request, env) => hasSession(request) && (await currentUser(request, env).catch(() => null))?.role === "admin";
-// Frøene til designværktøjet. hires: fotos i høj opløsning efter produkt, kun til admin.
+// Frøene til designværktøjet. hires: fotos i høj opløsning efter produkt. Selve det store foto må kun sendes til admin.
 export async function seedList(env) {
   const [{ all }, files] = await Promise.all([load(env), photos(env)]), c = catalogue(all), hires = {};
-  for (const p of files) { const v = c.of(p); if (v) (hires[v.id] ||= []).push({ id: p.id, navn: p.name, b: p.w }); }
+  for (const p of files) { const v = c.of(p); if (v?.gruppe === "froeposer") (hires[v.id] ||= []).push({ id: p.id, navn: p.name, b: p.w, h: p.h }); }
   return { hires, list: c.list.filter((v) => v.gruppe === "froeposer").map((v) => { const x = view(v, all[v.id], "da"); return { id: v.id, nr: number(v), navn: x.navn, sort: x.sort, kat: katName(c.kat(v.kat), all, "da"), foto: x.foto }; }) };
 }
 export async function publicPage(request, env, url) {

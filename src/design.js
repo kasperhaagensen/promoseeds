@@ -12,10 +12,11 @@ const LIST = "/forhandler/design/";
 // Uden 0, O, 1 og I, som er svære at kende fra hinanden
 const SIGNS = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 const LOT = /^MG-[2-9A-HJ-NP-Z]{5}$/;
-const ASSET = /^[0-9a-f]{24}\.(png|jpg)$/;
+const ASSET = /^[0-9a-f]{24}(\.ark)?\.(png|jpg|webp)$/;
+const TYPE = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
 const EMAIL_RE = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
 const COOKIE = "__Host-design", HOURS = 12;
-const MAX_DATA = 200000, MAX_FILE = 20 * 1024 * 1024, MAX_FILES = 60;
+const MAX_DATA = 200000, MAX_FILE = 20 * 1024 * 1024, MAX_FILES = 120;
 // Højst så mange poser, når baggrundsfarven skal vælges her
 export const COLOUR_UP_TO = 10000;
 export const SIZES = ["62,09 x 79 mm", "87,09 x 127 mm", "101,6 x 152,5 mm"];
@@ -109,7 +110,7 @@ const loginPage = (code, lot) => page({}, "/design/", "Åbn dit design", "Log in
 <form class="kort felter" action="/api/design/login" method="post" style="max-width: 460px"><label>E-mail<input type="email" name="email" required maxlength="254" autocomplete="username"></label><label>Lot nr.<input type="text" name="lot" required maxlength="12" placeholder="MG-" value="${esc(lot)}" autocapitalize="characters" autocomplete="off" spellcheck="false"></label><button class="knap" type="submit">Åbn designet</button></form>`, { single: true, nav: "" });
 
 const tool = (who, d, seeds) => {
-  const boot = { id: d.id, version: d.version, email: d.email || "", admin: who.admin, data: JSON.parse(d.data), seeds: seeds.list, hires: who.admin ? seeds.hires : {} };
+  const boot = { id: d.id, version: d.version, email: d.email || "", admin: who.admin, data: JSON.parse(d.data), seeds: seeds.list, hires: seeds.hires };
   return page(who.user || {}, `/design/${d.id}/`, d.id, `Det er posens lot nr. ${who.admin ? TRY : ""}`, `${css}
 <div class="raekke" role="tablist" aria-label="Side"><button class="lille" type="button" role="tab" id="fane-front" aria-controls="arbejde">Forside</button><button class="lille" type="button" role="tab" id="fane-back" aria-controls="arbejde">Bagside</button><button class="lille" type="button" role="tab" id="fane-ark" aria-controls="arket">Færdigt trykark</button><span class="status" id="gemt" role="status" style="margin-left: auto"></span></div>
 <div class="bord" id="arbejde"><div class="kort flade"><canvas id="tegning" tabindex="0" role="application" aria-label="Posens side. Vælg en ting, og flyt den med mus, finger eller piletaster."></canvas>
@@ -218,6 +219,19 @@ async function upload(request, env, id) {
   return json(200, { id: name });
 }
 
+// Frøfotos fra arkivet kopieres ind i designet. Kunden får kun den lille udgave at se, og det store foto hentes kun af admin til trykfilen.
+const smallKey = (id, file) => `design/${id}/${file.slice(0, 24)}.lille.jpg`;
+async function fromArchive(request, env, id) {
+  const { id: photo } = await request.json().catch(() => ({}));
+  if (!Object.values((await seedList(env)).hires).flat().some((p) => p.id === photo)) return json(404, { error: "Fotoet findes ikke længere" });
+  if ((await env.ARKIV.list({ prefix: `design/${id}/`, limit: MAX_FILES })).objects.length >= MAX_FILES) return json(400, { error: "Der er for mange billeder i designet" });
+  const [large, small] = await Promise.all([env.ARKIV.get(`foto/${photo}`), env.ARKIV.get(`lille/${photo}`)]);
+  if (!large || !small) return json(404, { error: "Fotoet findes ikke længere" });
+  const ext = photo.split(".").pop(), name = `${randomBytes(12).toString("hex")}.ark.${ext}`;
+  await Promise.all([env.ARKIV.put(`design/${id}/${name}`, large.body, { httpMetadata: { contentType: TYPE[ext] } }), env.ARKIV.put(smallKey(id, name), small.body, { httpMetadata: { contentType: "image/jpeg" } })]);
+  return json(200, { id: name });
+}
+
 async function remove(request, env) {
   const id = String((await request.formData()).get("id") || "");
   if (!LOT.test(id)) return go(request, LIST);
@@ -236,14 +250,19 @@ export async function design(request, env) {
   try {
     if (path.startsWith("/api/design/")) {
       if (method !== "GET" && request.headers.get("Origin") !== url.origin) return new Response("Forbidden", { status: 403, headers: HEADERS });
-      const [, id, what, file] = path.match(/^\/api\/design\/(MG-[A-Z0-9]{5})(?:\/(fil|send)(?:\/([^/]+))?)?$/) || [];
+      const [, id, what, file] = path.match(/^\/api\/design\/(MG-[A-Z0-9]{5})(?:\/(fil|send|arkiv)(?:\/([^/]+))?)?$/) || [];
       if (id) {
         const who = await access(request, env, id);
         if (!who) return json(401, { error: "Du er logget ud. Log ind igen for at gemme." });
         if (method === "GET" && what === "fil" && ASSET.test(file || "")) {
-          const f = await env.ARKIV.get(`design/${id}/${file}`);
-          return f ? new Response(f.body, { headers: { ...HEADERS, "Cache-Control": "private, max-age=86400, immutable", "Content-Type": file.endsWith("jpg") ? "image/jpeg" : "image/png", "Content-Length": String(f.size) } }) : json(404, {});
+          const small = file.includes(".ark.") && !who.admin, f = await env.ARKIV.get(small ? smallKey(id, file) : `design/${id}/${file}`);
+          return f ? new Response(f.body, { headers: { ...HEADERS, "Cache-Control": "private, max-age=86400, immutable", "Content-Type": small ? "image/jpeg" : TYPE[file.split(".").pop()], "Content-Length": String(f.size) } }) : json(404, {});
         }
+        if (method === "GET" && what === "arkiv" && file) {
+          const known = Object.values((await seedList(env)).hires).flat().some((p) => p.id === file), f = known && (await env.ARKIV.get(`lille/${file}`));
+          return f ? new Response(f.body, { headers: { ...HEADERS, "Content-Type": "image/jpeg", "Content-Length": String(f.size) } }) : json(404, {});
+        }
+        if (method === "POST" && what === "arkiv" && !file) return await fromArchive(request, env, id);
         if (method === "PUT" && what === "fil" && !file) return await upload(request, env, id);
         if (method === "POST" && what === "send") return await share(request, env, url, who, id);
         if (method === "PUT" && !what) {

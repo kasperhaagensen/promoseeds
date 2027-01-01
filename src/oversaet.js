@@ -91,7 +91,8 @@ function script(code, lang, words, T) {
 
 export function translateHtml(html, lang, words, report) {
   const T = translator(words, lang, report);
-  return currency(html, lang).replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)|<style\b[\s\S]*?<\/style>|<!--[\s\S]*?-->|<[^>]+>|[^<]+/g, (part, open, code, close) => {
+  return currency(html, lang).replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)|<style\b[\s\S]*?<\/style>|<!--[\s\S]*?-->|(?<=<textarea\b[^>]*>)([^<]+)(?=<\/textarea>)|<[^>]+>|[^<]+/g, (part, open, code, close, typed) => {
+    if (typed) return part; // indholdet af et tekstfelt er skrevet af brugeren
     if (open) return open.includes("application/json") ? part : open + script(code, lang, words, T) + close;
     if (part[0] !== "<") return /\S/.test(part) ? part.match(/^\s*/)[0] + encode(T(decode(part))) + part.match(/\s*$/)[0] : part;
     if (part.startsWith("<style") || part.startsWith("<!") || part.includes("data-sprog")) return part;

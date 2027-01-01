@@ -24,12 +24,16 @@ const top = between('<div style="background: #14251B; color: #DCE6D6; font-size:
 const footer = between("<footer", "</footer>");
 const display = "font-family: 'Bricolage Grotesque', sans-serif";
 
+// Det, der kan rettes i fotoarkivet (src/produkter.js), står mellem de to kommentarer
+const V = (id, field, html) => `<!--v:${id}:${field}-->${html}<!--/v-->`;
+const amount = (s) => [s.gram && `${s.gram} g`, s.froe && `ca. ${s.froe} frø`].filter(Boolean).join(" · ");
+
 const card = (s, i) => `<li class="card" id="${esc(s.varenr)}">
 <div class="foto"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#2F5A3E" stroke-width="1.5" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"></path></svg>${
-  s.foto ? `<img src="${esc(s.foto)}" alt="" ${i < 4 ? "" : 'loading="lazy" '}onerror="this.remove()">` : "<span>Foto er på vej</span>"}</div>
-<h3>${esc(s.navn).replace(/(?<=[a-zæøå])blanding$/, "&shy;blanding")}</h3>
-${s.sort ? `<p>${esc(s.sort)}</p>` : ""}
-<p class="nr">${[s.gram && `${esc(s.gram)} g`, s.froe && `ca. ${s.froe} frø`].filter(Boolean).join(" · ")}<br>Varenr. ${esc(s.varenr)}</p>
+  V(s.varenr, "foto", s.foto ? `<img src="${esc(s.foto)}" alt="" ${i < 4 ? "" : 'loading="lazy" '}onerror="this.remove()">` : "<span>Foto er på vej</span>")}</div>
+<h3>${V(s.varenr, "navn", esc(s.navn).replace(/(?<=[a-zæøå])blanding$/, "&shy;blanding"))}</h3>
+${V(s.varenr, "sort", s.sort ? `<p>${esc(s.sort)}</p>` : "")}${V(s.varenr, "tekst", "")}
+<p class="nr">${V(s.varenr, "maal", amount(s) ? `${esc(amount(s))}<br>` : "")}Varenr. ${esc(s.varenr)}</p>
 ${s.oeko || s.plantepas ? `<p class="maerker">${s.oeko ? `<span>${s.oeko === "kun" ? "Økologisk" : "Fås også økologisk"}</span>` : ""}${s.plantepas ? "<span>Kræver plantepas</span>" : ""}</p>` : ""}
 </li>`;
 
@@ -138,8 +142,9 @@ ${quote("Har I fundet jeres frø?", "Skriv til os med sort og varenummer, så ve
 
 const fp = JSON.parse(read("scripts/froeposer.json"));
 // Alle vises på /kundecases/. /froeposer/ viser fire tilfældige.
+const caseId = (e) => e.foto.split("/").pop().replace(/\.\w+$/, "");
 const cases = `<div data-cases style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
-${fp.eksempler.map((e) => `<figure style="margin: 0; background: #FFFFFF; border-radius: 28px; padding: 14px 14px 18px"><img src="${esc(e.foto)}" alt="Frøposer med tryk for ${esc(e.kunde)}" width="1000" height="750" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 18px"><figcaption style="margin: 14px 8px 0; font-weight: 600">${esc(e.kunde)}</figcaption></figure>`).join("\n")}
+${fp.eksempler.map((e) => `<figure style="margin: 0; background: #FFFFFF; border-radius: 28px; padding: 14px 14px 18px">${V(caseId(e), "foto", `<img src="${esc(e.foto)}" alt="Frøposer med tryk for ${esc(e.kunde)}" width="1000" height="750" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 18px">`)}<figcaption style="margin: 14px 8px 0; font-weight: 600">${V(caseId(e), "navn", esc(e.kunde))}</figcaption></figure>`).join("\n")}
 </div>`;
 const mm = (n) => String(n).replace(".", ",");
 writePage({
@@ -211,6 +216,8 @@ ${quote("Skal vi lave jeres frøpose?", "Skriv til os med størrelse, oplag og f
 });
 
 const pr = JSON.parse(read("scripts/priser.json"));
+const gifts = JSON.parse(read("scripts/froegaver.json"));
+const giftId = (name) => gifts.find((g) => g.navn === name)?.id;
 const priceTable = (caption, heads, rows, last) => `<div class="rul" tabindex="0" role="region" aria-label="${esc(caption)}"><table>
 <caption>${esc(caption)}</caption>
 <thead><tr>${heads.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead>
@@ -256,7 +263,7 @@ ${priceTable(`Frøposer i ${m.navn}, {{kr.||euro}} pr. stk. uden moms`, ["Antal"
 <h2 class="afsnit" id="froegaver">Frøgaver</h2>
 <p style="margin: 0; color: #3A4D40">Vælg fx purløg, persille, basilikum, jordbær, sommerblomster, solsikke, tallerkensmækker, forglemmigej eller juletræ. Andre sorter fås på forespørgsel. <a href="/froegaver/">Læs om frøgaverne</a>.</p>
 <div class="gitter" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr))">
-${pr.froegaver.map((g) => `<section class="kort" style="padding: 26px 24px"><h3 style="font-size: 23px">${esc(g.navn)}</h3><p style="font-size: 15px">${esc(g.tekst)}</p>
+${pr.froegaver.map((g) => `<section class="kort" style="padding: 26px 24px"><h3 style="font-size: 23px">${giftId(g.navn) ? V(giftId(g.navn), "navn", esc(g.navn)) : esc(g.navn)}</h3><p style="font-size: 15px">${esc(g.tekst)}</p>
 ${priceTable(`${g.navn}, {{kr.||euro}} pr. stk. uden moms`, ["Antal", "{{Kr.||Euro}} pr. stk."], both(g))}
 <p style="font-size: 14px; margin-top: 14px">${esc(g.pakning)}</p></section>`).join("\n")}
 </div>
@@ -362,7 +369,6 @@ writePage({
 </main>`,
 });
 
-const gifts = JSON.parse(read("scripts/froegaver.json"));
 const photo = (g, alt) => `<img src="${esc(g.foto)}" alt="${esc(alt)}" width="${g.bredde}" height="${g.hoejde}" loading="lazy">`;
 writePage({
   slug: "froegaver",
@@ -387,10 +393,10 @@ ${gifts.map((g) => {
     const rows = price?.raekker;
     const ask = `/kontakt/?om=tilbud&amp;vare=${encodeURIComponent(g.navn)}`;
     return `<li class="gave" id="${g.id}">
-<div class="billede">${photo(g, g.navn)}${g.ekstra ? photo(g.ekstra, g.ekstra.alt) : ""}</div>
-<h2>${esc(g.navn)}</h2>
-<p>${esc(g.tekst)}</p>
-<div class="bund">${rows ? `<p><strong>${money(rows[0][1], price.euro[0][0])}</strong> ved ${rows[0][0]} stk.<br><strong>${money(rows.at(-1)[1], price.euro.at(-1)[0])}</strong> ved ${rows.at(-1)[0]} stk.</p><p><a href="/priser/#froegaver">Se alle priser</a><br><a href="${ask}">Få et tilbud</a></p>` : `<p>Pris på forespørgsel</p><a href="${ask}">Få et tilbud</a>`}</div>
+<div class="billede">${V(g.id, "foto", photo(g, g.navn) + (g.ekstra ? photo(g.ekstra, g.ekstra.alt) : ""))}</div>
+<h2>${V(g.id, "navn", esc(g.navn))}</h2>
+${V(g.id, "tekst", `<p>${esc(g.tekst)}</p>`)}
+<div class="bund">${rows ? `<p><strong>${money(rows[0][1], price.euro[0][0])}</strong> ved ${rows[0][0]} stk.<br><strong>${money(rows.at(-1)[1], price.euro.at(-1)[0])}</strong> ved ${rows.at(-1)[0]} stk.</p><p><a href="/priser/#froegaver">Se alle priser</a><br>${V(g.id, "spoerg", `<a href="${ask}">Få et tilbud</a>`)}</p>` : `<p>Pris på forespørgsel</p>${V(g.id, "spoerg", `<a href="${ask}">Få et tilbud</a>`)}`}</div>
 </li>`;
   }).join("\n")}
 </ul>
@@ -461,7 +467,7 @@ function sowing() {
     const time = times[s.varenr];
     known.add(s.varenr);
     const lines = [...seasonal(time.ude).map((p) => line("data-ude", "Sås udendørs", p)), ...seasonal(time.inde).map((p) => line("data-inde", "Forspires indendørs", p))].join("");
-    return lines && `<li data-nr="${esc(s.varenr)}" data-navn="${esc(s.navn)}" data-type="${t.slug}"${time.skoen ? " data-skoen" : ""}><a href="/${t.slug}/#${esc(s.varenr)}"><img src="${esc(s.foto)}" alt="" loading="lazy"><h3>${esc(s.navn)}</h3>${s.sort ? `<p>${esc(s.sort)}</p>` : ""}<div>${lines}<span data-naeste>Næste såtid</span></div></a></li>`;
+    return lines && `<li data-nr="${esc(s.varenr)}" data-navn="${esc(s.navn)}" data-type="${t.slug}"${time.skoen ? " data-skoen" : ""}><a href="/${t.slug}/#${esc(s.varenr)}">${V(s.varenr, "foto", `<img src="${esc(s.foto)}" alt="" loading="lazy">`)}<h3>${V(s.varenr, "navn", esc(s.navn))}</h3>${V(s.varenr, "sort", s.sort ? `<p>${esc(s.sort)}</p>` : "")}<div>${lines}<span data-naeste>Næste såtid</span></div></a></li>`;
   })).filter(Boolean);
   const without = types.flatMap((t) => t.grupper.flatMap((g) => g.sorter)).filter((s) => !known.has(s.varenr)).map((s) => s.varenr);
   if (without.length) console.warn(`Vises ikke blandt de aktuelle frø på forsiden: ${without.join(", ")}`);
@@ -613,6 +619,14 @@ const scripts = {
 fs.writeFileSync(new URL("src/ordbog.js", root), `// Bygget af scripts/build-sider.mjs ud fra scripts/oversaettelser.json.
 export const ordbog = ${JSON.stringify(ordbog)};
 export const SCRIPTS = ${JSON.stringify(scripts)};
+`);
+// Produkterne i fotoarkivet
+fs.writeFileSync(new URL("src/varer.js", root), `// Bygget af scripts/build-sider.mjs ud fra froegaver.json, froetyper.json og froeposer.json.
+export const varer = ${JSON.stringify([
+    ...gifts.map((g) => ({ id: g.id, kat: "froegaver", navn: g.navn, tekst: g.tekst, foto: g.foto })),
+    ...types.flatMap((t) => t.grupper.flatMap((g) => g.sorter).map((s) => ({ id: s.varenr, kat: t.slug, navn: s.navn, sort: s.sort || "", maal: amount(s), tekst: "", foto: s.foto || "" }))),
+    ...fp.eksempler.map((e) => ({ id: caseId(e), kat: "kundecases", navn: e.kunde, foto: e.foto })),
+  ])};
 `);
 const { previews } = await import("../src/forhandler.js");
 for (const [lang, r] of Object.entries(report)) {

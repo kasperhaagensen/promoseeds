@@ -56,21 +56,65 @@ async function put(url, body) {
 }
 const slug = (s) => s.toLowerCase().replace(/æ/g, "ae").replace(/ø/g, "oe").replace(/å/g, "aa").normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "foto";
 
-async function photo(file, info) {
+// product: fotoet lægges ved det produkt i fotoarkivet
+async function photo(file, info, product) {
   const base = file.name.split("/").pop(), stem = base.replace(/\.\w+$/, "");
   let ext = base.split(".").pop().toLowerCase().replace("jpeg", "jpg"), body = file;
   const image = await createImageBitmap(file).catch(() => { throw new Error(T("billedet kan ikke læses")); });
   if (ext === "jpg") body = (await cleanJpeg(file)) || (await jpeg(image, image.width, image.height, 0.95));
   const scale = Math.min(1, 700 / Math.max(image.width, image.height));
   const small = await jpeg(image, Math.round(image.width * scale), Math.round(image.height * scale), 0.82);
-  const id = `${slug(stem)}.${ext}`;
-  const q = new URLSearchParams({ navn: info?.navn || stem, gruppe: info?.gruppe || document.getElementById("gruppe").value.trim() || "Fotos", b: image.width, h: image.height });
+  const id = `${product ? `${product}-${slug(stem)}`.slice(0, 80).replace(/-+$/, "") : slug(stem)}.${ext}`;
+  const q = new URLSearchParams({ navn: info?.navn || stem, gruppe: info?.gruppe || document.getElementById("gruppe")?.value.trim() || "Fotos", b: image.width, h: image.height });
   await put(`/api/arkiv/lille/${id}`, small);
   await put(`/api/arkiv/foto/${id}?${q}`, body);
 }
 
+// Produktsiden i fotoarkivet: fotoet på hjemmesiden og fotos i høj opløsning
+const product = document.querySelector("script[data-vare]")?.dataset.vare;
+const again = (code) => location.replace(location.pathname + (code ? `?svar=${code}` : ""));
+async function work(run) {
+  const controls = document.querySelectorAll("#webfoto, #storfoto, [data-brug]");
+  controls.forEach((c) => { c.disabled = true; });
+  window.optaget = true;
+  log.textContent = "";
+  await run();
+  window.optaget = false;
+  controls.forEach((c) => { c.disabled = false; if (c.type === "file") c.value = ""; });
+}
+const toWeb = (name, get) => work(async () => {
+  const row = say(T("{0}: lægges op …", name));
+  log.scrollIntoView({ block: "center" });
+  try {
+    const image = await createImageBitmap(await get()).catch(() => { throw new Error(T("billedet kan ikke læses")); });
+    const scale = Math.min(1, 1200 / Math.max(image.width, image.height)), w = Math.round(image.width * scale), h = Math.round(image.height * scale);
+    await put(`/api/arkiv/vare/${product}?b=${w}&h=${h}`, await jpeg(image, w, h, 0.86));
+    again("foto");
+  } catch (e) { row.textContent = T("{0}: ikke lagt op, {1}", name, e.message); }
+});
+if (product) {
+  document.getElementById("webfoto").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) toWeb(f.name, () => f); });
+  for (const b of document.querySelectorAll("[data-brug]")) b.addEventListener("click", () => toWeb(b.dataset.brug, async () => {
+    const r = await fetch(`/forhandler/foto/${b.dataset.brug}`);
+    if (!r.ok) throw new Error(T("Serveren svarede {0}", r.status));
+    return r.blob();
+  }));
+  document.getElementById("storfoto").addEventListener("change", (e) => work(async () => {
+    let bad = 0;
+    for (const f of [...e.target.files]) {
+      const row = say(T("{0}: lægges op …", f.name));
+      try {
+        if (!/\.(jpe?g|png|webp)$/i.test(f.name)) throw new Error(T("filtypen kan ikke bruges"));
+        await photo(f, null, product);
+        row.textContent = T("{0}: lagt op", f.name);
+      } catch (err) { row.textContent = T("{0}: ikke lagt op, {1}", f.name, err.message); bad++; }
+    }
+    if (!bad) again();
+  }));
+}
+
 const input = document.getElementById("filer");
-input.addEventListener("change", async () => {
+input?.addEventListener("change", async () => {
   input.disabled = true;
   window.optaget = true; // så man ikke bliver logget ud under en stor upload
   log.textContent = "";

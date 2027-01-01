@@ -1,6 +1,7 @@
 // Siderne bag forhandlerlogin. Priser og fotos ligger i den private R2-bøtte (binding ARKIV), aldrig i public/ eller i koden.
 import { currentUser, go, toLogin, withDb } from "./auth.js";
 import { adopt, changeCustomer, customer, customerPreviews, customers } from "./kunder.js";
+import { archive, changeProduct, productPreviews, storeWebPhoto } from "./produkter.js";
 import { PER_DAY, extend } from "./forlaeng.js";
 import { mail } from "./mails.js";
 import { SCRIPTS, ordbog } from "./ordbog.js";
@@ -8,7 +9,7 @@ import { currency, langOf, prefix, switcher, translateHtml } from "./oversaet.js
 import { ramme } from "./sider.js";
 
 export const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const HEADERS = { "Cache-Control": "private, no-store", "X-Frame-Options": "DENY", "X-Robots-Tag": "noindex", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin" };
+export const HEADERS = { "Cache-Control": "private, no-store", "X-Frame-Options": "DENY", "X-Robots-Tag": "noindex", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin" };
 const PRICES = "data/priser.json";
 const CATALOGUE = "data/katalog.pdf";
 const PHOTO = /^[a-z0-9-]{1,80}\.(jpg|png|webp)$/;
@@ -33,7 +34,7 @@ class Page {
 }
 export function page(user, path, title, intro, body, { status = 200, words, script } = {}) {
   const tabs = !user.approved ? [] : user.role === "admin" ? [...TABS, ...ADMIN_TABS] : TABS.filter(([href]) => user.sees_prices || href !== "/forhandler/priser/");
-  const content = `<nav class="faner" aria-label="Forhandler">${tabs.map(([href, name]) => `<a href="${href}"${href === path || (href === "/forhandler/kunder/" && path.startsWith(href)) ? ' aria-current="page"' : ""}>${name}</a>`).join("")}${LOGOUT}</nav>
+  const content = `<nav class="faner" aria-label="Forhandler">${tabs.map(([href, name]) => `<a href="${href}"${href === path || (/\/(kunder|fotoarkiv)\/$/.test(href) && path.startsWith(href)) ? ' aria-current="page"' : ""}>${name}</a>`).join("")}${LOGOUT}</nav>
 <h1 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 5.4vw, 60px); line-height: 1.0; letter-spacing: -0.035em; margin: 0 0 16px">${esc(title)}</h1>
 <p style="font-size: 20px; max-width: 700px; margin: 0 0 32px; color: #3A4D40">${intro}</p>
 ${body}
@@ -46,7 +47,7 @@ const card = (href, title, text) => `<a class="kort" href="${href}" style="text-
 const front = (user) => page(user, "/forhandler/", "Velkommen", `Du er logget ind som <strong>${esc(user.email)}</strong>`, `<div class="gitter">
 ${user.sees_prices ? card("/forhandler/priser/", "Priser 2027", "Forhandlerpriser på frøposer og frøgaver.") : ""}
 ${card("/forhandler/test-din-grafik/", "Test din grafik", "Se, om jeres trykfil overholder vores krav, sæt klippehjørner på, og saml forside og bagside. Betaudgave.")}
-${card("/forhandler/fotoarkiv/", "Fotoarkiv", "Hent fotos i høj opløsning til jeres egen markedsføring.")}
+${card("/forhandler/fotoarkiv/", "Fotoarkiv", "Se produkternes tekster, og hent fotos i høj opløsning til eget brug.")}
 </div>`);
 
 // Prisdata: { intro, sektioner: [{ titel, tekst, tabeller: [{ titel, tekst, kolonner, raekker }] }] }
@@ -74,7 +75,7 @@ const text = (v) => typeof v === "string";
 const validPrices = (d) => d && text(d.intro) && Array.isArray(d.sektioner) && d.sektioner.every((s) => text(s.titel) && (s.tabeller || []).every((t) =>
   text(t.titel) && Array.isArray(t.kolonner) && Array.isArray(t.raekker) && t.raekker.every((r) => Array.isArray(r) && r.length <= t.kolonner.length)));
 
-async function photos(env) {
+export async function photos(env) {
   const list = [];
   let cursor;
   do {
@@ -88,15 +89,7 @@ async function photos(env) {
   } while (cursor);
   return list.sort((a, b) => a.group.localeCompare(b.group, "da") || a.name.localeCompare(b.name, "da"));
 }
-const mb = (n) => `${(n / 1048576).toFixed(1).replace(".", ",")} MB`;
-const archive = async (user, env) => gallery(user, await photos(env));
-function gallery(user, all) {
-  if (!all.length) return page(user, "/forhandler/fotoarkiv/", "Fotoarkiv", "Der er ikke lagt fotos op endnu.", user.role === "admin" ? `<a class="knap" href="/forhandler/filer/">Læg fotos op</a>` : "");
-  const groups = [...new Set(all.map((p) => p.group))];
-  const body = `<style>.arkiv{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}.arkiv img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#EEF2EA;border-radius:16px}.arkiv .kort{padding:14px 14px 18px}.arkiv h3{margin:14px 6px 2px;overflow-wrap:anywhere}.arkiv p{margin:0 6px;font-size:15px;color:#4A5D50}</style>
-${groups.map((g) => `<h2>${esc(g)}</h2><ul class="arkiv">${all.filter((p) => p.group === g).map((p) => `<li class="kort"><img src="/forhandler/foto/lille/${p.id}" alt="${esc(p.name)}" loading="lazy"><h3>${esc(p.name)}</h3><p>${p.w ? `${p.w} x ${p.h} pixels · ` : ""}${mb(p.size)}</p><p style="margin-top: 10px"><a href="/forhandler/foto/${p.id}" download style="font-weight: 600">Hent foto</a></p></li>`).join("")}</ul>`).join("\n")}`;
-  return page(user, "/forhandler/fotoarkiv/", "Fotoarkiv", "Fotos i høj opløsning til jeres markedsføring af vores produkter.", body);
-}
+export const mb = (n) => `${(n / 1048576).toFixed(1).replace(".", ",")} MB`;
 async function catalogue(env) {
   const file = await env.ARKIV.get(CATALOGUE);
   if (!file) return new Response("Not Found", { status: 404, headers: HEADERS });
@@ -163,6 +156,7 @@ async function changeUser(request, env, url) {
 const upload = (user, list) => page(user, "/forhandler/filer/", "Læg filer op", "Her lægger du priser og fotos ind bag login. Kun godkendte forhandlere kan se dem.", `<div class="kort" style="max-width: 720px">
 <h3>Vælg filer</h3>
 <p style="margin: 0 0 16px; color: #3A4D40">Fotos skal være JPG, PNG eller WebP. Prisfilen er en JSON-fil, og en PDF bliver til prislisten, som forhandlerne kan hente på prissiden. Du kan også vælge en ZIP-fil med det hele i. Et foto med samme filnavn erstatter det gamle.</p>
+<p style="margin: 0 0 16px; color: #3A4D40">Begynder filnavnet med varenummeret, for eksempel B10080, lægger fotoet sig ved det produkt i fotoarkivet. Du kan også lægge fotos op direkte på <a href="/forhandler/fotoarkiv/">produktet i fotoarkivet</a>.</p>
 <p style="margin: 0 0 16px"><label style="font-weight: 600">Gruppe til fotos<br><input id="gruppe" value="Fotos" maxlength="60" style="font: inherit; padding: 11px 14px; border: 1.5px solid #7C8F80; border-radius: 14px; margin-top: 6px; max-width: 100%; box-sizing: border-box"></label></p>
 <input id="filer" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.json,.pdf,.zip" aria-label="Vælg filer" style="font: inherit; max-width: 100%">
 <ul id="log" role="status" style="margin: 18px 0 0; padding-left: 20px"></ul></div>
@@ -189,6 +183,8 @@ async function store(request, env, url) {
     await env.ARKIV.put(CATALOGUE, request.body, { httpMetadata: { contentType: "application/pdf" } });
     return answer(200);
   }
+  const web = url.pathname.match(/^\/api\/arkiv\/vare\/([a-z0-9-]{1,80})$/)?.[1];
+  if (web) return storeWebPhoto(request, env, url, web, answer);
   const [, kind, id] = url.pathname.match(/^\/api\/arkiv\/(foto|lille)\/([^/]+)$/) || [];
   if (!kind || !PHOTO.test(id)) return answer(400, "Filnavnet kan ikke bruges");
   const meta = (k, max) => encodeURIComponent((url.searchParams.get(k) || "").slice(0, max));
@@ -244,19 +240,19 @@ ${user.role === "admin" ? `<fieldset id="ai"><legend>Lad AI trække grafikken me
 <p style="margin: 18px 0 0"><a href="/froeposer/" style="font-weight: 600">Hent vores trykskabeloner</a></p>
 <script type="module" src="/js/grafiktest.js"></script>`, { script: "grafiktest" });
 
-const notFound = (user) => page(user, "/forhandler/", "Siden findes ikke", `<a href="/forhandler/">Gå til forsiden for forhandlere</a>`, "", { status: 404 });
+export const notFound = (user) => page(user, "/forhandler/", "Siden findes ikke", `<a href="/forhandler/">Gå til forsiden for forhandlere</a>`, "", { status: 404 });
 const waiting = (user) => page(user, "/forhandler/", "Tak, vi ser på det", `<strong>${esc(user.company)}</strong> <span>er oprettet som forhandler. I kan se priser, teste grafik og hente fotos, så snart vi har godkendt jer. Haster det, så skriv til</span> <a href="mailto:info@promoseeds.flowers">info@promoseeds.flowers</a>`, "");
 
 // Bruges af scripts/build-sider.mjs til at finde tekster, der mangler oversættelse
 export const previews = () => {
   const user = { email: "", company: "", role: "forhandler", approved: true, sees_prices: true };
   const photo = { id: "a.jpg", name: "", group: "Fotos", w: 1, h: 1, size: 1 };
-  return [front(user), artwork(user), waiting({ ...user, approved: false }), gallery(user, [photo, { ...photo, name: "Vækstkort, åbent" }, { ...photo, name: "Udvalg af frøposer", group: "Blomsterblandinger" }]), gallery(user, []), noPrices(user), notFound(user), ...adminPages(photo), page(user, "/forhandler/priser/", "Priser 2027", "", "<a>Hent prislisten som PDF</a>")].map((p) => p.html);
+  return [front(user), artwork(user), waiting({ ...user, approved: false }), ...productPreviews(user, { ...user, role: "admin" }), noPrices(user), notFound(user), ...adminPages(photo), page(user, "/forhandler/priser/", "Priser 2027", "", "<a>Hent prislisten som PDF</a>")].map((p) => p.html);
 };
 const adminPages = (photo) => {
   const user = { role: "admin", approved: true, sees_prices: true }, r = { id: 1, created: "01.01.2027 12:00", company: "", name: "", email: "" };
   const news = ["stod allerede på listen", "tilmeldt", "afventer bekræftelse fra forhandleren", "tilmelding mislykkedes"];
-  return [...customerPreviews(user), artwork(user), usersPage(user, [], ""), ...Object.values(NOTES).map((n) => usersPage(user, news.map((newsletter, i) => ({ ...r, newsletter, approved: i > 1 })), n)), upload(user, []), upload(user, [photo]), gallery(user, []), noPrices(user)];
+  return [...customerPreviews(user), artwork(user), usersPage(user, [], ""), ...Object.values(NOTES).map((n) => usersPage(user, news.map((newsletter, i) => ({ ...r, newsletter, approved: i > 1 })), n)), upload(user, []), upload(user, [photo]), noPrices(user)];
 };
 
 export async function dealer(request, env) {
@@ -278,12 +274,13 @@ async function route(request, env, url, lang) {
       if (request.method === "PUT") return await store(request, env, url);
       if (request.method !== "POST") return new Response("Method Not Allowed", { status: 405, headers: { ...HEADERS, Allow: "POST, PUT" } });
       if (path === "/api/kunder") return await changeCustomer(request, env, url, user);
+      if (path === "/api/varer") return await changeProduct(request, env);
       if (path === "/api/brugere") return await changeUser(request, env, url);
       if (path === "/api/ai/forlaeng") return await extend(request, env, url, HEADERS);
       if (path === "/api/arkiv/slet") {
-        const id = String((await request.formData()).get("id") || "");
+        const form = await request.formData(), id = String(form.get("id") || ""), back = String(form.get("tilbage") || "");
         if (PHOTO.test(id)) await env.ARKIV.delete([`foto/${id}`, `lille/${id}`]);
-        return go(request, "/forhandler/filer/");
+        return go(request, /^\/forhandler\/fotoarkiv\/[a-z0-9/-]*$/.test(back) ? back : "/forhandler/filer/");
       }
       return new Response("Not Found", { status: 404, headers: HEADERS });
     }
@@ -299,7 +296,7 @@ async function route(request, env, url, lang) {
     if (path === "/forhandler/") return front(user);
     if (path === "/forhandler/priser/") return await prices(user, env, lang);
     if (path === "/forhandler/test-din-grafik/") return artwork(user);
-    if (path === "/forhandler/fotoarkiv/") return await archive(user, env);
+    if (path.startsWith("/forhandler/fotoarkiv/")) return await archive(user, env, url, path, lang);
     if (admin && path === "/forhandler/kunder/") return await customers(user, env, url);
     const [, kunde] = (admin && path.match(/^\/forhandler\/kunder\/(\d{1,18})\/$/)) || [];
     if (kunde) return (await customer(user, env, url, kunde)) || notFound(user);

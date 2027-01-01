@@ -86,3 +86,9 @@ Workeren `promoseeds` bygges af Cloudflare fra `main`. Manuelt: `npm install` og
 ## Landedomæner
 
 Forsiden på `promoseeds.se` sender videre til `/sv/` og `promoseeds.no` til `/no/` (`home()` i `src/index.js`). Vælger man selv dansk i sprogmenuen, bliver man på den danske forside. Derfor kører `/` gennem Workeren (`run_worker_first` i `wrangler.json`).
+
+## Produkter i fotoarkivet
+
+Admin retter tekst og foto på produkterne under `/forhandler/fotoarkiv/` (`src/produkter.js`). Rettelserne ligger i R2 (`data/varer.json` og `vare/`) og lægges oven på de byggede sider, når de vises. Grundteksterne kommer stadig fra `scripts/*.json`. Derfor kører produktsiderne gennem Workeren (`run_worker_first`). Workers Free har 100.000 kald om dagen.
+
+Fotos i høj opløsning ligger i `foto/` og kan kun hentes efter login. Begynder filnavnet med varenummeret eller produktets id, hører fotoet til det produkt.

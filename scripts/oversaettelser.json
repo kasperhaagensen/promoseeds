@@ -2427,12 +2427,6 @@
   "fi": "Siemenpussien ja siemenlahjojen jälleenmyyjähinnat.",
   "en": "Reseller prices for seed packets and seed gifts."
  },
- "Hent fotos i høj opløsning til jeres egen markedsføring.": {
-  "no": "Last ned bilder i høy oppløsning til egen markedsføring.",
-  "sv": "Ladda ner högupplösta bilder för er egen marknadsföring.",
-  "fi": "Ladatkaa korkearesoluutioisia kuvia omaan markkinointiinne.",
-  "en": "Download high-resolution photos for your own marketing."
- },
  "Vælg jeres trykfil som PDF, så ser I med det samme, om den overholder vores krav. Filen bliver på jeres egen computer og sendes ikke til os.": {
   "no": "Velg trykkfilen deres som PDF, så ser dere med en gang om den oppfyller kravene våre. Filen blir på deres egen datamaskin og sendes ikke til oss.",
   "sv": "Välj er tryckfil som PDF, så ser ni direkt om den uppfyller våra krav. Filen stannar på er egen dator och skickas inte till oss.",
@@ -2529,12 +2523,6 @@
   "fi": "on rekisteröity jälleenmyyjäksi. Voitte katsoa hintoja, testata painotiedostoja ja ladata kuvia heti, kun olemme hyväksyneet teidät. Jos asia on kiireellinen, kirjoittakaa osoitteeseen",
   "en": "has been signed up as a reseller. You can see prices, test artwork and download photos as soon as we have approved you. If it is urgent, write to"
  },
- "Fotos i høj opløsning til jeres markedsføring af vores produkter.": {
-  "no": "Bilder i høy oppløsning til deres markedsføring av produktene våre.",
-  "sv": "Högupplösta bilder för er marknadsföring av våra produkter.",
-  "fi": "Korkearesoluutioisia kuvia tuotteidemme markkinointiin.",
-  "en": "High-resolution photos for your marketing of our products."
- },
  "Fotos": {
   "no": "Bilder",
   "sv": "Bilder",
@@ -2582,12 +2570,6 @@
   "sv": "Ladda upp filer",
   "fi": "Lisää tiedostoja",
   "en": "Upload files"
- },
- "Blomsterblandinger": {
-  "no": "Blomsterblandinger",
-  "sv": "Blomsterblandningar",
-  "fi": "Kukkaseokset",
-  "en": "Flower mixtures"
  },
  "Udvalg af frøposer": {
   "no": "Utvalg av frøposer",
@@ -3103,12 +3085,6 @@
   "sv": "Lägg upp priserna",
   "fi": "Lisää hinnat",
   "en": "Upload the prices"
- },
- "Læg fotos op": {
-  "no": "Legg ut bilder",
-  "sv": "Lägg upp bilder",
-  "fi": "Lisää kuvia",
-  "en": "Upload photos"
  },
  "Nye forhandlere opretter sig på": {
   "no": "Nye forhandlere registrerer seg på",
@@ -4430,5 +4406,179 @@
   "sv": "Skapa som ny kund",
   "fi": "Luo uutena asiakkaana",
   "en": "Create as new customer"
+ },
+ "Se produkternes tekster, og hent fotos i høj opløsning til eget brug.": {
+  "no": "Se produktenes tekster, og last ned bilder i høy oppløsning til eget bruk.",
+  "sv": "Se produkternas texter och ladda ner bilder i hög upplösning för eget bruk.",
+  "fi": "Katso tuotteiden tekstit ja lataa kuvia korkealla resoluutiolla omaan käyttöön.",
+  "en": "See the product texts and download high-resolution photos for your own use."
+ },
+ "Find tekster og fotos til vores produkter. Fotos i høj opløsning må I hente og bruge i jeres egen markedsføring.": {
+  "no": "Finn tekster og bilder til produktene våre. Bilder i høy oppløsning kan dere laste ned og bruke i egen markedsføring.",
+  "sv": "Hitta texter och bilder till våra produkter. Bilder i hög upplösning får ni ladda ner och använda i er egen marknadsföring.",
+  "fi": "Löydä tuotteidemme tekstit ja kuvat. Korkearesoluutioisia kuvia voitte ladata ja käyttää omassa markkinoinnissanne.",
+  "en": "Find texts and photos for our products. You may download the high-resolution photos and use them in your own marketing."
+ },
+ "# produkter": {
+  "no": "# produkter",
+  "sv": "# produkter",
+  "fi": "# tuotetta",
+  "en": "# products"
+ },
+ "# foto i høj opløsning": {
+  "no": "# bilde i høy oppløsning",
+  "sv": "# bild i hög upplösning",
+  "fi": "# kuva korkealla resoluutiolla",
+  "en": "# high-resolution photo"
+ },
+ "# fotos i høj opløsning": {
+  "no": "# bilder i høy oppløsning",
+  "sv": "# bilder i hög upplösning",
+  "fi": "# kuvaa korkealla resoluutiolla",
+  "en": "# high-resolution photos"
+ },
+ "Andre fotos": {
+  "no": "Andre bilder",
+  "sv": "Andra bilder",
+  "fi": "Muut kuvat",
+  "en": "Other photos"
+ },
+ "Vælg et produkt for at se teksten og hente fotos i høj opløsning.": {
+  "no": "Velg et produkt for å se teksten og laste ned bilder i høy oppløsning.",
+  "sv": "Välj en produkt för att se texten och ladda ner bilder i hög upplösning.",
+  "fi": "Valitse tuote, niin näet tekstin ja voit ladata kuvia korkealla resoluutiolla.",
+  "en": "Choose a product to see the text and download high-resolution photos."
+ },
+ "Vælg et produkt for at rette tekst og foto eller lægge fotos op i høj opløsning.": {
+  "no": "Velg et produkt for å endre tekst og bilde eller laste opp bilder i høy oppløsning.",
+  "sv": "Välj en produkt för att ändra text och bild eller ladda upp bilder i hög upplösning.",
+  "fi": "Valitse tuote, kun haluat muokata tekstiä ja kuvaa tai lisätä kuvia korkealla resoluutiolla.",
+  "en": "Choose a product to edit its text and photo or upload high-resolution photos."
+ },
+ "Fotos, der ikke hører til et bestemt produkt.": {
+  "no": "Bilder som ikke hører til et bestemt produkt.",
+  "sv": "Bilder som inte hör till en viss produkt.",
+  "fi": "Kuvat, jotka eivät kuulu tiettyyn tuotteeseen.",
+  "en": "Photos that do not belong to a specific product."
+ },
+ "Fotos i høj opløsning": {
+  "no": "Bilder i høy oppløsning",
+  "sv": "Bilder i hög upplösning",
+  "fi": "Kuvat korkealla resoluutiolla",
+  "en": "High-resolution photos"
+ },
+ "Foto er på vej": {
+  "no": "Bilde er på vei",
+  "sv": "Bild är på väg",
+  "fi": "Kuva tulossa",
+  "en": "Photo coming soon"
+ },
+ "Produktet er gemt, og hjemmesiden er opdateret.": {
+  "no": "Produktet er lagret, og nettsiden er oppdatert.",
+  "sv": "Produkten är sparad och webbplatsen är uppdaterad.",
+  "fi": "Tuote on tallennettu ja verkkosivusto päivitetty.",
+  "en": "The product has been saved and the website updated."
+ },
+ "Skift foto på hjemmesiden": {
+  "no": "Bytt bilde på nettsiden",
+  "sv": "Byt bild på webbplatsen",
+  "fi": "Vaihda verkkosivuston kuva",
+  "en": "Change the photo on the website"
+ },
+ "Ret teksten på hjemmesiden": {
+  "no": "Endre teksten på nettsiden",
+  "sv": "Ändra texten på webbplatsen",
+  "fi": "Muokkaa verkkosivuston tekstiä",
+  "en": "Edit the text on the website"
+ },
+ "Vægt og antal frø": {
+  "no": "Vekt og antall frø",
+  "sv": "Vikt och antal frön",
+  "fi": "Paino ja siementen määrä",
+  "en": "Weight and number of seeds"
+ },
+ "Tekst": {
+  "no": "Tekst",
+  "sv": "Text",
+  "fi": "Teksti",
+  "en": "Text"
+ },
+ "De andre sprog": {
+  "no": "De andre språkene",
+  "sv": "De andra språken",
+  "fi": "Muut kielet",
+  "en": "The other languages"
+ },
+ "Gå tilbage til det oprindelige": {
+  "no": "Gå tilbake til det opprinnelige",
+  "sv": "Återgå till originalet",
+  "fi": "Palauta alkuperäinen",
+  "en": "Go back to the original"
+ },
+ "Dine rettelser af tekst og foto på produktet bliver slettet. Fotos i høj opløsning bliver liggende.": {
+  "no": "Endringene dine i tekst og bilde på produktet blir slettet. Bilder i høy oppløsning blir liggende.",
+  "sv": "Dina ändringar av text och bild på produkten tas bort. Bilder i hög upplösning ligger kvar.",
+  "fi": "Tuotteen tekstiin ja kuvaan tekemäsi muutokset poistetaan. Korkearesoluutioiset kuvat säilyvät.",
+  "en": "Your changes to the product's text and photo will be deleted. High-resolution photos are kept."
+ },
+ "Ja, brug det oprindelige": {
+  "no": "Ja, bruk det opprinnelige",
+  "sv": "Ja, använd originalet",
+  "fi": "Kyllä, käytä alkuperäistä",
+  "en": "Yes, use the original"
+ },
+ "Brug på hjemmesiden": {
+  "no": "Bruk på nettsiden",
+  "sv": "Använd på webbplatsen",
+  "fi": "Käytä verkkosivustolla",
+  "en": "Use on the website"
+ },
+ "Læg fotos op i høj opløsning": {
+  "no": "Last opp bilder i høy oppløsning",
+  "sv": "Ladda upp bilder i hög upplösning",
+  "fi": "Lisää kuvia korkealla resoluutiolla",
+  "en": "Upload high-resolution photos"
+ },
+ "JPG, PNG eller WebP, højst 95 MB pr. foto. Kunder med login kan hente dem til eget brug.": {
+  "no": "JPG, PNG eller WebP, høyst 95 MB per bilde. Kunder med innlogging kan laste dem ned til eget bruk.",
+  "sv": "JPG, PNG eller WebP, högst 95 MB per bild. Kunder med inloggning kan ladda ner dem för eget bruk.",
+  "fi": "JPG, PNG tai WebP, enintään 95 Mt kuvaa kohden. Kirjautuneet asiakkaat voivat ladata ne omaan käyttöön.",
+  "en": "JPG, PNG or WebP, at most 95 MB per photo. Customers with a login can download them for their own use."
+ },
+ "Vælg fotos i høj opløsning": {
+  "no": "Velg bilder i høy oppløsning",
+  "sv": "Välj bilder i hög upplösning",
+  "fi": "Valitse kuvia korkealla resoluutiolla",
+  "en": "Choose high-resolution photos"
+ },
+ "Produktet er gemt. Du har kun rettet den danske tekst. Ret også de andre sprog, hvis de skal passe til.": {
+  "no": "Produktet er lagret. Du har bare endret den danske teksten. Endre også de andre språkene hvis de skal stemme.",
+  "sv": "Produkten är sparad. Du har bara ändrat den danska texten. Ändra även de andra språken om de ska stämma.",
+  "fi": "Tuote on tallennettu. Muokkasit vain tanskankielistä tekstiä. Muokkaa myös muita kieliä, jos niiden pitää vastata sitä.",
+  "en": "The product has been saved. You only changed the Danish text. Edit the other languages too if they should match."
+ },
+ "Fotoet på hjemmesiden er skiftet.": {
+  "no": "Bildet på nettsiden er byttet.",
+  "sv": "Bilden på webbplatsen är bytt.",
+  "fi": "Verkkosivuston kuva on vaihdettu.",
+  "en": "The photo on the website has been changed."
+ },
+ "Produktet har fået sin oprindelige tekst og sit oprindelige foto tilbage.": {
+  "no": "Produktet har fått tilbake den opprinnelige teksten og det opprinnelige bildet.",
+  "sv": "Produkten har fått tillbaka sin ursprungliga text och bild.",
+  "fi": "Tuotteen alkuperäinen teksti ja kuva on palautettu.",
+  "en": "The product has its original text and photo back."
+ },
+ "Begynder filnavnet med varenummeret, for eksempel B10080, lægger fotoet sig ved det produkt i fotoarkivet. Du kan også lægge fotos op direkte på": {
+  "no": "Begynner filnavnet med varenummeret, for eksempel B10080, legges bildet ved det produktet i bildearkivet. Du kan også laste opp bilder direkte på",
+  "sv": "Börjar filnamnet med artikelnumret, till exempel B10080, hamnar bilden vid den produkten i bildarkivet. Du kan också ladda upp bilder direkt på",
+  "fi": "Jos tiedostonimi alkaa tuotenumerolla, esimerkiksi B10080, kuva liitetään siihen tuotteeseen kuva-arkistossa. Voit lisätä kuvia myös suoraan kohtaan",
+  "en": "If the file name starts with the item number, for example B10080, the photo is placed with that product in the photo archive. You can also upload photos directly on"
+ },
+ "produktet i fotoarkivet": {
+  "no": "produktet i bildearkivet",
+  "sv": "produkten i bildarkivet",
+  "fi": "tuote kuva-arkistossa",
+  "en": "the product in the photo archive"
  }
 }

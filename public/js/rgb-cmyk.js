@@ -169,11 +169,15 @@ function flat(t, v) {
 export async function oneColour(L, { doc, cs, v }) { await ready(); return (tools(L, doc).rgb(cs || L.PDFName.of("DeviceRGB")))?.to(v); }
 export async function screenColour(rgb) { await ready(); return flat(standard, rgb.map((x) => x / 255)); }
 
-// Et billede fra skærmen som CMYK, klar til PDF'en (komprimeret, med forskellen fra punktet til venstre). own: anden tabel end FOGRA39
-export async function pixelsToCmyk(canvas, own) {
+// Et billede fra skærmen som CMYK, klar til PDF'en (komprimeret, med forskellen fra punktet til venstre). own: anden tabel end FOGRA39. pure: grå og sort bliver ren sort farve
+export async function pixelsToCmyk(canvas, own, pure) {
   await ready();
   const { width: w, height: h } = canvas, px = canvas.getContext("2d").getImageData(0, 0, w, h).data, out = new Uint8Array(w * h * 4), v = [0, 0, 0, 0];
-  for (let i = 0; i < out.length; i += 4) { sample(own || standard, px[i], px[i + 1], px[i + 2], v, 0); for (let j = 0; j < 4; j++) out[i + j] = v[j] + 0.5; }
+  for (let i = 0; i < out.length; i += 4) {
+    const hi = Math.max(px[i], px[i + 1], px[i + 2]), lo = Math.min(px[i], px[i + 1], px[i + 2]);
+    if (pure && (hi - lo < 9 || (hi < 41 && hi - lo < 14))) { const m = (px[i] + px[i + 1] + px[i + 2]) / 3; out[i + 3] = m < 37 ? 255 : grey[Math.round(m)]; continue; }
+    sample(own || standard, px[i], px[i + 1], px[i + 2], v, 0); for (let j = 0; j < 4; j++) out[i + j] = v[j] + 0.5;
+  }
   return pack(differ(out, w, h));
 }
 // Forskellen fra punktet til venstre fylder mindre end selve tallene (Predictor 2)

@@ -3,6 +3,7 @@ import { status, subscribe, unsubscribe, ubivoxConfigured } from "./ubivox.js";
 import { contact } from "./contact.js";
 import { auth } from "./auth.js";
 import { dealer } from "./forhandler.js";
+import { design } from "./design.js";
 import { publicPage, searchList } from "./produkter.js";
 import { OURS, SITE, langOf, prefix } from "./oversaet.js";
 
@@ -140,6 +141,10 @@ export default {
     }
     if (/^\/api\/(login|logud|aktiv|adgangskode(\/link)?|forhandler\/opret)$/.test(url.pathname)) {
       return auth(request, env, ctx, recordSubscribe);
+    }
+    if (/^\/(api\/)?design(\/|$)|^\/((no|sv|fi|en)\/)?forhandler\/design(\/|$)/.test(url.pathname)) {
+      const plain = url.pathname.replace(/^\/(no|sv|fi|en)(?=\/)/, "");
+      return plain === url.pathname ? design(request, env) : Response.redirect(new URL(plain, url), 302);
     }
     // De åbne sider: login, opret og vælg adgangskode
     if (/^\/((no|sv|fi|en)\/)?forhandler\/(login|opret|adgangskode)\/$/.test(url.pathname)) return publicPage(request, env, url);

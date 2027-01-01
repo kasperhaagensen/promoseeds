@@ -10,7 +10,7 @@
  "CVR/VAT 25286952": "=",
  "Facebook": "=",
  "Instagram": "=",
- "© 2026 Promo Seeds Scandinavia ApS": "=",
+ "© 2027 Promo Seeds Scandinavia ApS": "=",
  "Nepeta cataria": "=",
  "Doux de Florence": "=",
  "Black Beauty": "=",
@@ -4826,5 +4826,11 @@
   "sv": ", så hjälper vi dig.",
   "fi": ", niin autamme.",
   "en": "and we will help."
+ },
+ "Design din frøpose": {
+  "no": "Design din frøpose",
+  "sv": "Designa din fröpåse",
+  "fi": "Suunnittele siemenpussi",
+  "en": "Design your seed packet"
  }
 }

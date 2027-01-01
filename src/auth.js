@@ -84,6 +84,8 @@ const cookie = (value, maxAge) => `${COOKIE}=${value}; Path=/; Max-Age=${maxAge}
 const sessionToken = (request) =>
   (request.headers.get("Cookie") || "").split(/;\s*/).find((c) => c.startsWith(`${COOKIE}=`))?.slice(COOKIE.length + 1);
 
+export const hasSession = (request) => Boolean(sessionToken(request));
+
 // now() i alle opslag sørger for, at Hyperdrive ikke svarer fra sin cache
 export async function currentUser(request, env) {
   const token = sessionToken(request);

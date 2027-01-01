@@ -104,3 +104,13 @@ Fotos i høj opløsning ligger i `foto/` og kan kun hentes efter login. Begynder
 ## Søgning
 
 Søgeknappen i toppen åbner et felt, der søger i browseren (`public/js/soeg.js`). Listen kommer fra `/api/soeg?sprog=` og samler produkterne fra fotoarkivet (også nye og rettede) med siderne i `src/soegning.js`, som bygges af `npm run build:sider`. Kun det, der står på de åbne sider, er med.
+
+## Design din frøpose
+
+Menupunktet og `/forhandler/design/` ses kun af admin (`src/design.js`, markøren `<!--nye:kunadmin-->` i menuen). Et projekt får et tilfældigt lot nr. `MG-XXXXX` og redigeres på `/design/MG-XXXXX/`. En kunde, som designet er sendt til, logger ind på `/design/` med e-mail og lot nr. og kan kun se sit eget design. Efter 10 forkerte forsøg er projektet låst i 15 minutter. Designet ligger i `site_designs`, og billederne i R2 under `design/<lot nr.>/`.
+
+- `public/js/design.js`: redigering med mus, finger og taster, gem og advarsler.
+- `public/js/design-side.js`: mål, skrifter, frølinje og sort markering. Teksten tegnes som de samme kurver på skærmen og i trykfilen.
+- `public/js/design-pdf.js`: trykfilen i CMYK med klippehjørner.
+- `public/js/design-farve.js`: farveskemaet. `cmyk-skaerm.bin` er lavet ved at tegne et gitter af 9 x 9 x 9 x 9 CMYK-farver med pdf.js.
+- `public/js/skrifter/`: skrifterne med deres licenser (OFL).

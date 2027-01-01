@@ -3,7 +3,7 @@
 //   { id: { tekst: { da: { navn, sort, maal, tekst }, sv: … }, foto, b, h, venter: { sv: ["navn"] } } }
 // Nye produkter har også { ny: kategori, nr, oeko, plantepas }, og nye kategorier ligger som "kat-adresse" med { kategori: "froegaver" eller "froeposer" }.
 // venter er de felter, der mangler at blive oversat. Siderne har <!--v:ID:felt-->…<!--/v--> omkring det, der kan rettes, og <!--nye:…-->, hvor nyt sættes ind.
-import { go } from "./auth.js";
+import { currentUser, go, hasSession } from "./auth.js";
 import { HEADERS, mb, notFound, page, photos } from "./forhandler.js";
 import { caseCard, display, esc, giftCard, seedCard, tile } from "./kort.js";
 import { ordbog } from "./ordbog.js";
@@ -74,7 +74,7 @@ const show = { navn: (s) => esc(s), sort: (s) => (s ? `<p>${esc(s)}</p>` : ""), 
 const textIn = (e, lang, field) => e?.tekst?.[lang]?.[field] ?? (e?.ny || e?.kategori ? e.tekst?.da?.[field] ?? "" : undefined);
 
 // Det, der skal ind ved <!--nye:…-->. current er den kategori, siden viser.
-function additions(c, all, lang, current) {
+function additions(c, all, lang, current, admin) {
   const T = lang === "da" ? (s) => s : translator(ordbog[lang], lang), P = prefix(lang);
   const shell = (html) => (lang === "da" ? html : translateHtml(html, lang, ordbog[lang]));
   const own = (kat) => c.in(kat).filter((v) => v.ny);
@@ -86,6 +86,8 @@ function additions(c, all, lang, current) {
   const kats = c.kats.filter((k) => k.ny && c.in(k.kat).length), seeds = kats.filter((k) => k.gruppe === "froeposer"), name = (k) => esc(katName(k, all, lang));
   const links = () => seeds.map((k) => `<a href="${P}/${k.kat}/">${name(k)}</a>`).join("");
   return (where) => {
+    // Kun administratoren ser menupunktet, mens værktøjet er en prøve
+    if (where === "kunadmin") return admin ? `<a href="/forhandler/design/" style="text-decoration: none">Design din frøpose</a>` : "";
     if (where === "menu" || where === "links") return links();
     if (where === "faner") return seeds.map((k) => `\n<a href="${P}/${k.kat}/"${k.kat === current ? ' aria-current="page"' : ""}>${name(k)}</a>`).join("");
     if (where === "fliser") return seeds.map((k) => `\n${tile(`${P}/${k.kat}/`, picture(k, c, all), katName(k, all, lang))}`).join("");
@@ -101,13 +103,13 @@ const picture = (k, c, all) => {
   const foto = all[k.id]?.foto || c.in(k.kat).map((v) => all[v.id]?.foto).find(Boolean);
   return foto ? `/img/vare/${foto}` : FALLBACK;
 };
-const insert = (html, c, lang, all, current) => {
-  const add = additions(c, all, lang, current);
+const insert = (html, c, lang, all, current, admin) => {
+  const add = additions(c, all, lang, current, admin);
   return html.replace(/<!--nye:([\w:-]+)-->/g, (_, where) => add(where));
 };
 
-export function applyEdits(page, lang, all, current) {
-  const c = catalogue(all), html = insert(page, c, lang, all, current);
+export function applyEdits(page, lang, all, current, admin) {
+  const c = catalogue(all), html = insert(page, c, lang, all, current, admin);
   const textOf = (id, field) => textIn(all[id], lang, field);
   const url = (e) => `/img/vare/${e.foto}`;
   return html.replace(/<!--v:([\w-]+):(\w+)-->([\s\S]*?)<!--\/v-->/g, (whole, id, field, inner) => {
@@ -134,11 +136,11 @@ export function applyEdits(page, lang, all, current) {
 }
 const PAGES = /^\/(?:(?:no|sv|fi|en)\/)?(?:(?:krydderurter|groentsager|blomster|blandinger|specialiteter|froeposer|froegaver|priser|kundecases|kontakt|froefabrik|forhandler\/(?:login|opret|adgangskode))\/)?$/;
 // Siden for en ny frøkategori. Skabelonen er bygget ud fra de andre frøsider.
-function seedPage(k, c, lang, all) {
+function seedPage(k, c, lang, all, admin) {
   const T = switcher(addresses(kategoriside, `/${k.kat}/`, lang), `/${k.kat}/`, lang), html = lang === "da" ? T : translateHtml(T, lang, ordbog[lang]);
   const fill = { 1: esc(katName(k, all, lang)), 2: lines(textIn(all[k.id], lang, "tekst")), 3: picture(k, c, all), 4: k.kat };
   // I beskrivelsen til søgemaskiner må der ikke stå <br>
-  return applyEdits(html.replace(/(<meta name="description" content=")%%2%%/, (_, a) => a + esc(textIn(all[k.id], lang, "tekst").replace(/\n/g, " "))).replace(/<!--nye:vare:%%4%%-->/, `<!--nye:vare:${k.kat}-->`).replace(/%%([1-4])%%/g, (_, n) => fill[n]), lang, all, k.kat);
+  return applyEdits(html.replace(/(<meta name="description" content=")%%2%%/, (_, a) => a + esc(textIn(all[k.id], lang, "tekst").replace(/\n/g, " "))).replace(/<!--nye:vare:%%4%%-->/, `<!--nye:vare:${k.kat}-->`).replace(/%%([1-4])%%/g, (_, n) => fill[n]), lang, all, k.kat, admin);
 }
 // Listen til søgningen på siden: { n: navn, s: sort, k: kategori, nr, f: foto, t: andre ord, der kan søges på, u: adresse }. Kun det, der også står på de åbne sider.
 export async function searchList(env, lang) {
@@ -153,10 +155,18 @@ export async function searchList(env, lang) {
   return [...sider[lang].map((x) => ({ ...x, u: P + x.u })), ...own, ...products];
 }
 // Menuen på siderne bag login
-export const menu = async (html, env, lang) => {
-  try { const { all } = await load(env); return insert(html, catalogue(all), lang, all); }
+export const menu = async (html, env, lang, admin) => {
+  try { const { all } = await load(env); return insert(html, catalogue(all), lang, all, undefined, admin); }
   catch (err) { console.error("menu failed", err?.message); return html; }
 };
+// Databasen spørges kun, når der er en login-cookie
+const isAdmin = async (request, env) => hasSession(request) && (await currentUser(request, env).catch(() => null))?.role === "admin";
+// Frøene til designværktøjet. hires: fotos i høj opløsning efter produkt, kun til admin.
+export async function seedList(env) {
+  const [{ all }, files] = await Promise.all([load(env), photos(env)]), c = catalogue(all), hires = {};
+  for (const p of files) { const v = c.of(p); if (v) (hires[v.id] ||= []).push({ id: p.id, navn: p.name }); }
+  return { hires, list: c.list.filter((v) => v.gruppe === "froeposer").map((v) => { const x = view(v, all[v.id], "da"); return { id: v.id, nr: number(v), navn: x.navn, sort: x.sort, kat: katName(c.kat(v.kat), all, "da"), foto: x.foto }; }) };
+}
 export async function publicPage(request, env, url) {
   const photoId = url.pathname.match(/^\/img\/vare\/([^/]+)$/)?.[1];
   if (photoId) {
@@ -169,16 +179,16 @@ export async function publicPage(request, env, url) {
     const all = await load(env).then((x) => x.all).catch(() => ({})), c = catalogue(all), k = c.kat(own[1]);
     if (k?.ny && k.gruppe === "froeposer" && c.in(k.kat).length) {
       if (!own[2]) return new Response(null, { status: 307, headers: { Location: `${url.pathname}/${url.search}` } });
-      return new Response(seedPage(k, c, lang, all), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+      return new Response(seedPage(k, c, lang, all, await isAdmin(request, env)), { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
     }
   }
   if (request.method !== "GET" || !PAGES.test(url.pathname)) return env.ASSETS.fetch(request);
   // Kan rettelserne ikke læses, vises siden, som den er bygget
-  const [answer, all] = await Promise.all([env.ASSETS.fetch(request), load(env).then((x) => x.all).catch((err) => { console.error("product edits failed", err?.message); return {}; })]);
-  if (answer.status !== 200 || !Object.keys(all).length) return answer;
+  const [answer, admin, all] = await Promise.all([env.ASSETS.fetch(request), isAdmin(request, env), load(env).then((x) => x.all).catch((err) => { console.error("product edits failed", err?.message); return {}; })]);
+  if (answer.status !== 200 || (!admin && !Object.keys(all).length)) return answer;
   const headers = new Headers(answer.headers);
   for (const h of ["ETag", "Content-Length", "Content-Encoding", "Last-Modified"]) headers.delete(h);
-  return new Response(applyEdits(await answer.text(), lang, all), { headers });
+  return new Response(applyEdits(await answer.text(), lang, all, undefined, admin), { headers });
 }
 
 // ---- Fotoarkivet bag login ----

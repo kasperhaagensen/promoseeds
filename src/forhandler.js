@@ -18,30 +18,31 @@ const MIME = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
 const MAX_BYTES = 95 * 1024 * 1024;
 
 const TABS = [["/forhandler/", "Forside"], ["/forhandler/priser/", "Priser 2027"], ["/forhandler/test-din-grafik/", "Test din grafik"], ["/forhandler/fotoarkiv/", "Fotoarkiv"]];
-const ADMIN_TABS = [["/forhandler/kunder/", "Kundeliste"], ["/forhandler/brugere/", "Nye forhandlere"], ["/forhandler/filer/", "Læg filer op"]];
+const ADMIN_TABS = [["/forhandler/kunder/", "Kundeliste"], ["/forhandler/brugere/", "Nye forhandlere"], ["/forhandler/filer/", "Læg filer op"], ["/forhandler/design/", "Design din frøpose"]];
 const LOGOUT = `<form action="/api/logud" method="post"><button type="submit">Log ud</button></form>`;
 
 const scriptWords = (words, name) => Object.fromEntries(SCRIPTS[name].filter((k) => words[k] && words[k] !== "=").map((k) => [k, words[k]]));
 // Siderne skrives på dansk og oversættes til sidst i dealer()
 class Page {
   constructor(html, init) { Object.assign(this, init, { html }); }
-  async response(env, lang) {
-    let html = switcher(this.html, this.path, lang);
+  async response(env, lang, admin = this.admin) {
+    let html = this.single ? this.html.replace(/<!--sprog-->[\s\S]*?<!--\/sprog-->/, "") : switcher(this.html, this.path, lang);
     const words = lang === "da" ? null : { ...ordbog[lang], ...this.words?.[lang] };
     // Grafiktesten og upload kører i browseren og får deres oversættelser med
     if (words && this.script) html = html.replace('<script type="module"', () => `<script type="application/json" id="ordbog">${JSON.stringify(scriptWords(words, this.script)).replace(/</g, "\\u003c")}</script>\n<script type="module"`);
-    return new Response(await menu(words ? translateHtml(html, lang, words) : currency(html, "da"), env, lang), { status: this.status, headers: this.headers });
+    return new Response(await menu(words ? translateHtml(html, lang, words) : currency(html, "da"), env, lang, admin), { status: this.status, headers: this.headers });
   }
 }
-export function page(user, path, title, intro, body, { status = 200, words, script } = {}) {
+export function page(user, path, title, intro, body, { status = 200, words, script, single, nav } = {}) {
   const tabs = !user.approved ? [] : user.role === "admin" ? [...TABS, ...ADMIN_TABS] : TABS.filter(([href]) => user.sees_prices || href !== "/forhandler/priser/");
-  const content = `<nav class="faner" aria-label="Forhandler">${tabs.map(([href, name]) => `<a href="${href}"${href === path || (/\/(kunder|fotoarkiv)\/$/.test(href) && path.startsWith(href)) ? ' aria-current="page"' : ""}>${name}</a>`).join("")}${LOGOUT}</nav>
+  // nav: sider uden forhandlerlogin har deres egen række øverst og bliver ikke logget ud efter 15 minutter
+  const content = `${nav !== undefined ? (nav && `<nav class="faner" aria-label="Design">${nav}</nav>`) : `<nav class="faner" aria-label="Forhandler">${tabs.map(([href, name]) => `<a href="${href}"${href === path || (/\/(kunder|fotoarkiv)\/$/.test(href) && path.startsWith(href)) || (href === "/forhandler/design/" && path.startsWith("/design/")) ? ' aria-current="page"' : ""}>${name}</a>`).join("")}${LOGOUT}</nav>`}
 <h1 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 5.4vw, 60px); line-height: 1.0; letter-spacing: -0.035em; margin: 0 0 16px">${esc(title)}</h1>
 <p style="font-size: 20px; max-width: 700px; margin: 0 0 32px; color: #3A4D40">${intro}</p>
-${body}
-<script type="module" src="/js/aktiv.js"></script>`;
+${body}${nav === undefined ? `
+<script type="module" src="/js/aktiv.js"></script>` : ""}`;
   const html = ramme.replace("%%TITEL%%", () => `${esc(title)} – Promo Seeds`).replace("%%INDHOLD%%", () => content);
-  return new Page(html, { path, words, script, status, headers: { ...HEADERS, "Content-Type": "text/html; charset=utf-8" } });
+  return new Page(html, { path, words, script, single, admin: user.role === "admin", status, headers: { ...HEADERS, "Content-Type": "text/html; charset=utf-8" } });
 }
 
 const card = (href, title, text) => `<a class="kort" href="${href}" style="text-decoration: none"><h3>${title}</h3><p style="margin: 0; color: #3A4D40">${text}</p></a>`;

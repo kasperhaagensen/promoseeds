@@ -486,8 +486,9 @@ async function choose(list) {
   $("status").textContent = T("Åbner filerne …");
   try { await open(files); $("status").textContent = T("Filerne er sat sammen. Tjek placeringen herunder, og lav trykfilen."); } catch (e) { problem(e); }
 }
+// rgb-cmyk.js bruges også af designværktøjet, hvor felterne ikke er på siden
 const zone = $("zone");
-$("fil").addEventListener("change", (e) => { choose(e.target.files); e.target.value = ""; });
-zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("over"); });
-zone.addEventListener("dragleave", () => zone.classList.remove("over"));
-zone.addEventListener("drop", (e) => { e.preventDefault(); zone.classList.remove("over"); choose(e.dataTransfer.files); });
+$("fil")?.addEventListener("change", (e) => { choose(e.target.files); e.target.value = ""; });
+zone?.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("over"); });
+zone?.addEventListener("dragleave", () => zone.classList.remove("over"));
+zone?.addEventListener("drop", (e) => { e.preventDefault(); zone.classList.remove("over"); choose(e.dataTransfer.files); });

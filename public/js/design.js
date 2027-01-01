@@ -2,6 +2,7 @@
 import { load, nf } from "./grafiktest.js";
 import { picker, readyColours, rgbOf } from "./design-farve.js";
 import { BLEED, FONTS, TO_EDGE, WHITE, LINE_PT, area, backMark, ground, layout, lineAt, lineText, panel } from "./design-side.js";
+import { readTiff } from "./tiff.js";
 import { build, showPdf } from "./design-pdf.js";
 
 const $ = (id) => document.getElementById(id);
@@ -349,6 +350,7 @@ async function raster(file) {
       return { c: onCanvas(i, w * f, h * f), pure: true };
     } finally { URL.revokeObjectURL(url); }
   }
+  if (/\.tiff?$/i.test(file.name) || file.type === "image/tiff") return { c: (await readTiff(file, MAX_PX)).c, pure: false };
   const b = await createImageBitmap(file);
   return { c: onCanvas(b, b.width, b.height), pure: false };
 }
@@ -358,7 +360,7 @@ async function insert(file, name) {
   note(`Lægger ${name} op …`);
   try {
     let r;
-    try { r = await raster(file); } catch (e) { console.error(e); return note(e.known ? e.message : `${name} kan ikke læses. Brug JPG, PNG, WebP, SVG eller PDF.`); }
+    try { r = await raster(file); } catch (e) { console.error(e); return note(e.known ? e.message : `${name} kan ikke læses. Brug JPG, PNG, WebP, TIFF, SVG eller PDF.`); }
     const px = r.c.getContext("2d").getImageData(0, 0, r.c.width, r.c.height).data;
     let clear = false;
     for (let i = 3; i < px.length && !clear; i += 4) clear = px[i] < 255;

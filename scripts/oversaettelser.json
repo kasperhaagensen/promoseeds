@@ -3044,12 +3044,6 @@
   "fi": "Valitse tiedostot",
   "en": "Choose files"
  },
- "Fotos skal være JPG, PNG eller WebP. Prisfilen er en JSON-fil, og en PDF bliver til prislisten, som forhandlerne kan hente på prissiden. Du kan også vælge en ZIP-fil med det hele i. Et foto med samme filnavn erstatter det gamle.": {
-  "no": "Bilder må være JPG, PNG eller WebP. Prisfilen er en JSON-fil, og en PDF blir prislisten som forhandlerne kan laste ned på prissiden. Du kan også velge en ZIP-fil med alt i. Et bilde med samme filnavn erstatter det gamle.",
-  "sv": "Bilder ska vara JPG, PNG eller WebP. Prisfilen är en JSON-fil, och en PDF blir prislistan som återförsäljarna kan ladda ner på prissidan. Du kan också välja en ZIP-fil med allt i. En bild med samma filnamn ersätter den gamla.",
-  "fi": "Kuvien on oltava JPG-, PNG- tai WebP-muodossa. Hintatiedosto on JSON-tiedosto, ja PDF-tiedostosta tulee hinnasto, jonka jälleenmyyjät voivat ladata hintasivulta. Voit valita myös ZIP-tiedoston, joka sisältää kaiken. Samanniminen kuva korvaa vanhan.",
-  "en": "Photos must be JPG, PNG or WebP. The price file is a JSON file, and a PDF becomes the price list that resellers can download on the price page. You can also choose a ZIP file containing everything. A photo with the same file name replaces the old one."
- },
  "Gruppe til fotos": {
   "no": "Gruppe for bilder",
   "sv": "Grupp för bilder",
@@ -4533,12 +4527,6 @@
   "fi": "Lisää kuvia korkealla resoluutiolla",
   "en": "Upload high-resolution photos"
  },
- "JPG, PNG eller WebP, højst 95 MB pr. foto. Kunder med login kan hente dem til eget brug.": {
-  "no": "JPG, PNG eller WebP, høyst 95 MB per bilde. Kunder med innlogging kan laste dem ned til eget bruk.",
-  "sv": "JPG, PNG eller WebP, högst 95 MB per bild. Kunder med inloggning kan ladda ner dem för eget bruk.",
-  "fi": "JPG, PNG tai WebP, enintään 95 Mt kuvaa kohden. Kirjautuneet asiakkaat voivat ladata ne omaan käyttöön.",
-  "en": "JPG, PNG or WebP, at most 95 MB per photo. Customers with a login can download them for their own use."
- },
  "Vælg fotos i høj opløsning": {
   "no": "Velg bilder i høy oppløsning",
   "sv": "Välj bilder i hög upplösning",
@@ -4886,5 +4874,72 @@
   "sv": "# x # pixlar",
   "fi": "# x # pikseliä",
   "en": "# x # pixels"
- }
+ },
+ "Fotos skal være JPG, PNG, WebP, TIFF eller EPS, højst 500 MB. Prisfilen er en JSON-fil, og en PDF bliver til prislisten, som forhandlerne kan hente på prissiden. Du kan også vælge en ZIP-fil med det hele i. Et foto med samme filnavn erstatter det gamle.": {
+  "no": "Bilder må være JPG, PNG, WebP, TIFF eller EPS, høyst 500 MB. Prisfilen er en JSON-fil, og en PDF blir prislisten som forhandlerne kan laste ned på prissiden. Du kan også velge en ZIP-fil med alt i. Et bilde med samme filnavn erstatter det gamle.",
+  "sv": "Bilder ska vara JPG, PNG, WebP, TIFF eller EPS, högst 500 MB. Prisfilen är en JSON-fil, och en PDF blir prislistan som återförsäljarna kan ladda ner på prissidan. Du kan också välja en ZIP-fil med allt i. En bild med samma filnamn ersätter den gamla.",
+  "fi": "Kuvien on oltava JPG-, PNG-, WebP-, TIFF- tai EPS-muodossa ja enintään 500 Mt. Hintatiedosto on JSON-tiedosto, ja PDF-tiedostosta tulee hinnasto, jonka jälleenmyyjät voivat ladata hintasivulta. Voit valita myös ZIP-tiedoston, joka sisältää kaiken. Samanniminen kuva korvaa vanhan.",
+  "en": "Photos must be JPG, PNG, WebP, TIFF or EPS, at most 500 MB. The price file is a JSON file, and a PDF becomes the price list that resellers can download on the price page. You can also choose a ZIP file containing everything. A photo with the same file name replaces the old one."
+ },
+ "JPG, PNG, WebP, TIFF eller EPS, højst 500 MB pr. fil. Kunder med login kan hente dem til eget brug.": {
+  "no": "JPG, PNG, WebP, TIFF eller EPS, høyst 500 MB per fil. Kunder med innlogging kan laste dem ned til eget bruk.",
+  "sv": "JPG, PNG, WebP, TIFF eller EPS, högst 500 MB per fil. Kunder med inloggning kan ladda ner dem för eget bruk.",
+  "fi": "JPG, PNG, WebP, TIFF tai EPS, enintään 500 Mt tiedostoa kohden. Kirjautuneet asiakkaat voivat ladata ne omaan käyttöön.",
+  "en": "JPG, PNG, WebP, TIFF or EPS, at most 500 MB per file. Customers with a login can download them for their own use."
+ },
+ "Filen er større end 500 MB": {
+  "no": "Filen er større enn 500 MB",
+  "sv": "Filen är större än 500 MB",
+  "fi": "Tiedosto on suurempi kuin 500 Mt",
+  "en": "The file is larger than 500 MB"
+ },
+ "filen er større end 500 MB": {
+  "no": "filen er større enn 500 MB",
+  "sv": "filen är större än 500 MB",
+  "fi": "tiedosto on suurempi kuin 500 Mt",
+  "en": "the file is larger than 500 MB"
+ },
+ "{0}: {1} % lagt op": {
+  "no": "{0}: {1} % lastet opp",
+  "sv": "{0}: {1} % uppladdat",
+  "fi": "{0}: {1} % ladattu",
+  "en": "{0}: {1}% uploaded"
+ },
+ "En fil uden visning kan hentes i arkivet, men ikke bruges på hjemmesiden eller i designværktøjet.": {
+  "no": "En fil uten visning kan lastes ned i arkivet, men ikke brukes på nettsiden eller i designverktøyet.",
+  "sv": "En fil utan visning kan laddas ner i arkivet, men inte användas på webbplatsen eller i designverktyget.",
+  "fi": "Tiedoston, jota ei voi näyttää, voi ladata arkistosta, mutta sitä ei voi käyttää verkkosivuilla tai suunnittelutyökalussa.",
+  "en": "A file without a preview can be downloaded from the archive, but not used on the website or in the design tool."
+ },
+ "Træk filer herover, eller vælg dem her": {
+  "no": "Dra filer hit, eller velg dem her",
+  "sv": "Dra filer hit, eller välj dem här",
+  "fi": "Vedä tiedostot tähän tai valitse ne tästä",
+  "en": "Drag files here, or choose them here"
+ },
+ "Træk fotos herover, eller vælg dem her": {
+  "no": "Dra bilder hit, eller velg dem her",
+  "sv": "Dra bilder hit, eller välj dem här",
+  "fi": "Vedä kuvat tähän tai valitse ne tästä",
+  "en": "Drag photos here, or choose them here"
+ },
+ "Træk et foto herover, eller vælg det her": {
+  "no": "Dra et bilde hit, eller velg det her",
+  "sv": "Dra en bild hit, eller välj den här",
+  "fi": "Vedä kuva tähän tai valitse se tästä",
+  "en": "Drag a photo here, or choose it here"
+ },
+ "Filtype:": {
+  "no": "Filtype:",
+  "sv": "Filtyp:",
+  "fi": "Tiedostotyyppi:",
+  "en": "File type:"
+ },
+ "Høj opløsning: EPS-fil": {
+  "no": "Høy oppløsning: EPS-fil",
+  "sv": "Hög upplösning: EPS-fil",
+  "fi": "Korkea resoluutio: EPS-tiedosto",
+  "en": "High resolution: EPS file"
+ },
+ "EPS": "="
 }

@@ -13,9 +13,11 @@ export { esc };
 export const HEADERS = { "Cache-Control": "private, no-store", "X-Frame-Options": "DENY", "X-Robots-Tag": "noindex", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin" };
 const PRICES = "data/priser.json";
 const CATALOGUE = "data/katalog.pdf";
-const PHOTO = /^[a-z0-9-]{1,80}\.(jpg|png|webp)$/;
-const MIME = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
+const PHOTO = /^[a-z0-9-]{1,80}\.(jpg|png|webp|tif|eps)$/;
+const MIME = { tif: "image/tiff", eps: "application/postscript", jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
 const MAX_BYTES = 95 * 1024 * 1024;
+// Større fotos sendes i dele på 50 MB, højst 500 MB i alt
+const PART = 50 * 1024 * 1024, PARTS = 10;
 
 const TABS = [["/forhandler/", "Forside"], ["/forhandler/priser/", "Priser 2027"], ["/forhandler/test-din-grafik/", "Test din grafik"], ["/forhandler/fotoarkiv/", "Fotoarkiv"]];
 const ADMIN_TABS = [["/forhandler/kunder/", "Kundeliste"], ["/forhandler/brugere/", "Nye forhandlere"], ["/forhandler/filer/", "Læg filer op"], ["/forhandler/design/", "Design din frøpose"]];
@@ -85,7 +87,7 @@ export async function photos(env) {
     for (const o of part.objects) {
       const m = o.customMetadata || {};
       const dec = (v) => { try { return decodeURIComponent(v || ""); } catch { return ""; } };
-      list.push({ id: o.key.slice(5), name: dec(m.navn) || o.key.slice(5), group: dec(m.gruppe) || "Fotos", w: +m.b || 0, h: +m.h || 0, size: o.size });
+      list.push({ id: o.key.slice(5), name: dec(m.navn) || o.key.slice(5), group: dec(m.gruppe) || "Fotos", type: o.key.split(".").pop(), blind: m.blind === "1", w: +m.b || 0, h: +m.h || 0, size: o.size });
     }
     cursor = part.truncated ? part.cursor : undefined;
   } while (cursor);
@@ -97,12 +99,13 @@ async function catalogue(env) {
   if (!file) return new Response("Not Found", { status: 404, headers: HEADERS });
   return new Response(file.body, { headers: { ...HEADERS, "Content-Type": "application/pdf", "Content-Length": String(file.size), "Content-Disposition": 'attachment; filename="promoseeds-forhandlerpriser-2027.pdf"' } });
 }
-async function photo(env, id, small) {
+// small: den lille visning. large: udgaven i JPG af en TIFF.
+async function photo(env, id, small, large) {
   if (!PHOTO.test(id)) return new Response("Not Found", { status: 404, headers: HEADERS });
-  const file = await env.ARKIV.get(`${small ? "lille" : "foto"}/${id}`);
+  const file = await env.ARKIV.get(`${small ? "lille" : large ? "stor" : "foto"}/${id}`);
   if (!file) return new Response("Not Found", { status: 404, headers: HEADERS });
-  const headers = { ...HEADERS, "Content-Type": small ? "image/jpeg" : MIME[id.split(".").pop()], "Content-Length": String(file.size) };
-  if (!small) headers["Content-Disposition"] = `attachment; filename="promoseeds-${id}"`;
+  const headers = { ...HEADERS, "Content-Type": small || large ? "image/jpeg" : MIME[id.split(".").pop()], "Content-Length": String(file.size) };
+  if (!small && !large) headers["Content-Disposition"] = `attachment; filename="promoseeds-${id}"`;
   return new Response(file.body, { headers });
 }
 
@@ -157,12 +160,12 @@ async function changeUser(request, env, url) {
 
 const upload = (user, list) => page(user, "/forhandler/filer/", "Læg filer op", "Her lægger du priser og fotos ind bag login. Kun godkendte forhandlere kan se dem.", `<div class="kort" style="max-width: 720px">
 <h3>Vælg filer</h3>
-<p style="margin: 0 0 16px; color: #3A4D40">Fotos skal være JPG, PNG eller WebP. Prisfilen er en JSON-fil, og en PDF bliver til prislisten, som forhandlerne kan hente på prissiden. Du kan også vælge en ZIP-fil med det hele i. Et foto med samme filnavn erstatter det gamle.</p>
+<p style="margin: 0 0 16px; color: #3A4D40">Fotos skal være JPG, PNG, WebP, TIFF eller EPS, højst 500 MB. Prisfilen er en JSON-fil, og en PDF bliver til prislisten, som forhandlerne kan hente på prissiden. Du kan også vælge en ZIP-fil med det hele i. Et foto med samme filnavn erstatter det gamle.</p>
 <p style="margin: 0 0 16px; color: #3A4D40">Begynder filnavnet med varenummeret, for eksempel B10080, lægger fotoet sig ved det produkt i fotoarkivet. Du kan også lægge fotos op direkte på <a href="/forhandler/fotoarkiv/">produktet i fotoarkivet</a>.</p>
 <p style="margin: 0 0 16px"><label style="font-weight: 600">Gruppe til fotos<br><input id="gruppe" value="Fotos" maxlength="60" style="font: inherit; padding: 11px 14px; border: 1.5px solid #7C8F80; border-radius: 14px; margin-top: 6px; max-width: 100%; box-sizing: border-box"></label></p>
-<input id="filer" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.json,.pdf,.zip" aria-label="Vælg filer" style="font: inherit; max-width: 100%">
+<p style="margin: 0 0 8px; font-weight: 600">Træk filer herover, eller vælg dem her</p><input id="filer" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.eps,.json,.pdf,.zip" aria-label="Vælg filer" style="font: inherit; max-width: 100%">
 <ul id="log" role="status" style="margin: 18px 0 0; padding-left: 20px"></ul></div>
-<h2>Fotos i arkivet</h2>${list.length ? `<ul style="list-style: none; margin: 0; padding: 0; max-width: 720px">${list.map((p) => `<li class="kort" style="padding: 12px 18px; margin-bottom: 10px; border-radius: 18px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center"><img src="/forhandler/foto/lille/${p.id}" alt="" loading="lazy" style="width: 64px; height: 48px; object-fit: cover; border-radius: 8px"><span style="flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere">${esc(p.name)}<br><small><span>${esc(p.group)}</span> · ${p.w ? `<span>${p.w} x ${p.h} pixels</span> · ` : ""}<span>${mb(p.size)}</span></small></span><details><summary style="cursor: pointer; font-weight: 600">Slet</summary><form action="/api/arkiv/slet" method="post"><input type="hidden" name="id" value="${p.id}"><button class="let" type="submit">Ja, slet fotoet</button></form></details></li>`).join("")}</ul>` : "<p>Ingen endnu.</p>"}
+<h2>Fotos i arkivet</h2>${list.length ? `<ul style="list-style: none; margin: 0; padding: 0; max-width: 720px">${list.map((p) => `<li class="kort" style="padding: 12px 18px; margin-bottom: 10px; border-radius: 18px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center">${p.blind ? `<strong style="width: 64px">${p.type.toUpperCase()}</strong>` : `<img src="/forhandler/foto/lille/${p.id}" alt="" loading="lazy" style="width: 64px; height: 48px; object-fit: cover; border-radius: 8px">`}<span style="flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere">${esc(p.name)}<br><small><span>${esc(p.group)}</span> · ${p.w ? `<span>${p.w} x ${p.h} pixels</span> · ` : ""}<span>${mb(p.size)}</span></small></span><details><summary style="cursor: pointer; font-weight: 600">Slet</summary><form action="/api/arkiv/slet" method="post"><input type="hidden" name="id" value="${p.id}"><button class="let" type="submit">Ja, slet fotoet</button></form></details></li>`).join("")}</ul>` : "<p>Ingen endnu.</p>"}
 <script type="module" src="/js/filer.js"></script>`, { script: "filer" });
 
 async function store(request, env, url) {
@@ -187,14 +190,31 @@ async function store(request, env, url) {
   }
   const web = url.pathname.match(/^\/api\/arkiv\/vare\/([a-z0-9-]{1,80})$/)?.[1];
   if (web) return storeWebPhoto(request, env, url, web, answer);
-  const [, kind, id] = url.pathname.match(/^\/api\/arkiv\/(foto|lille)\/([^/]+)$/) || [];
+  const [, kind, id] = url.pathname.match(/^\/api\/arkiv\/(foto|lille|stor|del)\/([^/]+)$/) || [];
   if (!kind || !PHOTO.test(id)) return answer(400, "Filnavnet kan ikke bruges");
-  const meta = (k, max) => encodeURIComponent((url.searchParams.get(k) || "").slice(0, max));
-  await env.ARKIV.put(`${kind}/${id}`, request.body, {
-    httpMetadata: { contentType: kind === "lille" ? "image/jpeg" : MIME[id.split(".").pop()] },
-    customMetadata: kind === "foto" ? { navn: meta("navn", 120), gruppe: meta("gruppe", 60), b: meta("b", 6), h: meta("h", 6) } : {},
-  });
+  if (kind === "del") {
+    const n = Number(url.searchParams.get("nr"));
+    if (!Number.isInteger(n) || n < 1 || n > PARTS || size > PART) return answer(413, "Filen er større end 500 MB");
+    const part = await env.ARKIV.resumeMultipartUpload(`foto/${id}`, url.searchParams.get("upload") || "").uploadPart(n, request.body);
+    return Response.json(part, { headers: HEADERS });
+  }
+  await env.ARKIV.put(`${kind}/${id}`, request.body, kind === "foto" ? about(url, id) : { httpMetadata: { contentType: "image/jpeg" } });
   return answer(200);
+}
+// blind: filen kan ikke vises i browseren, f.eks. en EPS uden et lille billede i
+function about(url, id) {
+  const meta = (k, max) => encodeURIComponent((url.searchParams.get(k) || "").slice(0, max));
+  return { httpMetadata: { contentType: MIME[id.split(".").pop()] }, customMetadata: { navn: meta("navn", 120), gruppe: meta("gruppe", 60), b: meta("b", 6), h: meta("h", 6), ...(meta("blind", 1) ? { blind: "1" } : {}) } };
+}
+// En stor fil: start, send delene med PUT, og saml dem til sidst
+async function largeFile(request, env, url, id) {
+  const say = (status, body) => Response.json(body, { status, headers: HEADERS }), upload = url.searchParams.get("upload");
+  if (!PHOTO.test(id)) return say(400, { error: "Filnavnet kan ikke bruges" });
+  if (!upload) return say(200, { upload: (await env.ARKIV.createMultipartUpload(`foto/${id}`, about(url, id))).uploadId });
+  const job = env.ARKIV.resumeMultipartUpload(`foto/${id}`, upload), { parts } = await request.json().catch(() => ({}));
+  if (!parts) { await job.abort(); return say(200, {}); }
+  await job.complete(parts.map((p) => ({ partNumber: Number(p.partNumber), etag: String(p.etag) })));
+  return say(200, {});
 }
 
 const artwork = (user) => page(user, "/forhandler/test-din-grafik/", "Test din grafik", "Vælg jeres trykfil som PDF, så ser I med det samme, om den overholder vores krav. Filen bliver på jeres egen computer og sendes ikke til os.", `<style>
@@ -279,9 +299,11 @@ async function route(request, env, url, lang) {
       if (path === "/api/varer") return await changeProduct(request, env);
       if (path === "/api/brugere") return await changeUser(request, env, url);
       if (path === "/api/ai/forlaeng") return await extend(request, env, url, HEADERS);
+      const large = path.match(/^\/api\/arkiv\/samlet\/([^/]+)$/);
+      if (large) return await largeFile(request, env, url, large[1]);
       if (path === "/api/arkiv/slet") {
         const form = await request.formData(), id = String(form.get("id") || ""), back = String(form.get("tilbage") || "");
-        if (PHOTO.test(id)) await env.ARKIV.delete([`foto/${id}`, `lille/${id}`]);
+        if (PHOTO.test(id)) await env.ARKIV.delete([`foto/${id}`, `lille/${id}`, `stor/${id}`]);
         return go(request, /^\/forhandler\/fotoarkiv\/[a-z0-9/-]*$/.test(back) ? back : "/forhandler/filer/");
       }
       return new Response("Not Found", { status: 404, headers: HEADERS });
@@ -290,8 +312,8 @@ async function route(request, env, url, lang) {
       if (path !== "/forhandler/") return go(request, "/forhandler/");
       return waiting(user);
     }
-    const [, small, id] = path.match(/^\/forhandler\/foto\/(lille\/)?([^/]+)$/) || [];
-    if (id) return await photo(env, id, small);
+    const [, small, large, id] = path.match(/^\/forhandler\/foto\/(?:(lille)\/|(stor)\/)?([^/]+)$/) || [];
+    if (id) return await photo(env, id, small, large);
     if (path.startsWith("/forhandler/priser/") && !user.sees_prices) return notFound(user);
     if (path === "/forhandler/priser/katalog.pdf") return await catalogue(env);
     if (!path.endsWith("/")) return go(request, `${path}/`);

@@ -115,3 +115,7 @@ Menupunktet og `/forhandler/design/` ses kun af admin (`src/design.js`, markøre
 - `public/js/design-pdf.js`: trykfilen i CMYK med klippehjørner.
 - `public/js/design-farve.js`: farveskemaet. `cmyk-skaerm.bin` er lavet ved at tegne et gitter af 9 x 9 x 9 x 9 CMYK-farver med pdf.js.
 - `public/js/skrifter/`: skrifterne med deres licenser (OFL).
+
+## TIFF, EPS og store fotos i fotoarkivet
+
+`public/js/tiff.js` læser TIFF i browseren (RGB, CMYK, Lab, grå og palet, 1 til 16 bit, LZW, Deflate og PackBits) og fjerner EXIF, GPS, XMP og IPTC uden at røre billedet. Ved en TIFF gemmes originalen i `foto/`, en lille visning i `lille/` og en JPG på højst 3000 punkter i `stor/`, som hjemmesiden og designværktøjet bruger. EPS gemmes, som den er, og viser kun det lille TIFF-billede, filen eventuelt har med. Filer over 50 MB sendes i dele (R2 multipart), højst 500 MB.

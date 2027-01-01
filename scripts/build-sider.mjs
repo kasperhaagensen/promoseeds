@@ -623,14 +623,23 @@ for (const l of Object.values(found)) l.sort((a, b) => IN_SEARCH.indexOf(a.u.sli
 fs.writeFileSync(new URL("src/soegning.js", root), `// Bygget af scripts/build-sider.mjs. Siderne i søgningen. Produkterne lægges til i src/produkter.js.
 export const sider = ${JSON.stringify(found)};
 `);
+// Bredde og højde på et foto i WebP
+function pixels(foto) {
+  if (!foto) return {};
+  const d = fs.readFileSync(new URL(`public${foto}`, root)), kind = d.toString("latin1", 12, 16);
+  if (kind === "VP8 ") return { b: d.readUInt16LE(26) & 0x3fff, h: d.readUInt16LE(28) & 0x3fff };
+  if (kind === "VP8L") { const n = d.readUInt32LE(21); return { b: (n & 0x3fff) + 1, h: ((n >> 14) & 0x3fff) + 1 }; }
+  if (kind === "VP8X") return { b: d.readUIntLE(24, 3) + 1, h: d.readUIntLE(27, 3) + 1 };
+  throw new Error(`${foto} er ikke WebP`);
+}
 // Produkterne i fotoarkivet
 fs.writeFileSync(new URL("src/varer.js", root), `// Bygget af scripts/build-sider.mjs ud fra froegaver.json, froetyper.json og froeposer.json.
 // Adresser, som en ny kategori ikke kan få: siderne i public/ og de gamle adresser i _redirects
 export const optaget = ${JSON.stringify([...new Set([...fs.readdirSync(new URL("public", root)), ...[...read("public/_redirects").matchAll(/^\/([^/\s]+)/gm)].map((m) => m[1]), "api", "andre", "design"])].filter((s) => /^[a-z0-9-]+$/.test(s)).sort())};
 export const varer = ${JSON.stringify([
-    ...gifts.map((g) => ({ id: g.id, kat: "froegaver", navn: g.navn, tekst: g.tekst, foto: g.foto })),
-    ...types.flatMap((t) => t.grupper.flatMap((g) => g.sorter).map((s) => ({ id: s.varenr, kat: t.slug, navn: s.navn, sort: s.sort || "", maal: amount(s), tekst: "", foto: s.foto || "" }))),
-    ...fp.eksempler.map((e) => ({ id: caseId(e), kat: "kundecases", navn: e.kunde, foto: e.foto })),
+    ...gifts.map((g) => ({ id: g.id, kat: "froegaver", navn: g.navn, tekst: g.tekst, foto: g.foto, ...pixels(g.foto) })),
+    ...types.flatMap((t) => t.grupper.flatMap((g) => g.sorter).map((s) => ({ id: s.varenr, kat: t.slug, navn: s.navn, sort: s.sort || "", maal: amount(s), tekst: "", foto: s.foto || "", ...pixels(s.foto) }))),
+    ...fp.eksempler.map((e) => ({ id: caseId(e), kat: "kundecases", navn: e.kunde, foto: e.foto, ...pixels(e.foto) })),
   ])};
 `);
 const { previews } = await import("../src/forhandler.js");

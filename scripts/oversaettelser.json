@@ -4832,5 +4832,59 @@
   "sv": "Designa din fröpåse",
   "fi": "Suunnittele siemenpussi",
   "en": "Design your seed packet"
+ },
+ "På hjemmesiden: # x # pixels": {
+  "no": "På nettsiden: # x # piksler",
+  "sv": "På webbplatsen: # x # pixlar",
+  "fi": "Verkkosivuilla: # x # pikseliä",
+  "en": "On the website: # x # pixels"
+ },
+ "Høj opløsning: # x # pixels": {
+  "no": "Høy oppløsning: # x # piksler",
+  "sv": "Hög upplösning: # x # pixlar",
+  "fi": "Korkea resoluutio: # x # pikseliä",
+  "en": "High resolution: # x # pixels"
+ },
+ "Høj opløsning: ukendt størrelse": {
+  "no": "Høy oppløsning: ukjent størrelse",
+  "sv": "Hög upplösning: okänd storlek",
+  "fi": "Korkea resoluutio: koko tuntematon",
+  "en": "High resolution: unknown size"
+ },
+ "Mangler i høj opløsning": {
+  "no": "Mangler i høy oppløsning",
+  "sv": "Saknas i hög upplösning",
+  "fi": "Korkearesoluutioinen kuva puuttuu",
+  "en": "Missing in high resolution"
+ },
+ "For lille til tryk på frøposer": {
+  "no": "For liten til trykk på frøposer",
+  "sv": "För liten för tryck på fröpåsar",
+  "fi": "Liian pieni siemenpussien painatukseen",
+  "en": "Too small for printing on seed packets"
+ },
+ "Stort nok til posen på # x # mm": {
+  "no": "Stort nok til posen på # x # mm",
+  "sv": "Tillräckligt stor för påsen på # x # mm",
+  "fi": "Riittävän suuri pussiin # x # mm",
+  "en": "Large enough for the # x # mm packet"
+ },
+ "Stort nok til poser op til # x # mm": {
+  "no": "Stort nok til poser opp til # x # mm",
+  "sv": "Tillräckligt stor för påsar upp till # x # mm",
+  "fi": "Riittävän suuri pusseihin kokoon # x # mm asti",
+  "en": "Large enough for packets up to # x # mm"
+ },
+ "Stort nok til alle tre poser": {
+  "no": "Stort nok til alle tre posene",
+  "sv": "Tillräckligt stor för alla tre påsarna",
+  "fi": "Riittävän suuri kaikkiin kolmeen pussiin",
+  "en": "Large enough for all three packets"
+ },
+ "# x # pixels": {
+  "no": "# x # piksler",
+  "sv": "# x # pixlar",
+  "fi": "# x # pikseliä",
+  "en": "# x # pixels"
  }
 }

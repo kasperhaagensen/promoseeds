@@ -195,10 +195,18 @@ export async function publicPage(request, env, url) {
 const view = (v, e, lang) => ({
   ...Object.fromEntries(fieldsOf(v).map((f) => [f, textIn(e, lang, f) ?? v[f] ?? ""])),
   foto: e?.foto ? `/img/vare/${e.foto}` : v.foto || "",
+  b: e?.foto ? e.b : v.b, h: e?.foto ? e.h : v.h,
 });
 const css = `<style>.arkiv{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}.arkiv .kort{padding:14px 14px 18px}.arkiv a.kort{display:block;height:100%;text-decoration:none}.arkiv h3{margin:14px 6px 2px;overflow-wrap:anywhere}.arkiv p{margin:0 6px;font-size:15px;color:#4A5D50;overflow-wrap:anywhere}.arkiv img,.tom{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#EEF2EA;border-radius:16px}.sti{font-size:15px;margin:0 0 24px}.antal{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:#DCE6D6;color:#2F5A3E}
 .produkt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}@media(max-width:820px){.produkt{grid-template-columns:minmax(0,1fr)}}.produkt .stort{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:16px;background:#EEF2EA}
 .ret label{display:block;font-weight:600;font-size:16px;margin:0 0 14px}.ret input:not([type=file],[type=checkbox],[type=radio]),.ret textarea,.ret select{display:block;box-sizing:border-box;width:100%;margin-top:6px;border:1.5px solid #7C8F80;border-radius:14px;background:#FFFFFF;color:#14251B;padding:11px 14px;font:inherit;font-weight:400}.ret input[type=file]{font:inherit;max-width:100%}.ret fieldset{border:none;border-top:1px solid #DCE6D6;margin:0;padding:16px 0 4px;min-width:0}.ret legend{float:left;width:100%;font-weight:700;padding:0;margin-bottom:10px}.ret legend+*{clear:both}.ret summary,.arkiv summary{cursor:pointer;font-weight:600}.ret label.kryds{display:flex;gap:10px;align-items:center;font-weight:400}.kryds input{width:20px;height:20px;flex:none;margin:0}.nyt{max-width:720px;margin-top:24px}.nyt form{margin-top:18px}.nyt summary{font-size:19px}#log{margin:14px 0 0;padding-left:20px}</style>`;
+// Opløsningen på et foto, kun til admin. Trykbredden på de tre poser kræver 448, 654 og 774 punkter ved 210 DPI.
+const size = (title, p) => `<p>${p?.w || p?.b ? `${title}: ${p.w || p.b} x ${p.h} pixels` : `${title}: ukendt størrelse`}</p>`;
+const enough = (w) => `<p><strong>${w >= 774 ? "Stort nok til alle tre poser" : w >= 654 ? "Stort nok til poser op til 87,09 x 127 mm" : w >= 448 ? "Stort nok til posen på 62,09 x 79 mm" : "For lille til tryk på frøposer"}</strong></p>`;
+function quality(x, own, seeds) {
+  const best = Math.max(0, x.b || 0, ...own.map((p) => p.w || 0));
+  return `${x.foto ? size("På hjemmesiden", x) : ""}${own.length ? own.toSorted((a, b) => b.w - a.w).map((p) => size("Høj opløsning", p)).join("") : "<p>Mangler i høj opløsning</p>"}${seeds && best ? enough(best) : ""}`;
+}
 const files = (list, admin, back) => `<ul class="arkiv">${list.map((p) => `<li class="kort"><img src="/forhandler/foto/lille/${p.id}" alt="${esc(p.name)}" loading="lazy"><h3>${esc(p.name)}</h3><p>${p.w ? `${p.w} x ${p.h} pixels · ` : ""}${mb(p.size)}</p><p style="margin-top: 10px"><a href="/forhandler/foto/${p.id}" download style="font-weight: 600">Hent foto</a></p>${admin && back ? `<p><button class="let" type="button" data-brug="${p.id}">Brug på hjemmesiden</button></p>` : ""}${admin ? `<details style="margin: 4px 6px 0"><summary>Slet</summary><form action="/api/arkiv/slet" method="post"><input type="hidden" name="id" value="${p.id}"><input type="hidden" name="tilbage" value="${back || `${ROOT}andre/`}"><button class="let" type="submit">Ja, slet fotoet</button></form></details>` : ""}</li>`).join("")}</ul>`;
 const NOTES = {
   gemt: "Det er gemt, og hjemmesiden er opdateret.",
@@ -262,7 +270,7 @@ export function categoryPage(user, kat, list, all, lang, code) {
   const k = c.kat(kat), own = c.in(kat), e = all[k.id];
   const item = (v) => {
     const x = view(v, all[v.id], lang);
-    return `<li><a class="kort" href="${href(v)}">${x.foto ? `<img src="${esc(x.foto)}" alt="" loading="lazy">` : `<span class="tom"></span>`}<h3>${esc(x.navn)}</h3>${x.sort ? `<p>${esc(x.sort)}</p>` : ""}${number(v) ? `<p>Varenr. ${esc(number(v))}</p>` : ""}<p>${count(list.filter((p) => c.of(p) === v).length)}</p></a></li>`;
+    return `<li><a class="kort" href="${href(v)}">${x.foto ? `<img src="${esc(x.foto)}" alt="" loading="lazy">` : `<span class="tom"></span>`}<h3>${esc(x.navn)}</h3>${x.sort ? `<p>${esc(x.sort)}</p>` : ""}${number(v) ? `<p>Varenr. ${esc(number(v))}</p>` : ""}${admin ? quality(x, list.filter((p) => c.of(p) === v), v.gruppe === "froeposer") : `<p>${count(list.filter((p) => c.of(p) === v).length)}</p>`}</a></li>`;
   };
   const fields = k.gruppe === "froegaver" ? input("navn", "da", "", true) + input("tekst", "da", "")
     : kat === "kundecases" ? input("navn", "da", "", true)
@@ -277,7 +285,7 @@ export function productPage(user, v, list, all, lang, code) {
   const remove = v.ny ? `<details style="margin-top: 20px"><summary>Slet produktet</summary><p>Produktet forsvinder fra hjemmesiden og fotoarkivet. Det kan ikke fortrydes.</p>${form(v.id, "slet", `<button class="let" type="submit">Ja, slet produktet</button>`)}</details>`
     : edit ? `<details style="margin-top: 20px"><summary>Gå tilbage til det oprindelige</summary><p>Dine rettelser af tekst og foto på produktet bliver slettet. Fotos i høj opløsning bliver liggende.</p>${form(v.id, "nulstil", `<button class="let" type="submit">Ja, brug det oprindelige</button>`)}</details>` : "";
   return page(user, href(v), x.navn, x.sort ? esc(x.sort) : "", `${css}${note(code)}${trail(c.kat(v.kat), all, lang, true)}
-<div class="produkt"><div class="kort">${x.foto ? `<img class="stort" src="${esc(x.foto)}" alt="">` : "<p>Foto er på vej</p>"}${admin && v.kat === "kundecases" && !x.foto ? "<p>Kundecasen kommer først frem på hjemmesiden, når den har et foto.</p>" : ""}${admin ? webPhoto : ""}</div>
+<div class="produkt"><div class="kort">${x.foto ? `<img class="stort" src="${esc(x.foto)}" alt="">` : "<p>Foto er på vej</p>"}${admin && x.foto ? size("På hjemmesiden", x) : ""}${admin && v.kat === "kundecases" && !x.foto ? "<p>Kundecasen kommer først frem på hjemmesiden, når den har et foto.</p>" : ""}${admin ? webPhoto : ""}</div>
 <div class="kort">${admin ? `<div class="ret"><h3>Ret teksten på hjemmesiden</h3>${nr ? `<p>Varenr. ${esc(nr)}</p>` : ""}${editor(v, edit)}
 ${remove}</div>` : `${x.tekst ? `<p style="margin: 0 0 12px">${lines(x.tekst)}</p>` : ""}<p style="margin: 0; color: #3A4D40">${x.maal ? `<span>${esc(x.maal)}</span><br>` : ""}${nr ? `Varenr. ${esc(nr)}` : ""}</p>`}</div></div>
 <h2>Fotos i høj opløsning</h2>${mine.length ? files(mine, admin, href(v)) : "<p>Der er ikke lagt fotos op endnu.</p>"}
@@ -452,6 +460,6 @@ export function productPreviews(user, admin) {
   const list = [["terrakottapotte.jpg", ""], ["b10080.jpg", "Vækstkort, åbent"], ["b10080-x.jpg", ""], ["x.jpg", "Udvalg af frøposer"]].map(([id, name]) => ({ id, name, w: 1, h: 1, size: 1 }));
   const wait = { venter: { sv: ["navn"] } }, all = { B10080: wait, "kat-x": { kategori: "froeposer", tekst: { da: { navn: "1" } }, ...wait }, "kat-y": { kategori: "froegaver", tekst: { da: { navn: "1" } } }, z: { ny: "y", nr: "B1", oeko: "kun", tekst: { da: { navn: "1" } } }, w: { ny: "kundecases", tekst: { da: { navn: "1" } } } };
   const c = catalogue(all), v = (id) => c.byId(id), codes = Object.keys(NOTES);
-  return [archiveFront(user, list), ...codes.map((code) => archiveFront(admin, list, all, "da", code)), ...c.kats.map((k) => k.kat).concat("andre").flatMap((k) => [categoryPage(user, k, list, all, "da"), categoryPage(admin, k, [], all, "da")]),
+  return [archiveFront(user, list), ...codes.map((code) => archiveFront(admin, list, all, "da", code)), ...c.kats.map((k) => k.kat).concat("andre").flatMap((k) => [categoryPage(user, k, list, all, "da"), categoryPage(admin, k, [], all, "da"), ...[0, 448, 654, 774].map((w) => categoryPage(admin, k, list.map((p) => ({ ...p, w, h: w })), all, "da"))]),
     ...["b10080", "terrakottapotte", "z", "w"].flatMap((id) => [productPage(user, v(id), list, all, "da"), productPage(admin, v(id), list, all, "da")]), productPage(user, { ...v("b10080"), foto: "" }, [], {}, "da"), { html: kategoriside }];
 }

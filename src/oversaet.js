@@ -5,6 +5,14 @@ export const LANGS = { da: ["Dansk", "da", "DK"], sv: ["Svenska", "sv", "SE"], n
 const AND = { no: "og", sv: "och", fi: "ja", en: "and" };
 const PAGES = "krydderurter|groentsager|blomster|blandinger|specialiteter|froeposer|froegaver|priser|kundecases|froefabrik|kontakt|forhandler";
 
+// Hovedadressen. Links i mails og til søgemaskiner går altid hertil, også når siden er åbnet på et af de andre domæner.
+export const SITE = "https://promoseeds.flowers";
+export const OURS = /(^|\.)promoseeds\.(flowers|dk|se|no)$/;
+export const siteOf = (url) => (OURS.test(url.hostname) ? SITE : url.origin);
+// Fortæller søgemaskinerne sidens hovedadresse og dens adresse på de andre sprog. path er den danske adresse.
+export const addresses = (html, path, lang) => html.replace(/(?:<!--adresser-->[\s\S]*?<!--\/adresser-->\n)?(?=<meta name="description")/, () => `<!--adresser--><link rel="canonical" href="${SITE}${prefix(lang)}${path}">${
+  Object.entries(LANGS).map(([l, [, code]]) => `<link rel="alternate" hreflang="${code}" href="${SITE}${prefix(l)}${path}">`).join("")}<link rel="alternate" hreflang="x-default" href="${SITE}${path}"><!--/adresser-->\n`);
+
 export const prefix = (lang) => (lang === "da" ? "" : `/${lang}`);
 // Sproget står i adressen. Formularer sendes til /api/…?sprog=, og ellers bruges adressen på siden, de kom fra.
 export function langOf(request) {

@@ -2,7 +2,7 @@
 import { createLink, go as _go, withDb } from "./auth.js";
 import { esc, page } from "./forhandler.js";
 import { mail } from "./mails.js";
-import { LANGS, prefix } from "./oversaet.js";
+import { LANGS, prefix, siteOf } from "./oversaet.js";
 
 const LIST = "/forhandler/kunder/";
 export const INVITE_DAYS = 14;
@@ -94,7 +94,7 @@ export async function customer(user, env, url, id) {
 
 async function invite(env, url, person, lang) {
   const link = await withDb(env, (sql) => createLink(sql, person.id, INVITE_DAYS * 24));
-  const address = `${url.origin}${prefix(lang)}/forhandler/adgangskode/#${link}`;
+  const address = `${siteOf(url)}${prefix(lang)}/forhandler/adgangskode/#${link}`;
   let sent = true;
   try {
     await env.EMAIL.send({

@@ -4,7 +4,7 @@ import { contact } from "./contact.js";
 import { auth } from "./auth.js";
 import { dealer } from "./forhandler.js";
 import { publicPage } from "./produkter.js";
-import { langOf, prefix } from "./oversaet.js";
+import { OURS, SITE, langOf, prefix } from "./oversaet.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 let schemaReady = false;
@@ -104,6 +104,15 @@ async function newsletter(request, env, ctx) {
   }
 }
 
+// promoseeds.flowers er hovedadressen. De andre adresser sendes dertil, og et link til at vælge adgangskode virker stadig, fordi browseren tager #… med.
+// promoseeds.se og promoseeds.no bliver på deres eget domæne. Formularer på en gammel adresse må ikke flyttes, for så går indholdet tabt.
+const MOVED = new Set(["www.promoseeds.flowers", "2027.promoseeds.flowers", "promoseeds.dk", "www.promoseeds.dk"]);
+function main(request, url) {
+  if (!["GET", "HEAD"].includes(request.method) || url.pathname.startsWith("/api/") || !OURS.test(url.hostname)) return null;
+  const origin = MOVED.has(url.hostname) ? SITE : `https://${url.host}`;
+  return origin === url.origin ? null : new Response(null, { status: 301, headers: { Location: origin + url.pathname + url.search, "Cache-Control": "max-age=3600" } });
+}
+
 // promoseeds.se åbner på svensk og promoseeds.no på norsk
 const HOME = { "promoseeds.se": "/sv/", "promoseeds.no": "/no/" };
 
@@ -120,7 +129,7 @@ function home(request, url) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const moved = home(request, url);
+    const moved = main(request, url) || home(request, url);
     if (moved) return moved;
     if (url.pathname === "/api/newsletter/status" && request.method === "GET") {
       const ip = request.headers.get("CF-Connecting-IP") || "ukendt";

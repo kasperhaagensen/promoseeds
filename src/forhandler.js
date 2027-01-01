@@ -6,7 +6,7 @@ import { esc } from "./kort.js";
 import { PER_DAY, extend } from "./forlaeng.js";
 import { mail } from "./mails.js";
 import { SCRIPTS, ordbog } from "./ordbog.js";
-import { currency, langOf, prefix, switcher, translateHtml } from "./oversaet.js";
+import { currency, langOf, prefix, siteOf, switcher, translateHtml } from "./oversaet.js";
 import { ramme } from "./sider.js";
 
 export { esc };
@@ -145,7 +145,7 @@ async function changeUser(request, env, url) {
       from: { email: env.CONTACT_FROM, name: "Promo Seeds" },
       to: r.email,
       replyTo: env.CONTACT_TO,
-      ...mail("godkendt", r.language, { navn: r.name, link: `${url.origin}${prefix(r.language)}/forhandler/login/` }),
+      ...mail("godkendt", r.language, { navn: r.name, link: `${siteOf(url)}${prefix(r.language)}/forhandler/login/` }),
     });
     return back("godkendt");
   } catch (err) {

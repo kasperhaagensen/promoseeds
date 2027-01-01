@@ -7,7 +7,7 @@ import { go } from "./auth.js";
 import { HEADERS, mb, notFound, page, photos } from "./forhandler.js";
 import { caseCard, display, esc, giftCard, seedCard, tile } from "./kort.js";
 import { ordbog } from "./ordbog.js";
-import { LANGS, langOf, prefix, switcher, translateHtml, translator } from "./oversaet.js";
+import { LANGS, addresses, langOf, prefix, switcher, translateHtml, translator } from "./oversaet.js";
 import { oversaet } from "./oversaetter.js";
 import { kategoriside } from "./sider.js";
 import { optaget, varer } from "./varer.js";
@@ -134,7 +134,7 @@ export function applyEdits(page, lang, all, current) {
 const PAGES = /^\/(?:(?:no|sv|fi|en)\/)?(?:(?:krydderurter|groentsager|blomster|blandinger|specialiteter|froeposer|froegaver|priser|kundecases|kontakt|froefabrik|forhandler\/(?:login|opret|adgangskode))\/)?$/;
 // Siden for en ny frøkategori. Skabelonen er bygget ud fra de andre frøsider.
 function seedPage(k, c, lang, all) {
-  const T = switcher(kategoriside, `/${k.kat}/`, lang), html = lang === "da" ? T : translateHtml(T, lang, ordbog[lang]);
+  const T = switcher(addresses(kategoriside, `/${k.kat}/`, lang), `/${k.kat}/`, lang), html = lang === "da" ? T : translateHtml(T, lang, ordbog[lang]);
   const fill = { 1: esc(katName(k, all, lang)), 2: lines(textIn(all[k.id], lang, "tekst")), 3: picture(k, c, all), 4: k.kat };
   // I beskrivelsen til søgemaskiner må der ikke stå <br>
   return applyEdits(html.replace(/(<meta name="description" content=")%%2%%/, (_, a) => a + esc(textIn(all[k.id], lang, "tekst").replace(/\n/g, " "))).replace(/<!--nye:vare:%%4%%-->/, `<!--nye:vare:${k.kat}-->`).replace(/%%([1-4])%%/g, (_, n) => fill[n]), lang, all, k.kat);

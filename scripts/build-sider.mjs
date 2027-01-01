@@ -4,7 +4,7 @@
 // Skriver også siderne på norsk, svensk, finsk og engelsk ud fra oversaettelser.json og melder, hvad der mangler at blive oversat.
 import fs from "node:fs";
 import { V, amount, caseCard, display, esc, giftCard, seedCard } from "../src/kort.js";
-import { LANGS, currency, prefix, switcher, translateHtml } from "../src/oversaet.js";
+import { LANGS, addresses, currency, prefix, switcher, translateHtml } from "../src/oversaet.js";
 
 const root = new URL("../", import.meta.url);
 const read = (p) => fs.readFileSync(new URL(p, root), "utf8");
@@ -66,7 +66,8 @@ function save(slug, html) {
   for (const lang of Object.keys(LANGS)) {
     const dir = new URL(`public${prefix(lang)}${path}`, root);
     fs.mkdirSync(dir, { recursive: true });
-    const page = switcher(html, path, lang);
+    // Loginsiderne skal ikke findes i søgemaskiner
+    const page = switcher(slug.startsWith("forhandler/") ? html : addresses(html, path, lang), path, lang);
     fs.writeFileSync(new URL("index.html", dir), lang === "da" ? currency(page, "da") : translateHtml(page, lang, ordbog[lang], report[lang]));
   }
   console.log(slug || "forside");

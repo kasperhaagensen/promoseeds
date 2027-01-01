@@ -3,7 +3,7 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import postgres from "postgres";
 import { mail } from "./mails.js";
-import { LANGS, langOf, prefix } from "./oversaet.js";
+import { LANGS, langOf, prefix, siteOf } from "./oversaet.js";
 import { subscribe } from "./ubivox.js";
 
 const COOKIE = "__Host-session";
@@ -247,7 +247,7 @@ Sprog: ${LANGS[lang][0]}
 Nyhedsbrev: ${news}
 
 Godkend eller afvis her:
-${url.origin}/forhandler/brugere/
+${siteOf(url)}/forhandler/brugere/
 `,
       }).catch((err) => console.error("dealer mail failed", err?.code, err?.message)),
     ]);
@@ -275,7 +275,7 @@ export async function auth(request, env, ctx, recordSubscribe) {
     if (url.pathname === "/api/adgangskode/link") {
       const email = String(data.email || "").trim().toLowerCase().slice(0, 254);
       // Samme svar, uanset om brugeren findes
-      ctx.waitUntil(sendLink(url.origin, env, email, langOf(request)).catch((err) => console.error("password link failed", err?.code, err?.message)));
+      ctx.waitUntil(sendLink(siteOf(url), env, email, langOf(request)).catch((err) => console.error("password link failed", err?.code, err?.message)));
       return go(request, "/forhandler/login/?svar=sendt");
     }
     return new Response("Not Found", { status: 404 });

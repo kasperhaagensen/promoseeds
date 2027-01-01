@@ -96,3 +96,7 @@ Admin kan også oprette og slette egne produkter og kategorier. De ligger i samm
 Admin skriver på dansk, og `src/oversaetter.js` oversætter til de andre sprog, når der gemmes. Ordbogen bruges først og derefter Workers AI (binding `AI`). Der er et loft på 2.000 neurons om dagen, så det sammen med AI-billederne holder sig inden for de gratis 10.000. En oversættelse, som admin selv har rettet, bliver stående, til den danske tekst i samme felt ændres. Kan en tekst ikke oversættes, gemmes den danske, og feltet står i `venter`, til admin trykker på Oversæt igen.
 
 Fotos i høj opløsning ligger i `foto/` og kan kun hentes efter login. Begynder filnavnet med varenummeret eller produktets id, hører fotoet til det produkt.
+
+## Domæner
+
+`https://promoseeds.flowers` er hovedadressen (`SITE` i `src/oversaet.js`). Links i mails og canonical/hreflang peger altid dertil. `www.promoseeds.flowers`, `2027.promoseeds.flowers`, `promoseeds.dk` og `www.promoseeds.dk` sendes videre dertil (`src/index.js`). `promoseeds.se` åbner på svensk og `promoseeds.no` på norsk på deres eget domæne.

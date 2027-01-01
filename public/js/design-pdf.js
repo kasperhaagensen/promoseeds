@@ -1,7 +1,7 @@
 // Laver trykfilen til et design: hele arket i CMYK med klippehjørner. Mål er i mm fra arkets øverste venstre hjørne.
 import { MM, SHEETS, load, mul } from "./grafiktest.js";
 import { pixelsToCmyk } from "./rgb-cmyk.js";
-import { BLEED, WHITE, LINE_PT, area, backMark, ground, layout, lineAt, lineText } from "./design-side.js";
+import { BLEED, TO_EDGE, WHITE, LINE_PT, area, backMark, ground, layout, lineAt, lineText } from "./design-side.js";
 
 const MARGIN = 12, chain = (...m) => m.reduce(mul), n = (v) => Number(v.toFixed(5));
 const spin = (deg) => { const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); return [c, s, -s, c, 0, 0]; };
@@ -42,7 +42,7 @@ export async function build({ id, data, images, dark }) {
   const sides = { back: [-1, 0, 0, -1, s.w, half], front: [1, 0, 0, 1, 0, half] };
   for (const side of ["front", "back"]) {
     const on = mul(sides[side], P), a = area(data, side);
-    const bg = data.qty <= 10000 && data.bg[side];
+    const bg = data.qty <= TO_EDGE && data.bg[side];
     if (bg) body += `q ${cm(on)} ${ink(bg)} ${box(ground(data))} f Q\n`;
     body += `q ${cm(on)} ${box(a)} W n\n`;
     for (const o of data[side]) {

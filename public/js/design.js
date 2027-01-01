@@ -1,12 +1,12 @@
 // Design din frøpose: flyt, skalér og drej billeder og tekst på forsiden og bagsiden. Gemmer selv, og laver trykfilen.
 import { load, nf } from "./grafiktest.js";
 import { picker, readyColours, rgbOf } from "./design-farve.js";
-import { BLEED, FONTS, WHITE, LINE_PT, area, backMark, ground, layout, lineAt, lineText, panel } from "./design-side.js";
+import { BLEED, FONTS, TO_EDGE, WHITE, LINE_PT, area, backMark, ground, layout, lineAt, lineText, panel } from "./design-side.js";
 import { build, showPdf } from "./design-pdf.js";
 
 const $ = (id) => document.getElementById(id);
 const boot = JSON.parse($("start").textContent), API = `/api/design/${boot.id}`;
-const ASSET = /^[0-9a-f]{24}\.(png|jpg)$/, MIN_DPI = 210, MAX_PX = 3000, EDGE = 12, COLOUR_UP_TO = 10000;
+const COLOUR_UP_TO = TO_EDGE, ASSET = /^[0-9a-f]{24}\.(png|jpg)$/, MIN_DPI = 210, MAX_PX = 3000, EDGE = 12;
 const AL = ["left", "center", "right"], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 // Kun det, værktøjet selv kender, kommer med fra det gemte design
@@ -18,7 +18,7 @@ function thing(o) {
   if (o?.t === "text") return { t: "text", s: String(o.s ?? "").slice(0, 600), f: Object.hasOwn(FONTS, o.f) ? o.f : "instrument", b: Boolean(o.b), p: number(o.p, 3, 300, 14), c: cmyk(o.c) || [0, 0, 0, 1], al: AL.includes(o.al) ? o.al : "center", ...at };
   return null;
 }
-const clean = (d) => ({ v: 1, size: d.size, seed: d.seed, qty: d.qty, white: d.white !== false, edge: d.edge === true, same: d.same !== false, bg: { front: cmyk(d.bg?.front), back: cmyk(d.bg?.back) }, front: d.front.map(thing).filter(Boolean), back: d.back.map(thing).filter(Boolean) });
+const clean = (d) => ({ v: 1, size: d.size, seed: d.seed, qty: d.qty, inset: d.inset === true, edge: d.edge === true, same: d.same !== false, bg: { front: cmyk(d.bg?.front), back: cmyk(d.bg?.back) }, front: d.front.map(thing).filter(Boolean), back: d.back.map(thing).filter(Boolean) });
 
 let data = clean(boot.data), side = "front", sel = null, tab = "front", version = boot.version;
 const images = new Map(), broken = new Set(), chosen = () => data[side][sel] || null, seed = () => boot.seeds.find((s) => s.id === data.seed);
@@ -230,7 +230,7 @@ function fields() {
   $("lag").hidden = !list.length;
   buttons();
   setField("p-size", data.size); setField("p-seed", data.seed); setField("p-qty", data.qty);
-  $("p-white").checked = data.white; $("bgbegge").checked = data.same; $("bgkant").checked = data.edge;
+  $("p-inset").checked = data.inset; $("insetfelt").hidden = data.qty > TO_EDGE; $("mange").hidden = data.qty <= TO_EDGE; $("orange").textContent = data.qty <= TO_EDGE ? "hold tekst inden for den." : "tryk skal være inden for den."; $("bgbegge").checked = data.same; $("bgkant").checked = data.edge;
   $("baggrund").hidden = data.qty > COLOUR_UP_TO;
   bgColour?.set(data.bg[side]);
   if (!o) return;
@@ -438,7 +438,7 @@ for (const t of ["dragover", "drop"]) canvas.addEventListener(t, (e) => e.preven
 canvas.addEventListener("drop", async (e) => { for (const f of [...e.dataTransfer.files]) await insert(f, f.name); });
 $("bgbegge").addEventListener("change", () => { data.same = $("bgbegge").checked; if (data.same) data.bg[side === "front" ? "back" : "front"] = data.bg[side]; commit(); everything(); });
 $("bgkant").addEventListener("change", () => { data.edge = $("bgkant").checked; commit(); everything(); });
-$("p-white").addEventListener("change", () => { data.white = $("p-white").checked; commit(); everything(); });
+$("p-inset").addEventListener("change", () => { data.inset = $("p-inset").checked; commit(); everything(); });
 $("p-seed").addEventListener("change", () => { data.seed = $("p-seed").value; commit(); photos(); });
 $("p-qty").addEventListener("change", () => { const v = $("p-qty").valueAsNumber; if (Number.isInteger(v) && v >= 500 && v <= 5000000) data.qty = v; $("p-qty").value = data.qty; commit(); everything(); });
 $("p-size").addEventListener("change", () => {

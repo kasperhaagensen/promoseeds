@@ -8,9 +8,12 @@ const PT = 25.4 / 72;
 export const FONTS = { bricolage: ["Bricolage Grotesque", 1], instrument: ["Instrument Sans", 1], lato: ["Lato", 1], poppins: ["Poppins", 1], lora: ["Lora", 1], playfair: ["Playfair Display", 1], abril: ["Abril Fatface", 0], bebas: ["Bebas Neue", 0], caveat: ["Caveat", 1], dancing: ["Dancing Script", 1], pacifico: ["Pacifico", 0], amatic: ["Amatic SC", 1] };
 
 export const panel = (data) => ({ w: SHEETS[data.size].w, h: SHEETS[data.size].h / 2 });
-export const area = (data) => { const { w, h } = panel(data), x = data.white ? WHITE : -BLEED; return [x, 0, w - 2 * x, h + BLEED]; };
-// Baggrundsfarven kan gå helt ud til kanten, også når billeder og tekst holder sig 4 mm inde
-export const ground = (data) => (data.edge ? area({ ...data, white: false }) : area({ ...data, white: true }));
+// Ved højst så mange poser må trykket gå ud i de 4 mm i hver side
+export const TO_EDGE = 10000;
+const field = (data, full) => { const { w, h } = panel(data), x = full && data.qty <= TO_EDGE ? -BLEED : WHITE; return [x, 0, w - 2 * x, h + BLEED]; };
+// Her må fotos, grafik og tekst være. inset: brugeren vil selv holde de 4 mm fri.
+export const area = (data) => field(data, !data.inset);
+export const ground = (data) => field(data, data.edge);
 // Den sorte markering er på 2 x 10 mm og ligger øverst til venstre på arket, altså nederst til højre på bagsiden
 export const backMark = (data) => { const { w, h } = panel(data); return [w - WHITE - 2, h + BLEED - 10, 2, 10]; };
 export const lineText = (id) => `NL-364334274 - Promoseeds - Lot nr. ${id}`;

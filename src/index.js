@@ -103,9 +103,24 @@ async function newsletter(request, env, ctx) {
   }
 }
 
+// promoseeds.se åbner på svensk og promoseeds.no på norsk
+const HOME = { "promoseeds.se": "/sv/", "promoseeds.no": "/no/" };
+
+// Kommer man fra en side på samme domæne, har man selv valgt dansk, og så bliver man på den danske forside
+function home(request, url) {
+  const path = HOME[url.hostname.replace(/^www\./, "")];
+  if (!path || url.pathname !== "/" || !["GET", "HEAD"].includes(request.method)) return null;
+  let from = "";
+  try { from = new URL(request.headers.get("Referer")).host; } catch {}
+  if (from === url.host) return null;
+  return new Response(null, { status: 302, headers: { Location: path + url.search, "Cache-Control": "no-store", Vary: "Referer" } });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const moved = home(request, url);
+    if (moved) return moved;
     if (url.pathname === "/api/newsletter/status" && request.method === "GET") {
       const ip = request.headers.get("CF-Connecting-IP") || "ukendt";
       if (env.NEWSLETTER_LIMIT && !(await env.NEWSLETTER_LIMIT.limit({ key: `status:${ip}` })).success) {

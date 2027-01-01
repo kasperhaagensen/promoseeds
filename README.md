@@ -81,3 +81,7 @@ Workeren `promoseeds` bygges af Cloudflare fra `main`. Manuelt: `npm install` og
 
 - Rigtige produktfotos i stedet for pladsholderne `[Foto: …]`.
 - Links (`href="#"`) skal pege på de rigtige undersider.
+
+## Landedomæner
+
+Forsiden på `promoseeds.se` sender videre til `/sv/` og `promoseeds.no` til `/no/` (`home()` i `src/index.js`). Vælger man selv dansk i sprogmenuen, bliver man på den danske forside. Derfor kører `/` gennem Workeren (`run_worker_first` i `wrangler.json`).

@@ -1,14 +1,15 @@
 // Siderne bag forhandlerlogin. Priser og fotos ligger i den private R2-bøtte (binding ARKIV), aldrig i public/ eller i koden.
 import { currentUser, go, toLogin, withDb } from "./auth.js";
 import { adopt, changeCustomer, customer, customerPreviews, customers } from "./kunder.js";
-import { archive, changeProduct, productPreviews, storeWebPhoto } from "./produkter.js";
+import { archive, changeProduct, menu, productPreviews, storeWebPhoto } from "./produkter.js";
+import { esc } from "./kort.js";
 import { PER_DAY, extend } from "./forlaeng.js";
 import { mail } from "./mails.js";
 import { SCRIPTS, ordbog } from "./ordbog.js";
 import { currency, langOf, prefix, switcher, translateHtml } from "./oversaet.js";
 import { ramme } from "./sider.js";
 
-export const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export { esc };
 export const HEADERS = { "Cache-Control": "private, no-store", "X-Frame-Options": "DENY", "X-Robots-Tag": "noindex", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin" };
 const PRICES = "data/priser.json";
 const CATALOGUE = "data/katalog.pdf";
@@ -24,12 +25,12 @@ const scriptWords = (words, name) => Object.fromEntries(SCRIPTS[name].filter((k)
 // Siderne skrives på dansk og oversættes til sidst i dealer()
 class Page {
   constructor(html, init) { Object.assign(this, init, { html }); }
-  response(lang) {
+  async response(env, lang) {
     let html = switcher(this.html, this.path, lang);
     const words = lang === "da" ? null : { ...ordbog[lang], ...this.words?.[lang] };
     // Grafiktesten og upload kører i browseren og får deres oversættelser med
     if (words && this.script) html = html.replace('<script type="module"', () => `<script type="application/json" id="ordbog">${JSON.stringify(scriptWords(words, this.script)).replace(/</g, "\\u003c")}</script>\n<script type="module"`);
-    return new Response(words ? translateHtml(html, lang, words) : currency(html, "da"), { status: this.status, headers: this.headers });
+    return new Response(await menu(words ? translateHtml(html, lang, words) : currency(html, "da"), env, lang), { status: this.status, headers: this.headers });
   }
 }
 export function page(user, path, title, intro, body, { status = 200, words, script } = {}) {
@@ -259,7 +260,7 @@ export async function dealer(request, env) {
   const url = new URL(request.url);
   const lang = langOf(request);
   const answer = await route(request, env, url, lang);
-  return answer instanceof Page ? answer.response(lang) : answer;
+  return answer instanceof Page ? await answer.response(env, lang) : answer;
 }
 
 async function route(request, env, url, lang) {

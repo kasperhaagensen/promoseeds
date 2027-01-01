@@ -91,4 +91,8 @@ Forsiden på `promoseeds.se` sender videre til `/sv/` og `promoseeds.no` til `/n
 
 Admin retter tekst og foto på produkterne under `/forhandler/fotoarkiv/` (`src/produkter.js`). Rettelserne ligger i R2 (`data/varer.json` og `vare/`) og lægges oven på de byggede sider, når de vises. Grundteksterne kommer stadig fra `scripts/*.json`. Derfor kører produktsiderne gennem Workeren (`run_worker_first`). Workers Free har 100.000 kald om dagen.
 
+Admin kan også oprette og slette egne produkter og kategorier. De ligger i samme fil og sættes ind ved `<!--nye:…-->` på siderne. Kortene tegnes af `src/kort.js`, som også bruges af bygningen. En ny kategori under Frøposer får sin egen side ud fra skabelonen `kategoriside` i `src/sider.js` og plads i menuen, og en under Frøgaver bliver et afsnit på `/froegaver/`. Den vises først, når der er et produkt i den.
+
+Admin skriver på dansk, og `src/oversaetter.js` oversætter til de andre sprog, når der gemmes. Ordbogen bruges først og derefter Workers AI (binding `AI`). Der er et loft på 2.000 neurons om dagen, så det sammen med AI-billederne holder sig inden for de gratis 10.000. En oversættelse, som admin selv har rettet, bliver stående, til den danske tekst i samme felt ændres. Kan en tekst ikke oversættes, gemmes den danske, og feltet står i `venter`, til admin trykker på Oversæt igen.
+
 Fotos i høj opløsning ligger i `foto/` og kan kun hentes efter login. Begynder filnavnet med varenummeret eller produktets id, hører fotoet til det produkt.

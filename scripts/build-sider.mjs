@@ -3,6 +3,7 @@
 // Kør: npm run build:sider
 // Skriver også siderne på norsk, svensk, finsk og engelsk ud fra oversaettelser.json og melder, hvad der mangler at blive oversat.
 import fs from "node:fs";
+import { V, amount, caseCard, display, esc, giftCard, seedCard } from "../src/kort.js";
 import { LANGS, currency, prefix, switcher, translateHtml } from "../src/oversaet.js";
 
 const root = new URL("../", import.meta.url);
@@ -12,7 +13,6 @@ const types = JSON.parse(read("scripts/froetyper.json"));
 // "skjult": true tager en sort af siden uden at slette den
 for (const g of types.flatMap((t) => t.grupper)) g.sorter = g.sorter.filter((s) => !s.skjult);
 
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const between = (from, to) => {
   const a = home.indexOf(from);
   const b = home.indexOf(to, a);
@@ -22,20 +22,6 @@ const between = (from, to) => {
 const fonts = between('<link rel="preconnect"', 'rel="stylesheet">');
 const top = between('<div style="background: #14251B; color: #DCE6D6; font-size: 14px">', "</header>");
 const footer = between("<footer", "</footer>");
-const display = "font-family: 'Bricolage Grotesque', sans-serif";
-
-// Det, der kan rettes i fotoarkivet (src/produkter.js), står mellem de to kommentarer
-const V = (id, field, html) => `<!--v:${id}:${field}-->${html}<!--/v-->`;
-const amount = (s) => [s.gram && `${s.gram} g`, s.froe && `ca. ${s.froe} frø`].filter(Boolean).join(" · ");
-
-const card = (s, i) => `<li class="card" id="${esc(s.varenr)}">
-<div class="foto"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#2F5A3E" stroke-width="1.5" aria-hidden="true"><path d="M12 21V11"></path><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"></path><path d="M12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"></path></svg>${
-  V(s.varenr, "foto", s.foto ? `<img src="${esc(s.foto)}" alt="" ${i < 4 ? "" : 'loading="lazy" '}onerror="this.remove()">` : "<span>Foto er på vej</span>")}</div>
-<h3>${V(s.varenr, "navn", esc(s.navn).replace(/(?<=[a-zæøå])blanding$/, "&shy;blanding"))}</h3>
-${V(s.varenr, "sort", s.sort ? `<p>${esc(s.sort)}</p>` : "")}${V(s.varenr, "tekst", "")}
-<p class="nr">${V(s.varenr, "maal", amount(s) ? `${esc(amount(s))}<br>` : "")}Varenr. ${esc(s.varenr)}</p>
-${s.oeko || s.plantepas ? `<p class="maerker">${s.oeko ? `<span>${s.oeko === "kun" ? "Økologisk" : "Fås også økologisk"}</span>` : ""}${s.plantepas ? "<span>Kræver plantepas</span>" : ""}</p>` : ""}
-</li>`;
 
 function pageHtml({ title, description, css, main }) {
   return `<!doctype html>
@@ -113,38 +99,41 @@ const typeCss = `.tabs a{padding:11px 20px;border-radius:999px;border:1.5px soli
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(max-width:540px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:10px 10px 16px;border-radius:20px}.card h3{font-size:18px;margin:12px 4px 4px;overflow-wrap:break-word;hyphens:auto}.card p{margin-left:4px;margin-right:4px}}`;
 
-for (const t of types) {
-  writePage({
+// t: { slug, titel, intro, foto, grupper }. Bruges også som skabelon til kategorier, der er oprettet i fotoarkivet.
+// <!--nye:…--> er de steder, hvor Workeren sætter nye produkter og kategorier ind (src/produkter.js).
+function typePage(t, description) {
+  return {
     slug: t.slug,
     title: `${t.titel} – frøtyper hos Promo Seeds`,
-    description: `${t.intro} ${t.grupper.reduce((n, g) => n + g.sorter.length, 0)} sorter til frøposer og frøgaver.`,
+    description,
     css: typeCss,
     main: `<main style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px">
 <nav aria-label="Brødkrumme" style="font-size: 15px; color: #4A5D50"><a href="/">Forside</a> / <a href="/#froetyper">Frøtyper</a> / ${esc(t.titel)}</nav>
 <div style="display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; margin: 20px 0 40px">
 <div style="flex: 1 1 420px; min-width: 0">
 <h1 style="${display}; font-weight: 800; font-size: clamp(40px, 6vw, 68px); line-height: 1.0; letter-spacing: -0.035em; margin: 0 0 16px">${esc(t.titel)}</h1>
-<p style="font-size: 20px; max-width: 600px; margin: 0 0 28px; color: #3A4D40">${esc(t.intro)} Vægt og antal frø er pr. pose.</p>
+<p style="font-size: 20px; max-width: 600px; margin: 0 0 28px; color: #3A4D40">${t.intro_html || `${esc(t.intro)} Vægt og antal frø er pr. pose.`}</p>
 <nav class="tabs" aria-label="Frøtyper" style="display: flex; flex-wrap: wrap; gap: 10px">
-${types.map((o) => `<a href="/${o.slug}/"${o === t ? ' aria-current="page"' : ""}>${esc(o.titel)}</a>`).join("\n")}
+${types.map((o) => `<a href="/${o.slug}/"${o === t ? ' aria-current="page"' : ""}>${esc(o.titel)}</a>`).join("\n")}<!--nye:faner-->
 </nav>
 </div>
-<img src="/img/froe/${t.slug}.webp" alt="" style="flex: 1 1 420px; min-width: 0; max-width: 100%; height: clamp(200px, 26vw, 320px); object-fit: cover; border-radius: 28px">
+<img src="${t.foto || `/img/froe/${t.slug}.webp`}" alt="" style="flex: 1 1 420px; min-width: 0; max-width: 100%; height: clamp(200px, 26vw, 320px); object-fit: cover; border-radius: 28px">
 </div>
-${t.grupper.map((g) => `${g.titel ? `<h2 style="${display}; font-weight: 800; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.03em; line-height: 1.05; margin: 56px 0 8px">${esc(g.titel)}</h2>\n<p style="margin: 0 0 24px; color: #3A4D40">${esc(g.note)}</p>` : `<h2 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Sorter</h2>${g.note ? `\n<p style="margin: 0 0 24px; color: #3A4D40">${esc(g.note)}</p>` : ""}`}
+${t.grupper.map((g, i) => `${g.titel ? `<h2 style="${display}; font-weight: 800; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.03em; line-height: 1.05; margin: 56px 0 8px">${esc(g.titel)}</h2>\n<p style="margin: 0 0 24px; color: #3A4D40">${esc(g.note)}</p>` : `<h2 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Sorter</h2>${g.note ? `\n<p style="margin: 0 0 24px; color: #3A4D40">${esc(g.note)}</p>` : ""}`}
 <ul class="grid">
-${g.sorter.map(card).join("\n")}
+${g.sorter.map((s, n) => seedCard(s, n)).join("\n")}${i === t.grupper.length - 1 ? `<!--nye:vare:${t.slug}-->` : ""}
 </ul>`).join("\n")}
 ${quote("Har I fundet jeres frø?", "Skriv til os med sort og varenummer, så vender vi tilbage med et tilbud.")}
 </main>`,
-  });
+  };
 }
+for (const t of types) writePage(typePage(t, `${t.intro} ${t.grupper.reduce((n, g) => n + g.sorter.length, 0)} sorter til frøposer og frøgaver.`));
 
 const fp = JSON.parse(read("scripts/froeposer.json"));
 // Alle vises på /kundecases/. /froeposer/ viser fire tilfældige.
 const caseId = (e) => e.foto.split("/").pop().replace(/\.\w+$/, "");
 const cases = `<div data-cases style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
-${fp.eksempler.map((e) => `<figure style="margin: 0; background: #FFFFFF; border-radius: 28px; padding: 14px 14px 18px">${V(caseId(e), "foto", `<img src="${esc(e.foto)}" alt="Frøposer med tryk for ${esc(e.kunde)}" width="1000" height="750" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 18px">`)}<figcaption style="margin: 14px 8px 0; font-weight: 600">${V(caseId(e), "navn", esc(e.kunde))}</figcaption></figure>`).join("\n")}
+${fp.eksempler.map((e) => caseCard(caseId(e), e)).join("\n")}<!--nye:vare:kundecases-->
 </div>`;
 const mm = (n) => String(n).replace(".", ",");
 writePage({
@@ -207,7 +196,7 @@ ${cases}
 <img src="/img/froeposer/urter-i-potter.webp" alt="" loading="lazy" style="flex: 1 1 480px; min-width: 0; max-width: 100%; height: 260px; object-fit: cover">
 <div style="flex: 1 1 320px; min-width: 0; padding: 32px; box-sizing: border-box; align-self: center">
 <h2 style="${display}; font-weight: 800; font-size: 30px; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 14px">Vælg frø til posen</h2>
-<p style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 600">${types.map((o) => `<a href="/${o.slug}/">${esc(o.titel)}</a>`).join("")}</p>
+<p style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 600">${types.map((o) => `<a href="/${o.slug}/">${esc(o.titel)}</a>`).join("")}<!--nye:links--></p>
 </div>
 </section>
 <p style="margin: 24px 0 0; font-weight: 600"><a href="/priser/">Se priser på frøposer →</a></p>
@@ -258,7 +247,7 @@ th:first-child{text-align:left;padding-left:0}th:last-child,td:last-child{paddin
 ${pr.froeposer.map((m) => `<section class="kort"><h3>${esc(m.navn)}</h3><p>${esc(m.note)}</p>
 ${priceTable(`Frøposer i ${m.navn}, {{kr.||euro}} pr. stk. uden moms`, ["Antal", ...pr.stoerrelser.map(([s]) => esc(s))], both(m), true)}</section>`).join("\n")}
 </div>
-<p style="margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 600"><span style="font-weight: 400">Se frølisterne:</span>${types.map((o) => `<a href="/${o.slug}/">${esc(o.titel)}</a>`).join("")}</p>
+<p style="margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-weight: 600"><span style="font-weight: 400">Se frølisterne:</span>${types.map((o) => `<a href="/${o.slug}/">${esc(o.titel)}</a>`).join("")}<!--nye:links--></p>
 
 <h2 class="afsnit" id="froegaver">Frøgaver</h2>
 <p style="margin: 0; color: #3A4D40">Vælg fx purløg, persille, basilikum, jordbær, sommerblomster, solsikke, tallerkensmækker, forglemmigej eller juletræ. Andre sorter fås på forespørgsel. <a href="/froegaver/">Læs om frøgaverne</a>.</p>
@@ -369,7 +358,6 @@ writePage({
 </main>`,
 });
 
-const photo = (g, alt) => `<img src="${esc(g.foto)}" alt="${esc(alt)}" width="${g.bredde}" height="${g.hoejde}" loading="lazy">`;
 writePage({
   slug: "froegaver",
   title: "Frøgaver med jeres budskab – Promo Seeds",
@@ -382,7 +370,7 @@ writePage({
 .gave h2{${display};font-weight:800;font-size:26px;letter-spacing:-0.02em;line-height:1.15;margin:0 0 8px;hyphens:auto}
 .gave p{margin:0;color:#3A4D40}
 .gave .bund{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:baseline}
-.gave .bund a{font-weight:600}.gave strong{color:#14251B}`,
+.gave .bund a{font-weight:600}.billede span{color:#2F5A3E;font-size:15px;font-weight:500}.gave strong{color:#14251B}`,
   main: `<main style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px">
 <nav aria-label="Brødkrumme" style="font-size: 15px; color: #4A5D50"><a href="/">Forside</a> / Frøgaver</nav>
 <h1 style="${display}; font-weight: 800; font-size: clamp(40px, 6vw, 68px); line-height: 1.0; letter-spacing: -0.035em; margin: 20px 0 16px">Frøgaver</h1>
@@ -391,15 +379,9 @@ writePage({
 ${gifts.map((g) => {
     const price = pr.froegaver.find((p) => p.navn === g.navn);
     const rows = price?.raekker;
-    const ask = `/kontakt/?om=tilbud&amp;vare=${encodeURIComponent(g.navn)}`;
-    return `<li class="gave" id="${g.id}">
-<div class="billede">${V(g.id, "foto", photo(g, g.navn) + (g.ekstra ? photo(g.ekstra, g.ekstra.alt) : ""))}</div>
-<h2>${V(g.id, "navn", esc(g.navn))}</h2>
-${V(g.id, "tekst", `<p>${esc(g.tekst)}</p>`)}
-<div class="bund">${rows ? `<p><strong>${money(rows[0][1], price.euro[0][0])}</strong> ved ${rows[0][0]} stk.<br><strong>${money(rows.at(-1)[1], price.euro.at(-1)[0])}</strong> ved ${rows.at(-1)[0]} stk.</p><p><a href="/priser/#froegaver">Se alle priser</a><br>${V(g.id, "spoerg", `<a href="${ask}">Få et tilbud</a>`)}</p>` : `<p>Pris på forespørgsel</p>${V(g.id, "spoerg", `<a href="${ask}">Få et tilbud</a>`)}`}</div>
-</li>`;
-  }).join("\n")}
-</ul>
+    return giftCard(g, rows && `<p><strong>${money(rows[0][1], price.euro[0][0])}</strong> ved ${rows[0][0]} stk.<br><strong>${money(rows.at(-1)[1], price.euro.at(-1)[0])}</strong> ved ${rows.at(-1)[0]} stk.</p><p><a href="/priser/#froegaver">Se alle priser</a>`);
+  }).join("\n")}<!--nye:vare:froegaver-->
+</ul><!--nye:gavekategorier-->
 ${quote("Har I en anden idé?", "Vi laver også specialproduktion på vores egen frøfabrik.")}
 </main>`,
 });
@@ -606,6 +588,8 @@ main h3{${display};font-weight:700;font-size:21px;line-height:1.2;margin:0 0 10p
 });
 fs.writeFileSync(new URL("src/sider.js", root), `// Bygget af scripts/build-sider.mjs. Ret rammen der. Indholdet ligger i src/forhandler.js.
 export const ramme = ${JSON.stringify(shell)};
+// Siden for en frøkategori, der er oprettet i fotoarkivet. %%1%% er navnet, %%2%% teksten og %%3%% billedet.
+export const kategoriside = ${JSON.stringify(pageHtml(typePage({ slug: "%%4%%", titel: "%%1%%", intro_html: "<span>%%2%%</span> <span>Vægt og antal frø er pr. pose.</span>", foto: "%%3%%", grupper: [{ sorter: [] }] }, "%%2%%")))};
 `);
 
 const strings = (file, re) => [...read(file).matchAll(re)].map((m) => JSON.parse(m[1]));
@@ -622,6 +606,8 @@ export const SCRIPTS = ${JSON.stringify(scripts)};
 `);
 // Produkterne i fotoarkivet
 fs.writeFileSync(new URL("src/varer.js", root), `// Bygget af scripts/build-sider.mjs ud fra froegaver.json, froetyper.json og froeposer.json.
+// Adresser, som en ny kategori ikke kan få: siderne i public/ og de gamle adresser i _redirects
+export const optaget = ${JSON.stringify([...new Set([...fs.readdirSync(new URL("public", root)), ...[...read("public/_redirects").matchAll(/^\/([^/\s]+)/gm)].map((m) => m[1]), "api", "andre"])].filter((s) => /^[a-z0-9-]+$/.test(s)).sort())};
 export const varer = ${JSON.stringify([
     ...gifts.map((g) => ({ id: g.id, kat: "froegaver", navn: g.navn, tekst: g.tekst, foto: g.foto })),
     ...types.flatMap((t) => t.grupper.flatMap((g) => g.sorter).map((s) => ({ id: s.varenr, kat: t.slug, navn: s.navn, sort: s.sort || "", maal: amount(s), tekst: "", foto: s.foto || "" }))),

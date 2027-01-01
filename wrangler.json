@@ -7,7 +7,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/no/", "/sv/", "/fi/", "/en/", "/krydderurter/", "/groentsager/", "/blomster/", "/blandinger/", "/specialiteter/", "/froeposer/", "/froegaver/", "/priser/", "/kundecases/", "/*/krydderurter/", "/*/groentsager/", "/*/blomster/", "/*/blandinger/", "/*/specialiteter/", "/*/froeposer/", "/*/froegaver/", "/*/priser/", "/*/kundecases/"]
+    "run_worker_first": ["/", "/no/", "/sv/", "/fi/", "/en/", "/krydderurter/", "/groentsager/", "/blomster/", "/blandinger/", "/specialiteter/", "/froeposer/", "/froegaver/", "/priser/", "/kundecases/", "/kontakt/", "/froefabrik/", "/forhandler/login/", "/forhandler/opret/", "/forhandler/adgangskode/", "/*/krydderurter/", "/*/groentsager/", "/*/blomster/", "/*/blandinger/", "/*/specialiteter/", "/*/froeposer/", "/*/froegaver/", "/*/priser/", "/*/kundecases/", "/*/kontakt/", "/*/froefabrik/", "/*/forhandler/login/", "/*/forhandler/opret/", "/*/forhandler/adgangskode/"]
   },
   "hyperdrive": [
     {

@@ -4473,12 +4473,6 @@
   "fi": "Kuva tulossa",
   "en": "Photo coming soon"
  },
- "Produktet er gemt, og hjemmesiden er opdateret.": {
-  "no": "Produktet er lagret, og nettsiden er oppdatert.",
-  "sv": "Produkten är sparad och webbplatsen är uppdaterad.",
-  "fi": "Tuote on tallennettu ja verkkosivusto päivitetty.",
-  "en": "The product has been saved and the website updated."
- },
  "Skift foto på hjemmesiden": {
   "no": "Bytt bilde på nettsiden",
   "sv": "Byt bild på webbplatsen",
@@ -4551,12 +4545,6 @@
   "fi": "Valitse kuvia korkealla resoluutiolla",
   "en": "Choose high-resolution photos"
  },
- "Produktet er gemt. Du har kun rettet den danske tekst. Ret også de andre sprog, hvis de skal passe til.": {
-  "no": "Produktet er lagret. Du har bare endret den danske teksten. Endre også de andre språkene hvis de skal stemme.",
-  "sv": "Produkten är sparad. Du har bara ändrat den danska texten. Ändra även de andra språken om de ska stämma.",
-  "fi": "Tuote on tallennettu. Muokkasit vain tanskankielistä tekstiä. Muokkaa myös muita kieliä, jos niiden pitää vastata sitä.",
-  "en": "The product has been saved. You only changed the Danish text. Edit the other languages too if they should match."
- },
  "Fotoet på hjemmesiden er skiftet.": {
   "no": "Bildet på nettsiden er byttet.",
   "sv": "Bilden på webbplatsen är bytt.",
@@ -4580,5 +4568,209 @@
   "sv": "produkten i bildarkivet",
   "fi": "tuote kuva-arkistossa",
   "en": "the product in the photo archive"
+ },
+ "Det er gemt, og hjemmesiden er opdateret.": {
+  "no": "Det er lagret, og nettsiden er oppdatert.",
+  "sv": "Det är sparat och webbplatsen är uppdaterad.",
+  "fi": "Tallennettu, ja sivusto on päivitetty.",
+  "en": "Saved, and the website is updated."
+ },
+ "1 produkt": {
+  "no": "1 produkt",
+  "sv": "1 produkt",
+  "fi": "1 tuote",
+  "en": "1 product"
+ },
+ "Opret ny kategori": {
+  "no": "Opprett ny kategori",
+  "sv": "Skapa ny kategori",
+  "fi": "Luo uusi luokka",
+  "en": "Create a new category"
+ },
+ "Skriv på dansk. Teksten bliver oversat til svensk, norsk, finsk og engelsk, når du gemmer.": {
+  "no": "Skriv på dansk. Teksten blir oversatt til svensk, norsk, finsk og engelsk når du lagrer.",
+  "sv": "Skriv på danska. Texten översätts till svenska, norska, finska och engelska när du sparar.",
+  "fi": "Kirjoita tanskaksi. Teksti käännetään ruotsiksi, norjaksi, suomeksi ja englanniksi, kun tallennat.",
+  "en": "Write in Danish. The text is translated into Swedish, Norwegian, Finnish and English when you save."
+ },
+ "Hører til under": {
+  "no": "Hører til under",
+  "sv": "Hör till",
+  "fi": "Kuuluu ryhmään",
+  "en": "Belongs under"
+ },
+ "Opret kategori": {
+  "no": "Opprett kategori",
+  "sv": "Skapa kategori",
+  "fi": "Luo luokka",
+  "en": "Create category"
+ },
+ "Et nyt produkt opretter du inde i den kategori, det hører til.": {
+  "no": "Et nytt produkt oppretter du inne i kategorien det hører til.",
+  "sv": "En ny produkt skapar du inne i den kategori den hör till.",
+  "fi": "Uusi tuote luodaan siinä luokassa, johon se kuuluu.",
+  "en": "You create a new product inside the category it belongs to."
+ },
+ "Det er gemt og oversat til svensk, norsk, finsk og engelsk. Hjemmesiden er opdateret.": {
+  "no": "Det er lagret og oversatt til svensk, norsk, finsk og engelsk. Nettsiden er oppdatert.",
+  "sv": "Det är sparat och översatt till svenska, norska, finska och engelska. Webbplatsen är uppdaterad.",
+  "fi": "Tallennettu ja käännetty ruotsiksi, norjaksi, suomeksi ja englanniksi. Sivusto on päivitetty.",
+  "en": "Saved and translated into Swedish, Norwegian, Finnish and English. The website is updated."
+ },
+ "Det er gemt, men nogle af teksterne kunne ikke oversættes lige nu. Tryk på Oversæt igen om lidt.": {
+  "no": "Det er lagret, men noen av tekstene kunne ikke oversettes akkurat nå. Trykk på Oversett igjen om litt.",
+  "sv": "Det är sparat, men några av texterna kunde inte översättas just nu. Tryck på Översätt igen om en stund.",
+  "fi": "Tallennettu, mutta osaa teksteistä ei voitu kääntää juuri nyt. Paina hetken kuluttua Käännä uudelleen.",
+  "en": "Saved, but some of the texts could not be translated right now. Press Translate again in a moment."
+ },
+ "Det er gemt, men dagens gratis oversættelser er brugt. Tryk på Oversæt igen i morgen.": {
+  "no": "Det er lagret, men dagens gratis oversettelser er brukt opp. Trykk på Oversett igjen i morgen.",
+  "sv": "Det är sparat, men dagens kostnadsfria översättningar är slut. Tryck på Översätt igen i morgon.",
+  "fi": "Tallennettu, mutta päivän ilmaiset käännökset on käytetty. Paina huomenna Käännä uudelleen.",
+  "en": "Saved, but today's free translations have been used up. Press Translate again tomorrow."
+ },
+ "Produktet er oprettet og oversat. Læg et foto op, så er det klar.": {
+  "no": "Produktet er opprettet og oversatt. Last opp et bilde, så er det klart.",
+  "sv": "Produkten är skapad och översatt. Ladda upp ett foto, så är den klar.",
+  "fi": "Tuote on luotu ja käännetty. Lataa vielä kuva, niin se on valmis.",
+  "en": "The product has been created and translated. Upload a photo and it is ready."
+ },
+ "Kategorien er oprettet og oversat. Opret et produkt i den, så kommer den frem på hjemmesiden.": {
+  "no": "Kategorien er opprettet og oversatt. Opprett et produkt i den, så vises den på nettsiden.",
+  "sv": "Kategorin är skapad och översatt. Skapa en produkt i den, så visas den på webbplatsen.",
+  "fi": "Luokka on luotu ja käännetty. Kun luot siihen tuotteen, se näkyy sivustolla.",
+  "en": "The category has been created and translated. Create a product in it and it will appear on the website."
+ },
+ "Produktet er slettet. Har det fotos i høj opløsning, ligger de nu under Andre fotos.": {
+  "no": "Produktet er slettet. Har det bilder i høy oppløsning, ligger de nå under Andre bilder.",
+  "sv": "Produkten är borttagen. Om den har högupplösta foton ligger de nu under Andra bilder.",
+  "fi": "Tuote on poistettu. Jos sillä on korkearesoluutioisia kuvia, ne ovat nyt kohdassa Muut kuvat.",
+  "en": "The product has been deleted. Any high-resolution photos are now under Other photos."
+ },
+ "Kategorien er slettet.": {
+  "no": "Kategorien er slettet.",
+  "sv": "Kategorin är borttagen.",
+  "fi": "Luokka on poistettu.",
+  "en": "The category has been deleted."
+ },
+ "Varenummeret findes allerede. Produktet blev ikke oprettet.": {
+  "no": "Varenummeret finnes allerede. Produktet ble ikke opprettet.",
+  "sv": "Artikelnumret finns redan. Produkten skapades inte.",
+  "fi": "Tuotenumero on jo käytössä. Tuotetta ei luotu.",
+  "en": "The item number already exists. The product was not created."
+ },
+ "Skriv et navn.": {
+  "no": "Skriv et navn.",
+  "sv": "Skriv ett namn.",
+  "fi": "Kirjoita nimi.",
+  "en": "Enter a name."
+ },
+ "Der er stadig produkter i kategorien. Slet dem først.": {
+  "no": "Det er fortsatt produkter i kategorien. Slett dem først.",
+  "sv": "Det finns fortfarande produkter i kategorin. Ta bort dem först.",
+  "fi": "Luokassa on vielä tuotteita. Poista ne ensin.",
+  "en": "There are still products in the category. Delete them first."
+ },
+ "Opret nyt produkt": {
+  "no": "Opprett nytt produkt",
+  "sv": "Skapa ny produkt",
+  "fi": "Luo uusi tuote",
+  "en": "Create a new product"
+ },
+ "Opret produkt": {
+  "no": "Opprett produkt",
+  "sv": "Skapa produkt",
+  "fi": "Luo tuote",
+  "en": "Create product"
+ },
+ "Varenummer": {
+  "no": "Varenummer",
+  "sv": "Artikelnummer",
+  "fi": "Tuotenumero",
+  "en": "Item number"
+ },
+ "Økologi": {
+  "no": "Økologi",
+  "sv": "Ekologi",
+  "fi": "Luomu",
+  "en": "Organic status"
+ },
+ "Ikke økologisk": {
+  "no": "Ikke økologisk",
+  "sv": "Inte ekologisk",
+  "fi": "Ei luomua",
+  "en": "Not organic"
+ },
+ "Der er ingen produkter endnu. Kategorien kommer først frem på hjemmesiden, når der er et produkt i den.": {
+  "no": "Det er ingen produkter ennå. Kategorien vises først på nettsiden når det er et produkt i den.",
+  "sv": "Det finns inga produkter ännu. Kategorin visas på webbplatsen först när det finns en produkt i den.",
+  "fi": "Tuotteita ei vielä ole. Luokka näkyy sivustolla vasta, kun siinä on tuote.",
+  "en": "There are no products yet. The category only appears on the website once it has a product."
+ },
+ "Ret kategorien": {
+  "no": "Rediger kategorien",
+  "sv": "Redigera kategorin",
+  "fi": "Muokkaa luokkaa",
+  "en": "Edit the category"
+ },
+ "Mangler at blive oversat:": {
+  "no": "Mangler oversettelse:",
+  "sv": "Saknar översättning:",
+  "fi": "Kääntämättä:",
+  "en": "Not yet translated:"
+ },
+ "Oversæt igen": {
+  "no": "Oversett igjen",
+  "sv": "Översätt igen",
+  "fi": "Käännä uudelleen",
+  "en": "Translate again"
+ },
+ "Ret kun her, hvis en oversættelse skal være anderledes. Din rettelse bliver stående, til du ændrer den danske tekst i samme felt. Så bliver feltet oversat igen.": {
+  "no": "Rett bare her hvis en oversettelse skal være annerledes. Rettelsen din blir stående til du endrer den danske teksten i samme felt. Da blir feltet oversatt på nytt.",
+  "sv": "Ändra bara här om en översättning ska vara annorlunda. Din ändring ligger kvar tills du ändrar den danska texten i samma fält. Då översätts fältet igen.",
+  "fi": "Muokkaa tässä vain, jos käännöksen pitää olla erilainen. Muokkauksesi säilyy, kunnes muutat saman kentän tanskankielistä tekstiä. Silloin kenttä käännetään uudelleen.",
+  "en": "Only edit here if a translation should be different. Your edit stays until you change the Danish text in the same field. Then the field is translated again."
+ },
+ "Slet kategorien": {
+  "no": "Slett kategorien",
+  "sv": "Ta bort kategorin",
+  "fi": "Poista luokka",
+  "en": "Delete the category"
+ },
+ "Ja, slet kategorien": {
+  "no": "Ja, slett kategorien",
+  "sv": "Ja, ta bort kategorin",
+  "fi": "Kyllä, poista luokka",
+  "en": "Yes, delete the category"
+ },
+ "Slet produktet": {
+  "no": "Slett produktet",
+  "sv": "Ta bort produkten",
+  "fi": "Poista tuote",
+  "en": "Delete the product"
+ },
+ "Produktet forsvinder fra hjemmesiden og fotoarkivet. Det kan ikke fortrydes.": {
+  "no": "Produktet forsvinner fra nettsiden og bildearkivet. Det kan ikke angres.",
+  "sv": "Produkten försvinner från webbplatsen och bildarkivet. Det går inte att ångra.",
+  "fi": "Tuote poistuu sivustolta ja kuva-arkistosta. Toimintoa ei voi perua.",
+  "en": "The product disappears from the website and the photo archive. This cannot be undone."
+ },
+ "Ja, slet produktet": {
+  "no": "Ja, slett produktet",
+  "sv": "Ja, ta bort produkten",
+  "fi": "Kyllä, poista tuote",
+  "en": "Yes, delete the product"
+ },
+ "Kundecasen kommer først frem på hjemmesiden, når den har et foto.": {
+  "no": "Kundecasen vises først på nettsiden når den har et bilde.",
+  "sv": "Kundcaset visas på webbplatsen först när det har ett foto.",
+  "fi": "Asiakasesimerkki näkyy sivustolla vasta, kun siinä on kuva.",
+  "en": "The customer case only appears on the website once it has a photo."
+ },
+ "Gemmer og oversætter …": {
+  "no": "Lagrer og oversetter …",
+  "sv": "Sparar och översätter …",
+  "fi": "Tallennetaan ja käännetään …",
+  "en": "Saving and translating …"
  }
 }

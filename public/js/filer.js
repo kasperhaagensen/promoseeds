@@ -99,7 +99,7 @@ if (product) {
     if (!r.ok) throw new Error(T("Serveren svarede {0}", r.status));
     return r.blob();
   }));
-  document.getElementById("storfoto").addEventListener("change", (e) => work(async () => {
+  document.getElementById("storfoto")?.addEventListener("change", (e) => work(async () => {
     let bad = 0;
     for (const f of [...e.target.files]) {
       const row = say(T("{0}: lægges op …", f.name));
@@ -112,6 +112,17 @@ if (product) {
     if (!bad) again();
   }));
 }
+
+// Oversættelsen tager nogle sekunder, så knappen viser, at der arbejdes
+const forms = document.querySelectorAll("form[data-oversaet]");
+for (const f of forms) f.addEventListener("submit", () => {
+  const b = f.querySelector("button[type=submit]");
+  b.dataset.tekst = b.textContent;
+  b.textContent = T("Gemmer og oversætter …");
+  b.disabled = true;
+});
+// Går man tilbage i browseren, skal knappen virke igen
+window.addEventListener("pageshow", () => { for (const b of document.querySelectorAll("button[data-tekst]")) { b.textContent = b.dataset.tekst; b.disabled = false; } });
 
 const input = document.getElementById("filer");
 input?.addEventListener("change", async () => {

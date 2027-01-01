@@ -132,6 +132,8 @@ export default {
     if (/^\/api\/(login|logud|aktiv|adgangskode(\/link)?|forhandler\/opret)$/.test(url.pathname)) {
       return auth(request, env, ctx, recordSubscribe);
     }
+    // De åbne sider: login, opret og vælg adgangskode
+    if (/^\/((no|sv|fi|en)\/)?forhandler\/(login|opret|adgangskode)\/$/.test(url.pathname)) return publicPage(request, env, url);
     if (/^\/((no|sv|fi|en)\/)?forhandler(\/|$)|^\/(api\/(arkiv|brugere|kunder|varer|ai)(\/|$))/.test(url.pathname)) return dealer(request, env);
     if (url.pathname === "/api/kontakt") {
       if (request.method !== "POST") {

@@ -4839,12 +4839,6 @@
   "fi": "Korkea resoluutio: koko tuntematon",
   "en": "High resolution: unknown size"
  },
- "Mangler i høj opløsning": {
-  "no": "Mangler i høy oppløsning",
-  "sv": "Saknas i hög upplösning",
-  "fi": "Korkearesoluutioinen kuva puuttuu",
-  "en": "Missing in high resolution"
- },
  "For lille til tryk på frøposer": {
   "no": "For liten til trykk på frøposer",
   "sv": "För liten för tryck på fröpåsar",
@@ -4941,5 +4935,65 @@
   "fi": "Korkea resoluutio: EPS-tiedosto",
   "en": "High resolution: EPS file"
  },
- "EPS": "="
+ "EPS": "=",
+ "Mangler høj opløsning": {
+  "no": "Mangler høy oppløsning",
+  "sv": "Saknar hög upplösning",
+  "fi": "Korkea resoluutio puuttuu",
+  "en": "High resolution missing"
+ },
+ "# mangler høj opløsning": {
+  "no": "# mangler høy oppløsning",
+  "sv": "# saknar hög upplösning",
+  "fi": "# ilman korkeaa resoluutiota",
+  "en": "# without high resolution"
+ },
+ "# af # mangler høj opløsning": {
+  "no": "# av # mangler høy oppløsning",
+  "sv": "# av # saknar hög upplösning",
+  "fi": "#/# ilman korkeaa resoluutiota",
+  "en": "# of # without high resolution"
+ },
+ "# mangler": {
+  "no": "# mangler",
+  "sv": "# saknas",
+  "fi": "# puuttuu",
+  "en": "# missing"
+ },
+ "Alle har høj opløsning": {
+  "no": "Alle har høy oppløsning",
+  "sv": "Alla har hög upplösning",
+  "fi": "Kaikilla on korkea resoluutio",
+  "en": "All have high resolution"
+ },
+ "# af # produkter mangler et foto i høj opløsning": {
+  "no": "# av # produkter mangler et bilde i høy oppløsning",
+  "sv": "# av # produkter saknar en bild i hög upplösning",
+  "fi": "#/# tuotteelta puuttuu korkearesoluutioinen kuva",
+  "en": "# of # products have no high-resolution photo"
+ },
+ "Se alle, der mangler": {
+  "no": "Se alle som mangler",
+  "sv": "Visa alla som saknar",
+  "fi": "Näytä kaikki puuttuvat",
+  "en": "See all that are missing"
+ },
+ "Vis kun dem, der mangler": {
+  "no": "Vis bare dem som mangler",
+  "sv": "Visa bara dem som saknar",
+  "fi": "Näytä vain puuttuvat",
+  "en": "Show only those missing"
+ },
+ "Vælg et produkt for at lægge et foto op i høj opløsning. Så forsvinder det fra listen.": {
+  "no": "Velg et produkt for å laste opp et bilde i høy oppløsning. Da forsvinner det fra listen.",
+  "sv": "Välj en produkt för att ladda upp en bild i hög upplösning. Då försvinner den från listan.",
+  "fi": "Valitse tuote ja lataa siihen korkearesoluutioinen kuva. Sen jälkeen se poistuu listalta.",
+  "en": "Choose a product to upload a high-resolution photo. It then disappears from the list."
+ },
+ "Alle produkter har et foto i høj opløsning.": {
+  "no": "Alle produkter har et bilde i høy oppløsning.",
+  "sv": "Alla produkter har en bild i hög upplösning.",
+  "fi": "Kaikilla tuotteilla on korkearesoluutioinen kuva.",
+  "en": "All products have a high-resolution photo."
+ }
 }

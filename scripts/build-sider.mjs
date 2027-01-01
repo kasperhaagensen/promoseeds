@@ -635,7 +635,7 @@ function pixels(foto) {
 // Produkterne i fotoarkivet
 fs.writeFileSync(new URL("src/varer.js", root), `// Bygget af scripts/build-sider.mjs ud fra froegaver.json, froetyper.json og froeposer.json.
 // Adresser, som en ny kategori ikke kan få: siderne i public/ og de gamle adresser i _redirects
-export const optaget = ${JSON.stringify([...new Set([...fs.readdirSync(new URL("public", root)), ...[...read("public/_redirects").matchAll(/^\/([^/\s]+)/gm)].map((m) => m[1]), "api", "andre", "design"])].filter((s) => /^[a-z0-9-]+$/.test(s)).sort())};
+export const optaget = ${JSON.stringify([...new Set([...fs.readdirSync(new URL("public", root)), ...[...read("public/_redirects").matchAll(/^\/([^/\s]+)/gm)].map((m) => m[1]), "api", "andre", "mangler", "design"])].filter((s) => /^[a-z0-9-]+$/.test(s)).sort())};
 export const varer = ${JSON.stringify([
     ...gifts.map((g) => ({ id: g.id, kat: "froegaver", navn: g.navn, tekst: g.tekst, foto: g.foto, ...pixels(g.foto) })),
     ...types.flatMap((t) => t.grupper.flatMap((g) => g.sorter).map((s) => ({ id: s.varenr, kat: t.slug, navn: s.navn, sort: s.sort || "", maal: amount(s), tekst: "", foto: s.foto || "", ...pixels(s.foto) }))),

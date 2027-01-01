@@ -199,13 +199,13 @@ const view = (v, e, lang) => ({
 });
 const css = `<style>.arkiv{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}.arkiv .kort{padding:14px 14px 18px}.arkiv a.kort{display:block;height:100%;text-decoration:none}.arkiv h3{margin:14px 6px 2px;overflow-wrap:anywhere}.arkiv p{margin:0 6px;font-size:15px;color:#4A5D50;overflow-wrap:anywhere}.arkiv img,.tom{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#EEF2EA;border-radius:16px}.sti{font-size:15px;margin:0 0 24px}.antal{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:#DCE6D6;color:#2F5A3E}
 .produkt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}@media(max-width:820px){.produkt{grid-template-columns:minmax(0,1fr)}}.produkt .stort{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:16px;background:#EEF2EA}
-.ret label{display:block;font-weight:600;font-size:16px;margin:0 0 14px}.ret input:not([type=file],[type=checkbox],[type=radio]),.ret textarea,.ret select{display:block;box-sizing:border-box;width:100%;margin-top:6px;border:1.5px solid #7C8F80;border-radius:14px;background:#FFFFFF;color:#14251B;padding:11px 14px;font:inherit;font-weight:400}.ret input[type=file]{font:inherit;max-width:100%}.ret fieldset{border:none;border-top:1px solid #DCE6D6;margin:0;padding:16px 0 4px;min-width:0}.ret legend{float:left;width:100%;font-weight:700;padding:0;margin-bottom:10px}.ret legend+*{clear:both}.ret summary,.arkiv summary{cursor:pointer;font-weight:600}.ret label.kryds{display:flex;gap:10px;align-items:center;font-weight:400}.kryds input{width:20px;height:20px;flex:none;margin:0}.slip{border:2px dashed #7C8F80;border-radius:20px;padding:20px}.slip p{margin:0 0 10px;font-weight:600}.over,.over .slip{background:#DCE6D6}.arkiv .fil{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;color:#2F5A3E}.nyt{max-width:720px;margin-top:24px}.nyt form{margin-top:18px}.nyt summary{font-size:19px}#log{margin:14px 0 0;padding-left:20px}</style>`;
+.ret label{display:block;font-weight:600;font-size:16px;margin:0 0 14px}.ret input:not([type=file],[type=checkbox],[type=radio]),.ret textarea,.ret select{display:block;box-sizing:border-box;width:100%;margin-top:6px;border:1.5px solid #7C8F80;border-radius:14px;background:#FFFFFF;color:#14251B;padding:11px 14px;font:inherit;font-weight:400}.ret input[type=file]{font:inherit;max-width:100%}.ret fieldset{border:none;border-top:1px solid #DCE6D6;margin:0;padding:16px 0 4px;min-width:0}.ret legend{float:left;width:100%;font-weight:700;padding:0;margin-bottom:10px}.ret legend+*{clear:both}.ret summary,.arkiv summary{cursor:pointer;font-weight:600}.ret label.kryds{display:flex;gap:10px;align-items:center;font-weight:400}.kryds input{width:20px;height:20px;flex:none;margin:0}.slip{border:2px dashed #7C8F80;border-radius:20px;padding:20px}.slip p{margin:0 0 10px;font-weight:600}.over,.over .slip{background:#DCE6D6}.arkiv .fil{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;color:#2F5A3E}.mangler,.harfoto{display:inline-block;background:#B3401A;color:#FFFFFF;font-weight:700;font-size:14px;line-height:1.3;padding:4px 12px;border-radius:999px}.harfoto{background:#DCE6D6;color:#2F5A3E}.kort.tomt{box-shadow:inset 0 0 0 3px #B3401A;position:relative}.arkiv .mangler{position:absolute;top:22px;left:22px;z-index:1}.nyt{max-width:720px;margin-top:24px}.nyt form{margin-top:18px}.nyt summary{font-size:19px}#log{margin:14px 0 0;padding-left:20px}</style>`;
 // Opløsningen på et foto, kun til admin. Trykbredden på de tre poser kræver 448, 654 og 774 punkter ved 210 DPI.
 const size = (title, p) => p?.type === "eps" && !p.w ? `<p>${title}: EPS-fil</p>` : `<p>${p?.w || p?.b ? `${title}: ${p.w || p.b} x ${p.h} pixels` : `${title}: ukendt størrelse`}</p>`;
 const enough = (w) => `<p><strong>${w >= 774 ? "Stort nok til alle tre poser" : w >= 654 ? "Stort nok til poser op til 87,09 x 127 mm" : w >= 448 ? "Stort nok til posen på 62,09 x 79 mm" : "For lille til tryk på frøposer"}</strong></p>`;
 function quality(x, own, seeds) {
   const best = Math.max(0, x.b || 0, ...own.map((p) => p.w || 0));
-  return `${x.foto ? size("På hjemmesiden", x) : ""}${own.length ? own.toSorted((a, b) => b.w - a.w).map((p) => size("Høj opløsning", p)).join("") : "<p>Mangler i høj opløsning</p>"}${seeds && best ? enough(best) : ""}`;
+  return `${x.foto ? size("På hjemmesiden", x) : ""}${own.length ? own.toSorted((a, b) => b.w - a.w).map((p) => size("Høj opløsning", p)).join("") : ""}${seeds && best ? enough(best) : ""}`;
 }
 const files = (list, admin, back) => `<ul class="arkiv">${list.map((p) => `<li class="kort">${p.blind ? `<span class="tom fil">${p.type.toUpperCase()}</span>` : `<img src="/forhandler/foto/lille/${p.id}" alt="${esc(p.name)}" loading="lazy">`}<h3>${esc(p.name)}</h3><p>${p.w ? `${p.w} x ${p.h} pixels · ` : ""}${mb(p.size)}</p><p style="margin-top: 10px"><a href="/forhandler/foto/${p.id}" download style="font-weight: 600">Hent foto</a></p>${p.type === "tif" || p.type === "eps" ? `<p><span>Filtype:</span> ${p.type.toUpperCase().replace("TIF", "TIFF")}</p>` : ""}${admin && back && !p.blind && p.type !== "eps" ? `<p><button class="let" type="button" data-brug="${p.id}">Brug på hjemmesiden</button></p>` : ""}${admin ? `<details style="margin: 4px 6px 0"><summary>Slet</summary><form action="/api/arkiv/slet" method="post"><input type="hidden" name="id" value="${p.id}"><input type="hidden" name="tilbage" value="${back || `${ROOT}andre/`}"><button class="let" type="submit">Ja, slet fotoet</button></form></details>` : ""}</li>`).join("")}</ul>`;
 const NOTES = {
@@ -234,15 +234,30 @@ const AUTO = `<p style="margin: 0 0 16px; color: #3A4D40">Skriv på dansk. Tekst
 const WAIT = ' data-oversaet';
 const create = (title, id, action, body, button) => `<details class="kort ret nyt"><summary>${title}</summary>${form(id, action, `${AUTO}${body}<button class="knap" type="submit">${button}</button>`, WAIT)}</details>`;
 
+// Kun til admin: produkter uden fotos i høj opløsning
+const lacking = (c, list) => { const has = new Set(list.map((p) => c.of(p)?.id)); return c.list.filter((v) => !has.has(v.id)); };
+const LACK = `<span class="mangler">Mangler høj opløsning</span>`;
+const card = (v, c, list, all, lang, admin) => {
+  const x = view(v, all[v.id], lang), own = list.filter((p) => c.of(p) === v), lack = admin && !own.length;
+  return `<li><a class="kort${lack ? " tomt" : ""}" href="${href(v)}">${lack ? LACK : ""}${x.foto ? `<img src="${esc(x.foto)}" alt="" loading="lazy">` : `<span class="tom"></span>`}<h3>${esc(x.navn)}</h3>${x.sort ? `<p>${esc(x.sort)}</p>` : ""}${number(v) ? `<p>Varenr. ${esc(number(v))}</p>` : ""}${admin ? quality(x, own, v.gruppe === "froeposer") : `<p>${count(own.length)}</p>`}</a></li>`;
+};
+function lackingPage(user, list, all, lang) {
+  const c = catalogue(all), miss = lacking(c, list), part = (k) => {
+    const own = miss.filter((v) => v.kat === k.kat);
+    return own.length ? `<section id="${k.kat}"><h2><span>${esc(katName(k, all, lang))}</span>: <span>${own.length} mangler</span></h2><ul class="arkiv">${own.map((v) => card(v, c, list, all, lang, true)).join("\n")}</ul></section>` : "";
+  };
+  return page(user, `${ROOT}mangler/`, "Mangler høj opløsning", miss.length ? "Vælg et produkt for at lægge et foto op i høj opløsning. Så forsvinder det fra listen." : "Alle produkter har et foto i høj opløsning.", `${css}<nav class="sti" aria-label="Fotoarkiv"><a href="${ROOT}">Fotoarkiv</a> / <span>Mangler høj opløsning</span></nav>${c.kats.map(part).join("\n")}`);
+}
+
 export function archiveFront(user, list, all = {}, lang = "da", code) {
-  const c = catalogue(all), admin = user.role === "admin", other = list.filter((p) => !c.of(p)).length;
-  const card = (k) => {
-    const n = c.in(k.kat).length;
-    return `<a class="kort" href="${ROOT}${k.kat}/" style="text-decoration: none"><h3>${esc(katName(k, all, lang))}</h3><p style="margin: 0; color: #3A4D40">${k.kat === "kundecases" ? "Frøposer, vi har lavet" : n === 1 ? "1 produkt" : `${n} produkter`}</p>${count(list.filter((p) => c.of(p)?.kat === k.kat).length)}</a>`;
+  const c = catalogue(all), admin = user.role === "admin", other = list.filter((p) => !c.of(p)).length, miss = admin ? lacking(c, list) : [];
+  const tile = (k) => {
+    const n = c.in(k.kat).length, none = miss.filter((v) => v.kat === k.kat).length;
+    return `<a class="kort" href="${ROOT}${k.kat}/" style="text-decoration: none"><h3>${esc(katName(k, all, lang))}</h3><p style="margin: 0; color: #3A4D40">${k.kat === "kundecases" ? "Frøposer, vi har lavet" : n === 1 ? "1 produkt" : `${n} produkter`}</p>${count(list.filter((p) => c.of(p)?.kat === k.kat).length)}${none ? `<p style="margin: 8px 0 0"><span class="mangler">${none} mangler høj opløsning</span></p>` : admin && n ? `<p style="margin: 8px 0 0"><span class="harfoto">Alle har høj opløsning</span></p>` : ""}</a>`;
   };
   // Kunder ser ikke tomme kategorier
-  const tiles = (...groups) => `<div class="gitter" style="margin-top: 20px">${groups.flatMap((g) => c.kats.filter((k) => k.gruppe === g && (admin || !k.ny || c.in(k.kat).length))).map(card).join("\n")}</div>`;
-  return page(user, ROOT, "Fotoarkiv", "Find tekster og fotos til vores produkter. Fotos i høj opløsning må I hente og bruge i jeres egen markedsføring.", `${css}${note(code)}<h2 style="margin-top: 0">Frøgaver</h2>${tiles("froegaver")}
+  const tiles = (...groups) => `<div class="gitter" style="margin-top: 20px">${groups.flatMap((g) => c.kats.filter((k) => k.gruppe === g && (admin || !k.ny || c.in(k.kat).length))).map(tile).join("\n")}</div>`;
+  return page(user, ROOT, "Fotoarkiv", "Find tekster og fotos til vores produkter. Fotos i høj opløsning må I hente og bruge i jeres egen markedsføring.", `${css}${note(code)}${miss.length ? `<div class="kort tomt" style="max-width: 720px; margin-bottom: 32px"><h3>${miss.length} af ${c.list.length} produkter mangler et foto i høj opløsning</h3><a class="knap" href="${ROOT}mangler/">Se alle, der mangler</a></div>` : ""}<h2 style="margin-top: 0">Frøgaver</h2>${tiles("froegaver")}
 <h2>Frøposer</h2>${tiles("froeposer", "kundecases")}
 ${other ? `<h2>Andre fotos</h2><div class="gitter" style="margin-top: 20px"><a class="kort" href="${ROOT}andre/" style="text-decoration: none"><h3>Andre fotos</h3>${count(other)}</a></div>` : ""}
 ${admin ? `${create("Opret ny kategori", "", "opretkategori", `<label><span>Hører til under</span><select name="gruppe"><option value="froeposer">Frøposer</option><option value="froegaver">Frøgaver</option></select></label>${input("navn", "da", "", true)}${input("tekst", "da", "")}`, "Opret kategori")}<p style="max-width: 720px">Et nyt produkt opretter du inde i den kategori, det hører til.</p>${script()}` : ""}`, { script: admin ? "filer" : undefined });
@@ -268,17 +283,13 @@ export function categoryPage(user, kat, list, all, lang, code) {
     return page(user, `${ROOT}andre/`, "Andre fotos", "Fotos, der ikke hører til et bestemt produkt.", `${css}${trail()}${loose.length ? files(loose, admin) : "<p>Der er ikke lagt fotos op endnu.</p>"}`);
   }
   const k = c.kat(kat), own = c.in(kat), e = all[k.id];
-  const item = (v) => {
-    const x = view(v, all[v.id], lang);
-    return `<li><a class="kort" href="${href(v)}">${x.foto ? `<img src="${esc(x.foto)}" alt="" loading="lazy">` : `<span class="tom"></span>`}<h3>${esc(x.navn)}</h3>${x.sort ? `<p>${esc(x.sort)}</p>` : ""}${number(v) ? `<p>Varenr. ${esc(number(v))}</p>` : ""}${admin ? quality(x, list.filter((p) => c.of(p) === v), v.gruppe === "froeposer") : `<p>${count(list.filter((p) => c.of(p) === v).length)}</p>`}</a></li>`;
-  };
   const fields = k.gruppe === "froegaver" ? input("navn", "da", "", true) + input("tekst", "da", "")
     : kat === "kundecases" ? input("navn", "da", "", true)
       : `<label><span>Varenummer</span><input name="nr" maxlength="20" placeholder="B12345"></label>${["navn", "sort", "maal", "tekst"].map((f) => input(f, "da", "", f === "navn")).join("")}${marks({})}`;
   const manage = !admin ? "" : `${k.ny ? `<details class="kort ret nyt"${e?.venter ? " open" : ""}><summary>Ret kategorien</summary><div style="margin-top: 18px">${editor(k, e)}</div>${webPhoto}<ul id="log" role="status"></ul></details>
 <details class="kort ret nyt"><summary>Slet kategorien</summary>${own.length ? "<p>Der er stadig produkter i kategorien. Slet dem først.</p>" : form(k.id, "slet", `<button class="let" type="submit">Ja, slet kategorien</button>`)}</details>` : ""}
 ${script(k.id)}`;
-  return page(user, `${ROOT}${kat}/`, katName(k, all, lang), admin ? "Vælg et produkt for at rette tekst og foto eller lægge fotos op i høj opløsning." : "Vælg et produkt for at se teksten og hente fotos i høj opløsning.", `${css}${note(code)}${trail(k, all, lang)}${admin ? create("Opret nyt produkt", kat, "opret", fields, "Opret produkt") : ""}${own.length ? `<ul class="arkiv">${own.map(item).join("\n")}</ul>` : '<p style="margin: 24px 0 0">Der er ingen produkter endnu. Kategorien kommer først frem på hjemmesiden, når der er et produkt i den.</p>'}${manage}`, { script: admin ? "filer" : undefined });
+  return page(user, `${ROOT}${kat}/`, katName(k, all, lang), admin ? "Vælg et produkt for at rette tekst og foto eller lægge fotos op i høj opløsning." : "Vælg et produkt for at se teksten og hente fotos i høj opløsning.", `${css}${note(code)}${trail(k, all, lang)}${admin && lacking(c, list).some((v) => v.kat === kat) ? `<p style="margin: 0 0 20px"><span class="mangler">${lacking(c, list).filter((v) => v.kat === kat).length} af ${own.length} mangler høj opløsning</span> <a href="${ROOT}mangler/#${kat}" style="font-weight: 600; margin-left: 8px">Vis kun dem, der mangler</a></p>` : ""}${admin ? create("Opret nyt produkt", kat, "opret", fields, "Opret produkt") : ""}${own.length ? `<ul class="arkiv">${own.map((v) => card(v, c, list, all, lang, admin)).join("\n")}</ul>` : '<p style="margin: 24px 0 0">Der er ingen produkter endnu. Kategorien kommer først frem på hjemmesiden, når der er et produkt i den.</p>'}${manage}`, { script: admin ? "filer" : undefined });
 }
 export function productPage(user, v, list, all, lang, code) {
   const admin = user.role === "admin", c = catalogue(all), edit = all[v.id], x = view(v, edit, lang), mine = list.filter((p) => c.of(p)?.id === v.id), nr = number(v);
@@ -288,7 +299,7 @@ export function productPage(user, v, list, all, lang, code) {
 <div class="produkt"><div class="kort">${x.foto ? `<img class="stort" src="${esc(x.foto)}" alt="">` : "<p>Foto er på vej</p>"}${admin && x.foto ? size("På hjemmesiden", x) : ""}${admin && v.kat === "kundecases" && !x.foto ? "<p>Kundecasen kommer først frem på hjemmesiden, når den har et foto.</p>" : ""}${admin ? webPhoto : ""}</div>
 <div class="kort">${admin ? `<div class="ret"><h3>Ret teksten på hjemmesiden</h3>${nr ? `<p>Varenr. ${esc(nr)}</p>` : ""}${editor(v, edit)}
 ${remove}</div>` : `${x.tekst ? `<p style="margin: 0 0 12px">${lines(x.tekst)}</p>` : ""}<p style="margin: 0; color: #3A4D40">${x.maal ? `<span>${esc(x.maal)}</span><br>` : ""}${nr ? `Varenr. ${esc(nr)}` : ""}</p>`}</div></div>
-<h2>Fotos i høj opløsning</h2>${mine.length ? files(mine, admin, href(v)) : "<p>Der er ikke lagt fotos op endnu.</p>"}
+<h2>Fotos i høj opløsning</h2>${admin && !mine.length ? `<p>${LACK}</p>` : mine.length ? files(mine, admin, href(v)) : "<p>Der er ikke lagt fotos op endnu.</p>"}
 ${admin ? `<div class="kort ret" style="max-width: 720px; margin-top: 24px"><h3>Læg fotos op i høj opløsning</h3><p style="margin: 0 0 14px; color: #3A4D40">JPG, PNG, WebP, TIFF eller EPS, højst 500 MB pr. fil. Kunder med login kan hente dem til eget brug.</p><div class="slip"><p>Træk fotos herover, eller vælg dem her</p><input id="storfoto" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.tif,.tiff,.eps" aria-label="Vælg fotos i høj opløsning"></div><ul id="log" role="status"></ul></div>
 ${script(v.id.toLowerCase())}` : ""}`, { script: admin ? "filer" : undefined });
 }
@@ -298,6 +309,7 @@ export async function archive(user, env, url, path, lang) {
   if (!hit) return notFound(user);
   const [list, { all }] = await Promise.all([photos(env), load(env)]), c = catalogue(all), code = url.searchParams.get("svar");
   if (!kat) return archiveFront(user, list, all, lang, code);
+  if (kat === "mangler" && !id && user.role === "admin") return lackingPage(user, list, all, lang);
   if (kat !== "andre" && !c.kat(kat)) return notFound(user);
   if (!id) return categoryPage(user, kat, list, all, lang, code);
   const v = c.in(kat).find((x) => x.id.toLowerCase() === id);
@@ -460,6 +472,6 @@ export function productPreviews(user, admin) {
   const list = [["terrakottapotte.jpg", ""], ["b10080.jpg", "Vækstkort, åbent"], ["b10080-x.jpg", ""], ["x.jpg", "Udvalg af frøposer"]].map(([id, name]) => ({ id, name, w: 1, h: 1, size: 1 })).concat({ id: "b10080.eps", name: "", w: 0, h: 0, size: 1, type: "eps", blind: true });
   const wait = { venter: { sv: ["navn"] } }, all = { B10080: wait, "kat-x": { kategori: "froeposer", tekst: { da: { navn: "1" } }, ...wait }, "kat-y": { kategori: "froegaver", tekst: { da: { navn: "1" } } }, z: { ny: "y", nr: "B1", oeko: "kun", tekst: { da: { navn: "1" } } }, w: { ny: "kundecases", tekst: { da: { navn: "1" } } } };
   const c = catalogue(all), v = (id) => c.byId(id), codes = Object.keys(NOTES);
-  return [archiveFront(user, list), ...codes.map((code) => archiveFront(admin, list, all, "da", code)), ...c.kats.map((k) => k.kat).concat("andre").flatMap((k) => [categoryPage(user, k, list, all, "da"), categoryPage(admin, k, [], all, "da"), ...[0, 448, 654, 774].map((w) => categoryPage(admin, k, list.map((p) => ({ ...p, w, h: w })), all, "da"))]),
+  return [lackingPage(admin, list, all, "da"), lackingPage(admin, c.list.map((x) => ({ id: `${x.id}.jpg`.toLowerCase(), name: "", w: 1, h: 1, size: 1 })), all, "da"), archiveFront(admin, c.list.map((x) => ({ id: `${x.id}.jpg`.toLowerCase(), name: "", w: 1, h: 1, size: 1 })), all, "da"), archiveFront(user, list), ...codes.map((code) => archiveFront(admin, list, all, "da", code)), ...c.kats.map((k) => k.kat).concat("andre").flatMap((k) => [categoryPage(user, k, list, all, "da"), categoryPage(admin, k, [], all, "da"), ...[0, 448, 654, 774].map((w) => categoryPage(admin, k, list.map((p) => ({ ...p, w, h: w })), all, "da"))]),
     ...["b10080", "terrakottapotte", "z", "w"].flatMap((id) => [productPage(user, v(id), list, all, "da"), productPage(admin, v(id), list, all, "da")]), productPage(user, { ...v("b10080"), foto: "" }, [], {}, "da"), { html: kategoriside }];
 }

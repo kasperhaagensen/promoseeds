@@ -1,7 +1,7 @@
 // Laver trykfilen til et design: hele arket i CMYK med klippehjørner. Mål er i mm fra arkets øverste venstre hjørne.
 import { MM, SHEETS, load, mul } from "./grafiktest.js";
 import { pixelsToCmyk } from "./rgb-cmyk.js";
-import { BLEED, WHITE, LINE_PT, area, backMark, layout, lineAt, lineText } from "./design-side.js";
+import { BLEED, WHITE, LINE_PT, area, backMark, ground, layout, lineAt, lineText } from "./design-side.js";
 
 const MARGIN = 12, chain = (...m) => m.reduce(mul), n = (v) => Number(v.toFixed(5));
 const spin = (deg) => { const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); return [c, s, -s, c, 0, 0]; };
@@ -42,9 +42,9 @@ export async function build({ id, data, images, dark }) {
   const sides = { back: [-1, 0, 0, -1, s.w, half], front: [1, 0, 0, 1, 0, half] };
   for (const side of ["front", "back"]) {
     const on = mul(sides[side], P), a = area(data, side);
-    body += `q ${cm(on)} ${box(a)} W n\n`;
     const bg = data.qty <= 10000 && data.bg[side];
-    if (bg) body += `${ink(bg)} ${box(a)} f\n`;
+    if (bg) body += `q ${cm(on)} ${ink(bg)} ${box(ground(data))} f Q\n`;
+    body += `q ${cm(on)} ${box(a)} W n\n`;
     for (const o of data[side]) {
       const at = mul(spin(o.r), [1, 0, 0, 1, o.x, o.y]);
       if (o.t === "img") { if (images.get(o.a)) body += `q ${cm(chain([o.w, 0, 0, -o.h, -o.w / 2, o.h / 2], at))} /${await picture(o)} Do Q\n`; continue; }
@@ -57,7 +57,7 @@ export async function build({ id, data, images, dark }) {
   body += `q ${cm(back)} 0 0 0 1 k ${box(backMark(data))} f Q\n`;
   // Frølinjen er rigtig tekst med indlejret skrift
   out.registerFontkit(fontkit);
-  const f = await out.embedFont(await (await fetch("/js/pdf/DejaVuSans-latin.ttf")).arrayBuffer(), { subset: true }), text = lineText(id), w = f.widthOfTextAtSize(text, LINE_PT) / MM, l = lineAt(data);
+  const f = await out.embedFont(await (await fetch("/js/pdf/DejaVuSans-latin.ttf")).arrayBuffer(), { subset: true }), text = lineText(id), w = f.widthOfTextAtSize(text, LINE_PT) / MM, l = await lineAt(data, id);
   res.Font = { F1: f.ref };
   // Sort trykkes oven på baggrunden, og hvid slår hul i den
   body += `q ${dark ? "/K gs 0 0 0 0 k" : "/O gs 0 0 0 1 k"} BT /F1 ${LINE_PT} Tf ${chain([1 / MM, 0, 0, -1 / MM, l.x - w / 2, l.y], back).map(n).join(" ")} Tm ${f.encodeText(text)} Tj ET Q\n`;

@@ -2,24 +2,29 @@
 // Toppen er folden. I bunden går trykket 3 mm ud over kanten.
 import { SHEETS } from "./grafiktest.js";
 
-export const BLEED = 3, WHITE = 4, LINE_PT = 3;
+export const BLEED = 3, WHITE = 4, LINE_PT = 6;
 const PT = 25.4 / 72;
 // bold: findes den fede udgave?
 export const FONTS = { bricolage: ["Bricolage Grotesque", 1], instrument: ["Instrument Sans", 1], lato: ["Lato", 1], poppins: ["Poppins", 1], lora: ["Lora", 1], playfair: ["Playfair Display", 1], abril: ["Abril Fatface", 0], bebas: ["Bebas Neue", 0], caveat: ["Caveat", 1], dancing: ["Dancing Script", 1], pacifico: ["Pacifico", 0], amatic: ["Amatic SC", 1] };
 
 export const panel = (data) => ({ w: SHEETS[data.size].w, h: SHEETS[data.size].h / 2 });
-export const area = (data) => { const { w, h } = panel(data), x = data.white ? WHITE : 0; return [x, 0, w - 2 * x, h + BLEED]; };
+export const area = (data) => { const { w, h } = panel(data), x = data.white ? WHITE : -BLEED; return [x, 0, w - 2 * x, h + BLEED]; };
+// Baggrundsfarven kan gå helt ud til kanten, også når billeder og tekst holder sig 4 mm inde
+export const ground = (data) => (data.edge ? area({ ...data, white: false }) : area({ ...data, white: true }));
 // Den sorte markering er på 2 x 10 mm og ligger øverst til venstre på arket, altså nederst til højre på bagsiden
 export const backMark = (data) => { const { w, h } = panel(data); return [w - WHITE - 2, h + BLEED - 10, 2, 10]; };
 export const lineText = (id) => `NL-364334274 - Promoseeds - Lot nr. ${id}`;
-// Midten af linjen og dens grundlinje
-export const lineAt = (data) => { const { w, h } = panel(data); return { x: (WHITE + w - WHITE - 2.5) / 2, y: h - 1.8 }; };
+// Frølinjens bredde, midte og grundlinje. Er der ikke plads ved siden af den sorte markering, rykker linjen op over den.
+export async function lineAt(data, id) {
+  const { w, h } = panel(data), f = await font("frølinje"), wide = (f.layout(lineText(id)).positions.reduce((a, q) => a + q.xAdvance, 0) / f.unitsPerEm) * LINE_PT * PT;
+  return wide <= w - 2 * WHITE - 3 ? { w: wide, x: (w - 3) / 2, y: h - 1.8 } : { w: wide, x: w / 2, y: h + BLEED - 10 - 1 };
+}
 
 const fonts = new Map();
 export function font(f, bold) {
-  const key = `${f}-${bold && FONTS[f][1] ? 700 : 400}`;
+  const line = f === "frølinje", key = line ? f : `${f}-${bold && FONTS[f][1] ? 700 : 400}`;
   if (!fonts.has(key)) {
-    const p = Promise.all([import("/js/pdf/fontkit.min.mjs"), fetch(`/js/skrifter/${key}.ttf`).then((r) => { if (!r.ok) throw new Error(key); return r.arrayBuffer(); })]).then(([k, b]) => k.default.create(new Uint8Array(b)));
+    const p = Promise.all([import("/js/pdf/fontkit.min.mjs"), fetch(line ? "/js/pdf/DejaVuSans-latin.ttf" : `/js/skrifter/${key}.ttf`).then((r) => { if (!r.ok) throw new Error(key); return r.arrayBuffer(); })]).then(([k, b]) => k.default.create(new Uint8Array(b)));
     p.catch(() => fonts.delete(key));
     fonts.set(key, p);
   }

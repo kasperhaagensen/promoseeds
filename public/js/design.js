@@ -1,7 +1,7 @@
 // Design din frøpose: flyt, skalér og drej billeder og tekst på forsiden og bagsiden. Gemmer selv, og laver trykfilen.
 import { load, nf } from "./grafiktest.js";
 import { picker, readyColours, rgbOf } from "./design-farve.js";
-import { BLEED, FONTS, WHITE, LINE_PT, area, backMark, font, layout, lineAt, lineText, panel } from "./design-side.js";
+import { BLEED, FONTS, WHITE, LINE_PT, area, backMark, ground, layout, lineAt, lineText, panel } from "./design-side.js";
 import { build, showPdf } from "./design-pdf.js";
 
 const $ = (id) => document.getElementById(id);
@@ -18,7 +18,7 @@ function thing(o) {
   if (o?.t === "text") return { t: "text", s: String(o.s ?? "").slice(0, 600), f: Object.hasOwn(FONTS, o.f) ? o.f : "instrument", b: Boolean(o.b), p: number(o.p, 3, 300, 14), c: cmyk(o.c) || [0, 0, 0, 1], al: AL.includes(o.al) ? o.al : "center", ...at };
   return null;
 }
-const clean = (d) => ({ v: 1, size: d.size, seed: d.seed, qty: d.qty, white: d.white !== false, same: d.same !== false, bg: { front: cmyk(d.bg?.front), back: cmyk(d.bg?.back) }, front: d.front.map(thing).filter(Boolean), back: d.back.map(thing).filter(Boolean) });
+const clean = (d) => ({ v: 1, size: d.size, seed: d.seed, qty: d.qty, white: d.white !== false, edge: d.edge === true, same: d.same !== false, bg: { front: cmyk(d.bg?.front), back: cmyk(d.bg?.back) }, front: d.front.map(thing).filter(Boolean), back: d.back.map(thing).filter(Boolean) });
 
 let data = clean(boot.data), side = "front", sel = null, tab = "front", version = boot.version;
 const images = new Map(), broken = new Set(), chosen = () => data[side][sel] || null, seed = () => boot.seeds.find((s) => s.id === data.seed);
@@ -94,8 +94,8 @@ async function paint(c, s, ghost) {
     });
     if (ghost) { c.save(); c.globalAlpha = 0.22; things(); c.restore(); }
     c.fillStyle = "#FFFFFF"; c.fillRect(0, 0, w, h + BLEED);
+    if (bgOf(s)) { c.fillStyle = rgbOf(bgOf(s)); c.fillRect(...ground(data)); }
     c.save(); c.beginPath(); c.rect(...a); c.clip();
-    if (bgOf(s)) { c.fillStyle = rgbOf(bgOf(s)); c.fillRect(...a); }
     things();
     c.restore();
   };
@@ -107,18 +107,17 @@ function tones(c, at, [x, y, w, h]) {
   return out;
 }
 const mean = (l) => l.reduce((a, b) => a + b, 0) / l.length;
-function fixed(c, at) {
-  const l = lineAt(data), w = 31, list = tones(c, at, [l.x - w / 2, l.y - 1, w, 1.3]), m = tones(c, at, backMark(data)), out = [];
+function fixed(c, at, l) {
+  const list = tones(c, at, [l.x - l.w / 2, l.y - 1.7, l.w, 2.2]), m = tones(c, at, backMark(data)), out = [];
   const white = mean(list) < 115;
-  if (list.filter((v) => (white ? v > 140 : v < 110)).length > list.length * 0.15) out.push("Baggrunden er urolig bag frølinjen nederst på bagsiden, så den kan være svær at læse. Hold området ens lyst eller ens mørkt.");
+  if (list.filter((v) => (white ? v > 140 : v < 110)).length > list.length * 0.15) out.push("Baggrunden er urolig bag frølinjen på bagsiden, så den kan være svær at læse. Hold området ens lyst eller ens mørkt.");
   if (mean(m) < 90) out.push("Baggrunden er mørk bag den sorte markering nederst til højre på bagsiden, så trykmaskinen måske ikke kan se den. Hold området lyst.");
   return { white, notes: out };
 }
-function drawFixed(c, white) {
-  const l = lineAt(data);
+function drawFixed(c, white, l) {
   c.fillStyle = "#000000"; c.fillRect(...backMark(data));
   c.fillStyle = white ? "#FFFFFF" : "#000000"; c.textAlign = "center"; c.font = `${(LINE_PT * 25.4) / 72}px Verdana, 'DejaVu Sans', sans-serif`;
-  c.fillText(lineText(boot.id), l.x, l.y, panel(data).w - 2 * WHITE - 3);
+  c.fillText(lineText(boot.id), l.x, l.y, l.w);
 }
 
 function fit() {
@@ -136,7 +135,7 @@ function handles(o) {
   return { corners, turn: inside(world(o, 0, -b.h / 2 - 22 / k)) };
 }
 async function draw() {
-  const mine = ++drawing, now = side, put = await paint(g, now, true);
+  const mine = ++drawing, now = side, put = await paint(g, now, true), seedLine = await lineAt(data, boot.id);
   if (mine !== drawing) return;
   fit();
   const { w, h } = panel(data), K = k * dpr;
@@ -144,10 +143,16 @@ async function draw() {
   g.setTransform(K, 0, 0, K, EDGE * K, EDGE * K);
   put();
   if (now === "back") {
-    const at = Object.assign((x, y) => [Math.round((x + EDGE) * K), Math.round((y + EDGE) * K)], { k: K }), f = fixed(g, at);
-    dark = f.white; drawFixed(g, f.white);
+    const at = Object.assign((x, y) => [Math.round((x + EDGE) * K), Math.round((y + EDGE) * K)], { k: K }), f = fixed(g, at, seedLine);
+    dark = f.white; drawFixed(g, f.white, seedLine);
   }
   const line = (colour, dash, px) => { g.strokeStyle = colour; g.setLineDash(dash.map((d) => d / k)); g.lineWidth = px / k; };
+  // Klippehjørner som i trykfilen. Foroven viser de folden.
+  const from = BLEED + 0.5, to = from + 5;
+  line("#14251B", [], 1.5); g.beginPath();
+  for (const x of [0, w]) { g.moveTo(x, -from); g.lineTo(x, -to); g.moveTo(x, h + from); g.lineTo(x, h + to); }
+  for (const y of [0, h]) { g.moveTo(-from, y); g.lineTo(-to, y); g.moveTo(w + from, y); g.lineTo(w + to, y); }
+  g.stroke();
   line("#1565C0", [], 1.2); g.strokeRect(0, 0, w, h);
   line("#E07A1F", [6, 4], 1.2); g.strokeRect(WHITE, WHITE, w - 2 * WHITE, h - 2 * WHITE);
   line("#C2185B", [3, 3], 1.2); g.beginPath();
@@ -187,7 +192,7 @@ async function warnings(s) {
   if (s === "back") {
     const c = new OffscreenCanvas(Math.ceil(w * 6), Math.ceil((h + BLEED) * 6)), x = c.getContext("2d", { willReadFrequently: true }), put = await paint(x, s, false);
     x.setTransform(6, 0, 0, 6, 0, 0); put();
-    const f = fixed(x, Object.assign((a, b) => [Math.round(a * 6), Math.round(b * 6)], { k: 6 }));
+    const f = fixed(x, Object.assign((a, b) => [Math.round(a * 6), Math.round(b * 6)], { k: 6 }), await lineAt(data, boot.id));
     dark = f.white; out.push(...f.notes);
   }
   return out;
@@ -225,7 +230,7 @@ function fields() {
   $("lag").hidden = !list.length;
   buttons();
   setField("p-size", data.size); setField("p-seed", data.seed); setField("p-qty", data.qty);
-  $("p-white").checked = data.white; $("bgbegge").checked = data.same;
+  $("p-white").checked = data.white; $("bgbegge").checked = data.same; $("bgkant").checked = data.edge;
   $("baggrund").hidden = data.qty > COLOUR_UP_TO;
   bgColour?.set(data.bg[side]);
   if (!o) return;
@@ -432,6 +437,7 @@ $("egen").addEventListener("change", async (e) => { const list = [...e.target.fi
 for (const t of ["dragover", "drop"]) canvas.addEventListener(t, (e) => e.preventDefault());
 canvas.addEventListener("drop", async (e) => { for (const f of [...e.dataTransfer.files]) await insert(f, f.name); });
 $("bgbegge").addEventListener("change", () => { data.same = $("bgbegge").checked; if (data.same) data.bg[side === "front" ? "back" : "front"] = data.bg[side]; commit(); everything(); });
+$("bgkant").addEventListener("change", () => { data.edge = $("bgkant").checked; commit(); everything(); });
 $("p-white").addEventListener("change", () => { data.white = $("p-white").checked; commit(); everything(); });
 $("p-seed").addEventListener("change", () => { data.seed = $("p-seed").value; commit(); photos(); });
 $("p-qty").addEventListener("change", () => { const v = $("p-qty").valueAsNumber; if (Number.isInteger(v) && v >= 500 && v <= 5000000) data.qty = v; $("p-qty").value = data.qty; commit(); everything(); });

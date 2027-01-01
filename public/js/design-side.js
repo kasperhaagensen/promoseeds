@@ -77,3 +77,60 @@ async function shape(o) {
   });
   return { w, h, ops, path, missing: [...missing] };
 }
+
+// ---- Baggrund bag tekst ----
+// size: hvad skyderen ændrer på formen. Tom, når der ikke er noget at ændre.
+export const FORMS = {
+  rund: { name: "Firkantet til runde hjørner", size: "Hjørner" },
+  blad: { name: "Blad", size: "Runding" },
+  skraa: { name: "Skrå hjørner", size: "Hjørner" },
+  ind: { name: "Indadbuede hjørner", size: "Hjørner" },
+  oval: { name: "Oval", size: "" },
+  boelge: { name: "Bølget kant", size: "Bølgernes størrelse" },
+  frimaerke: { name: "Frimærke", size: "Takkernes størrelse" },
+  baand: { name: "Bånd", size: "Spidsernes dybde" },
+};
+const tooth = (b, h) => Math.max(0.8, h * (0.12 + 0.38 * b.s));
+// Feltets størrelse i mm. Luften følger skriftens størrelse, så feltet beholder sin form, når teksten gøres større.
+export function boxSize(o, text) {
+  const b = o.box;
+  if (!b) return { w: text.w, h: text.h };
+  const em = o.p * PT, w = text.w + 2 * b.x * em, h = text.h + 2 * b.y * em;
+  if (b.f === "oval") return { w: w * 1.3, h: h * 1.3 };
+  if (b.f === "baand") return { w: w + b.s * h, h };
+  if (b.f === "boelge" || b.f === "frimaerke") { const d = tooth(b, h) * 0.6; return { w: w + d, h: h + d }; }
+  return { w, h };
+}
+const Q = 0.5523;
+export function boxShape(b, w, h) {
+  const ops = [], path = new Path2D(), x = w / 2, y = h / 2, least = Math.min(w, h);
+  const m = (...v) => { ops.push(["m", ...v]); path.moveTo(...v); }, l = (...v) => { ops.push(["l", ...v]); path.lineTo(...v); }, c = (...v) => { ops.push(["c", ...v]); path.bezierCurveTo(...v); };
+  // Går rundt med uret. Hvert hjørne har to punkter og selve hjørnet.
+  const corners = (radii, turn) => [[-x, -y, 0, 1, 1, 0], [x, -y, -1, 0, 0, 1], [x, y, 0, -1, -1, 0], [-x, y, 1, 0, 0, -1]].forEach(([X, Y, a, e, f, g], i) => {
+    const r = radii[i], from = [X + a * r, Y + e * r], to = [X + f * r, Y + g * r];
+    (i ? l : m)(...from);
+    if (r) turn(from, to, [X, Y], r);
+  });
+  if (b.f === "oval") { m(-x, 0); c(-x, -y * Q, -x * Q, -y, 0, -y); c(x * Q, -y, x, -y * Q, x, 0); c(x, y * Q, x * Q, y, 0, y); c(-x * Q, y, -x, y * Q, -x, 0); }
+  else if (b.f === "baand") { const n = (b.s * h) / 2; m(-x, -y); l(x, -y); l(x - n, 0); l(x, y); l(-x, y); l(-x + n, 0); }
+  else if (b.f === "boelge" || b.f === "frimaerke") {
+    // Kanten deles i lige store stykker, så buerne går op i hjørnerne
+    const d = tooth(b, h), wave = b.f === "boelge", inset = wave ? d * 0.3 : 0, X = x - inset, Y = y - inset;
+    m(-X, -Y);
+    for (const [ax, ay, bx, by] of [[-X, -Y, X, -Y], [X, -Y, X, Y], [X, Y, -X, Y], [-X, Y, -X, -Y]]) {
+      const far = Math.hypot(bx - ax, by - ay), k = Math.max(1, Math.round(far / d)), ux = (bx - ax) / far, uy = (by - ay) / far, p = far / k;
+      for (let i = 0; i < k; i++) {
+        const at = (t, out) => [ax + ux * t + uy * out, ay + uy * t - ux * out];
+        if (wave) c(...at(i * p, inset * 1.33), ...at((i + 1) * p, inset * 1.33), ...at((i + 1) * p, 0));
+        else { const s = (i + 0.22) * p, e = (i + 0.78) * p, deep = -0.28 * p * 1.33; l(...at(s, 0)); c(...at(s, deep), ...at(e, deep), ...at(e, 0)); l(...at((i + 1) * p, 0)); }
+      }
+    }
+  } else {
+    const r = (b.s * least) / 2, part = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+    if (b.f === "skraa") corners([r, r, r, r], (_, to) => l(...to));
+    else if (b.f === "ind") corners([r, r, r, r], (from, to, [X, Y]) => { const mid = [from[0] + to[0] - X, from[1] + to[1] - Y]; c(...part(from, mid, Q), ...part(to, mid, Q), ...to); });
+    else corners(b.f === "blad" ? [0, 2 * r, 0, 2 * r] : [r, r, r, r], (from, to, at) => c(...part(from, at, Q), ...part(to, at, Q), ...to));
+  }
+  ops.push(["h"]); path.closePath();
+  return { ops, path };
+}

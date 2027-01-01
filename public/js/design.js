@@ -1,7 +1,7 @@
 // Design din frøpose: flyt, skalér og drej billeder og tekst på forsiden og bagsiden. Gemmer selv, og laver trykfilen.
 import { load, nf } from "./grafiktest.js";
 import { picker, readyColours, rgbOf } from "./design-farve.js";
-import { BLEED, FONTS, TO_EDGE, WHITE, LINE_PT, area, backMark, ground, layout, lineAt, lineText, panel } from "./design-side.js";
+import { BLEED, FONTS, FORMS, TO_EDGE, boxShape, boxSize, WHITE, LINE_PT, area, backMark, ground, layout, lineAt, lineText, panel } from "./design-side.js";
 import { readTiff } from "./tiff.js";
 import { build, showPdf } from "./design-pdf.js";
 
@@ -13,10 +13,12 @@ const AL = ["left", "center", "right"], clamp = (v, a, b) => Math.min(b, Math.ma
 // Kun det, værktøjet selv kender, kommer med fra det gemte design
 const number = (v, a, b, or) => (Number.isFinite(v) ? clamp(v, a, b) : or);
 const cmyk = (v) => (Array.isArray(v) && v.length === 4 ? v.map((x) => number(x, 0, 1, 0)) : null);
+// Feltet bag en tekst: farve, dækning (o), form, formens størrelse (s) og luft i siderne og foroven (x og y)
+const frame = (b) => ({ c: cmyk(b.c) || [0, 0, 0, 0], o: number(b.o, 0, 1, 1), f: Object.hasOwn(FORMS, b.f) ? b.f : "rund", s: number(b.s, 0, 1, 0), x: number(b.x, 0, 5, 0.6), y: number(b.y, 0, 3, 0.3) });
 function thing(o) {
   const at = { x: number(o?.x, -500, 500, 30), y: number(o?.y, -500, 500, 30), r: number(o?.r, -360, 360, 0) };
   if (o?.t === "img" && ASSET.test(o.a)) return { t: "img", a: o.a, n: String(o.n || "Billede").slice(0, 80), ...at, w: number(o.w, 1, 2000, 30), h: number(o.h, 1, 2000, 30), k: Boolean(o.k), ...(o.px > 0 ? { px: number(o.px, 1, MAX_PX, 1) } : {}) };
-  if (o?.t === "text") return { t: "text", s: String(o.s ?? "").slice(0, 600), f: Object.hasOwn(FONTS, o.f) ? o.f : "instrument", b: Boolean(o.b), p: number(o.p, 3, 300, 14), c: cmyk(o.c) || [0, 0, 0, 1], al: AL.includes(o.al) ? o.al : "center", ...at };
+  if (o?.t === "text") return { t: "text", s: String(o.s ?? "").slice(0, 600), f: Object.hasOwn(FONTS, o.f) ? o.f : "instrument", b: Boolean(o.b), p: number(o.p, 3, 300, 14), c: cmyk(o.c) || [0, 0, 0, 1], al: AL.includes(o.al) ? o.al : "center", ...at, ...(o.box ? { box: frame(o.box) } : {}) };
   return null;
 }
 const clean = (d) => ({ v: 1, size: d.size, seed: d.seed, qty: d.qty, inset: d.inset === true, edge: d.edge === true, same: d.same !== false, bg: { front: cmyk(d.bg?.front), back: cmyk(d.bg?.back) }, front: d.front.map(thing).filter(Boolean), back: d.back.map(thing).filter(Boolean) });
@@ -90,7 +92,12 @@ async function paint(c, s, ghost) {
   return () => {
     const things = () => data[s].forEach((o, i) => {
       c.save(); c.translate(o.x, o.y); c.rotate((o.r * Math.PI) / 180);
-      if (o.t === "text") { const sh = shapes[i]; if (sh) { boxes.set(o, sh); c.fillStyle = rgbOf(o.c); c.fill(sh.path); } }
+      if (o.t === "text") { const sh = shapes[i]; if (sh) {
+        const b = boxSize(o, sh);
+        boxes.set(o, b);
+        if (o.box?.o > 0) { c.save(); c.globalAlpha *= o.box.o; c.fillStyle = rgbOf(o.box.c); c.fill(boxShape(o.box, b.w, b.h).path); c.restore(); }
+        c.fillStyle = rgbOf(o.c); c.fill(sh.path);
+      } }
       else if (images.get(o.a)) { c.imageSmoothingQuality = "high"; c.drawImage(images.get(o.a), -o.w / 2, -o.h / 2, o.w, o.h); }
       else { c.fillStyle = "#DCE6D6"; c.fillRect(-o.w / 2, -o.h / 2, o.w, o.h); }
       c.restore();
@@ -215,7 +222,8 @@ function checks() {
 }
 
 // ---- Felterne ----
-let textColour, bgColour;
+let textColour, bgColour, boxColour;
+const SLIDES = { o: [100, 1], s: [100, 0], x: [20, 0], y: [100 / 3, 0] };
 const setField = (id, v) => { if (document.activeElement !== $(id)) $(id).value = v; };
 const nameOf = (o) => (o.t === "text" ? o.s.replace(/\s+/g, " ").trim().slice(0, 18) || "Tom tekst" : o.n.slice(0, 18));
 function buttons() {
@@ -246,6 +254,13 @@ function fields() {
     $("t-fed").disabled = !FONTS[o.f][1]; $("t-fed").setAttribute("aria-pressed", String(Boolean(o.b && FONTS[o.f][1])));
     document.querySelectorAll("[data-al]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.al === o.al)));
     textColour?.set(o.c);
+    const b = o.box;
+    $("t-felt").checked = Boolean(b); $("feltvalg").hidden = !b;
+    if (b) {
+      boxColour?.set(b.c); $("f-form").value = b.f;
+      $("f-sfelt").hidden = !FORMS[b.f].size; $("f-snavn").textContent = FORMS[b.f].size;
+      for (const [key, [k, flip]] of Object.entries(SLIDES)) { const v = Math.round((flip ? 1 - b[key] : b[key]) * k); $(`f-${key}`).value = v; setField(`f-${key}tal`, v); }
+    }
   } else $("b-sort").checked = Boolean(o.k);
   $("drej").value = o.r; setField("drejtal", Math.round(o.r * 10) / 10);
   $("frem").disabled = sel === list.length - 1; $("bag").disabled = sel === 0;
@@ -447,6 +462,14 @@ async function show(t) {
 await readyColours();
 for (const [id, [name]] of Object.entries(FONTS)) $("t-font").add(new Option(name, id));
 textColour = picker($("t-farve"), "Tekstfarve", (v) => done((o) => { o.c = v; }));
+boxColour = picker($("f-farve"), "Feltets farve", (v) => done((o) => { o.box.c = v; }));
+for (const [id, { name }] of Object.entries(FORMS)) $("f-form").add(new Option(name, id));
+$("t-felt").addEventListener("change", () => done((o) => { if ($("t-felt").checked) o.box = { c: [0, 0, 0, 0], o: 0.8, f: "rund", s: 0.4, x: 0.6, y: 0.3 }; else delete o.box; }));
+$("f-form").addEventListener("change", () => done((o) => { o.box.f = $("f-form").value; if (!o.box.s) o.box.s = 0.4; }));
+for (const [key, [k, flip]] of Object.entries(SLIDES)) for (const id of [`f-${key}`, `f-${key}tal`]) {
+  $(id).addEventListener("input", () => { const v = $(id).valueAsNumber; if (Number.isFinite(v)) edit((o) => { const x = clamp(v, 0, 100) / k; o.box[key] = flip ? 1 - x : x; }); });
+  $(id).addEventListener("change", () => { commit(); $(id).blur(); fields(); });
+}
 bgColour = picker($("bgfarve"), "Baggrundsfarve", (v) => { const c = v.some(Boolean) ? v : null; for (const s of data.same ? ["front", "back"] : [side]) data.bg[s] = c && [...c]; commit(); everything(); });
 for (const s of ["front", "back", "ark"]) $(`fane-${s}`).addEventListener("click", () => show(s));
 $("fortryd").addEventListener("click", () => step(undo, redo)); $("igen").addEventListener("click", () => step(redo, undo));

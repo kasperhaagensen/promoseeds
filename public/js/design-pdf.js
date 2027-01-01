@@ -1,7 +1,7 @@
 // Laver trykfilen til et design: hele arket i CMYK med klippehjørner. Mål er i mm fra arkets øverste venstre hjørne.
 import { MM, SHEETS, load, mul } from "./grafiktest.js";
 import { pixelsToCmyk } from "./rgb-cmyk.js";
-import { BLEED, TO_EDGE, WHITE, LINE_PT, area, backMark, ground, layout, lineAt, lineText } from "./design-side.js";
+import { BLEED, TO_EDGE, WHITE, LINE_PT, area, backMark, boxShape, boxSize, ground, layout, lineAt, lineText } from "./design-side.js";
 
 const MARGIN = 12, chain = (...m) => m.reduce(mul), n = (v) => Number(v.toFixed(5));
 const spin = (deg) => { const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); return [c, s, -s, c, 0, 0]; };
@@ -48,8 +48,13 @@ export async function build({ id, data, images, dark }) {
     for (const o of data[side]) {
       const at = mul(spin(o.r), [1, 0, 0, 1, o.x, o.y]);
       if (o.t === "img") { if (images.get(o.a)) body += `q ${cm(chain([o.w, 0, 0, -o.h, -o.w / 2, o.h / 2], at))} /${await picture(o)} Do Q\n`; continue; }
-      const { ops } = await layout(o);
-      if (ops.length) body += `q ${cm(at)} ${ink(o.c)}\n${ops.map(([c, ...v]) => `${v.map(n).join(" ")} ${c}`).join("\n")}\nf Q\n`;
+      const text = await layout(o), { ops } = text, draw = (list) => list.map(([c, ...v]) => `${v.map(n).join(" ")} ${c}`).join("\n");
+      if (o.box?.o > 0) {
+        const { w, h } = boxSize(o, text), key = `T${Math.round(o.box.o * 100)}`;
+        res.ExtGState[key] = { Type: "ExtGState", ca: Math.round(o.box.o * 100) / 100 };
+        body += `q ${cm(at)} /${key} gs ${ink(o.box.c)}\n${draw(boxShape(o.box, w, h).ops)}\nf Q\n`;
+      }
+      if (ops.length) body += `q ${cm(at)} ${ink(o.c)}\n${draw(ops)}\nf Q\n`;
     }
     body += "Q\n";
   }

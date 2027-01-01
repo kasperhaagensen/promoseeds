@@ -30,6 +30,6 @@ ${V(g.id, "tekst", `<p>${esc(g.tekst)}</p>`)}
 }
 
 // e: { foto, kunde }, og id er fotoets filnavn uden endelse
-export const caseCard = (id, e) => `<figure style="margin: 0; background: #FFFFFF; border-radius: 28px; padding: 14px 14px 18px">${V(id, "foto", `<img src="${esc(e.foto)}" alt="Frøposer med tryk for ${esc(e.kunde)}" width="1000" height="750" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 18px">`)}<figcaption style="margin: 14px 8px 0; font-weight: 600">${V(id, "navn", esc(e.kunde))}</figcaption></figure>`;
+export const caseCard = (id, e) => `<figure id="${id}" style="scroll-margin-top: 20px; margin: 0; background: #FFFFFF; border-radius: 28px; padding: 14px 14px 18px">${V(id, "foto", `<img src="${esc(e.foto)}" alt="Frøposer med tryk for ${esc(e.kunde)}" width="1000" height="750" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 18px">`)}<figcaption style="margin: 14px 8px 0; font-weight: 600">${V(id, "navn", esc(e.kunde))}</figcaption></figure>`;
 
 export const tile = (href, foto, name) => `<a href="${href}" style="background: #EEF2EA; border-radius: 20px; padding: 10px 10px 16px; text-decoration: none; color: #14251B; font-weight: 600; display: flex; flex-direction: column; gap: 12px"><img src="${esc(foto)}" alt="" loading="lazy" style="width: 100%; height: 130px; object-fit: cover; border-radius: 14px"><span style="padding: 0 8px">${esc(name)} →</span></a>`;

@@ -100,3 +100,7 @@ Fotos i høj opløsning ligger i `foto/` og kan kun hentes efter login. Begynder
 ## Domæner
 
 `https://promoseeds.flowers` er hovedadressen (`SITE` i `src/oversaet.js`). Links i mails og canonical/hreflang peger altid dertil. `www.promoseeds.flowers`, `2027.promoseeds.flowers`, `promoseeds.dk` og `www.promoseeds.dk` sendes videre dertil (`src/index.js`). `promoseeds.se` åbner på svensk og `promoseeds.no` på norsk på deres eget domæne.
+
+## Søgning
+
+Søgeknappen i toppen åbner et felt, der søger i browseren (`public/js/soeg.js`). Listen kommer fra `/api/soeg?sprog=` og samler produkterne fra fotoarkivet (også nye og rettede) med siderne i `src/soegning.js`, som bygges af `npm run build:sider`. Kun det, der står på de åbne sider, er med.

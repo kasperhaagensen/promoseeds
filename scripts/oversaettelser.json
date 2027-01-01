@@ -4772,5 +4772,59 @@
   "sv": "Sparar och översätter …",
   "fi": "Tallennetaan ja käännetään …",
   "en": "Saving and translating …"
+ },
+ "Søg på siden": {
+  "no": "Søk på siden",
+  "sv": "Sök på webbplatsen",
+  "fi": "Hae sivustolta",
+  "en": "Search the site"
+ },
+ "Søg efter frø, gaver eller varenummer": {
+  "no": "Søk etter frø, gaver eller varenummer",
+  "sv": "Sök efter frön, gåvor eller artikelnummer",
+  "fi": "Hae siemeniä, lahjoja tai tuotenumeroa",
+  "en": "Search for seeds, gifts or item numbers"
+ },
+ "Luk": {
+  "no": "Lukk",
+  "sv": "Stäng",
+  "fi": "Sulje",
+  "en": "Close"
+ },
+ "1 resultat": {
+  "no": "1 resultat",
+  "sv": "1 resultat",
+  "fi": "1 tulos",
+  "en": "1 result"
+ },
+ "{0} resultater": {
+  "no": "{0} resultater",
+  "sv": "{0} resultat",
+  "fi": "{0} tulosta",
+  "en": "{0} results"
+ },
+ "Søgningen virker ikke lige nu. Prøv igen om lidt.": {
+  "no": "Søket virker ikke akkurat nå. Prøv igjen om litt.",
+  "sv": "Sökningen fungerar inte just nu. Försök igen om en stund.",
+  "fi": "Haku ei toimi juuri nyt. Yritä hetken kuluttua uudelleen.",
+  "en": "The search is not working right now. Please try again in a moment."
+ },
+ "Vi fandt ikke noget. Prøv et andet ord, eller": {
+  "no": "Vi fant ikke noe. Prøv et annet ord, eller",
+  "sv": "Vi hittade inget. Prova ett annat ord, eller",
+  "fi": "Emme löytäneet mitään. Kokeile toista sanaa tai",
+  "en": "We didn't find anything. Try another word, or"
+ },
+ "skriv til os": {
+  "no": "skriv til oss",
+  "sv": "skriv till oss",
+  "fi": "kirjoita meille",
+  "en": "write to us"
+ },
+ ", så hjælper vi.": {
+  "no": ", så hjelper vi.",
+  "sv": ", så hjälper vi dig.",
+  "fi": ", niin autamme.",
+  "en": "and we will help."
  }
 }

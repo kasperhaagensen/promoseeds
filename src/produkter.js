@@ -10,6 +10,7 @@ import { ordbog } from "./ordbog.js";
 import { LANGS, addresses, langOf, prefix, switcher, translateHtml, translator } from "./oversaet.js";
 import { oversaet } from "./oversaetter.js";
 import { kategoriside } from "./sider.js";
+import { sider } from "./soegning.js";
 import { optaget, varer } from "./varer.js";
 
 const ROOT = "/forhandler/fotoarkiv/";
@@ -138,6 +139,18 @@ function seedPage(k, c, lang, all) {
   const fill = { 1: esc(katName(k, all, lang)), 2: lines(textIn(all[k.id], lang, "tekst")), 3: picture(k, c, all), 4: k.kat };
   // I beskrivelsen til søgemaskiner må der ikke stå <br>
   return applyEdits(html.replace(/(<meta name="description" content=")%%2%%/, (_, a) => a + esc(textIn(all[k.id], lang, "tekst").replace(/\n/g, " "))).replace(/<!--nye:vare:%%4%%-->/, `<!--nye:vare:${k.kat}-->`).replace(/%%([1-4])%%/g, (_, n) => fill[n]), lang, all, k.kat);
+}
+// Listen til søgningen på siden: { n: navn, s: sort, k: kategori, nr, f: foto, t: andre ord, der kan søges på, u: adresse }. Kun det, der også står på de åbne sider.
+export async function searchList(env, lang) {
+  const all = await load(env).then((x) => x.all).catch((err) => { console.error("search edits failed", err?.message); return {}; });
+  const c = catalogue(all), P = prefix(lang), T = lang === "da" ? (s) => s : translator(ordbog[lang], lang), names = new Map(c.kats.map((k) => [k.kat, k.ny ? katName(k, all, lang) : T(KATEGORIER[k.kat])]));
+  const text = (v, f) => textIn(all[v.id], lang, f) ?? (v[f] ? T(v[f]) : "");
+  const own = c.kats.filter((k) => k.ny && c.in(k.kat).length).map((k) => ({ n: names.get(k.kat), t: textIn(all[k.id], lang, "tekst"), f: picture(k, c, all), u: k.gruppe === "froeposer" ? `${P}/${k.kat}/` : `${P}/froegaver/#${k.kat}` }));
+  const products = c.list.filter((v) => v.kat !== "kundecases" || !v.ny || all[v.id].foto).map((v) => {
+    const page = v.gruppe === "froegaver" ? "froegaver" : v.kat, nr = number(v);
+    return { n: text(v, "navn"), s: text(v, "sort") || undefined, k: names.get(v.kat), nr: nr || undefined, f: all[v.id]?.foto ? `/img/vare/${all[v.id].foto}` : v.foto || undefined, t: [text(v, "tekst"), lang === "da" ? "" : danish(all[v.id], v, "navn")].filter(Boolean).join(" ") || undefined, u: `${P}/${page}/#${v.id}` };
+  });
+  return [...sider[lang].map((x) => ({ ...x, u: P + x.u })), ...own, ...products];
 }
 // Menuen på siderne bag login
 export const menu = async (html, env, lang) => {

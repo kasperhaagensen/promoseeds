@@ -3,7 +3,7 @@ import { status, subscribe, unsubscribe, ubivoxConfigured } from "./ubivox.js";
 import { contact } from "./contact.js";
 import { auth } from "./auth.js";
 import { dealer } from "./forhandler.js";
-import { publicPage } from "./produkter.js";
+import { publicPage, searchList } from "./produkter.js";
 import { OURS, SITE, langOf, prefix } from "./oversaet.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -144,6 +144,10 @@ export default {
     // De åbne sider: login, opret og vælg adgangskode
     if (/^\/((no|sv|fi|en)\/)?forhandler\/(login|opret|adgangskode)\/$/.test(url.pathname)) return publicPage(request, env, url);
     if (/^\/((no|sv|fi|en)\/)?forhandler(\/|$)|^\/(api\/(arkiv|brugere|kunder|varer|ai)(\/|$))/.test(url.pathname)) return dealer(request, env);
+    if (url.pathname === "/api/soeg") {
+      if (request.method !== "GET") return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET" } });
+      return Response.json(await searchList(env, langOf(request)), { headers: { "Cache-Control": "public, max-age=60" } });
+    }
     if (url.pathname === "/api/kontakt") {
       if (request.method !== "POST") {
         return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });

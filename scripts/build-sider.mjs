@@ -63,6 +63,16 @@ const ordbog = Object.fromEntries(Object.keys(LANGS).filter((l) => l !== "da").m
   Object.entries(table).map(([da, v]) => [da, v === "=" ? "=" : v[l]]).filter(([, v]) => v))]));
 const report = Object.fromEntries(Object.keys(ordbog).map((l) => [l, { missing: new Set(), used: new Set() }]));
 
+// Siderne i søgningen: overskriften, et billede og al tekst i <main>
+const IN_SEARCH = ["froeposer", "froegaver", "krydderurter", "groentsager", "blomster", "blandinger", "specialiteter", "priser", "froefabrik", "kundecases", "kontakt", "forhandler/opret", "forhandler/login"];
+const found = Object.fromEntries(Object.keys(LANGS).map((l) => [l, []]));
+function searchable(lang, slug, html) {
+  const main = html.match(/<main[\s\S]*<\/main>/)[0].replace(/<(script|style|nav)\b[\s\S]*?<\/\1>/g, "");
+  const plain = (s) => s.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&shy;|\u2060/g, "").replace(/\s+/g, " ").trim();
+  // Produkterne står for sig i søgningen, så fra de sider tages kun toppen
+  const body = /class="(grid|gaver)"|data-cases/.test(main) && slug !== "froeposer" ? main.slice(0, main.search(/<ul class="(grid|gaver)"|<div data-cases/)) : main;
+  found[lang].push({ n: plain(main.match(/<h1[\s\S]*?<\/h1>/)[0]), t: [...new Set(plain(body).split(" "))].filter((w) => /\p{L}{3}/u.test(w)).join(" "), f: main.match(/<img src="(\/img\/[^"]+)"/)?.[1], u: `/${slug}/` });
+}
 function save(slug, html) {
   const path = slug ? `/${slug}/` : "/";
   for (const lang of Object.keys(LANGS)) {
@@ -70,7 +80,9 @@ function save(slug, html) {
     fs.mkdirSync(dir, { recursive: true });
     // Loginsiderne skal ikke findes i søgemaskiner
     const page = switcher(slug.startsWith("forhandler/") ? html : addresses(html, path, lang), path, lang);
-    fs.writeFileSync(new URL("index.html", dir), keep(lang === "da" ? currency(page, "da") : translateHtml(page, lang, ordbog[lang], report[lang])));
+    const done = keep(lang === "da" ? currency(page, "da") : translateHtml(page, lang, ordbog[lang], report[lang]));
+    if (IN_SEARCH.includes(slug)) searchable(lang, slug, done);
+    fs.writeFileSync(new URL("index.html", dir), done);
   }
   console.log(slug || "forside");
 }
@@ -606,6 +618,10 @@ const scripts = {
 fs.writeFileSync(new URL("src/ordbog.js", root), `// Bygget af scripts/build-sider.mjs ud fra scripts/oversaettelser.json.
 export const ordbog = ${JSON.stringify(ordbog)};
 export const SCRIPTS = ${JSON.stringify(scripts)};
+`);
+for (const l of Object.values(found)) l.sort((a, b) => IN_SEARCH.indexOf(a.u.slice(1, -1)) - IN_SEARCH.indexOf(b.u.slice(1, -1)));
+fs.writeFileSync(new URL("src/soegning.js", root), `// Bygget af scripts/build-sider.mjs. Siderne i søgningen. Produkterne lægges til i src/produkter.js.
+export const sider = ${JSON.stringify(found)};
 `);
 // Produkterne i fotoarkivet
 fs.writeFileSync(new URL("src/varer.js", root), `// Bygget af scripts/build-sider.mjs ud fra froegaver.json, froetyper.json og froeposer.json.

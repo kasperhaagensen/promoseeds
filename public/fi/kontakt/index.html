@@ -49,6 +49,15 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 @media(hover:hover){.undermenu:hover>div{visibility:visible;opacity:1}}
 .undermenu>div a{padding:9px 12px;border-radius:10px;text-decoration:none}
 .undermenu>div a:hover{background:#EEF2EA}
+#soeg{box-sizing:border-box;width:min(640px,calc(100% - 24px));max-height:min(720px,86dvh);margin:5dvh auto auto;padding:18px;border:none;border-radius:28px;background:#FFFFFF;color:#14251B;box-shadow:0 20px 60px rgba(20,37,27,.35)}
+#soeg[open]{display:flex;flex-direction:column}#soeg::backdrop{background:rgba(20,37,27,.55)}#soeg [hidden]{display:none}
+#soeg form{display:flex;gap:10px;align-items:center}#soeg input{flex:1;min-width:0;box-sizing:border-box;border:1.5px solid #7C8F80;border-radius:999px;background:#FFFFFF;color:#14251B;padding:12px 20px;font:inherit;font-size:17px;-webkit-appearance:none;appearance:none}
+#soeg input:focus-visible,#soeg a:focus-visible,#soeg button:focus-visible{outline:3px solid #D9622B;outline-offset:1px}
+#soeg-luk{flex:none;border:none;background:none;color:#14251B;font:inherit;font-weight:600;padding:10px 6px;cursor:pointer}
+#soeg-note{margin:12px 8px 0;font-size:15px;color:#4A5D50}#soeg-note:empty{display:none}#soeg-ingen{margin:16px 8px 6px}
+#soeg-liste{list-style:none;margin:10px 0 0;padding:0;overflow-y:auto;overscroll-behavior:contain;min-height:0}#soeg-liste:empty{display:none}
+#soeg-liste a{display:flex;gap:14px;align-items:center;padding:8px;border-radius:16px;text-decoration:none}#soeg-liste a:hover{background:#EEF2EA}
+#soeg-liste img,#soeg-liste i{flex:none;width:56px;height:56px;border-radius:12px;object-fit:cover;background:#DCE6D6}#soeg-liste span{min-width:0;overflow-wrap:anywhere}#soeg-liste strong,#soeg-liste small{display:block}#soeg-liste small{font-size:14px;color:#4A5D50}
 </style>
 <div style="max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; justify-content: space-between">
 <a href="/fi/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #14251B">
@@ -65,7 +74,7 @@ a{color:#14251B}a:hover{color:#2F5A3E}
 <a href="/fi/#nyhedsbrev" style="text-decoration: none">Uutiskirje</a>
 </nav>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-<button aria-label="Haku" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #B9C8B4; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14251B" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<button id="soeg-knap" type="button" aria-label="Haku" aria-haspopup="dialog" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #B9C8B4; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14251B" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
 <a href="/fi/forhandler/" style="border: 1.5px solid #14251B; color: #14251B; text-decoration: none; font-weight: 600; font-size: 15px; padding: 10.5px 18px; border-radius: 999px; white-space: nowrap">Jälleenmyyjät</a>
 <a href="/fi/kontakt/?om=tilbud" style="background: #14251B; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px; white-space: nowrap">Pyydä tarjous</a>
 </div>
@@ -80,6 +89,14 @@ a{color:#14251B}a:hover{color:#2F5A3E}
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
 })();
 </script>
+<dialog id="soeg" aria-label="Hae sivustolta">
+<form id="soeg-form" role="search"><input id="soeg-felt" type="search" aria-label="Hae sivustolta" placeholder="Hae siemeniä, lahjoja tai tuotenumeroa" maxlength="80" autocomplete="off" enterkeyhint="search" autofocus><button id="soeg-luk" type="button">Sulje</button></form>
+<div hidden><span id="soeg-en">1 tulos</span><span id="soeg-flere">{0} tulosta</span><span id="soeg-fejl">Haku ei toimi juuri nyt. Yritä hetken kuluttua uudelleen.</span></div>
+<p id="soeg-note" role="status"></p>
+<p id="soeg-ingen" role="status" hidden>Emme löytäneet mitään. Kokeile toista sanaa tai <a href="/fi/kontakt/">kirjoita meille</a>, niin autamme.</p>
+<ul id="soeg-liste"></ul>
+</dialog>
+<script type="module" src="/js/soeg.js"></script>
 </header>
 
 <main style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 72px">
